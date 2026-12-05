@@ -1,0 +1,13 @@
+{
+  "command": "npm run check:patch-ledger -- --explain",
+  "exitCode": 1,
+  "error": null,
+  "keyOutput": [
+    "CHANGES 748 LEDGER 233",
+    "COUNTS {\"addition\":734,\"small\":4,\"exception\":9,\"forbidden\":0,\"unknown\":1}",
+    "PROTECTED_HASHES 9 checked",
+    "POC_HASHES 10 checked",
+    "PTY_HASHES 5 checked",
+    "FAIL unknown path: packages/coding-agent/test/harness-extension.test.ts; stop and obtain independent scope approval, ledger cannot authorize it"
+  ]
+}

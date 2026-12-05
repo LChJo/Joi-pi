@@ -1,0 +1,7 @@
+{
+  "cmd": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "scripts/biome-check.mjs"
+  ],
+  "status": 0
+}

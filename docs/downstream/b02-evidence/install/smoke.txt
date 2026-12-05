@@ -1,0 +1,11 @@
+TIME=2026-12-02T07:54:10.119Z
+CWD=I:\AI\Joi-pi\.tmp\b02-closure\consumer
+COMMAND=C:\WINDOWS\system32\cmd.exe /d /s /c "I:\AI\Joi-pi\.tmp\b02-closure\consumer\node_modules\.bin\pi.cmd --version --no-extensions"
+STDOUT
+
+STDERR
+'\"I:\AI\Joi-pi\.tmp\b02-closure\consumer\node_modules\.bin\pi.cmd --version --no-extensions\"' is not recognized as an internal or external command,
+operable program or batch file.
+
+EXIT_CODE=1
+ERROR=

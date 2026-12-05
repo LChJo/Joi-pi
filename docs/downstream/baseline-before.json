@@ -1,0 +1,18 @@
+{
+  "docs/plan-b-tickets.md": {
+    "sha256": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+    "lines": 958
+  },
+  "docs/plan-b-tickets-digest.md": {
+    "sha256": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+    "lines": 744
+  },
+  "LICENSE": {
+    "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "lines": 201
+  },
+  ".gitignore": {
+    "sha256": "1f0b034860f0bcca75ae7873f6f844a09d5ec55a8b848dd74b3d68f4dcf7ab6f",
+    "lines": 24
+  }
+}

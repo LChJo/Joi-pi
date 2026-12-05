@@ -1,0 +1,8 @@
+cwd=I:\AI\Joi-pi\.artifacts\b08\sandbox\worktree
+command=C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\bin\harnessl3.mjs task handoff 4499c751-aed1-42a5-a377-8b03a010d326 --data-dir I:\AI\Joi-pi\.artifacts\b08\sandbox\converted --json --quiet-progress
+{"data":{"binding":{"catalogRevision":"d9bcbd9c0d9c2cc74ecf1fa1a04bb0e7cf91f879220b451c082da9419dcd5063","mode":"snapshot","modelRevision":"a54cc781a633fe0769f5f8fd0781d1168d9db655a80eccc76f2de9026aa27041","projectId":"08114fa5-6587-4de0-ab5f-e482c80eab25","sourceScanRevision":null,"sourceVersion":{"head":null,"status":"unknown","treeHash":null},"worktreeId":"088e6999-429a-4bfb-8ecd-a31f9c3feb32"},"completeness":"complete","kind":"handoff","observation":"archived-resources; understanding-and-execution-unknown","packet":{"contexts":[],"evidence":[],"scope":"returned-entities-only"},"skillPlan":null,"status":"complete","taskId":"4499c751-aed1-42a5-a377-8b03a010d326","throughBatchId":null},"ok":true,"replayed":false,"requestId":"1f868b2f-7317-40c3-abf1-28a69655fb8b","schemaVersion":1,"target":{"projectId":"08114fa5-6587-4de0-ab5f-e482c80eab25","worktreeId":"088e6999-429a-4bfb-8ecd-a31f9c3feb32"}}
+
+STDERR
+
+exit=0
+error=

@@ -1,0 +1,7 @@
+{
+  "command": "node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0 --explain",
+  "exit": 1,
+  "signal": null,
+  "node": "v24.22.3",
+  "platform": "win32"
+}

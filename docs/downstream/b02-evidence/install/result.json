@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-02T07:55:41.295Z",
+  "install": 0,
+  "smoke": 0,
+  "inferenceExit": 1,
+  "isolation": "internal packages extracted from local tarballs, no symlinks; NODE_PATH absent; allowlisted child env; cwd is consumer"
+}

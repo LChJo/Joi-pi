@@ -1,0 +1,11 @@
+{
+  "name": "@joi-pi/joi",
+  "version": "1.7.0-local.2",
+  "private": true,
+  "description": "Local text library and notebook manager using Pi TUI text rendering",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24.0.0" },
+  "bin": { "joi": "dist/cli.mjs" },
+  "files": ["dist/cli.mjs", "README.md", "LICENSE", "THIRD-PARTY-LICENSES.txt", "UPSTREAM.json"]
+}

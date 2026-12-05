@@ -1,0 +1,52 @@
+[
+  {
+    "label": "startup",
+    "at": "2026-12-02T17:57:31.547Z",
+    "text": "\n ▀▀█  v1.7.0\n █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash ·       \n ctrl+o more\n Press ctrl+o to show full startup help and loaded resources.\n\n Pi can explain its own features and look up its docs. Ask it how to use or     \n extend Pi.\n\n[Extensions]\n  pty-extension.ts\n\n\n Warning: No models available. Use /login to log into a provider via OAuth or   \n API key. See:\n   I:\\AI\\Joi-pi\\packages\\coding-agent\\docs\\providers.md\n   I:\\AI\\Joi-pi\\packages\\coding-agent\\docs\\models.md\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\n────────────────────────────────────────────────────────────────────────────────\n \n────────────────────────────────────────────────────────────────────────────────\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "transcript-bottom",
+    "at": "2026-12-02T17:57:34.657Z",
+    "text": " fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\n────────────────────────────────────────────────────────────────────────────────\n \n────────────────────────────────────────────────────────────────────────────────\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "transcript-up",
+    "at": "2026-12-02T17:57:37.820Z",
+    "text": "                                                                               │\n                                                                               │\n                                                                               │\n [b06-fixture]                                                                 │\n                                                                               │\n B06 transcript 41                                                             │\n fixture body line A                                                           │\n fixture body line B                                                           │\n                                                                               │\n                                                                               │\n                                                                               │\n [b06-fixture]                                                                 │\n                                                                               │\n B06 transcript 42                                                             │\n fixture body line A                                                           │\n fixture body line B                                                           ┃\n                                                                               ┃\n                      ↓ Jump to latest message · Ctrl+End                      │\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\n────────────────────────────────────────────────────────────────────────────────\n \n────────────────────────────────────────────────────────────────────────────────\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "transcript-down",
+    "at": "2026-12-02T17:57:45.527Z",
+    "text": " fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\n────────────────────────────────────────────────────────────────────────────────\n \n────────────────────────────────────────────────────────────────────────────────\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "draft",
+    "at": "2026-12-02T17:57:46.137Z",
+    "text": " fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\n────────────────────────────────────────────────────────────────────────────────\nB06-draft \n────────────────────────────────────────────────────────────────────────────────\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "detail",
+    "at": "2026-12-02T17:57:46.743Z",
+    "text": "\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\nHarness details offset=0\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\nup/down scroll; enter accept; escape cancel\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "detail-end",
+    "at": "2026-12-02T17:58:05.572Z",
+    "text": "\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\nHarness details offset=8\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。\nEND-OF-REASON\nup/down scroll; enter accept; escape cancel\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "detail-up",
+    "at": "2026-12-02T17:58:06.179Z",
+    "text": "\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\nHarness details offset=7\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授\n权执行。\nup/down scroll; enter accept; escape cancel\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "restored",
+    "at": "2026-12-02T17:58:06.970Z",
+    "text": " fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\ncancelled: user cancelled; not archived (fixture)\n────────────────────────────────────────────────────────────────────────────────\nB06-draft! \n────────────────────────────────────────────────────────────────────────────────\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  },
+  {
+    "label": "confirmed",
+    "at": "2026-12-02T17:58:07.943Z",
+    "text": " fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 43\n fixture body line A\n fixture body line B\n\n\n\n [b06-fixture]\n\n B06 transcript 44\n fixture body line A\n fixture body line B\n\n\nBinding: task-poc / batch-1 (fixture)\nPhase: read | Skill: skill-review\nReason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，... \nVerify: pending — not verified\nerror: read failed; execution blocked\n────────────────────────────────────────────────────────────────────────────────\nB06-draft!? \n────────────────────────────────────────────────────────────────────────────────\n~ (plan-b)\n0.0%/0 (auto)                                                            unknown\ntask-poc / batch-1 · pending"
+  }
+]

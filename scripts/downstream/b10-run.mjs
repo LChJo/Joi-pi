@@ -1,0 +1,24 @@
+// Record B-10 commands and verify the nine frozen delivery files without scanning local data.
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
+const root = resolve(import.meta.dirname, "../..");
+const evidence = resolve(root, "docs/downstream/b10-evidence");
+mkdirSync(evidence, { recursive: true });
+const frozen = ["docs/plan-b-baseline.md", "docs/plan-b-build-log.md", "docs/plan-b-gap-register.md", "docs/plan-b-tickets.md", "docs/plan-b-tickets-digest.md", "tools/l3/environment.mjs", "tools/l3/environment.test.mjs", "tools/l3/health.test.mjs", "tools/l3/manage.mjs"];
+const hash = () => Object.fromEntries(frozen.map(path => [path, createHash("sha256").update(readFileSync(resolve(root, path))).digest("hex")]));
+const [label, command] = process.argv.slice(2);
+const before = hash();
+const env = Object.fromEntries(["SystemRoot", "WINDIR", "COMSPEC", "PATH", "PATHEXT", "SYSTEMDRIVE"].filter(key => process.env[key]).map(key => [key, process.env[key]]));
+const sandbox = resolve(root, ".artifacts/b10-home");
+mkdirSync(sandbox, { recursive: true });
+Object.assign(env, { HOME: sandbox, USERPROFILE: sandbox, APPDATA: sandbox, LOCALAPPDATA: sandbox, TEMP: sandbox, TMP: sandbox, PI_CODING_AGENT_DIR: resolve(sandbox, "agent"), PI_OFFLINE: "1" });
+const result = spawnSync(command, { cwd: root, env, shell: true, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const after = hash();
+const matches = frozen.every(path => before[path] === after[path]);
+const log = `COMMAND ${command}\nCWD ${root}\nNODE ${process.version} PLATFORM ${process.platform}\n${result.stdout ?? ""}${result.stderr ?? ""}\nERROR ${result.error?.message ?? "none"}\nEXIT ${result.status}\nFROZEN_MATCH ${matches}\n`;
+writeFileSync(resolve(evidence, `${label}.txt`), log);
+writeFileSync(resolve(evidence, `${label}.json`), JSON.stringify({ command, cwd: root, node: process.version, platform: process.platform, exitCode: result.status, before, after, matches }, null, 2));
+console.log(log);
+process.exit(matches ? (result.status ?? 1) : 1);

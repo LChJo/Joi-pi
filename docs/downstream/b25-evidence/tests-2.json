@@ -1,0 +1,13 @@
+{
+  "command": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "--test",
+    "packages/coding-agent/src/extensions/harness/b25-webfetch/index.test.mjs",
+    "packages/coding-agent/src/extensions/harness/b25-webfetch/policy.test.mjs",
+    "packages/coding-agent/src/extensions/harness/b25-webfetch/reader.test.mjs",
+    "packages/coding-agent/src/extensions/harness/b25-webfetch/transport.test.mjs"
+  ],
+  "cwd": "I:\\AI\\Joi-pi\\",
+  "exit": 0,
+  "signal": null
+}

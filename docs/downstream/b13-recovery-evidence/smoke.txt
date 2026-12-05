@@ -1,0 +1,4 @@
+$ C:\Program Files\nodejs\node.exe packages/coding-agent/dist/cli.js --version
+1.7.0
+
+EXIT 0

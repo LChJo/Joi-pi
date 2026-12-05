@@ -1,0 +1,30 @@
+// Verify the official archive before reading only its model data.
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {deepStrictEqual} from 'node:assert';
+const base='.scratch/b02-path-a',out='docs/downstream/b02-path-a',summaryPath=out+'/evidence/summary.json',log=out+'/evidence/logs/03-catalog.txt';
+if(fs.existsSync(log)) fs.renameSync(log,out+'/evidence/logs/03-catalog-attempt1.txt');
+fs.writeFileSync(log,'S3 registry archive verification\n');
+const note=x=>fs.appendFileSync(log,JSON.stringify(x,null,2)+'\n');
+const sha=(b,alg='sha256',enc='hex')=>createHash(alg).update(b).digest(enc);
+const url='https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.7.0.tgz';
+const integrity='sha512-iKryMlUYniwWbU7YU0uS7W0+cGd9c6oJ6PzRLOn8j4+1njG4c+BQq1cNawctx/npDqGeOx8ME7Gkgl6K6arPuw==';
+try {
+ const response=await fetch(url);if(!response.ok)throw Error('HTTP '+response.status);const bytes=Buffer.from(await response.arrayBuffer());
+ const actual='sha512-'+sha(bytes,'sha512','base64');note({url,integrity,actual,bytes:bytes.length});deepStrictEqual(actual,integrity);
+ const tgz=base+'/pi-ai-1.7.0.tgz';fs.writeFileSync(tgz,bytes);
+ const entries=execFileSync('tar',['-tzf',tgz],{encoding:'utf8',maxBuffer:32*1024*1024}).trim().split(/\r?\n/).filter(p=>/^package\/dist\/providers\/data\/(?:[\w.-]+)\.json$/.test(p));
+ if(new Set(entries).size!==entries.length)throw Error('duplicate archive paths');
+ const read=p=>execFileSync('tar',['-xOzf',tgz,p],{maxBuffer:64*1024*1024});
+ const manifest=JSON.parse(read('package/dist/providers/data/.manifest.json'));
+ const providers=entries.filter(p=>!p.endsWith('/.manifest.json')).map(p=>p.split('/').at(-1).slice(0,-5)).sort();
+ deepStrictEqual(providers.map(p=>p+'.json').sort(),Object.keys(manifest.files).sort());
+ const catalog={};let count=0;
+ for(const p of providers){const buffer=read('package/dist/providers/data/'+p+'.json');deepStrictEqual(sha(buffer),manifest.files[p+'.json']);const groups=JSON.parse(buffer);const values=Object.values(groups).flatMap(g=>Object.values(g));const regroup={};for(const value of values){const key=value.type+':'+value.id;if(value.provider!==p||Object.hasOwn(regroup[value.api]??{},key))throw Error('invalid identity');(regroup[value.api]??={})[key]=value;}deepStrictEqual(regroup,groups);catalog[p]=values;count+=values.length;}
+ const probes=[['anthropic','claude-sonnet-4-5'],['google','gemini-2.5-flash'],['baseten','zai-org/GLM-5.2-Fast'],['zai-coding-cn','glm-4.6v'],['zai-coding-cn','glm-5.3-highspeed']];for(const [p,id]of probes)if(!catalog[p].some(v=>v.type==='chat'&&v.id===id))throw Error('missing '+p+'/'+id);
+ const input=JSON.stringify(catalog)+'\n';fs.mkdirSync(out+'/catalog',{recursive:true});fs.writeFileSync(out+'/catalog/models.all.json',input);fs.writeFileSync(base+'/models.all.json',input);
+ const lock={sourceUrl:url,package:'@earendil-works/pi-ai@1.7.0',integrity,verifiedIntegrity:actual,archiveSha256:sha(bytes),manifest,inputSha256:sha(input),inputBytes:Buffer.byteLength(input),conversionRuleVersion:1,conversion:'API groups flattened to provider arrays, values unchanged; reconstructed groups deepStrictEqual for every provider',providers:providers.length,entries:count,probes,baseline:'fb0fe823539f6d04850f6e34748c01f01f212e1f'};
+ fs.writeFileSync(out+'/catalog/lock.json',JSON.stringify(lock,null,2)+'\n');note(lock);
+ const summary=JSON.parse(fs.readFileSync(summaryPath));summary.catalog=lock;summary.commands.push({id:'03-catalog',command:'node .scratch/b02-path-a/catalog.mjs',exitCode:0,ts2345:0,log});fs.writeFileSync(summaryPath,JSON.stringify(summary,null,2)+'\n');console.log({providers:providers.length,entries:count,inputSha256:sha(input)});
+}catch(error){note({error:error.stack,exitCode:1});throw error;}

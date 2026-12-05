@@ -1,0 +1,2 @@
+COMMAND=command -v tmux
+EXIT_CODE=1

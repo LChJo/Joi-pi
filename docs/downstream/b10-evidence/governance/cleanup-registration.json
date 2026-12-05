@@ -1,0 +1,881 @@
+{
+  "originalCount": 233,
+  "rows": [
+    {
+      "type": "M",
+      "category": "small",
+      "path": "packages/coding-agent/src/extensions/index.ts",
+      "id": "PATCH-234",
+      "ticket": "B-10"
+    },
+    {
+      "type": "M",
+      "category": "small",
+      "path": "scripts/build-coding-agent-bundle.mjs",
+      "id": "PATCH-235",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/build.json",
+      "id": "PATCH-236",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/build.txt",
+      "id": "PATCH-237",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/bundle.json",
+      "id": "PATCH-238",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/check-final.json",
+      "id": "PATCH-239",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/check-final.txt",
+      "id": "PATCH-240",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/check.json",
+      "id": "PATCH-241",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/check.txt",
+      "id": "PATCH-242",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/config-execution.json",
+      "id": "PATCH-243",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/config-screen.txt",
+      "id": "PATCH-244",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/config.ansi.txt",
+      "id": "PATCH-245",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/config.json",
+      "id": "PATCH-246",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/config.txt",
+      "id": "PATCH-247",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/diff-guard.json",
+      "id": "PATCH-248",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/diff-guard.txt",
+      "id": "PATCH-249",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/after.json",
+      "id": "PATCH-250",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/before.json",
+      "id": "PATCH-251",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/build.json",
+      "id": "PATCH-252",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/build.txt",
+      "id": "PATCH-253",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/capture.mjs",
+      "id": "PATCH-254",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/check.json",
+      "id": "PATCH-255",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/check.txt",
+      "id": "PATCH-256",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/cleanup-baseline.json",
+      "id": "PATCH-257",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/cleanup-build.txt",
+      "id": "PATCH-258",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/cleanup-check.txt",
+      "id": "PATCH-259",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/cleanup-commands.txt",
+      "id": "PATCH-260",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/cleanup-inventory.json",
+      "id": "PATCH-261",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/cleanup-post.json",
+      "id": "PATCH-262",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/cleanup-run.mjs",
+      "id": "PATCH-263",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/diff-guard.json",
+      "id": "PATCH-264",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/diff-guard.txt",
+      "id": "PATCH-265",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/final-diff-guard.json",
+      "id": "PATCH-266",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/final-diff-guard.txt",
+      "id": "PATCH-267",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/final-guard.json",
+      "id": "PATCH-268",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/final-guard.txt",
+      "id": "PATCH-269",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/final-integrity.json",
+      "id": "PATCH-270",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/finalize.mjs",
+      "id": "PATCH-271",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/guard.json",
+      "id": "PATCH-272",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/governance/guard.txt",
+      "id": "PATCH-273",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/guard.json",
+      "id": "PATCH-274",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/guard.txt",
+      "id": "PATCH-275",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/after.json",
+      "id": "PATCH-276",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/analysis.json",
+      "id": "PATCH-277",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/analyze.mjs",
+      "id": "PATCH-278",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/audit.mjs",
+      "id": "PATCH-279",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/baseline-keys.json",
+      "id": "PATCH-280",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/before.json",
+      "id": "PATCH-281",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/build.json",
+      "id": "PATCH-282",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/build.txt",
+      "id": "PATCH-283",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/bundle.json",
+      "id": "PATCH-284",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/check.json",
+      "id": "PATCH-285",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/check.txt",
+      "id": "PATCH-286",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-execution.json",
+      "id": "PATCH-287",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-replay-v2.mjs",
+      "id": "PATCH-288",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-replay.mjs",
+      "id": "PATCH-289",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-retry.json",
+      "id": "PATCH-290",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-retry.txt",
+      "id": "PATCH-291",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/011fd5da",
+      "id": "PATCH-292",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/02ad2ae9",
+      "id": "PATCH-293",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/073a21c0",
+      "id": "PATCH-294",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/0dd3b7c5",
+      "id": "PATCH-295",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/1d2a1926",
+      "id": "PATCH-296",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/350fc173",
+      "id": "PATCH-297",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/3705f4d0",
+      "id": "PATCH-298",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/3d370bca",
+      "id": "PATCH-299",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/4d81909e",
+      "id": "PATCH-300",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/698759d0",
+      "id": "PATCH-301",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/6a825039",
+      "id": "PATCH-302",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/7d285949",
+      "id": "PATCH-303",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/83740e25",
+      "id": "PATCH-304",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/8b8d4de7",
+      "id": "PATCH-305",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/90dfac94",
+      "id": "PATCH-306",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/9acec572",
+      "id": "PATCH-307",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/a5669301",
+      "id": "PATCH-308",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/ae0f24f9",
+      "id": "PATCH-309",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/db62bd29",
+      "id": "PATCH-310",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/e502d640",
+      "id": "PATCH-311",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/e5db0957",
+      "id": "PATCH-312",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/f6dc2a52",
+      "id": "PATCH-313",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/fe716cc5",
+      "id": "PATCH-314",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config-screen.txt",
+      "id": "PATCH-315",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config.ansi.txt",
+      "id": "PATCH-316",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config.json",
+      "id": "PATCH-317",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/config.txt",
+      "id": "PATCH-318",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/diff-guard.json",
+      "id": "PATCH-319",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/diff-guard.txt",
+      "id": "PATCH-320",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/final-integrity.json",
+      "id": "PATCH-321",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/final-inventory.tsv",
+      "id": "PATCH-322",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/finalize.mjs",
+      "id": "PATCH-323",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/frozen-final.json",
+      "id": "PATCH-324",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/frozen.json",
+      "id": "PATCH-325",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/guard.json",
+      "id": "PATCH-326",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/guard.txt",
+      "id": "PATCH-327",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/historical-verdicts-expanded.json",
+      "id": "PATCH-328",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/historical-verdicts.json",
+      "id": "PATCH-329",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/implementation-evidence-summary.json",
+      "id": "PATCH-330",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/inventory-original.json",
+      "id": "PATCH-331",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/inventory-original.tsv",
+      "id": "PATCH-332",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/ledger-summary.json",
+      "id": "PATCH-333",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/replay-cli.mjs",
+      "id": "PATCH-334",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/report-retry.mjs",
+      "id": "PATCH-335",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/report-retry.txt",
+      "id": "PATCH-336",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/report-v2.mjs",
+      "id": "PATCH-337",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/report.mjs",
+      "id": "PATCH-338",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/sensitive-scan.json",
+      "id": "PATCH-339",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/source-diff.txt",
+      "id": "PATCH-340",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/tests.json",
+      "id": "PATCH-341",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/review/tests.txt",
+      "id": "PATCH-342",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/tests-01.json",
+      "id": "PATCH-343",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/tests-01.txt",
+      "id": "PATCH-344",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/tests-02.json",
+      "id": "PATCH-345",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/tests-02.txt",
+      "id": "PATCH-346",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/tests-final.json",
+      "id": "PATCH-347",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-evidence/tests-final.txt",
+      "id": "PATCH-348",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/b10-implementation-report.md",
+      "id": "PATCH-349",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/gap-register-2026-12-03.md",
+      "id": "PATCH-350",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "docs/downstream/reviews/B-10-implementation-review.md",
+      "id": "PATCH-351",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "packages/coding-agent/src/extensions/harness/downstream/index.ts",
+      "id": "PATCH-352",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "packages/coding-agent/src/extensions/harness/downstream/package.json",
+      "id": "PATCH-353",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "packages/coding-agent/src/extensions/harness/index.ts",
+      "id": "PATCH-354",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "scripts/downstream/b10-config.mjs",
+      "id": "PATCH-355",
+      "ticket": "B-10"
+    },
+    {
+      "type": "A",
+      "category": "addition",
+      "path": "scripts/downstream/b10-run.mjs",
+      "id": "PATCH-356",
+      "ticket": "B-10"
+    },
+    {
+      "path": "docs/downstream/b10-evidence/governance/cleanup-registration.json",
+      "type": "A",
+      "category": "addition",
+      "id": "PATCH-357",
+      "ticket": "B-10"
+    },
+    {
+      "path": "docs/downstream/b10-evidence/governance/cleanup-guards.txt",
+      "type": "A",
+      "category": "addition",
+      "id": "PATCH-358",
+      "ticket": "B-10"
+    }
+  ],
+  "note": "Only independently classified addition/small rows; hashes stored in ledger. This manifest and guard log are inventoried after writing; no self-hash assertion."
+}

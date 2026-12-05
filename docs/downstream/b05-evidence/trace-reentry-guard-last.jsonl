@@ -1,0 +1,12 @@
+{"kind":"reentry_attempt","text":"reenter me","depth":1,"seq":0}
+{"kind":"reentry_attempt","text":"reenter me","depth":2,"seq":1}
+{"kind":"reentry_attempt","text":"reenter me","depth":3,"seq":2}
+{"kind":"input","text":"reenter me","source":"extension","action":"continue","seq":3}
+{"kind":"input","text":"reenter me","source":"extension","action":"reentry-blocked","seq":4}
+{"kind":"input","text":"reenter me","source":"extension","action":"reentry-blocked","seq":5}
+{"kind":"input","text":"reenter me","source":"interactive","action":"reentry-blocked","seq":6}
+{"kind":"context","injected":true,"messageCount":1,"seq":7}
+{"kind":"before_provider_request","payloadBytes":6288,"catalogPresent":true,"seq":8}
+{"kind":"turn_end","turnIndex":0,"outcome":"completed","incomingContinue":false,"grantsUsed":0,"budget":2,"seq":9}
+{"kind":"agent_before_settle","outcome":"completed","incomingContinue":false,"grantsUsed":0,"budget":2,"seq":10}
+{"kind":"agent_settled","aborted":false,"seq":11}

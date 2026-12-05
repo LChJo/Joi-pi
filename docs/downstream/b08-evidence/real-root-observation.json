@@ -1,0 +1,89 @@
+{
+  "observedAt": "2026-12-02T12:07:39.171Z",
+  "command": "node .artifacts/b08/observe.mjs",
+  "HARNESSL3_HOME": "unset",
+  "roots": [
+    {
+      "label": "%LOCALAPPDATA%/HarnessL3",
+      "marker": {
+        "format": "packed-sqlite/1",
+        "schemaVersion": 1
+      },
+      "registry": {
+        "schemaVersion": 2,
+        "projects": 11,
+        "worktrees": 26
+      },
+      "counts": {
+        "archive": 1,
+        "currentState": 8,
+        "currentMarker": 8,
+        "index": 2,
+        "journals": 0
+      },
+      "currentMarkers": [
+        "harnessl3-current-state/1"
+      ],
+      "owners": {
+        "service.json": {
+          "pid": 61864,
+          "alive": true,
+          "startedAt": "2026-12-02T07:25:41.267Z"
+        },
+        "service.lock": {
+          "pid": 61864,
+          "alive": true,
+          "startedAt": "2026-12-02T07:25:41.267Z"
+        }
+      },
+      "migration": {
+        "status": "verified-copy",
+        "format": "packed-sqlite/1",
+        "completedAt": "2026-11-25T22:15:22.960Z",
+        "sourceDeleted": false
+      }
+    },
+    {
+      "label": "I:/HarnessL3-data",
+      "marker": {
+        "format": "packed-sqlite/1",
+        "schemaVersion": 1
+      },
+      "registry": {
+        "schemaVersion": 2,
+        "projects": 11,
+        "worktrees": 26
+      },
+      "counts": {
+        "archive": 1,
+        "currentState": 8,
+        "currentMarker": 8,
+        "index": 2,
+        "journals": 0
+      },
+      "currentMarkers": [
+        "harnessl3-current-state/1"
+      ],
+      "owners": {
+        "service.json": {
+          "pid": 61864,
+          "alive": true,
+          "startedAt": "2026-12-02T07:25:41.267Z"
+        },
+        "service.lock": {
+          "pid": 61864,
+          "alive": true,
+          "startedAt": "2026-12-02T07:25:41.267Z"
+        }
+      },
+      "migration": {
+        "status": "verified-copy",
+        "format": "packed-sqlite/1",
+        "completedAt": "2026-11-25T22:15:22.960Z",
+        "sourceDeleted": false
+      }
+    }
+  ],
+  "activeRoot": "未确定",
+  "reason": "Current process environment and on-disk PID metadata do not establish the service process data-root identity; no real-root service command executed."
+}

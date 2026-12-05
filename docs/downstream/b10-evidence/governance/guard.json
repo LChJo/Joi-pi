@@ -1,0 +1,9 @@
+{
+  "label": "guard",
+  "command": "npm run check:patch-ledger -- --explain",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "start": "2026-12-02T20:43:30.083Z",
+  "end": "2026-12-02T20:43:30.819Z"
+}

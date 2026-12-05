@@ -1,0 +1,1499 @@
+{
+  "at": "2026-12-02T13:51:46.649Z",
+  "cases": [
+    {
+      "name": "happy",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 0,
+        "reentryAttempts": 0,
+        "contextInjections": 4,
+        "providerRequests": 4,
+        "toolCalls": 3,
+        "toolBlocks": 0,
+        "turnEnds": 4,
+        "settleBoundaries": 1,
+        "continueGrants": 1,
+        "continueOverrides": 0,
+        "fileWrites": 1,
+        "runawayContinues": 0
+      },
+      "records": [
+        {
+          "kind": "input",
+          "text": "run the harness flow",
+          "source": "interactive",
+          "action": "continue",
+          "seq": 0
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 1
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6298,
+          "catalogPresent": true,
+          "seq": 2
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506380:7in3qdzqyxe",
+          "decision": "allow",
+          "seq": 3
+        },
+        {
+          "kind": "phase",
+          "phase": "selected",
+          "detail": "skill-alpha",
+          "seq": 4
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506380:7in3qdzqyxe",
+          "isError": false,
+          "seq": 5
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 6
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 3,
+          "seq": 7
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7022,
+          "catalogPresent": true,
+          "seq": 8
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506380:nsta4rs7w3m",
+          "decision": "allow",
+          "seq": 9
+        },
+        {
+          "kind": "phase",
+          "phase": "read",
+          "detail": "skill-alpha",
+          "seq": 10
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506380:nsta4rs7w3m",
+          "isError": false,
+          "seq": 11
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 1,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 12
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 5,
+          "seq": 13
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7701,
+          "catalogPresent": true,
+          "seq": 14
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506380:2ik3hcyu3lf",
+          "decision": "allow",
+          "seq": 15
+        },
+        {
+          "kind": "phase",
+          "phase": "executed",
+          "detail": "I:\\AI\\Joi-pi\\poc\\b05-extension-events\\.sandbox-ThhCsp\\b05-workspace-pjSrHg\\out\\result.txt",
+          "seq": 16
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506380:2ik3hcyu3lf",
+          "isError": false,
+          "seq": 17
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 2,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 18
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 8,
+          "seq": 19
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 8606,
+          "catalogPresent": true,
+          "seq": 20
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 3,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 21
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 22
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 23
+        }
+      ]
+    },
+    {
+      "name": "out-of-order",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 0,
+        "reentryAttempts": 0,
+        "contextInjections": 6,
+        "providerRequests": 6,
+        "toolCalls": 5,
+        "toolBlocks": 2,
+        "turnEnds": 6,
+        "settleBoundaries": 1,
+        "continueGrants": 1,
+        "continueOverrides": 0,
+        "fileWrites": 1,
+        "runawayContinues": 0
+      },
+      "records": [
+        {
+          "kind": "input",
+          "text": "run the harness flow",
+          "source": "interactive",
+          "action": "continue",
+          "seq": 0
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 1
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6298,
+          "catalogPresent": true,
+          "seq": 2
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506426:9p7nolr9gym",
+          "decision": "block",
+          "reason": "read-before-select: submit harness_select first",
+          "seq": 3
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 4
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 3,
+          "seq": 5
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6955,
+          "catalogPresent": true,
+          "seq": 6
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506426:oninij53r9m",
+          "decision": "block",
+          "reason": "apply-before-read: read the selected body first",
+          "seq": 7
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 1,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 8
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 5,
+          "seq": 9
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7647,
+          "catalogPresent": true,
+          "seq": 10
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506426:b2j2vdjball",
+          "decision": "allow",
+          "seq": 11
+        },
+        {
+          "kind": "phase",
+          "phase": "selected",
+          "detail": "skill-alpha",
+          "seq": 12
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506426:b2j2vdjball",
+          "isError": false,
+          "seq": 13
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 2,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 14
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 7,
+          "seq": 15
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 8357,
+          "catalogPresent": true,
+          "seq": 16
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506426:prqiytau9i",
+          "decision": "allow",
+          "seq": 17
+        },
+        {
+          "kind": "phase",
+          "phase": "read",
+          "detail": "skill-alpha",
+          "seq": 18
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506426:prqiytau9i",
+          "isError": false,
+          "seq": 19
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 3,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 20
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 9,
+          "seq": 21
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 9034,
+          "catalogPresent": true,
+          "seq": 22
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506426:2ndhlfxpdjg",
+          "decision": "allow",
+          "seq": 23
+        },
+        {
+          "kind": "phase",
+          "phase": "executed",
+          "detail": "I:\\AI\\Joi-pi\\poc\\b05-extension-events\\.sandbox-ThhCsp\\b05-workspace-FPAjCZ\\out\\result.txt",
+          "seq": 24
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506426:2ndhlfxpdjg",
+          "isError": false,
+          "seq": 25
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 4,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 26
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 12,
+          "seq": 27
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 9939,
+          "catalogPresent": true,
+          "seq": 28
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 5,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 29
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 30
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 31
+        }
+      ]
+    },
+    {
+      "name": "off-catalog",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 0,
+        "reentryAttempts": 0,
+        "contextInjections": 5,
+        "providerRequests": 5,
+        "toolCalls": 4,
+        "toolBlocks": 1,
+        "turnEnds": 5,
+        "settleBoundaries": 1,
+        "continueGrants": 1,
+        "continueOverrides": 0,
+        "fileWrites": 1,
+        "runawayContinues": 0
+      },
+      "records": [
+        {
+          "kind": "input",
+          "text": "pick a skill",
+          "source": "interactive",
+          "action": "continue",
+          "seq": 0
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 1
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6290,
+          "catalogPresent": true,
+          "seq": 2
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506458:njir3c0pkqj",
+          "decision": "block",
+          "reason": "not-in-catalog: rogue-skill; valid ids: skill-alpha, skill-beta",
+          "seq": 3
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 4
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 3,
+          "seq": 5
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7018,
+          "catalogPresent": true,
+          "seq": 6
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506458:pkphokcs1zm",
+          "decision": "allow",
+          "seq": 7
+        },
+        {
+          "kind": "phase",
+          "phase": "selected",
+          "detail": "skill-beta",
+          "seq": 8
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506458:pkphokcs1zm",
+          "isError": false,
+          "seq": 9
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 1,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 10
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 5,
+          "seq": 11
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7733,
+          "catalogPresent": true,
+          "seq": 12
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506458:4nt5xlc2os",
+          "decision": "allow",
+          "seq": 13
+        },
+        {
+          "kind": "phase",
+          "phase": "read",
+          "detail": "skill-beta",
+          "seq": 14
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506458:4nt5xlc2os",
+          "isError": false,
+          "seq": 15
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 2,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 16
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 7,
+          "seq": 17
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 8401,
+          "catalogPresent": true,
+          "seq": 18
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506458:mi673ciii6",
+          "decision": "allow",
+          "seq": 19
+        },
+        {
+          "kind": "phase",
+          "phase": "executed",
+          "detail": "I:\\AI\\Joi-pi\\poc\\b05-extension-events\\.sandbox-ThhCsp\\b05-workspace-SvKbFd\\out\\beta.txt",
+          "seq": 20
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506458:mi673ciii6",
+          "isError": false,
+          "seq": 21
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 3,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 22
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 10,
+          "seq": 23
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 9291,
+          "catalogPresent": true,
+          "seq": 24
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 4,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 25
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 26
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 27
+        }
+      ]
+    },
+    {
+      "name": "select-after-read",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 0,
+        "reentryAttempts": 0,
+        "contextInjections": 5,
+        "providerRequests": 5,
+        "toolCalls": 4,
+        "toolBlocks": 1,
+        "turnEnds": 5,
+        "settleBoundaries": 1,
+        "continueGrants": 1,
+        "continueOverrides": 0,
+        "fileWrites": 1,
+        "runawayContinues": 0
+      },
+      "records": [
+        {
+          "kind": "input",
+          "text": "select once",
+          "source": "interactive",
+          "action": "continue",
+          "seq": 0
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 1
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6289,
+          "catalogPresent": true,
+          "seq": 2
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506498:i8nzmuihhen",
+          "decision": "allow",
+          "seq": 3
+        },
+        {
+          "kind": "phase",
+          "phase": "selected",
+          "detail": "skill-alpha",
+          "seq": 4
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506498:i8nzmuihhen",
+          "isError": false,
+          "seq": 5
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 6
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 3,
+          "seq": 7
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6999,
+          "catalogPresent": true,
+          "seq": 8
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506498:511us27xcov",
+          "decision": "allow",
+          "seq": 9
+        },
+        {
+          "kind": "phase",
+          "phase": "read",
+          "detail": "skill-alpha",
+          "seq": 10
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506498:511us27xcov",
+          "isError": false,
+          "seq": 11
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 1,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 12
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 5,
+          "seq": 13
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7678,
+          "catalogPresent": true,
+          "seq": 14
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506498:g0cmmt9xm5r",
+          "decision": "block",
+          "reason": "select-after-read: the selection is locked once the body was read",
+          "seq": 15
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 2,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 16
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 7,
+          "seq": 17
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 8403,
+          "catalogPresent": true,
+          "seq": 18
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506498:xbz7e2ui2uj",
+          "decision": "allow",
+          "seq": 19
+        },
+        {
+          "kind": "phase",
+          "phase": "executed",
+          "detail": "I:\\AI\\Joi-pi\\poc\\b05-extension-events\\.sandbox-ThhCsp\\b05-workspace-X4eGW7\\out\\alpha.txt",
+          "seq": 20
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506498:xbz7e2ui2uj",
+          "isError": false,
+          "seq": 21
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 3,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 22
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 10,
+          "seq": 23
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 9305,
+          "catalogPresent": true,
+          "seq": 24
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 4,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 25
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 26
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 27
+        }
+      ]
+    },
+    {
+      "name": "apply-gates",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 0,
+        "reentryAttempts": 0,
+        "contextInjections": 6,
+        "providerRequests": 6,
+        "toolCalls": 5,
+        "toolBlocks": 2,
+        "turnEnds": 6,
+        "settleBoundaries": 1,
+        "continueGrants": 1,
+        "continueOverrides": 0,
+        "fileWrites": 1,
+        "runawayContinues": 0
+      },
+      "records": [
+        {
+          "kind": "input",
+          "text": "apply once",
+          "source": "interactive",
+          "action": "continue",
+          "seq": 0
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 1
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6287,
+          "catalogPresent": true,
+          "seq": 2
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506529:gajd2c2zg2k",
+          "decision": "allow",
+          "seq": 3
+        },
+        {
+          "kind": "phase",
+          "phase": "selected",
+          "detail": "skill-alpha",
+          "seq": 4
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_select",
+          "toolCallId": "tool:1796219506529:gajd2c2zg2k",
+          "isError": false,
+          "seq": 5
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 6
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 3,
+          "seq": 7
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6996,
+          "catalogPresent": true,
+          "seq": 8
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506529:pufk8czf9sn",
+          "decision": "allow",
+          "seq": 9
+        },
+        {
+          "kind": "phase",
+          "phase": "read",
+          "detail": "skill-alpha",
+          "seq": 10
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_read",
+          "toolCallId": "tool:1796219506529:pufk8czf9sn",
+          "isError": false,
+          "seq": 11
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 1,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 12
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 5,
+          "seq": 13
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7674,
+          "catalogPresent": true,
+          "seq": 14
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506529:5wxvujdr5ll",
+          "decision": "block",
+          "reason": "path-escape: ../b05-escape-1796219506518.txt resolves outside the workspace",
+          "seq": 15
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 2,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 16
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 7,
+          "seq": 17
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 8415,
+          "catalogPresent": true,
+          "seq": 18
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506529:upyko3ytgh",
+          "decision": "allow",
+          "seq": 19
+        },
+        {
+          "kind": "phase",
+          "phase": "executed",
+          "detail": "I:\\AI\\Joi-pi\\poc\\b05-extension-events\\.sandbox-ThhCsp\\b05-workspace-44bLdR\\out\\ok.txt",
+          "seq": 20
+        },
+        {
+          "kind": "tool_result",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506529:upyko3ytgh",
+          "isError": false,
+          "seq": 21
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 3,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 22
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 10,
+          "seq": 23
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 9305,
+          "catalogPresent": true,
+          "seq": 24
+        },
+        {
+          "kind": "tool_call",
+          "tool": "harness_apply",
+          "toolCallId": "tool:1796219506529:bq6h8mvxivh",
+          "decision": "block",
+          "reason": "apply-budget: only one controlled file operation per run",
+          "seq": 25
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 4,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 26
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 12,
+          "seq": 27
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 10009,
+          "catalogPresent": true,
+          "seq": 28
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 5,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 29
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 1,
+          "budget": 2,
+          "seq": 30
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 31
+        }
+      ]
+    },
+    {
+      "name": "reentry-guard-first",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 1,
+        "reentryAttempts": 1,
+        "contextInjections": 1,
+        "providerRequests": 1,
+        "toolCalls": 0,
+        "toolBlocks": 0,
+        "turnEnds": 1,
+        "settleBoundaries": 1,
+        "continueGrants": 0,
+        "continueOverrides": 0,
+        "fileWrites": 0,
+        "runawayContinues": 0
+      },
+      "records": [
+        {
+          "kind": "input",
+          "text": "reenter me",
+          "source": "interactive",
+          "action": "continue",
+          "seq": 0
+        },
+        {
+          "kind": "reentry_attempt",
+          "text": "reenter me",
+          "depth": 1,
+          "seq": 1
+        },
+        {
+          "kind": "input",
+          "text": "reenter me",
+          "source": "extension",
+          "action": "reentry-blocked",
+          "seq": 2
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 3
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6287,
+          "catalogPresent": true,
+          "seq": 4
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 5
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 6
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 7
+        }
+      ]
+    },
+    {
+      "name": "reentry-guard-last",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 3,
+        "reentryAttempts": 3,
+        "contextInjections": 1,
+        "providerRequests": 1,
+        "toolCalls": 0,
+        "toolBlocks": 0,
+        "turnEnds": 1,
+        "settleBoundaries": 1,
+        "continueGrants": 0,
+        "continueOverrides": 0,
+        "fileWrites": 0,
+        "runawayContinues": 0
+      },
+      "records": [
+        {
+          "kind": "reentry_attempt",
+          "text": "reenter me",
+          "depth": 1,
+          "seq": 0
+        },
+        {
+          "kind": "reentry_attempt",
+          "text": "reenter me",
+          "depth": 2,
+          "seq": 1
+        },
+        {
+          "kind": "reentry_attempt",
+          "text": "reenter me",
+          "depth": 3,
+          "seq": 2
+        },
+        {
+          "kind": "input",
+          "text": "reenter me",
+          "source": "extension",
+          "action": "continue",
+          "seq": 3
+        },
+        {
+          "kind": "input",
+          "text": "reenter me",
+          "source": "extension",
+          "action": "reentry-blocked",
+          "seq": 4
+        },
+        {
+          "kind": "input",
+          "text": "reenter me",
+          "source": "extension",
+          "action": "reentry-blocked",
+          "seq": 5
+        },
+        {
+          "kind": "input",
+          "text": "reenter me",
+          "source": "interactive",
+          "action": "reentry-blocked",
+          "seq": 6
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 7
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6288,
+          "catalogPresent": true,
+          "seq": 8
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 9
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": false,
+          "grantsUsed": 0,
+          "budget": 2,
+          "seq": 10
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 11
+        }
+      ]
+    },
+    {
+      "name": "runaway-budget",
+      "counters": {
+        "inputs": 1,
+        "reentryBlocked": 0,
+        "reentryAttempts": 0,
+        "contextInjections": 4,
+        "providerRequests": 4,
+        "toolCalls": 0,
+        "toolBlocks": 0,
+        "turnEnds": 4,
+        "settleBoundaries": 1,
+        "continueGrants": 3,
+        "continueOverrides": 2,
+        "fileWrites": 0,
+        "runawayContinues": 5
+      },
+      "records": [
+        {
+          "kind": "input",
+          "text": "start",
+          "source": "interactive",
+          "action": "continue",
+          "seq": 0
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 1,
+          "seq": 1
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6283,
+          "catalogPresent": true,
+          "seq": 2
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 3
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 0,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 1,
+          "budget": 3,
+          "seq": 4
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 3,
+          "seq": 5
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 6748,
+          "catalogPresent": true,
+          "seq": 6
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 7
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 1,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 2,
+          "budget": 3,
+          "seq": 8
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 5,
+          "seq": 9
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7213,
+          "catalogPresent": true,
+          "seq": 10
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 11
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 2,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "grantsUsed": 3,
+          "budget": 3,
+          "seq": 12
+        },
+        {
+          "kind": "context",
+          "injected": true,
+          "messageCount": 7,
+          "seq": 13
+        },
+        {
+          "kind": "before_provider_request",
+          "payloadBytes": 7678,
+          "catalogPresent": true,
+          "seq": 14
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 15
+        },
+        {
+          "kind": "turn_end",
+          "turnIndex": 3,
+          "outcome": "completed",
+          "incomingContinue": true,
+          "resultContinue": false,
+          "grantsUsed": 3,
+          "budget": 3,
+          "seq": 16
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "agent_before_settle",
+          "seq": 17
+        },
+        {
+          "kind": "agent_before_settle",
+          "outcome": "completed",
+          "incomingContinue": true,
+          "resultContinue": false,
+          "grantsUsed": 3,
+          "budget": 3,
+          "seq": 18
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": false,
+          "seq": 19
+        }
+      ]
+    },
+    {
+      "name": "runaway-no-cap",
+      "counters": {
+        "inputs": 0,
+        "reentryBlocked": 0,
+        "reentryAttempts": 0,
+        "contextInjections": 0,
+        "providerRequests": 0,
+        "toolCalls": 0,
+        "toolBlocks": 0,
+        "turnEnds": 0,
+        "settleBoundaries": 0,
+        "continueGrants": 0,
+        "continueOverrides": 0,
+        "fileWrites": 0,
+        "runawayContinues": 9
+      },
+      "records": [
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 0
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 1
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 2
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 3
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 4
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 5
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 6
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 7
+        },
+        {
+          "kind": "watcher_abort",
+          "turnEnds": 8,
+          "seq": 8
+        },
+        {
+          "kind": "runaway_continue",
+          "boundary": "turn_end",
+          "seq": 9
+        },
+        {
+          "kind": "agent_settled",
+          "aborted": true,
+          "seq": 10
+        }
+      ]
+    }
+  ]
+}

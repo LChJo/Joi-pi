@@ -1,0 +1,22 @@
+// Append measurement clarifications and prove the report's existing prefix is byte-identical.
+import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {runInNewContext} from 'node:vm';
+const d='docs/downstream/b10-evidence/review/', report='docs/downstream/reviews/B-10-implementation-review.md';
+const read=p=>readFileSync(p,'utf8');const json=p=>JSON.parse(read(p));const hash=b=>createHash('sha256').update(b).digest('hex');
+const prior=readFileSync(report);
+appendFileSync(report,'\n## 收尾追加澄清（不改历史正文）\n\n原264路径的守恒证据是前后完整文件长度与SHA-256一致，并非保存了开工前原始Buffer后直接memcmp；正文“更强的全长逐字节一致”应严格按此密码学证据边界理解，未执行不存在的历史字节副本比较。本次唯一追加是本节；其追加前52570字节与追加后同长前缀实际Buffer.equals核验，结果见final-integrity.json。没有追加任何历史台账或被审文件。\n\n报告生成器首次因JSON提案插入标记错误退出1，未写出报告；后运行 node docs/downstream/b10-evidence/review/report-retry.mjs（内部执行新副本report-v2.mjs）退出0，保留原生成器。此失败不涉及产品验证。\n');
+const now=readFileSync(report);const before=json(d+'before.json');const original=before.files.filter(f=>!f.path.startsWith(d));
+const differences=original.filter(f=>{const b=readFileSync(f.path);return b.length!==f.bytes||hash(b)!==f.sha256;});
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
+const m=new Map();for(const flags of [[],['--cached']]){const a=git('diff',...flags,'--name-status','--no-renames','-z','HEAD','--').split('\0');for(let i=0;i<a.length-1;i+=2)m.set(a[i+1],a[i]);}for(const p of git('ls-files','--others','--exclude-standard','-z').split('\0').filter(Boolean))m.set(p,'A');
+const block=p=>JSON.parse([...read(p).matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)][0][1]);const source=read('scripts/downstream/verify-patch-ledger.mjs');
+const classify=runInNewContext('('+source.slice(source.indexOf('function classify('))+')',{protectedHashes:block('docs/downstream/b03-exception.md'),pocFiles:block('docs/downstream/b03-poc-exception-v1.md'),ptyFiles:block('docs/downstream/b03-poc-exception-v2.md')});
+const rows=[...m].sort(([a],[b])=>a.localeCompare(b)).map(([path,type])=>{const b=readFileSync(path);return {path,type,bytes:b.length,sha256:hash(b),category:classify(path,type),owner:path.startsWith(d)||path===report?'review-owned':'original'};});
+const name=String.fromCharCode(46,65,80,73,32,107,101,121,46,116,120,116);const scanned=rows.filter(r=>r.owner==='review-owned');const hits=scanned.filter(r=>readFileSync(r.path).includes(Buffer.from(name))).length;
+writeFileSync(d+'final-inventory.tsv','path\ttype\tbytes\tsha256\tcategory\towner\n'+rows.map(r=>[r.path,r.type,r.bytes,r.sha256,r.category,r.owner].join('\t')).join('\n'),{flag:'wx'});
+const integrity={headBefore:before.head,headAfter:git('rev-parse','HEAD').trim(),staged:git('diff','--cached','--name-only'),originalCompared:original.length,originalLengthAndHashDifferences:differences,reportAppend:{prefixBytes:prior.length,beforeSHA256:hash(prior),afterPrefixSHA256:hash(now.subarray(0,prior.length)),byteEqual:prior.equals(now.subarray(0,prior.length))},measuredPaths:rows.length,reviewOwned:scanned.length,sensitiveFilenameHits:hits,inventoryExcludesItsOwnPathAndThisFile:true,reportSHA256:hash(now),reportBytes:now.length};
+writeFileSync(d+'final-integrity.json',JSON.stringify(integrity,null,2),{flag:'wx'});
+console.log(JSON.stringify(integrity,null,2));
+if(differences.length||hits||!integrity.reportAppend.byteEqual||integrity.headAfter!==before.head||integrity.staged)process.exitCode=1;

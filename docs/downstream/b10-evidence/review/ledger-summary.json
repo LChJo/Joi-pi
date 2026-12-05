@@ -1,0 +1,16 @@
+{
+  "entries": 233,
+  "fields": [
+    "id",
+    "ticket",
+    "path",
+    "type",
+    "reason",
+    "status",
+    "test",
+    "removal",
+    "upstream",
+    "authorization"
+  ],
+  "missingFields": 0
+}

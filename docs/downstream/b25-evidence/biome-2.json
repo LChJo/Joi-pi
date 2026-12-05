@@ -1,0 +1,12 @@
+{
+  "command": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "I:\\AI\\Joi-pi\\node_modules\\@biomejs\\biome\\bin\\biome",
+    "check",
+    "--error-on-warnings",
+    "packages/coding-agent/src/extensions/harness/b25-webfetch"
+  ],
+  "cwd": "I:\\AI\\Joi-pi\\",
+  "exit": 0,
+  "signal": null
+}

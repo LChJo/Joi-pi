@@ -1,0 +1,14 @@
+ M package.json
+ M packages/coding-agent/src/extensions/index.ts
+ M scripts/build-coding-agent-bundle.mjs
+?? .github/workflows/downstream-ci.yml
+?? docs/
+?? packages/coding-agent/src/extensions/harness/
+?? packages/coding-agent/test/harness-ask-user.test.ts
+?? packages/coding-agent/test/harness-extension.test.ts
+?? poc/
+?? scripts/downstream/
+?? tools/
+
+
+EXIT 0

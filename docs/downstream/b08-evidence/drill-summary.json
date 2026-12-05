@@ -1,0 +1,23 @@
+{
+  "node": "v24.22.3",
+  "backupFiles": 63,
+  "copiesEqual": true,
+  "restoredTargetEqual": true,
+  "restoredPacketEqual": true,
+  "negative": {
+    "exit": 1,
+    "error": {
+      "code": "ARCHIVE_CORRUPT",
+      "details": {
+        "path": "I:\\AI\\Joi-pi\\.artifacts\\b08\\sandbox\\restored-v2\\worktrees\\ef2d2498-a214-4bbe-aeb0-cd992dfabdff\\current-state.sqlite"
+      },
+      "message": "The current-state database is missing; issued verification bindings cannot be recovered safely.",
+      "retryable": false
+    },
+    "databaseRecreated": false
+  },
+  "migrationStatus": "verified-copy",
+  "sourceUnchanged": true,
+  "sourceRetained": true,
+  "worktrees": 1
+}

@@ -1,0 +1,8 @@
+{
+  "cmd": "npm",
+  "args": [
+    "run",
+    "build:offline"
+  ],
+  "status": 0
+}

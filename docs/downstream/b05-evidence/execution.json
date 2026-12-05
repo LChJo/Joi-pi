@@ -1,0 +1,56 @@
+{
+  "command": "node poc/b05-extension-events/run.mjs",
+  "node": "v24.22.3",
+  "platform": "win32",
+  "at": "2026-12-02T13:51:46.697Z",
+  "exitCode": 0,
+  "error": null,
+  "environment": "allowlisted OS launch variables only; isolated HOME/agent-dir/TEMP; PI_OFFLINE=1; faux provider; no inherited provider credentials; no real data root",
+  "sandboxRemoved": true,
+  "frozenBefore": {
+    "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+    "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+    "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+    "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+    "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+    "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+    "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+    "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+    "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+  },
+  "frozenAfter": {
+    "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+    "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+    "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+    "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+    "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+    "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+    "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+    "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+    "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+  },
+  "scenarios": [
+    "happy",
+    "out-of-order",
+    "off-catalog",
+    "select-after-read",
+    "apply-gates",
+    "reentry-guard-first",
+    "reentry-guard-last",
+    "runaway-budget",
+    "runaway-no-cap"
+  ],
+  "sources": {
+    "poc/b05-extension-events/harness-extension.ts": "7d7967e79cc8e303d8fbf92ef5d4a9ee214398e2c1eada0378291d988fbfd88f",
+    "poc/b05-extension-events/faults.ts": "bcee9fd925dd0a0d77a56c982e0348f7c1d6caff58990454813ddbd4d9140193",
+    "poc/b05-extension-events/trace.ts": "a64928f63aa71d1ac6f60480efd5dacfe030c77eec8fe5b6a028de9583b4a384",
+    "poc/b05-extension-events/events.test.ts": "82e78c45d3e4ee94b40ca0109147f22e4e676cac8983f4faa97363198229a9db",
+    "poc/b05-extension-events/run.mjs": "8a9cfa93e0ca7c98c17b6573602c7efd8fd4e0f2039d6bf6c08d488336e6d61e",
+    "packages/coding-agent/src/core/extensions/runner.ts": "eac06219716969f0f5ffe43446b9791bec6493dd81c4ee6e793db113709bbe70",
+    "packages/coding-agent/src/core/extensions/types.ts": "c2c7e3bb84241b836643aecaa375724669918dc4a38da4781982c331290acce8",
+    "packages/coding-agent/src/core/agent-session.ts": "e2b47fb496a3cb802e392360bae48ef70e6397170023f598d2fec19e88f1acd1",
+    "packages/coding-agent/test/suite/harness.ts": "9b25ee38e6535b7b106f92f007c4acf95d539e57407533bf5532cf0fd4c8cbfd",
+    "packages/ai/src/providers/faux.ts": "80ed6d9e760d1cc1bce6a894ffe1a35bd814a60762e3a8c6f3d4b09730afaf88",
+    "packages/agent/src/agent-loop.ts": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92"
+  }
+}

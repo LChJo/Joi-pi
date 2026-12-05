@@ -1,0 +1,9 @@
+{
+	"name": "@harnessl3-pi/b25-webfetch",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": "./index.ts",
+	"description": "Bounded public text reader for downstream Harness",
+	"license": "MIT"
+}

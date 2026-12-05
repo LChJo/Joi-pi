@@ -1,0 +1,14 @@
+COMMAND node scripts/downstream/b10-config.mjs
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+{
+  "exit": {
+    "exitCode": 0
+  },
+  "failure": null,
+  "screen": "\n────────────────────────────────────────────────────────────────────────────────────────────────────\n\nGlobal Resources                                tab switch mode · space toggle · escape/ctrl+c close\n~/.pi/agent/settings.json\n\n>  \n\n  Built-in\n    Extensions\n>     [x] codemode\n      [x] harness\n      [x] llama.cpp\n      [x] mcp\n      [x] tool-search\n\n────────────────────────────────────────────────────────────────────────────────────────────────────\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+}
+
+ERROR none
+EXIT 0
+FROZEN_MATCH true

@@ -1,0 +1,303 @@
+COMMAND npm run check:patch-ledger -- --explain
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+
+> pi-monorepo@0.0.3 check:patch-ledger
+> node scripts/downstream/verify-patch-ledger.mjs --base baseline/v1.7.0 --explain
+
+M small package.json
+M small packages/coding-agent/src/extensions/index.ts
+M small scripts/build-coding-agent-bundle.mjs
+A small .github/workflows/downstream-ci.yml
+A addition docs/downstream/b02-closure.md
+A addition docs/downstream/b02-evidence/artifacts.txt
+A addition docs/downstream/b02-evidence/build.txt
+A addition docs/downstream/b02-evidence/check.txt
+A addition docs/downstream/b02-evidence/check/model-data.json
+A addition docs/downstream/b02-evidence/check/provenance.txt
+A addition docs/downstream/b02-evidence/check/reproduce.txt
+A addition docs/downstream/b02-evidence/check/summary.json
+A addition docs/downstream/b02-evidence/downstream-build-fixed.txt
+A addition docs/downstream/b02-evidence/downstream-build.txt
+A addition docs/downstream/b02-evidence/environment.txt
+A addition docs/downstream/b02-evidence/install.txt
+A addition docs/downstream/b02-evidence/install/cleanup.txt
+A addition docs/downstream/b02-evidence/install/consumer-package.json
+A addition docs/downstream/b02-evidence/install/document-validation.txt
+A addition docs/downstream/b02-evidence/install/finish-script.txt
+A addition docs/downstream/b02-evidence/install/install.txt
+A addition docs/downstream/b02-evidence/install/isolation-script.txt
+A addition docs/downstream/b02-evidence/install/module-resolutions.txt
+A addition docs/downstream/b02-evidence/install/pack.txt
+A addition docs/downstream/b02-evidence/install/resolution.txt
+A addition docs/downstream/b02-evidence/install/result.json
+A addition docs/downstream/b02-evidence/install/sha256.json
+A addition docs/downstream/b02-evidence/install/smoke-final.txt
+A addition docs/downstream/b02-evidence/install/smoke-script.txt
+A addition docs/downstream/b02-evidence/install/smoke.txt
+A addition docs/downstream/b02-evidence/install/status.txt
+A addition docs/downstream/b02-evidence/install/tui-environment.txt
+A addition docs/downstream/b02-evidence/install/verify-script.txt
+A addition docs/downstream/b02-evidence/scoped-tests.txt
+A addition docs/downstream/b02-evidence/smoke-final.txt
+A addition docs/downstream/b02-evidence/smoke.txt
+A addition docs/downstream/b02-path-a/catalog/lock.json
+A addition docs/downstream/b02-path-a/catalog/models.all.json
+A addition docs/downstream/b02-path-a/evidence/logs/00-preflight.txt
+A addition docs/downstream/b02-path-a/evidence/logs/01-clone.txt
+A addition docs/downstream/b02-path-a/evidence/logs/01-install.txt
+A addition docs/downstream/b02-path-a/evidence/logs/02-baseline-check.txt
+A addition docs/downstream/b02-path-a/evidence/logs/02b-online-build.txt
+A addition docs/downstream/b02-path-a/evidence/logs/02b-online-check.txt
+A addition docs/downstream/b02-path-a/evidence/logs/03-catalog-attempt1.txt
+A addition docs/downstream/b02-path-a/evidence/logs/03-catalog.txt
+A addition docs/downstream/b02-path-a/evidence/logs/03-google-analysis.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-hydrate-repeat.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-hydrate.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-model-data.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-offline-build.txt
+A addition docs/downstream/b02-path-a/evidence/logs/05-after.txt
+A addition docs/downstream/b02-path-a/evidence/logs/05-before.txt
+A addition docs/downstream/b02-path-a/evidence/logs/05-fixed-check.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-agent-tests.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-ai-tests.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-bundle-corrected.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-bundle.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-guard-tests.txt
+A addition docs/downstream/b02-path-a/evidence/logs/08-cleanup.txt
+A addition docs/downstream/b02-path-a/evidence/logs/audit.mjs.txt
+A addition docs/downstream/b02-path-a/evidence/logs/catalog.mjs.txt
+A addition docs/downstream/b02-path-a/evidence/logs/run.mjs.txt
+A addition docs/downstream/b02-path-a/evidence/summary.json
+A addition docs/downstream/b02-path-a/experiment-report.md
+A addition docs/downstream/b02-path-a/production-landing-report.md
+A addition docs/downstream/b02-path-a/production/01-build-offline.txt
+A addition docs/downstream/b02-path-a/production/02-check.txt
+A addition docs/downstream/b02-path-a/production/03-guard.txt
+A addition docs/downstream/b02-path-a/production/04-hashes.txt
+A addition docs/downstream/b02-path-a/production/05-git-status.txt
+A addition docs/downstream/b03-evidence/guard.txt
+A addition docs/downstream/b03-evidence/inventory.mjs
+A addition docs/downstream/b03-evidence/root-check.txt
+A addition docs/downstream/b03-evidence/summary.json
+A addition docs/downstream/b03-evidence/tests.txt
+A addition docs/downstream/b03-evidence/ticket-command.txt
+A addition docs/downstream/b03-exception.md
+A addition docs/downstream/b03-poc-exception-v1.md
+A addition docs/downstream/b03-poc-exception-v2.md
+A addition docs/downstream/b03-report.md
+A addition docs/downstream/b04-evidence/archive.txt
+A addition docs/downstream/b04-evidence/b04-snapshot-retry.txt
+A addition docs/downstream/b04-evidence/b04-snapshot.txt
+A addition docs/downstream/b04-evidence/b04-verify-retry.txt
+A addition docs/downstream/b04-evidence/b04-verify.txt
+A addition docs/downstream/b04-evidence/build.txt
+A addition docs/downstream/b04-evidence/cleanup-command.txt
+A addition docs/downstream/b04-evidence/cleanup.txt
+A addition docs/downstream/b04-evidence/environment-final.txt
+A addition docs/downstream/b04-evidence/environment-red.txt
+A addition docs/downstream/b04-evidence/extract.txt
+A addition docs/downstream/b04-evidence/git-boundary-red.txt
+A addition docs/downstream/b04-evidence/health-red.txt
+A addition docs/downstream/b04-evidence/help.txt
+A addition docs/downstream/b04-evidence/init.txt
+A addition docs/downstream/b04-evidence/initialize-command.txt
+A addition docs/downstream/b04-evidence/install.txt
+A addition docs/downstream/b04-evidence/manual-stop.txt
+A addition docs/downstream/b04-evidence/precedence.json
+A addition docs/downstream/b04-evidence/real-root-hashes.json
+A addition docs/downstream/b04-evidence/root-check.txt
+A addition docs/downstream/b04-evidence/source-files.txt
+A addition docs/downstream/b04-evidence/source-head.txt
+A addition docs/downstream/b04-evidence/source-manifest.json
+A addition docs/downstream/b04-evidence/source-status.txt
+A addition docs/downstream/b04-evidence/status.txt
+A addition docs/downstream/b04-evidence/stop.txt
+A addition docs/downstream/b04-evidence/tests.txt
+A addition docs/downstream/b04-evidence/verify-final.txt
+A addition docs/downstream/b04-evidence/version.txt
+A addition docs/downstream/b04-report.md
+A addition docs/downstream/b05-evidence/cases.json
+A addition docs/downstream/b05-evidence/execution.json
+A addition docs/downstream/b05-evidence/tests.txt
+A addition docs/downstream/b05-evidence/trace-apply-gates.jsonl
+A addition docs/downstream/b05-evidence/trace-happy.jsonl
+A addition docs/downstream/b05-evidence/trace-off-catalog.jsonl
+A addition docs/downstream/b05-evidence/trace-out-of-order.jsonl
+A addition docs/downstream/b05-evidence/trace-reentry-guard-first.jsonl
+A addition docs/downstream/b05-evidence/trace-reentry-guard-last.jsonl
+A addition docs/downstream/b05-evidence/trace-runaway-budget.jsonl
+A addition docs/downstream/b05-evidence/trace-runaway-no-cap.jsonl
+A addition docs/downstream/b05-evidence/trace-select-after-read.jsonl
+A addition docs/downstream/b06-evidence/attempt-01-execution.json
+A addition docs/downstream/b06-evidence/attempt-01-tests.txt
+A addition docs/downstream/b06-evidence/execution.json
+A addition docs/downstream/b06-evidence/real-check.txt
+A addition docs/downstream/b06-evidence/real-conpty-clean-execution.json
+A addition docs/downstream/b06-evidence/real-conpty-clean-screens.json
+A addition docs/downstream/b06-evidence/real-conpty-clean.ansi.txt
+A addition docs/downstream/b06-evidence/real-conpty-execution.json
+A addition docs/downstream/b06-evidence/real-conpty-final-execution.json
+A addition docs/downstream/b06-evidence/real-conpty-final-screens.json
+A addition docs/downstream/b06-evidence/real-conpty-final.ansi.txt
+A addition docs/downstream/b06-evidence/real-conpty-screens.json
+A addition docs/downstream/b06-evidence/real-conpty.ansi.txt
+A addition docs/downstream/b06-evidence/real-pty-report.md
+A addition docs/downstream/b06-evidence/real-regression.txt
+A addition docs/downstream/b06-evidence/real-validation.json
+A addition docs/downstream/b06-evidence/snapshots.json
+A addition docs/downstream/b06-evidence/terminal-dark-36.ansi.txt
+A addition docs/downstream/b06-evidence/terminal-dark-80.ansi.txt
+A addition docs/downstream/b06-evidence/terminal-light-36.ansi.txt
+A addition docs/downstream/b06-evidence/terminal-light-80.ansi.txt
+A addition docs/downstream/b06-evidence/tests.txt
+A addition docs/downstream/b08-acceptance-report.md
+A addition docs/downstream/b08-evidence/attempts.txt
+A addition docs/downstream/b08-evidence/backup-manifest.json
+A addition docs/downstream/b08-evidence/backup-stop.txt
+A addition docs/downstream/b08-evidence/before-audit.txt
+A addition docs/downstream/b08-evidence/before-handoff.txt
+A addition docs/downstream/b08-evidence/checkpoint-stop.txt
+A addition docs/downstream/b08-evidence/drill-summary.json
+A addition docs/downstream/b08-evidence/formal-tests.txt
+A addition docs/downstream/b08-evidence/guard.txt
+A addition docs/downstream/b08-evidence/legacy-init.txt
+A addition docs/downstream/b08-evidence/legacy-stop.txt
+A addition docs/downstream/b08-evidence/legacy-task.txt
+A addition docs/downstream/b08-evidence/marker-negative.txt
+A addition docs/downstream/b08-evidence/migrated-audit.txt
+A addition docs/downstream/b08-evidence/migrated-handoff.txt
+A addition docs/downstream/b08-evidence/migrated-stop.txt
+A addition docs/downstream/b08-evidence/migration-apply.txt
+A addition docs/downstream/b08-evidence/migration-dry.txt
+A addition docs/downstream/b08-evidence/negative-stop.txt
+A addition docs/downstream/b08-evidence/observe.mjs.txt
+A addition docs/downstream/b08-evidence/packed-init.txt
+A addition docs/downstream/b08-evidence/packed-select.txt
+A addition docs/downstream/b08-evidence/packed-task.txt
+A addition docs/downstream/b08-evidence/prepare-current-state.txt
+A addition docs/downstream/b08-evidence/real-root-observation.json
+A addition docs/downstream/b08-evidence/restored-audit.txt
+A addition docs/downstream/b08-evidence/restored-handoff.txt
+A addition docs/downstream/b08-evidence/restored-stop.txt
+A addition docs/downstream/b08-evidence/restored-sync.txt
+A addition docs/downstream/b08-evidence/run.mjs.txt
+A addition docs/downstream/b08-evidence/source-verify.txt
+A addition docs/downstream/b09-evidence/attempt-02-execution.json
+A addition docs/downstream/b09-evidence/attempt-02-tests.txt
+A addition docs/downstream/b09-evidence/cases.json
+A addition docs/downstream/b09-evidence/execution.json
+A addition docs/downstream/b09-evidence/tests.txt
+A addition docs/downstream/b10-evidence/build.json
+A addition docs/downstream/b10-evidence/build.txt
+A addition docs/downstream/b10-evidence/bundle.json
+A addition docs/downstream/b10-evidence/check.json
+A addition docs/downstream/b10-evidence/check.txt
+A addition docs/downstream/b10-evidence/config-execution.json
+A addition docs/downstream/b10-evidence/config-screen.txt
+A addition docs/downstream/b10-evidence/config.ansi.txt
+A addition docs/downstream/b10-evidence/config.json
+A addition docs/downstream/b10-evidence/config.txt
+A addition docs/downstream/b10-evidence/tests-01.json
+A addition docs/downstream/b10-evidence/tests-01.txt
+A addition docs/downstream/b10-evidence/tests-02.json
+A addition docs/downstream/b10-evidence/tests-02.txt
+A addition docs/downstream/b10-evidence/tests-final.json
+A addition docs/downstream/b10-evidence/tests-final.txt
+A addition docs/downstream/baseline-before.json
+A addition docs/downstream/baseline-release-check.json
+A addition docs/downstream/baseline-release-page-check.json
+A addition docs/downstream/baseline.md
+A addition docs/downstream/branching.md
+A addition docs/downstream/decisions/B-05.md
+A addition docs/downstream/decisions/B-06.md
+A addition docs/downstream/decisions/B-07.md
+A addition docs/downstream/decisions/B-08.md
+A addition docs/downstream/decisions/B-09.md
+A addition docs/downstream/gap-register-2026-12-02.md
+A addition docs/downstream/l3-baseline.md
+A addition docs/downstream/layers/layer-12-baseline.json
+A addition docs/downstream/layers/layer-12-evidence.txt
+A addition docs/downstream/layers/layer-12-integration.md
+A addition docs/downstream/ledger-integration-evidence.txt
+A addition docs/downstream/original-root/.gitignore
+A addition docs/downstream/original-root/LICENSE
+A addition docs/downstream/patch-ledger.md
+A addition docs/downstream/plan-b-status.md
+A addition docs/downstream/reviews/B-06-evidence-review.md
+A addition docs/downstream/reviews/B-09-dto-review.md
+A exception docs/plan-b-baseline.md
+A exception docs/plan-b-build-log.md
+A exception docs/plan-b-gap-register.md
+A exception docs/plan-b-tickets-digest.md
+A exception docs/plan-b-tickets.md
+A addition packages/coding-agent/src/extensions/harness/downstream/index.ts
+A addition packages/coding-agent/src/extensions/harness/downstream/package.json
+A addition packages/coding-agent/src/extensions/harness/index.ts
+A unknown packages/coding-agent/test/harness-extension.test.ts
+A addition poc/b05-extension-events/events.test.ts
+A addition poc/b05-extension-events/faults.ts
+A addition poc/b05-extension-events/harness-extension.ts
+A addition poc/b05-extension-events/run.mjs
+A addition poc/b05-extension-events/trace.ts
+A addition poc/b06-tui-widgets/package-lock.json
+A addition poc/b06-tui-widgets/package.json
+A addition poc/b06-tui-widgets/pty-extension.ts
+A addition poc/b06-tui-widgets/real-pty.mjs
+A addition poc/b06-tui-widgets/run.mjs
+A addition poc/b06-tui-widgets/verify-real-pty.mjs
+A addition poc/b06-tui-widgets/widget.test.ts
+A addition poc/b06-tui-widgets/widget.ts
+A addition poc/b09-model-auth/run.mjs
+A addition poc/b09-model-auth/snapshot.test.ts
+A addition scripts/downstream/b10-config.mjs
+A addition scripts/downstream/b10-run.mjs
+A addition scripts/downstream/build.mjs
+A addition scripts/downstream/diff-guard.mjs
+A addition scripts/downstream/hydrate-catalog.mjs
+A addition scripts/downstream/smoke.mjs
+A addition scripts/downstream/verify-patch-ledger.mjs
+A addition scripts/downstream/verify-patch-ledger.test.mjs
+A exception tools/l3/environment.mjs
+A exception tools/l3/environment.test.mjs
+A exception tools/l3/health.test.mjs
+A exception tools/l3/manage.mjs
+BASE fb0fe823539f6d04850f6e34748c01f01f212e1f
+CHANGES 257 LEDGER 233
+COUNTS {"addition":243,"small":4,"exception":9,"forbidden":0,"unknown":1}
+UPSTREAM_FILES
+package.json
+packages/coding-agent/src/extensions/index.ts
+scripts/build-coding-agent-bundle.mjs
+PROTECTED_HASHES 9 checked
+POC_HASHES 10 checked
+PTY_HASHES 5 checked
+FAIL Unregistered change: packages/coding-agent/src/extensions/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/build-coding-agent-bundle.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/build.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/build.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/bundle.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config-execution.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config-screen.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.ansi.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-01.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-01.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-02.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-02.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-final.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-final.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/downstream/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/downstream/package.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL unknown path: packages/coding-agent/test/harness-extension.test.ts; stop and obtain independent scope approval, ledger cannot authorize it
+FAIL Unregistered change: packages/coding-agent/test/harness-extension.test.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/downstream/b10-config.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/downstream/b10-run.mjs; add exact path/type and required fields to patch-ledger.md
+
+ERROR none
+EXIT 1
+FROZEN_MATCH true

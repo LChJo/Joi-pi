@@ -1,0 +1,8 @@
+cwd=I:\AI\Joi-pi\.artifacts\b08\sandbox\worktree
+command=C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\bin\harnessl3.mjs sync status --data-dir I:\AI\Joi-pi\.artifacts\b08\sandbox\restored-v2 --json --quiet-progress
+{"error":{"code":"ARCHIVE_CORRUPT","details":{"path":"I:\\AI\\Joi-pi\\.artifacts\\b08\\sandbox\\restored-v2\\worktrees\\ef2d2498-a214-4bbe-aeb0-cd992dfabdff\\current-state.sqlite"},"message":"The current-state database is missing; issued verification bindings cannot be recovered safely.","retryable":false},"ok":false,"replayed":false,"requestId":"3c3ae299-12db-4d38-86ae-e4d66af5d991","schemaVersion":1,"target":{"projectId":"08114fa5-6587-4de0-ab5f-e482c80eab25","worktreeId":"ef2d2498-a214-4bbe-aeb0-cd992dfabdff"}}
+
+STDERR
+
+exit=1
+error=

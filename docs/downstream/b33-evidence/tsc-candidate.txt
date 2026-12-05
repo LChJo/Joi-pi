@@ -1,0 +1,5 @@
+.artifacts/b33-build/packages/coding-agent/src/extensions/harness/b21-skills/manifest.ts(42,69): error TS18046: 'source' is of type 'unknown'.
+.artifacts/b33-build/packages/coding-agent/src/extensions/harness/b21-skills/manifest.ts(43,14): error TS18046: 'source' is of type 'unknown'.
+.artifacts/b33-build/packages/coding-agent/src/extensions/harness/b21-skills/manifest.ts(44,69): error TS18046: 'source' is of type 'unknown'.
+.artifacts/b33-build/packages/coding-agent/src/extensions/harness/b21-skills/manifest.ts(51,22): error TS18046: 'manifest.skills' is of type 'unknown'.
+.artifacts/b33-build/packages/coding-agent/src/extensions/harness/b21-skills/manifest.ts(63,21): error TS18046: 'manifest.files' is of type 'unknown'.

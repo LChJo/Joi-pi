@@ -1,0 +1,19 @@
+command: npm pack --ignore-scripts (candidate-built stage package)
+tarball: harnessl3-pi-pi-coding-agent-1.7.0+harness.1.tgz
+command: npm install --ignore-scripts --no-audit --no-fund --package-lock=false <tarball>
+install root: /i/AI/Joi-pi/.artifacts/b33-install/candidate-project
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 130 packages in 38s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+INSTALL_EXIT:0
+1.7.0+harness.1
+VERSION_EXIT:0
+command: node_modules/.bin/harness-pi update self (local install)
+expectation: unmanaged local install disabled before channel access
+pi self-update disabled: Package is not owned by a managed global package-manager root
+UPDATE_EXIT:1

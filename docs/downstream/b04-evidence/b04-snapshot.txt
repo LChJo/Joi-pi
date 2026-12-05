@@ -1,0 +1,41 @@
+COMMAND git rev-parse HEAD
+EXIT_CODE=0
+a4bc94fa64b6f4170139a86fd2239cf0a8cb2b23
+
+STDERR
+
+COMMAND git status --porcelain=v1 --untracked-files=normal
+EXIT_CODE=0
+
+STDERR
+
+COMMAND git archive --format=tar --output=I:\AI\Joi-pi\.artifacts\b04\harnessl3-source.tar a4bc94fa64b6f4170139a86fd2239cf0a8cb2b23
+EXIT_CODE=0
+
+STDERR
+
+COMMAND tar -xf I:\AI\Joi-pi\.artifacts\b04\harnessl3-source.tar -C I:\AI\Joi-pi\.artifacts\b04\source
+EXIT_CODE=128
+
+STDERR
+tar: Cannot connect to I: resolve failed
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+128 !== 0
+
+    at file:///I:/AI/Joi-pi/tools/l3/manage.mjs:26:12
+    at async file:///I:/AI/Joi-pi/tools/l3/manage.mjs:40:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 128,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

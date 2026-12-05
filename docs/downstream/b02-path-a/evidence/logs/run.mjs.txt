@@ -1,0 +1,43 @@
+// Isolated catalog experiment with persistent command logs.
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync,execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const root=process.cwd(), base=path.join(root,'.scratch/b02-path-a'), repo=path.join(base,'repo'), out=path.join(root,'docs/downstream/b02-path-a'), logs=path.join(out,'evidence/logs');
+fs.mkdirSync(logs,{recursive:true});
+const summaryPath=path.join(out,'evidence/summary.json');
+let summary=fs.existsSync(summaryPath)?JSON.parse(fs.readFileSync(summaryPath)): {commands:[],snapshots:{}};
+const save=()=>fs.writeFileSync(summaryPath,JSON.stringify(summary,null,2)+'\n');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+function run(id,cmd,cwd=repo){
+ const log=path.join(logs,id+'.txt'); fs.writeFileSync(log,`cwd=${cwd}\ncommand=${cmd}\nstart=${new Date().toISOString()}\n`);
+ const env={...process.env}; for(const key of Object.keys(env)) if(/API_KEY|ACCESS_TOKEN|AUTH_TOKEN|BEARER_TOKEN|ENDPOINT/i.test(key)) delete env[key];
+ const fd=fs.openSync(log,'a'); const r=spawnSync('bash',['-lc',cmd],{cwd,env,stdio:['ignore',fd,fd]});fs.closeSync(fd);
+ fs.appendFileSync(log,`\nexit=${r.status} signal=${r.signal} error=${r.error?.message??''}\n`);
+ const text=fs.readFileSync(log,'utf8'),counts={}; for(const m of text.matchAll(/^([^\n]+?)\(\d+,\d+\): error TS2345:/gm)) counts[m[1]]=(counts[m[1]]??0)+1;
+ const result={id,command:cmd,cwd,exitCode:r.status,error:r.error?.message,ts2345:Object.values(counts).reduce((a,b)=>a+b,0),ts2345Files:Object.keys(counts).length,perFile:counts,log:path.relative(root,log).replaceAll('\\','/')};summary.commands.push(result);save();console.log(JSON.stringify(result)); if(cmd==='npm run check')console.log(text); return r.status;
+}
+function snapshot(label,dir){const data=path.join(dir,'packages/ai/src/providers/data'); const files=Object.fromEntries(fs.readdirSync(data).sort().map(n=>[n,hash(fs.readFileSync(path.join(data,n)))]));const manifest=JSON.parse(fs.readFileSync(path.join(data,'.manifest.json')));const google=JSON.parse(fs.readFileSync(path.join(data,'google.json')));summary.snapshots[label]={files,manifest,manifestMatches:Object.entries(manifest.files).every(([n,h])=>files[n]===h),googleHasFlash:Object.values(google).some(g=>Object.hasOwn(g,'chat:gemini-2.5-flash'))};save();}
+const stage=process.argv[2];
+if(stage==='setup'){
+ summary.initialStatus=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}); summary.head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+ const bindings=JSON.parse(fs.readFileSync('docs/downstream/b03-exception.md','utf8').match(/```json\r?\n([\s\S]*?)\r?\n```/)[1]);summary.frozen=Object.fromEntries(Object.entries(bindings).map(([p,h])=>[p,{expected:h,actual:hash(fs.readFileSync(p))}]));save();
+ run('00-preflight','git rev-parse HEAD; git status --porcelain; node --version; npm --version; df -h .; npm run check:patch-ledger -- --explain',root);
+ snapshot('mainInitial',root);
+ if(run('01-clone',`git clone --shared --no-checkout . .scratch/b02-path-a/repo && git -C .scratch/b02-path-a/repo checkout --detach ${summary.head}`,root)!==0)process.exit(1);
+ const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean).filter(p=>!p.startsWith('docs/downstream/b02-path-a/'));
+ for(const p of files){const src=path.join(root,p),dest=path.join(repo,p);if(!fs.existsSync(src))continue;fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(src,dest);}
+ for(const n of fs.readdirSync(path.join(root,'packages'))) {const src=path.join(root,'packages',n,'dist');if(fs.existsSync(src))fs.cpSync(src,path.join(repo,'packages',n,'dist'),{recursive:true});}
+ fs.cpSync(path.join(root,'packages/ai/src/providers/data'),path.join(repo,'packages/ai/src/providers/data'),{recursive:true});
+ summary.copiedFiles=files.length;summary.copyMatches=files.every(p=>!fs.existsSync(path.join(root,p))||hash(fs.readFileSync(path.join(root,p)))===hash(fs.readFileSync(path.join(repo,p))));save();
+ run('01-install','git rev-parse HEAD; npm ci --ignore-scripts');
+} else if(stage==='baseline') {run('02-baseline-check','npm run check');snapshot('baseline',repo);run('02b-online-build','npm run build');snapshot('online',repo);run('02b-online-check','npm run check');}
+else if(stage==='fixed'){
+ run('04-hydrate','node packages/ai/scripts/hydrate-model-catalog.ts ../models.all.json');snapshot('hydrated1',repo);
+ run('04-hydrate-repeat','node packages/ai/scripts/hydrate-model-catalog.ts ../models.all.json');snapshot('hydrated2',repo);
+ run('04-model-data','npm run check:model-data');run('04-offline-build','npm run build:offline');
+ run('05-before','git status --porcelain; git diff --stat; git diff');run('05-fixed-check','npm run check');run('05-after','git status --porcelain; git diff --stat; git diff');snapshot('afterCheck',repo);
+ run('06-ai-tests','node ../../node_modules/vitest/dist/cli.js --run test/model-data-validation.test.ts test/model-catalog-types.test.ts test/baseten-models.test.ts test/zai-coding-plan-models.test.ts test/anthropic-thinking-disable.test.ts',path.join(repo,'packages/ai'));
+ run('06-agent-tests','node ../../node_modules/vitest/dist/cli.js --run test/args.test.ts',path.join(repo,'packages/coding-agent'));
+ run('06-bundle','test -s packages/coding-agent/dist/bundle/entry.js && test -s packages/coding-agent/dist/cli.js');
+}

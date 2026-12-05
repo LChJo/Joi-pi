@@ -1,0 +1,4 @@
+command: node <candidate>/dist/bundle/cli.js update self
+install layout: candidate tree outside node_modules (method unknown)
+pi self-update disabled: Install method is unknown; refusing to replace files
+EXIT:1

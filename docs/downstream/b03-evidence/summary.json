@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "status": "delivered-with-gaps-not-DONE",
+  "baseline": "fb0fe823539f6d04850f6e34748c01f01f212e1f",
+  "ledgerEntries": 97,
+  "categories": { "addition": 86, "small": 2, "exception": 9, "forbidden": 0, "unknown": 0 },
+  "currentTree": { "command": "npm run check:patch-ledger -- --explain", "exitCode": 0, "log": "guard.txt" },
+  "ticketCommand": { "command": "node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0", "exitCode": 0, "log": "ticket-command.txt" },
+  "test": {
+    "command": "node --test scripts/downstream/verify-patch-ledger.test.mjs",
+    "exitCode": 0,
+    "log": "tests.txt",
+    "cases": [
+      { "name": "clean", "guardExitCode": 0 },
+      { "name": "unregistered tracked change", "guardExitCode": 1, "path": "README.md" },
+      { "name": "protected byte mutation", "guardExitCode": 1, "path": "docs/plan-b-gap-register.md" },
+      { "name": "unregistered allowed addition", "guardExitCode": 1 },
+      { "name": "missing required field", "guardExitCode": 1 },
+      { "name": "ledger cannot authorize forbidden path", "guardExitCode": 1 },
+      { "name": "restored", "guardExitCode": 0 }
+    ]
+  },
+  "protectedHashes": { "checked": 9, "matched": 9, "record": "../b03-exception.md" },
+  "rootCheck": { "command": "npm run check", "exitCode": 1, "errors": 56, "files": 34, "code": "TS2345", "log": "root-check.txt", "note": "Known B-02 baseline model mismatch; no packages changes or downgraded checks" },
+  "temporaryClonesRemaining": 0,
+  "remoteCI": "not-run",
+  "ciCommand": "npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain",
+  "ciBaselineNote": "Fixed SHA override avoids depending on unpublished local baseline tag; verifier still rejects any different commit.",
+  "templateIndependentReview": "pending",
+  "initializationNote": "Initial inventory export before ledger self-entry existed produced exit 1 (unregistered patch-ledger.md). Included self-entry, then reran successful checks. No policy/hash relaxation.",
+  "commitPushPublish": "not-performed"
+}

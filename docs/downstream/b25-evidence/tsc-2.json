@@ -1,0 +1,12 @@
+{
+  "command": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "I:\\AI\\Joi-pi\\node_modules\\typescript\\bin\\tsc",
+    "--noEmit",
+    "-p",
+    "I:\\AI\\Joi-pi\\.artifacts\\b25-candidate\\tsconfig-b25-2.json"
+  ],
+  "cwd": "I:\\AI\\Joi-pi\\",
+  "exit": 1,
+  "signal": null
+}

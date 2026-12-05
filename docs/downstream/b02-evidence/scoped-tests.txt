@@ -1,0 +1,15 @@
+
+ RUN  v4.1.12 I:/AI/Joi-pi/packages/coding-agent
+
+······························································································
+
+ Test Files  1 passed (1)
+      Tests  94 passed (94)
+   Start at  15:41:49
+   Duration  552ms (transform 140ms, setup 0ms, import 321ms, tests 17ms, environment 0ms)
+
+
+real	0m1.147s
+user	0m0.000s
+sys	0m0.030s
+EXIT_CODE=0

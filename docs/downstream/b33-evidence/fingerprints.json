@@ -1,0 +1,292 @@
+{
+  "ticket": "B-33",
+  "newFiles": [
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/identity.ts",
+      "bytes": 3902,
+      "sha256": "7884ccb5d51810d2708213e915c2dedb61c31e4944e92ef8de253282ecf7288b"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/release-channel.ts",
+      "bytes": 2338,
+      "sha256": "cae0b693512b6b2150cf9fd8ce59cf1871109271a016890bb8ed65639fe26b09"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/update-policy.ts",
+      "bytes": 8655,
+      "sha256": "9b96265bb9ea5904d695852fd55ddc3c0d7e796850b0262b59412802cf2f3952"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/run.ts",
+      "bytes": 4448,
+      "sha256": "fa614ebc7dbca0f9fd74516a2e2072d1f1e198ef7529c132e896ae58ee3bce45"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/index.ts",
+      "bytes": 975,
+      "sha256": "365c042ba66b5f06a95a758549bb20e7d5a4d8ed3c42106362a17c3cb67c2eb2"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/package.json",
+      "bytes": 230,
+      "sha256": "21133f9520e018d005865dd103288bf202188735d8d5d736cc16c5a3be81eeeb"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/README.md",
+      "bytes": 2360,
+      "sha256": "d9a295a6414ceafc95c588638dcc182cc47a009dc5c75a3ed056bd29c1293f33"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/identity.test.mjs",
+      "bytes": 3503,
+      "sha256": "95ce236f05f26b5da15e36b292d627a2189bc1f52c2c56eddf981269ec9d1426"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/release-channel.test.mjs",
+      "bytes": 3015,
+      "sha256": "a30e8d2fea8b123a0b13c905712275ffd568b85b7b6896d8c44bde9a68917c49"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/update-policy.test.mjs",
+      "bytes": 6702,
+      "sha256": "7b2132eb2b1ef5d63589016b64e831f16a335ab0480291d4daa4ac88628ef0a7"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/run.test.mjs",
+      "bytes": 8239,
+      "sha256": "d7e5928bcb38ed0e9c18443607c15fc43809982f368c6e9f85576927826860b2"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/stage-release.test.mjs",
+      "bytes": 3440,
+      "sha256": "7721a118e4d7820c43cf96eae1c7d7e80defde24ae681a91e15a1c0b58f7417b"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/stage-install-lock.test.mjs",
+      "bytes": 2328,
+      "sha256": "61de8a91bab781935a878b68deb42ed60fadc8030e415b708ca156119c34804a"
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/b33-release/test-support.mjs",
+      "bytes": 2515,
+      "sha256": "65e7978acea9754d30c9bc5175290a1d2980bc8ec563fa5bd12dddfaf13e1072"
+    },
+    {
+      "path": "scripts/downstream/b33-stage-release.mjs",
+      "bytes": 4861,
+      "sha256": "391f664dca0b25a16b6a4649eaf7eca94db513cc3bc9799a09b7c5972d2ecd6f"
+    },
+    {
+      "path": "scripts/downstream/b33-stage-install-lock.mjs",
+      "bytes": 5046,
+      "sha256": "ac88ae5702df46d0f3f6125f0a5c30001329811263d33ebbc3963cb0f2eeea70"
+    },
+    {
+      "path": "docs/downstream/b33-implementation-report.md",
+      "bytes": 15542,
+      "sha256": "52d89f42002bcdfffc1024ebac78c7d590dd892ba0d9e1add74e5ea584d34907"
+    }
+  ],
+  "candidateFiles": [
+    {
+      "path": ".artifacts/b33-candidate/package-manager-cli.ts.base",
+      "kind": "base",
+      "bytes": 43184,
+      "sha256": "883af5bdf933783569bb5c10641651bb9f1bf08501c393fbda6a1910b13dc2c4"
+    },
+    {
+      "path": ".artifacts/b33-candidate/package-manager-cli.ts.candidate",
+      "kind": "candidate",
+      "bytes": 44919,
+      "sha256": "9e72530dfa88ee3a52d750eb57bc296503f969b604e22613d3621074ee9524fb"
+    },
+    {
+      "path": ".artifacts/b33-candidate/package-manager-cli.patch",
+      "kind": "diff",
+      "bytes": 2950,
+      "sha256": "391067ec3096f0db64ee5dccd01eab20ea2eaf86a5c084e7fcb6475e6b4cc843"
+    },
+    {
+      "path": ".artifacts/b33-candidate/version-check.ts.base",
+      "kind": "base",
+      "bytes": 3567,
+      "sha256": "23279d94eae94dc19b1221c58a7993677327a47a8b6e37c9c1e4201f3adcf983"
+    },
+    {
+      "path": ".artifacts/b33-candidate/version-check.ts.candidate",
+      "kind": "candidate",
+      "bytes": 3995,
+      "sha256": "d6951dad60d63f6b757db118b82263b6e672d35844d4d554ca6b59b01683559b"
+    },
+    {
+      "path": ".artifacts/b33-candidate/version-check.patch",
+      "kind": "diff",
+      "bytes": 1139,
+      "sha256": "e27a75f646e1bb00a76063b854a99a4ba5a4cdd9e5199721842e243ad23528a5"
+    },
+    {
+      "path": ".artifacts/b33-candidate/config.ts.base",
+      "kind": "base",
+      "bytes": 25306,
+      "sha256": "b50d92eaee9d5ce12528f87e85cc3fcd7aac96bc6559e796ba9b237506935662"
+    },
+    {
+      "path": ".artifacts/b33-candidate/config.ts.candidate",
+      "kind": "candidate",
+      "bytes": 25313,
+      "sha256": "1e5d7b0711044b15688d82437dfdbe50303f460e04677089bede03769f2e8521"
+    },
+    {
+      "path": ".artifacts/b33-candidate/config.patch",
+      "kind": "diff",
+      "bytes": 812,
+      "sha256": "065ea9eb2acac1ef3ddd5bd690564ad54644fe800d1d7a5cd56561c983ad70a1"
+    },
+    {
+      "path": ".artifacts/b33-candidate/package.json.base",
+      "kind": "base",
+      "bytes": 3969,
+      "sha256": "032cb167937cb453b3d3d8565ce1e4d91cc05ccbaa01169a4794988373477583"
+    },
+    {
+      "path": ".artifacts/b33-candidate/package.json.candidate",
+      "kind": "candidate",
+      "bytes": 1491,
+      "sha256": "211e8219522fc410eb25f0e8ac7beb84aa5d21db9928fd0daefebadbb0763cee"
+    },
+    {
+      "path": ".artifacts/b33-candidate/package-json.patch",
+      "kind": "diff",
+      "bytes": 3727,
+      "sha256": "932a749d13fd2f8028ed78704efdbd66ab7773df528853028a2cc5125052d740"
+    },
+    {
+      "path": ".artifacts/b33-candidate/install-lock-package.json.base",
+      "kind": "base",
+      "bytes": 317,
+      "sha256": "d7624bfaff7ffc52e677d48b005ce73f6507d1a57bfdcdaf6b4c328166c16202"
+    },
+    {
+      "path": ".artifacts/b33-candidate/install-lock-package.json.candidate",
+      "kind": "candidate",
+      "bytes": 333,
+      "sha256": "750984a41d7744bde4a7b61f1782e2dc308bc15f7087b7f3b2852c553be8fa63"
+    },
+    {
+      "path": ".artifacts/b33-candidate/install-lock-package-json.patch",
+      "kind": "diff",
+      "bytes": 692,
+      "sha256": "36ad4168a5db0e8bcbdd063f3a5fcf42cb5630969c8c1855f642f1bdb9e75182"
+    },
+    {
+      "path": ".artifacts/b33-candidate/install-lock-package-lock.json.base",
+      "kind": "base",
+      "bytes": 52151,
+      "sha256": "b5a15d21f7805cbbb35165202a1177675b675aadf7fca73a4baf24f81527dc82"
+    },
+    {
+      "path": ".artifacts/b33-candidate/install-lock-package-lock.json.candidate",
+      "kind": "candidate",
+      "bytes": 52199,
+      "sha256": "ce352f013ff89e51a11e03444e78147358c8b1c73ba718fb24620f651488f799"
+    },
+    {
+      "path": ".artifacts/b33-candidate/install-lock-package-lock.patch",
+      "kind": "diff",
+      "bytes": 3414,
+      "sha256": "e464b221804cf7f8844a8d219223b78cfe31a3823c0b5efd0259f70f74d479a4"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs\\downstream\\b33-evidence\\biome-check.txt",
+      "bytes": 3162,
+      "sha256": "37d697890969429ded26765b61936400737dc98cbcbf067e7524b23e1d7e951f"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\build-candidate.txt",
+      "bytes": 136,
+      "sha256": "38904e1ae8ca3e4f391b1ee2bf12e86d8eb4afe09325c22011421eb415e481ed"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\candidate-apply-check.txt",
+      "bytes": 234,
+      "sha256": "121df9ee88483380523a88e1ec475b5a1750b532a9730d3637961ff13411f905"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\commands.json",
+      "bytes": 4531,
+      "sha256": "cb565f432cc9ef4b3a82e6d01ddaef10a3d09303e18ef1767e5595047a69ee02"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\install-candidate.txt",
+      "bytes": 893,
+      "sha256": "3165562435a5c4b0f8e5647e39a4ef8b5a5ef8ce64e9c0d8f49de03aa6e8fd1e"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\install.txt",
+      "bytes": 689,
+      "sha256": "2a5735350a1ba931ae88cb836caac61e1d48442c42e06f4606d12c795ee60fc7"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\pack-dry-run.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\pack-dry-run.json",
+      "bytes": 155628,
+      "sha256": "515ec5e290d1a287be1a6b9550d104fc8fadd9678a29633ef5e949727a908af9"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\pack-dry-run.status",
+      "bytes": 12,
+      "sha256": "98612e5d05715a88fb82ad6734ae11f3e10aaf7285ab286b9006bfe691f1f169"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\scoped-checks-2.txt",
+      "bytes": 267,
+      "sha256": "713d166f83c05a5b2de83f4f386007e904ba0d651d8a1fae3f03c5f4fc866bb5"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\scoped-checks.txt",
+      "bytes": 495,
+      "sha256": "3f53946840cd696014acfbd54d03cae604675e33de68c3eb3345d8627716971b"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\tests.txt",
+      "bytes": 2969,
+      "sha256": "c3a202af113c93c79c899762e62615ab4b07cd4f9533c2b620163c7a1e4ba3de"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\tsc-candidate.txt",
+      "bytes": 732,
+      "sha256": "b87e52ce0da4de2ad6fa25b3fbfaa29b55c3518c10f922b1a58fa3cb6e0affd3"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\update-configured.txt",
+      "bytes": 433,
+      "sha256": "6004e9b36ec08610f321f620be3c6de96009bdf3944876a1410f220b7a251799"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\update-isolated-install.txt",
+      "bytes": 199,
+      "sha256": "d49229aaf1df92120374a91546991f3e01dcac29c019722b6817a30dd300363c"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\update-npm.txt",
+      "bytes": 644,
+      "sha256": "5f00370e9c0b1cc123131a4a6c9898249604ed80abb86f1112313280e4119f50"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\update-unknown.txt",
+      "bytes": 211,
+      "sha256": "d2738b166c2d9bb7ebccdc9cd4d60cf2f55a13d67b16a4a05cc5b25382ececdb"
+    },
+    {
+      "path": "docs\\downstream\\b33-evidence\\version.txt",
+      "bytes": 167,
+      "sha256": "7738e449a60557b39345788d403b8e1d24377a442c3c2e3d88ad9258aad2180a"
+    }
+  ]
+}

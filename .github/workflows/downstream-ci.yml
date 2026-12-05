@@ -1,0 +1,64 @@
+name: Joi-pi downstream CI
+
+on:
+  push:
+    branches: [plan-b, downstream/main]
+  pull_request:
+    branches: [plan-b, downstream/main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: downstream-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  downstream:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Enable Windows long paths before checkout
+        if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - name: Verify patch ledger before install and build
+        run: |
+          mkdir -p .artifacts/downstream-ci
+          set -o pipefail
+          # The downstream baseline tag is local until publication; pin the same verified commit in CI.
+          npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain 2>&1 | tee .artifacts/downstream-ci/patch-ledger.txt
+          node --test scripts/downstream/verify-patch-ledger.test.mjs
+      - name: Install, build, check, scoped tests and smoke
+        run: |
+          set -o pipefail
+          mkdir -p .artifacts/downstream-ci
+          npm ci --ignore-scripts 2>&1 | tee .artifacts/downstream-ci/install.txt
+          npm run build:offline 2>&1 | tee .artifacts/downstream-ci/build.txt
+          npm run check 2>&1 | tee .artifacts/downstream-ci/check.txt
+          (cd packages/coding-agent && node ../../node_modules/vitest/dist/cli.js --run test/args.test.ts) 2>&1 | tee .artifacts/downstream-ci/scoped-tests.txt
+          node scripts/downstream/smoke.mjs 2>&1 | tee .artifacts/downstream-ci/smoke.txt
+      # Archive rather than reuse dist: each build hydrates the verified pinned catalog.
+      - name: Archive build output and failure logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: joi-pi-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .artifacts/downstream-ci
+            packages/*/dist
+          retention-days: 7
+          if-no-files-found: warn

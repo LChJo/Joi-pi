@@ -1,0 +1,50 @@
+[
+  {
+    "name": "@earendil-works/pi-schema",
+    "filename": "earendil-works-pi-schema-1.7.0.tgz",
+    "sha256": "37a41ff7758ce75da128176954d0c1b4db3892a5d476ec1649dcbdb51dfd313c",
+    "size": 145254
+  },
+  {
+    "name": "@earendil-works/pi-telemetry",
+    "filename": "earendil-works-pi-telemetry-1.7.0.tgz",
+    "sha256": "43e8a99697b3b0e3f8acc78e173d026b554dae1fac3316adba0721c914b48fcf",
+    "size": 51971
+  },
+  {
+    "name": "@earendil-works/pi-ai",
+    "filename": "earendil-works-pi-ai-1.7.0.tgz",
+    "sha256": "66593fa6cf612ce709a2e438fa540be114e78803f030003f2568faca8445f0c2",
+    "size": 929400
+  },
+  {
+    "name": "@earendil-works/pi-agent-core",
+    "filename": "earendil-works-pi-agent-core-1.7.0.tgz",
+    "sha256": "60a49caed275e32f899e14a2555caf15944f01e8505a7bf889e14fa8550b2638",
+    "size": 63442
+  },
+  {
+    "name": "@earendil-works/pi-codemode",
+    "filename": "earendil-works-pi-codemode-1.7.0.tgz",
+    "sha256": "423b548f690cab0800d1fccf0bb034108cf535652a5072e0bf35f84ed0a919d1",
+    "size": 106951
+  },
+  {
+    "name": "@earendil-works/pi-mcp",
+    "filename": "earendil-works-pi-mcp-1.7.0.tgz",
+    "sha256": "c6e771cdd17d01470f2e38295c5c29de66077fd245f3a84d98f82682b6abc977",
+    "size": 158733
+  },
+  {
+    "name": "@earendil-works/pi-tui",
+    "filename": "earendil-works-pi-tui-1.7.0.tgz",
+    "sha256": "152dfd6539444d351eb6c293eb416b9dd48de0208953b822657c150fac8bb2e2",
+    "size": 557771
+  },
+  {
+    "name": "@earendil-works/pi-coding-agent",
+    "filename": "earendil-works-pi-coding-agent-1.7.0.tgz",
+    "sha256": "fa8e0b719afc7b3752fe0de98b1f4f42d0dbc570cfa8df593e5eb9b3a9f302c0",
+    "size": 8014205
+  }
+]

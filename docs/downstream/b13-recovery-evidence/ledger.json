@@ -1,0 +1,10 @@
+{
+  "cmd": "npm",
+  "args": [
+    "run",
+    "check:patch-ledger",
+    "--",
+    "--explain"
+  ],
+  "status": 1
+}

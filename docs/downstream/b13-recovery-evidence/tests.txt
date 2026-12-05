@@ -1,0 +1,29 @@
+$ C:\Program Files\nodejs\node.exe --import ./packages/coding-agent/src/experimental/source-resolver.ts --test packages/coding-agent/test/harness-ask-user.test.ts packages/coding-agent/test/harness-extension.test.ts packages/coding-agent/src/extensions/harness/downstream/binding.test.mjs
+✔ every state pair accepts only declared transitions; queue survives rejection and serializes (2.2927ms)
+✔ binding schema rejects invalid files and gate denies every phase without read evidence (0.2878ms)
+✔ missing configuration blocks execution without recursive prompt (71.8733ms)
+✔ restart with pending intent or invalid binding never dispatches a new task (131.4206ms)
+✔ real L3 start, JSONL custom entry excluded from model context, restart receipt reuse (8324.167ms)
+✔ normal confirm/select/input return structured explicit answers (1.7441ms)
+✔ cancelled or declined dialogs never contain an answer (0.3667ms)
+✔ timeout aborts the dialog and a late yes cannot replace waiting (8.6844ms)
+✔ no UI, print/json and RPC explicitly require user confirmation without opening dialogs (0.9595ms)
+✔ abort, UI rejection and missing per-kind fields never authorize (0.9262ms)
+✔ registered tool explicitly degrades in print mode (69.042ms)
+✔ registered tool explicitly degrades in rpc mode (43.7632ms)
+✔ registered tool reaches native confirm before binding; answer=true never bypasses execution gate (60.3552ms)
+✔ registered tool reaches native confirm before binding; answer=false never bypasses execution gate (56.3933ms)
+✔ Harness registration and settings default (21.9189ms)
+✔ Harness registration and settings -builtin:harness (22.8116ms)
+✔ Harness registration and settings +builtin:harness (10.6035ms)
+✔ Harness preserves real session event order without continuation (65.558ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12573.952
+
+EXIT 0

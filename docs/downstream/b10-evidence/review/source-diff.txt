@@ -1,0 +1,58 @@
+diff --git a/package.json b/package.json
+index a46cd48357..4a912a9339 100644
+--- a/package.json
++++ b/package.json
+@@ -13,11 +13,12 @@
+ 	"scripts": {
+ 		"clean": "npm run clean --workspaces --if-present",
+ 		"build": "cd packages/telemetry && npm run build && cd ../schema && npm run build && cd ../chord && npm run build && cd ../tui && npm run build && cd ../codemode && npm run build && cd ../mcp && npm run build && cd ../ai && npm run build && cd ../durable && npm run build && cd ../env && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build",
+-		"build:offline": "cd packages/telemetry && npm run build && cd ../schema && npm run build && cd ../chord && npm run build && cd ../tui && npm run build && cd ../codemode && npm run build && cd ../mcp && npm run build && cd ../ai && npm run build:offline && cd ../durable && npm run build && cd ../env && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build",
++		"build:offline": "node scripts/downstream/hydrate-catalog.mjs && cd packages/telemetry && npm run build && cd ../schema && npm run build && cd ../chord && npm run build && cd ../tui && npm run build && cd ../codemode && npm run build && cd ../mcp && npm run build && cd ../ai && npm run build:offline && cd ../durable && npm run build && cd ../env && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build",
+ 		"build:native:darwin": "npm --prefix packages/tui run build:native:darwin",
+ 		"build:native:linux": "npm --prefix packages/tui run build:native:linux",
+ 		"build:native:win32": "npm --prefix packages/tui run build:native:win32",
+ 		"check": "node scripts/biome-check.mjs --write && npm run check:pinned-deps && npm run check:runtime-deps && npm run check:ts-imports && npm run check:entry-graphs && npm run check:install-lock:coding-agent && tsc --noEmit && tsc --noEmit -p packages/coding-agent/examples/tsconfig.json && npm run check:browser-smoke",
++		"check:patch-ledger": "node scripts/downstream/verify-patch-ledger.mjs --base baseline/v1.7.0",
+ 		"check:browser-smoke": "node scripts/check-browser-smoke.mjs",
+ 		"check:pinned-deps": "node scripts/check-pinned-deps.mjs",
+ 		"check:runtime-deps": "node scripts/check-runtime-deps.mjs",
+@@ -38,6 +39,7 @@
+ 		"profile:tui": "node scripts/profile-coding-agent-node.mjs --mode tui",
+ 		"profile:rpc": "node scripts/profile-coding-agent-node.mjs --mode rpc",
+ 		"test": "npm run test:scripts && npm run test --workspace packages --if-present",
++		"test:harness": "node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test packages/coding-agent/test/harness-extension.test.ts",
+ 		"test:scripts": "node --test scripts/*.test.mjs scripts/*.test.ts",
+ 		"test:mcp-conformance": "node packages/coding-agent/test/mcp-conformance/run.ts",
+ 		"version:patch": "npm version patch --workspace packages --no-git-tag-version --no-workspaces-update && node scripts/sync-versions.js && npm install --package-lock-only --ignore-scripts",
+diff --git a/packages/coding-agent/src/extensions/index.ts b/packages/coding-agent/src/extensions/index.ts
+index 81461dddd4..d427045f49 100644
+--- a/packages/coding-agent/src/extensions/index.ts
++++ b/packages/coding-agent/src/extensions/index.ts
+@@ -1,10 +1,12 @@
+ import type { InlineExtension } from "../core/extensions/types.ts";
+ import codemodeExtension from "./codemode/index.ts";
++import harnessExtension from "./harness/index.ts";
+ import llamaExtension from "./llama/index.ts";
+ import mcpExtension from "./mcp/index.ts";
+ import toolSearchExtension from "./tool-search/index.ts";
+ 
+ export const builtInExtensions: InlineExtension[] = [
++	{ name: "harness", factory: harnessExtension, builtin: true },
+ 	{ name: "llama.cpp", factory: llamaExtension, builtin: true },
+ 	// Replaceable: an extension that registers `codemode`, `tool_search`, or `/mcp` (such as a third-party
+ 	// MCP extension) takes over instead of running alongside the built-in one.
+diff --git a/scripts/build-coding-agent-bundle.mjs b/scripts/build-coding-agent-bundle.mjs
+index d2f622d6b4..2f2be65fa3 100644
+--- a/scripts/build-coding-agent-bundle.mjs
++++ b/scripts/build-coding-agent-bundle.mjs
+@@ -167,6 +167,10 @@ const mainResult = await build({
+ 	splitting: true,
+ });
+ 
++// Harness is shipped inside the CLI graph, never as an unresolved runtime package.
++const harnessOutput = findContainingOutput(mainResult.metafile, "extensions/harness/downstream/index.js");
++console.log(`Harness inlined: ${relative(repoRoot, harnessOutput)}`);
++
+ const bedrockLoaderOutput = findContainingOutput(mainResult.metafile, "packages/ai/dist/api/bedrock-converse-stream.lazy.js");
+ const oauthLoaderOutput = findContainingOutput(mainResult.metafile, "packages/ai/dist/auth/oauth/load.js");
+ const imageResizeOutput = findContainingOutput(mainResult.metafile, "packages/coding-agent/dist/utils/image-resize.js");

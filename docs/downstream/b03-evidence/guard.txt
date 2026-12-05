@@ -1,0 +1,222 @@
+
+> pi-monorepo@0.0.3 check:patch-ledger
+> node scripts/downstream/verify-patch-ledger.mjs --base baseline/v1.7.0 --explain
+
+M small package.json
+A small .github/workflows/downstream-ci.yml
+A addition docs/downstream/b02-closure.md
+A addition docs/downstream/b02-evidence/artifacts.txt
+A addition docs/downstream/b02-evidence/build.txt
+A addition docs/downstream/b02-evidence/check.txt
+A addition docs/downstream/b02-evidence/check/model-data.json
+A addition docs/downstream/b02-evidence/check/provenance.txt
+A addition docs/downstream/b02-evidence/check/reproduce.txt
+A addition docs/downstream/b02-evidence/check/summary.json
+A addition docs/downstream/b02-evidence/downstream-build-fixed.txt
+A addition docs/downstream/b02-evidence/downstream-build.txt
+A addition docs/downstream/b02-evidence/environment.txt
+A addition docs/downstream/b02-evidence/install.txt
+A addition docs/downstream/b02-evidence/install/cleanup.txt
+A addition docs/downstream/b02-evidence/install/consumer-package.json
+A addition docs/downstream/b02-evidence/install/document-validation.txt
+A addition docs/downstream/b02-evidence/install/finish-script.txt
+A addition docs/downstream/b02-evidence/install/install.txt
+A addition docs/downstream/b02-evidence/install/isolation-script.txt
+A addition docs/downstream/b02-evidence/install/module-resolutions.txt
+A addition docs/downstream/b02-evidence/install/pack.txt
+A addition docs/downstream/b02-evidence/install/resolution.txt
+A addition docs/downstream/b02-evidence/install/result.json
+A addition docs/downstream/b02-evidence/install/sha256.json
+A addition docs/downstream/b02-evidence/install/smoke-final.txt
+A addition docs/downstream/b02-evidence/install/smoke-script.txt
+A addition docs/downstream/b02-evidence/install/smoke.txt
+A addition docs/downstream/b02-evidence/install/status.txt
+A addition docs/downstream/b02-evidence/install/tui-environment.txt
+A addition docs/downstream/b02-evidence/install/verify-script.txt
+A addition docs/downstream/b02-evidence/scoped-tests.txt
+A addition docs/downstream/b02-evidence/smoke-final.txt
+A addition docs/downstream/b02-evidence/smoke.txt
+A addition docs/downstream/b03-evidence/guard.txt
+A addition docs/downstream/b03-evidence/inventory.mjs
+A addition docs/downstream/b03-evidence/root-check.txt
+A addition docs/downstream/b03-evidence/summary.json
+A addition docs/downstream/b03-evidence/tests.txt
+A addition docs/downstream/b03-evidence/ticket-command.txt
+A addition docs/downstream/b03-exception.md
+A addition docs/downstream/b03-report.md
+A addition docs/downstream/b04-evidence/archive.txt
+A addition docs/downstream/b04-evidence/b04-snapshot-retry.txt
+A addition docs/downstream/b04-evidence/b04-snapshot.txt
+A addition docs/downstream/b04-evidence/b04-verify-retry.txt
+A addition docs/downstream/b04-evidence/b04-verify.txt
+A addition docs/downstream/b04-evidence/build.txt
+A addition docs/downstream/b04-evidence/cleanup-command.txt
+A addition docs/downstream/b04-evidence/cleanup.txt
+A addition docs/downstream/b04-evidence/environment-final.txt
+A addition docs/downstream/b04-evidence/environment-red.txt
+A addition docs/downstream/b04-evidence/extract.txt
+A addition docs/downstream/b04-evidence/git-boundary-red.txt
+A addition docs/downstream/b04-evidence/health-red.txt
+A addition docs/downstream/b04-evidence/help.txt
+A addition docs/downstream/b04-evidence/init.txt
+A addition docs/downstream/b04-evidence/initialize-command.txt
+A addition docs/downstream/b04-evidence/install.txt
+A addition docs/downstream/b04-evidence/manual-stop.txt
+A addition docs/downstream/b04-evidence/precedence.json
+A addition docs/downstream/b04-evidence/real-root-hashes.json
+A addition docs/downstream/b04-evidence/root-check.txt
+A addition docs/downstream/b04-evidence/source-files.txt
+A addition docs/downstream/b04-evidence/source-head.txt
+A addition docs/downstream/b04-evidence/source-manifest.json
+A addition docs/downstream/b04-evidence/source-status.txt
+A addition docs/downstream/b04-evidence/status.txt
+A addition docs/downstream/b04-evidence/stop.txt
+A addition docs/downstream/b04-evidence/tests.txt
+A addition docs/downstream/b04-evidence/verify-final.txt
+A addition docs/downstream/b04-evidence/version.txt
+A addition docs/downstream/b04-report.md
+A addition docs/downstream/baseline-before.json
+A addition docs/downstream/baseline-release-check.json
+A addition docs/downstream/baseline-release-page-check.json
+A addition docs/downstream/baseline.md
+A addition docs/downstream/branching.md
+A addition docs/downstream/gap-register-2026-12-02.md
+A addition docs/downstream/l3-baseline.md
+A addition docs/downstream/original-root/.gitignore
+A addition docs/downstream/original-root/LICENSE
+A addition docs/downstream/patch-ledger.md
+A exception docs/plan-b-baseline.md
+A exception docs/plan-b-build-log.md
+A exception docs/plan-b-gap-register.md
+A exception docs/plan-b-tickets-digest.md
+A exception docs/plan-b-tickets.md
+A addition scripts/downstream/build.mjs
+A addition scripts/downstream/diff-guard.mjs
+A addition scripts/downstream/smoke.mjs
+A addition scripts/downstream/verify-patch-ledger.mjs
+A addition scripts/downstream/verify-patch-ledger.test.mjs
+A exception tools/l3/environment.mjs
+A exception tools/l3/environment.test.mjs
+A exception tools/l3/health.test.mjs
+A exception tools/l3/manage.mjs
+BASE fb0fe823539f6d04850f6e34748c01f01f212e1f
+CHANGES 97 LEDGER 97
+COUNTS {"addition":86,"small":2,"exception":9,"forbidden":0,"unknown":0}
+UPSTREAM_FILES
+package.json
+PROTECTED_HASHES 9 checked
+PASS exact bidirectional inventory, independent path policy and nine byte hashes
+
+COMMAND=npm run check:patch-ledger -- --explain
+EXIT_CODE=0
+
+> pi-monorepo@0.0.3 check:patch-ledger
+> node scripts/downstream/verify-patch-ledger.mjs --base baseline/v1.7.0 --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain
+
+M small package.json
+A small .github/workflows/downstream-ci.yml
+A addition docs/downstream/b02-closure.md
+A addition docs/downstream/b02-evidence/artifacts.txt
+A addition docs/downstream/b02-evidence/build.txt
+A addition docs/downstream/b02-evidence/check.txt
+A addition docs/downstream/b02-evidence/check/model-data.json
+A addition docs/downstream/b02-evidence/check/provenance.txt
+A addition docs/downstream/b02-evidence/check/reproduce.txt
+A addition docs/downstream/b02-evidence/check/summary.json
+A addition docs/downstream/b02-evidence/downstream-build-fixed.txt
+A addition docs/downstream/b02-evidence/downstream-build.txt
+A addition docs/downstream/b02-evidence/environment.txt
+A addition docs/downstream/b02-evidence/install.txt
+A addition docs/downstream/b02-evidence/install/cleanup.txt
+A addition docs/downstream/b02-evidence/install/consumer-package.json
+A addition docs/downstream/b02-evidence/install/document-validation.txt
+A addition docs/downstream/b02-evidence/install/finish-script.txt
+A addition docs/downstream/b02-evidence/install/install.txt
+A addition docs/downstream/b02-evidence/install/isolation-script.txt
+A addition docs/downstream/b02-evidence/install/module-resolutions.txt
+A addition docs/downstream/b02-evidence/install/pack.txt
+A addition docs/downstream/b02-evidence/install/resolution.txt
+A addition docs/downstream/b02-evidence/install/result.json
+A addition docs/downstream/b02-evidence/install/sha256.json
+A addition docs/downstream/b02-evidence/install/smoke-final.txt
+A addition docs/downstream/b02-evidence/install/smoke-script.txt
+A addition docs/downstream/b02-evidence/install/smoke.txt
+A addition docs/downstream/b02-evidence/install/status.txt
+A addition docs/downstream/b02-evidence/install/tui-environment.txt
+A addition docs/downstream/b02-evidence/install/verify-script.txt
+A addition docs/downstream/b02-evidence/scoped-tests.txt
+A addition docs/downstream/b02-evidence/smoke-final.txt
+A addition docs/downstream/b02-evidence/smoke.txt
+A addition docs/downstream/b03-evidence/guard.txt
+A addition docs/downstream/b03-evidence/inventory.mjs
+A addition docs/downstream/b03-evidence/root-check.txt
+A addition docs/downstream/b03-evidence/summary.json
+A addition docs/downstream/b03-evidence/tests.txt
+A addition docs/downstream/b03-evidence/ticket-command.txt
+A addition docs/downstream/b03-exception.md
+A addition docs/downstream/b03-report.md
+A addition docs/downstream/b04-evidence/archive.txt
+A addition docs/downstream/b04-evidence/b04-snapshot-retry.txt
+A addition docs/downstream/b04-evidence/b04-snapshot.txt
+A addition docs/downstream/b04-evidence/b04-verify-retry.txt
+A addition docs/downstream/b04-evidence/b04-verify.txt
+A addition docs/downstream/b04-evidence/build.txt
+A addition docs/downstream/b04-evidence/cleanup-command.txt
+A addition docs/downstream/b04-evidence/cleanup.txt
+A addition docs/downstream/b04-evidence/environment-final.txt
+A addition docs/downstream/b04-evidence/environment-red.txt
+A addition docs/downstream/b04-evidence/extract.txt
+A addition docs/downstream/b04-evidence/git-boundary-red.txt
+A addition docs/downstream/b04-evidence/health-red.txt
+A addition docs/downstream/b04-evidence/help.txt
+A addition docs/downstream/b04-evidence/init.txt
+A addition docs/downstream/b04-evidence/initialize-command.txt
+A addition docs/downstream/b04-evidence/install.txt
+A addition docs/downstream/b04-evidence/manual-stop.txt
+A addition docs/downstream/b04-evidence/precedence.json
+A addition docs/downstream/b04-evidence/real-root-hashes.json
+A addition docs/downstream/b04-evidence/root-check.txt
+A addition docs/downstream/b04-evidence/source-files.txt
+A addition docs/downstream/b04-evidence/source-head.txt
+A addition docs/downstream/b04-evidence/source-manifest.json
+A addition docs/downstream/b04-evidence/source-status.txt
+A addition docs/downstream/b04-evidence/status.txt
+A addition docs/downstream/b04-evidence/stop.txt
+A addition docs/downstream/b04-evidence/tests.txt
+A addition docs/downstream/b04-evidence/verify-final.txt
+A addition docs/downstream/b04-evidence/version.txt
+A addition docs/downstream/b04-report.md
+A addition docs/downstream/baseline-before.json
+A addition docs/downstream/baseline-release-check.json
+A addition docs/downstream/baseline-release-page-check.json
+A addition docs/downstream/baseline.md
+A addition docs/downstream/branching.md
+A addition docs/downstream/gap-register-2026-12-02.md
+A addition docs/downstream/l3-baseline.md
+A addition docs/downstream/original-root/.gitignore
+A addition docs/downstream/original-root/LICENSE
+A addition docs/downstream/patch-ledger.md
+A exception docs/plan-b-baseline.md
+A exception docs/plan-b-build-log.md
+A exception docs/plan-b-gap-register.md
+A exception docs/plan-b-tickets-digest.md
+A exception docs/plan-b-tickets.md
+A addition scripts/downstream/build.mjs
+A addition scripts/downstream/diff-guard.mjs
+A addition scripts/downstream/smoke.mjs
+A addition scripts/downstream/verify-patch-ledger.mjs
+A addition scripts/downstream/verify-patch-ledger.test.mjs
+A exception tools/l3/environment.mjs
+A exception tools/l3/environment.test.mjs
+A exception tools/l3/health.test.mjs
+A exception tools/l3/manage.mjs
+BASE fb0fe823539f6d04850f6e34748c01f01f212e1f
+CHANGES 97 LEDGER 97
+COUNTS {"addition":86,"small":2,"exception":9,"forbidden":0,"unknown":0}
+UPSTREAM_FILES
+package.json
+PROTECTED_HASHES 9 checked
+PASS exact bidirectional inventory, independent path policy and nine byte hashes
+
+COMMAND=npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain
+EXIT_CODE=0

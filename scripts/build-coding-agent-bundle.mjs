@@ -167,6 +167,10 @@ const mainResult = await build({
 	splitting: true,
 });
 
+// Harness is shipped inside the CLI graph, never as an unresolved runtime package.
+const harnessOutput = findContainingOutput(mainResult.metafile, "extensions/harness/downstream/index.js");
+console.log(`Harness inlined: ${relative(repoRoot, harnessOutput)}`);
+
 const bedrockLoaderOutput = findContainingOutput(mainResult.metafile, "packages/ai/dist/api/bedrock-converse-stream.lazy.js");
 const oauthLoaderOutput = findContainingOutput(mainResult.metafile, "packages/ai/dist/auth/oauth/load.js");
 const imageResizeOutput = findContainingOutput(mainResult.metafile, "packages/coding-agent/dist/utils/image-resize.js");

@@ -1,0 +1,152 @@
+{
+  "platform": "win32",
+  "node": "v24.22.3",
+  "files": [
+    {
+      "path": "docs/plan-b-baseline.md",
+      "sha256": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+      "bytes": 5093
+    },
+    {
+      "path": "docs/plan-b-build-log.md",
+      "sha256": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+      "bytes": 8068
+    },
+    {
+      "path": "docs/plan-b-gap-register.md",
+      "sha256": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+      "bytes": 20632
+    },
+    {
+      "path": "docs/plan-b-tickets.md",
+      "sha256": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+      "bytes": 77762
+    },
+    {
+      "path": "docs/plan-b-tickets-digest.md",
+      "sha256": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+      "bytes": 67774
+    },
+    {
+      "path": "tools/l3/environment.mjs",
+      "sha256": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+      "bytes": 2064
+    },
+    {
+      "path": "tools/l3/environment.test.mjs",
+      "sha256": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+      "bytes": 1908
+    },
+    {
+      "path": "tools/l3/health.test.mjs",
+      "sha256": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+      "bytes": 4507
+    },
+    {
+      "path": "tools/l3/manage.mjs",
+      "sha256": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a",
+      "bytes": 4887
+    },
+    {
+      "path": "docs/downstream/patch-ledger.md",
+      "sha256": "e4edcb5d6f128a1818a81b342d7743bb03de39da16718146d9b36a331eacf46a",
+      "bytes": 194228
+    },
+    {
+      "path": "docs/downstream/plan-b-status.md",
+      "sha256": "24f6c0bfa78c81fb72810cbab605382735f413f9e149f9b623ddd9099f2c12d5",
+      "bytes": 7330
+    },
+    {
+      "path": "scripts/downstream/diff-guard.mjs",
+      "sha256": "a6b75df1192bc6fc5f60d5fd26dfef01ae257f3394873cead832cb619267b136",
+      "bytes": 115
+    },
+    {
+      "path": "scripts/downstream/verify-patch-ledger.mjs",
+      "sha256": "73cb070d72dbcd4cc3da6fbb709e9b2e7507d0376b18a26aa1c77e951893e9a9",
+      "bytes": 13178
+    },
+    {
+      "path": "scripts/downstream/verify-patch-ledger.test.mjs",
+      "sha256": "bd2c96a727800ea4b75a545b48cfe4162b06e136158bc24aca608213e98f0045",
+      "bytes": 12340
+    },
+    {
+      "path": "package.json",
+      "sha256": "0bc06841cfd3c37a57844d79f6c868d990dacbb5856a5a2528455c91a0dca194",
+      "bytes": 5427
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "2a2523fdeacf04ccc5f707132d62ba6a091df196d0b56ff07da1d527f1ff7502",
+      "bytes": 208099
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/downstream/ask-user.ts",
+      "sha256": "6000b455dec2b24786ca0af7578236994183201888582d59489073d4c353aea8",
+      "bytes": 3446
+    },
+    {
+      "path": "packages/coding-agent/src/extensions/harness/downstream/index.ts",
+      "sha256": "4dee137f67eecb67d992c4400ed3cd7f81cc0b54e19d0d05337952cd178ef7c8",
+      "bytes": 7329
+    },
+    {
+      "path": "packages/coding-agent/test/harness-ask-user.test.ts",
+      "sha256": "aa801abe16eb6b501c259dda3af744a720560fd0442d5585613dfa8d0f2f8fee",
+      "bytes": 6492
+    },
+    {
+      "path": "packages/coding-agent/test/harness-extension.test.ts",
+      "sha256": "9bf25a1cbc8fcba8a9d2732c3457f1fb3ed577ef6ce896f37ee61fb48882eec0",
+      "bytes": 3426
+    }
+  ],
+  "historicalProtectedMatch": [
+    {
+      "path": "docs/plan-b-baseline.md",
+      "match": true
+    },
+    {
+      "path": "docs/plan-b-build-log.md",
+      "match": true
+    },
+    {
+      "path": "docs/plan-b-gap-register.md",
+      "match": true
+    },
+    {
+      "path": "docs/plan-b-tickets.md",
+      "match": true
+    },
+    {
+      "path": "docs/plan-b-tickets-digest.md",
+      "match": true
+    },
+    {
+      "path": "tools/l3/environment.mjs",
+      "match": true
+    },
+    {
+      "path": "tools/l3/environment.test.mjs",
+      "match": true
+    },
+    {
+      "path": "tools/l3/health.test.mjs",
+      "match": true
+    },
+    {
+      "path": "tools/l3/manage.mjs",
+      "match": true
+    },
+    {
+      "path": "docs/downstream/patch-ledger.md",
+      "match": true
+    },
+    {
+      "path": "docs/downstream/plan-b-status.md",
+      "match": true
+    }
+  ]
+}

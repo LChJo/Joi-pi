@@ -1,0 +1,4 @@
+COMMAND git archive --format=tar --output=I:\AI\Joi-pi\.artifacts\b04\harnessl3-source.tar a4bc94fa64b6f4170139a86fd2239cf0a8cb2b23
+EXIT_CODE=0
+
+STDERR

@@ -1,0 +1,16 @@
+command: npm pack --ignore-scripts (stage package)
+tarball: harnessl3-pi-pi-coding-agent-1.7.0+harness.1.tgz
+command: npm install --ignore-scripts --no-audit --no-fund --package-lock=false <tarball>
+install root: /i/AI/Joi-pi/.artifacts/b33-install/project
+npm userconfig: empty temp file; cache: temp; HOME: temp
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 130 packages in 40s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+INSTALL_EXIT:0
+1.7.0+harness.1
+VERSION_EXIT:0

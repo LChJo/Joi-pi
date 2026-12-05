@@ -1,0 +1,6801 @@
+[
+  {
+    "id": "@harnessl3-pi/pi-coding-agent@1.7.0+harness.1",
+    "name": "@harnessl3-pi/pi-coding-agent",
+    "version": "1.7.0+harness.1",
+    "size": 8033267,
+    "unpackedSize": 25085554,
+    "shasum": "10b6fcd4d1308b7022fd131646e55a3e81b04817",
+    "integrity": "sha512-PaZyd+eNhvnk6KF9HvAIQuo4aoeilO32XDQQnjvQX/Hyrb4ffZtiSTTgM5MF4LUAma8/H6Ye1KnotulsB9HX8A==",
+    "filename": "harnessl3-pi-pi-coding-agent-1.7.0+harness.1.tgz",
+    "files": [
+      {
+        "path": "CHANGELOG.md",
+        "size": 751478,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 4080,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/cli.d.ts",
+        "size": 135,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/cli.d.ts.map",
+        "size": 173,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/cli.js",
+        "size": 133,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/cli.js.map",
+        "size": 305,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/restore-sandbox-env.d.ts",
+        "size": 716,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/restore-sandbox-env.d.ts.map",
+        "size": 205,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/restore-sandbox-env.js",
+        "size": 1286,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/restore-sandbox-env.js.map",
+        "size": 2050,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/runtime-setup.d.ts",
+        "size": 54,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/runtime-setup.d.ts.map",
+        "size": 127,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/runtime-setup.js",
+        "size": 675,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/runtime-setup.js.map",
+        "size": 1254,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/sandbox-env-setup.d.ts",
+        "size": 58,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/sandbox-env-setup.d.ts.map",
+        "size": 135,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/sandbox-env-setup.js",
+        "size": 206,
+        "mode": 420
+      },
+      {
+        "path": "dist/bun/sandbox-env-setup.js.map",
+        "size": 402,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/anthropic-messages-VOAE66ME.js",
+        "size": 36999,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/anthropic.js",
+        "size": 14498,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/azure-openai-responses-FWQRNMCY.js",
+        "size": 6215,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/bedrock-converse-stream.js",
+        "size": 898989,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-2BKJ4UF2.js",
+        "size": 1513,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-2HV66XRA.js",
+        "size": 3041,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-4Q6IMMHH.js",
+        "size": 2637532,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-5AGIVGSV.js",
+        "size": 112077,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-6QGV3IWD.js",
+        "size": 12059,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-7CBJINYJ.js",
+        "size": 293583,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-7DDKXS2Q.js",
+        "size": 777,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-7ZC4UXSL.js",
+        "size": 406,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-AIIDHDL2.js",
+        "size": 55243,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-ARDROFM7.js",
+        "size": 96598,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-D5E4JUBX.js",
+        "size": 30225,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-D5U74ZAG.js",
+        "size": 17801,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-E3GEPN3H.js",
+        "size": 5664,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-FFMDRXC4.js",
+        "size": 16900,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-G5K7SYL7.js",
+        "size": 41537,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-GBB3EUD7.js",
+        "size": 21545,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-GMDZZCKH.js",
+        "size": 1340,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-HFTJRRFR.js",
+        "size": 44914,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-IEBK4HQA.js",
+        "size": 1526,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-INODY4DR.js",
+        "size": 5287,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-IOF7AZCL.js",
+        "size": 6861,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-J35HXFD7.js",
+        "size": 3612,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-JXWJOIH4.js",
+        "size": 1649,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-L2ZPNLYD.js",
+        "size": 278,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-LPXNMA2W.js",
+        "size": 3014,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-LVVZS2NO.js",
+        "size": 131073,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-LWG2CUTI.js",
+        "size": 670473,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-MDJ5LWZA.js",
+        "size": 1080538,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-O5MXS5TI.js",
+        "size": 193154,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-OVXT2WQH.js",
+        "size": 2849,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-P7FPUEYA.js",
+        "size": 1042,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-PGXDEOVV.js",
+        "size": 770,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-PJACZCIR.js",
+        "size": 499,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-PRRNXB7S.js",
+        "size": 297,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-PST3NXKM.js",
+        "size": 4732,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-RDZVAGPR.js",
+        "size": 810,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-S2GRKWHT.js",
+        "size": 10097,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-TMTOQ7H7.js",
+        "size": 2381,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-USIYWXI6.js",
+        "size": 11964,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-UTB4DTYQ.js",
+        "size": 624,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-UZSZONZH.js",
+        "size": 1391655,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-V7D5E4XS.js",
+        "size": 477002,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-Z2XZSUHM.js",
+        "size": 1175,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/chunk-ZG74NES2.js",
+        "size": 603,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/cli-32I35FD6.js",
+        "size": 16788,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/cloudflare-workers-ai-system-one-Z73UPEZ7.js",
+        "size": 1741,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/codemode-worker.js",
+        "size": 78709,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/easter-egg-3d-BOWYTYMI.js",
+        "size": 26110,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/execute-UXTJZEKY.js",
+        "size": 52402,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/github-copilot.js",
+        "size": 40895,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/google-generative-ai-VI7CGXA2.js",
+        "size": 9340,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/google-vertex-UGCMSJWH.js",
+        "size": 11378,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/https-proxy-agent-LVOO5TPL.js",
+        "size": 25947,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/image-resize-worker.js",
+        "size": 8424,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/jiti-loader-GL4HJFAD.js",
+        "size": 201917,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/jiti-static-loader-2RCDI6B4.js",
+        "size": 369,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/kimi-coding.js",
+        "size": 9631,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/lib-4AVRLBHM.js",
+        "size": 966765,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/llama-cpp-classify-SKDW7RUG.js",
+        "size": 10584,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/meta.js",
+        "size": 6717,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/mistral-conversations-F2GKIAZI.js",
+        "size": 19251,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/multipart-parser-FMGQ7342.js",
+        "size": 6493,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/node-AUOGOBCN.js",
+        "size": 276,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/node-KCMANYC2.js",
+        "size": 62805,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openai-chatgpt.js",
+        "size": 12028,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openai-codex-responses-B54DADY4.js",
+        "size": 38298,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openai-codex.js",
+        "size": 18698,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openai-completions-5UNXROMA.js",
+        "size": 39227,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openai-decisions-IN2F5D4R.js",
+        "size": 4682,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openai-responses-2567WJBU.js",
+        "size": 11120,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openrouter-images-MPCL4RTO.js",
+        "size": 5244,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/openrouter.js",
+        "size": 11592,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/pi-decision-GZ2BG2JB.js",
+        "size": 3924,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/pi-image-CXEQM6AW.js",
+        "size": 2620,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/pi-messages-PDCTBGXV.js",
+        "size": 7967,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/radius.js",
+        "size": 14793,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/runtime-JESTW74H.js",
+        "size": 512,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/src-QKGKDFSU.js",
+        "size": 30182,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/typesafe-system-one-6M47QHZX.js",
+        "size": 1040,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/virtual-modules-GJZFN7D6.js",
+        "size": 11971,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/chunks/xai.js",
+        "size": 6975,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/cli-runtime.js",
+        "size": 1155,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/cli.js",
+        "size": 160,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/index.js",
+        "size": 7101,
+        "mode": 420
+      },
+      {
+        "path": "dist/bundle/rpc-entry.js",
+        "size": 1153,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli.d.ts",
+        "size": 64,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli.d.ts.map",
+        "size": 100,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli.js",
+        "size": 169,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli.js.map",
+        "size": 438,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/agent-dir-arg.d.ts",
+        "size": 932,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/agent-dir-arg.d.ts.map",
+        "size": 412,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/agent-dir-arg.js",
+        "size": 1488,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/agent-dir-arg.js.map",
+        "size": 2927,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/args.d.ts",
+        "size": 2234,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/args.d.ts.map",
+        "size": 2172,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/args.js",
+        "size": 23465,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/args.js.map",
+        "size": 37199,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-check.d.ts",
+        "size": 989,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-check.d.ts.map",
+        "size": 919,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-check.js",
+        "size": 2293,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-check.js.map",
+        "size": 5155,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-command.d.ts",
+        "size": 1018,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-command.d.ts.map",
+        "size": 986,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-command.js",
+        "size": 6043,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-command.js.map",
+        "size": 10888,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-login.d.ts",
+        "size": 666,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-login.d.ts.map",
+        "size": 540,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-login.js",
+        "size": 11082,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-login.js.map",
+        "size": 21979,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-logout.d.ts",
+        "size": 658,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-logout.d.ts.map",
+        "size": 446,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-logout.js",
+        "size": 2703,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-logout.js.map",
+        "size": 5456,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-terminal.d.ts",
+        "size": 862,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-terminal.d.ts.map",
+        "size": 639,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-terminal.js",
+        "size": 2417,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/auth-terminal.js.map",
+        "size": 5343,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/config-selector.d.ts",
+        "size": 636,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/config-selector.d.ts.map",
+        "size": 521,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/config-selector.js",
+        "size": 1792,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/config-selector.js.map",
+        "size": 3897,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/credential-print.d.ts",
+        "size": 693,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/credential-print.d.ts.map",
+        "size": 516,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/credential-print.js",
+        "size": 3925,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/credential-print.js.map",
+        "size": 7800,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/file-processor.d.ts",
+        "size": 584,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/file-processor.d.ts.map",
+        "size": 459,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/file-processor.js",
+        "size": 2874,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/file-processor.js.map",
+        "size": 5400,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/initial-message.d.ts",
+        "size": 659,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/initial-message.d.ts.map",
+        "size": 583,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/initial-message.js",
+        "size": 711,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/initial-message.js.map",
+        "size": 1906,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/list-models.d.ts",
+        "size": 360,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/list-models.d.ts.map",
+        "size": 315,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/list-models.js",
+        "size": 3498,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/list-models.js.map",
+        "size": 7682,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/project-trust.d.ts",
+        "size": 420,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/project-trust.d.ts.map",
+        "size": 432,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/project-trust.js",
+        "size": 2025,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/project-trust.js.map",
+        "size": 4257,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/session-picker.d.ts",
+        "size": 621,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/session-picker.d.ts.map",
+        "size": 495,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/session-picker.js",
+        "size": 1706,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/session-picker.js.map",
+        "size": 3636,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/setup.d.ts",
+        "size": 77,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/setup.d.ts.map",
+        "size": 143,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/setup.js",
+        "size": 501,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/setup.js.map",
+        "size": 998,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/startup-ui.d.ts",
+        "size": 1366,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/startup-ui.d.ts.map",
+        "size": 961,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/startup-ui.js",
+        "size": 8263,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli/startup-ui.js.map",
+        "size": 15744,
+        "mode": 420
+      },
+      {
+        "path": "dist/config.d.ts",
+        "size": 6875,
+        "mode": 420
+      },
+      {
+        "path": "dist/config.d.ts.map",
+        "size": 3112,
+        "mode": 420
+      },
+      {
+        "path": "dist/config.js",
+        "size": 24522,
+        "mode": 420
+      },
+      {
+        "path": "dist/config.js.map",
+        "size": 46030,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-runtime.d.ts",
+        "size": 6144,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-runtime.d.ts.map",
+        "size": 3134,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-runtime.js",
+        "size": 15167,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-runtime.js.map",
+        "size": 29377,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-services.d.ts",
+        "size": 3566,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-services.d.ts.map",
+        "size": 1959,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-services.js",
+        "size": 5951,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session-services.js.map",
+        "size": 13814,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session.d.ts",
+        "size": 42757,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session.d.ts.map",
+        "size": 16115,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session.js",
+        "size": 176296,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/agent-session.js.map",
+        "size": 309352,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-guidance.d.ts",
+        "size": 307,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-guidance.d.ts.map",
+        "size": 287,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-guidance.js",
+        "size": 901,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-guidance.js.map",
+        "size": 1711,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-storage.d.ts",
+        "size": 3379,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-storage.d.ts.map",
+        "size": 3048,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-storage.js",
+        "size": 17280,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/auth-storage.js.map",
+        "size": 34491,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bash-executor.d.ts",
+        "size": 1515,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bash-executor.d.ts.map",
+        "size": 763,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bash-executor.js",
+        "size": 4566,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bash-executor.js.map",
+        "size": 9172,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report-upload.d.ts",
+        "size": 446,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report-upload.d.ts.map",
+        "size": 430,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report-upload.js",
+        "size": 1143,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report-upload.js.map",
+        "size": 2841,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report.d.ts",
+        "size": 6144,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report.d.ts.map",
+        "size": 2845,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report.js",
+        "size": 12231,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/bug-report.js.map",
+        "size": 25279,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-stats.d.ts",
+        "size": 2240,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-stats.d.ts.map",
+        "size": 1095,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-stats.js",
+        "size": 5046,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-stats.js.map",
+        "size": 10752,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-warmer.d.ts",
+        "size": 3402,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-warmer.d.ts.map",
+        "size": 2142,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-warmer.js",
+        "size": 11273,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/cache-warmer.js.map",
+        "size": 23911,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/client-identity.d.ts",
+        "size": 306,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/client-identity.d.ts.map",
+        "size": 227,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/client-identity.js",
+        "size": 432,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/client-identity.js.map",
+        "size": 795,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/branch-summarization.d.ts",
+        "size": 4360,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/branch-summarization.d.ts.map",
+        "size": 2078,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/branch-summarization.js",
+        "size": 11273,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/branch-summarization.js.map",
+        "size": 21018,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/compaction.d.ts",
+        "size": 8041,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/compaction.d.ts.map",
+        "size": 4324,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/compaction.js",
+        "size": 32347,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/compaction.js.map",
+        "size": 60338,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/index.d.ts",
+        "size": 190,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/index.d.ts.map",
+        "size": 202,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/index.js",
+        "size": 188,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/index.js.map",
+        "size": 391,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/utils.d.ts",
+        "size": 2207,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/utils.d.ts.map",
+        "size": 843,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/utils.js",
+        "size": 5923,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/compaction/utils.js.map",
+        "size": 10822,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crash-log.d.ts",
+        "size": 1196,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crash-log.d.ts.map",
+        "size": 1042,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crash-log.js",
+        "size": 5293,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crash-log.js.map",
+        "size": 11541,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/defaults.d.ts",
+        "size": 237,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/defaults.d.ts.map",
+        "size": 252,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/defaults.js",
+        "size": 214,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/defaults.js.map",
+        "size": 599,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/diagnostics.d.ts",
+        "size": 420,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/diagnostics.d.ts.map",
+        "size": 509,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/diagnostics.js",
+        "size": 50,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/diagnostics.js.map",
+        "size": 641,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/event-bus.d.ts",
+        "size": 326,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/event-bus.d.ts.map",
+        "size": 406,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/event-bus.js",
+        "size": 765,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/event-bus.js.map",
+        "size": 1739,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/exec.d.ts",
+        "size": 1341,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/exec.d.ts.map",
+        "size": 687,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/exec.js",
+        "size": 4701,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/exec.js.map",
+        "size": 9485,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/experimental.d.ts",
+        "size": 109,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/experimental.d.ts.map",
+        "size": 160,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/experimental.js",
+        "size": 141,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/experimental.js.map",
+        "size": 342,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/ansi-to-html.d.ts",
+        "size": 1064,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/ansi-to-html.d.ts.map",
+        "size": 368,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/ansi-to-html.js",
+        "size": 9350,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/ansi-to-html.js.map",
+        "size": 17725,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/index.d.ts",
+        "size": 1541,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/index.d.ts.map",
+        "size": 1107,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/index.js",
+        "size": 9942,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/index.js.map",
+        "size": 21262,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/template.css",
+        "size": 23131,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/template.html",
+        "size": 2271,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/template.js",
+        "size": 86679,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/tool-renderer.d.ts",
+        "size": 1457,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/tool-renderer.d.ts.map",
+        "size": 1017,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/tool-renderer.js",
+        "size": 4692,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/tool-renderer.js.map",
+        "size": 9869,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/vendor/highlight.min.js",
+        "size": 121727,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/vendor/marked-cjk-friendly.min.js",
+        "size": 4754,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/export-html/vendor/marked.min.js",
+        "size": 44640,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/index.d.ts",
+        "size": 4444,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/index.d.ts.map",
+        "size": 2782,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/index.js",
+        "size": 570,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/index.js.map",
+        "size": 6004,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-loader.d.ts",
+        "size": 76,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-loader.d.ts.map",
+        "size": 177,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-loader.js",
+        "size": 216,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-loader.js.map",
+        "size": 405,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-static-loader.d.ts",
+        "size": 90,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-static-loader.d.ts.map",
+        "size": 191,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-static-loader.js",
+        "size": 249,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/jiti-static-loader.js.map",
+        "size": 445,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/loader.d.ts",
+        "size": 1298,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/loader.d.ts.map",
+        "size": 988,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/loader.js",
+        "size": 30360,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/loader.js.map",
+        "size": 55851,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/pi-ai-extension-view.d.ts",
+        "size": 977,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/pi-ai-extension-view.d.ts.map",
+        "size": 557,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/pi-ai-extension-view.js",
+        "size": 1016,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/pi-ai-extension-view.js.map",
+        "size": 1785,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/runner.d.ts",
+        "size": 11974,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/runner.d.ts.map",
+        "size": 8608,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/runner.js",
+        "size": 53080,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/runner.js.map",
+        "size": 101242,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/types.d.ts",
+        "size": 86210,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/types.d.ts.map",
+        "size": 47184,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/types.js",
+        "size": 1333,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/types.js.map",
+        "size": 93754,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/virtual-modules.d.ts",
+        "size": 187,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/virtual-modules.d.ts.map",
+        "size": 220,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/virtual-modules.js",
+        "size": 2353,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/virtual-modules.js.map",
+        "size": 3616,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/wrapper.d.ts",
+        "size": 975,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/wrapper.d.ts.map",
+        "size": 467,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/wrapper.js",
+        "size": 983,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/extensions/wrapper.js.map",
+        "size": 1821,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/footer-data-provider.d.ts",
+        "size": 2622,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/footer-data-provider.d.ts.map",
+        "size": 1720,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/footer-data-provider.js",
+        "size": 12637,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/footer-data-provider.js.map",
+        "size": 23560,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/http-dispatcher.d.ts",
+        "size": 811,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/http-dispatcher.d.ts.map",
+        "size": 650,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/http-dispatcher.js",
+        "size": 4022,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/http-dispatcher.js.map",
+        "size": 7518,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/index.d.ts",
+        "size": 2754,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/index.d.ts.map",
+        "size": 1906,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/index.js",
+        "size": 701,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/index.js.map",
+        "size": 3577,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/key-id-schema.d.ts",
+        "size": 461,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/key-id-schema.d.ts.map",
+        "size": 348,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/key-id-schema.js",
+        "size": 902,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/key-id-schema.js.map",
+        "size": 2059,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings-schema.d.ts",
+        "size": 233,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings-schema.d.ts.map",
+        "size": 272,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings-schema.js",
+        "size": 625,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings-schema.js.map",
+        "size": 1403,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings.d.ts",
+        "size": 20679,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings.d.ts.map",
+        "size": 5108,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings.js",
+        "size": 11815,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/keybindings.js.map",
+        "size": 21705,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/mcp-servers.d.ts",
+        "size": 6730,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/mcp-servers.d.ts.map",
+        "size": 2328,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/mcp-servers.js",
+        "size": 7507,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/mcp-servers.js.map",
+        "size": 18165,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/messages.d.ts",
+        "size": 3525,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/messages.d.ts.map",
+        "size": 2080,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/messages.js",
+        "size": 4494,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/messages.js.map",
+        "size": 9448,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-config.d.ts",
+        "size": 104386,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-config.d.ts.map",
+        "size": 2934,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-config.js",
+        "size": 8445,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-config.js.map",
+        "size": 17242,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-registry.d.ts",
+        "size": 4388,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-registry.d.ts.map",
+        "size": 3630,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-registry.js",
+        "size": 5502,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-registry.js.map",
+        "size": 12704,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-resolver.d.ts",
+        "size": 5354,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-resolver.d.ts.map",
+        "size": 3116,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-resolver.js",
+        "size": 19773,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-resolver.js.map",
+        "size": 40977,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-runtime.d.ts",
+        "size": 10000,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-runtime.d.ts.map",
+        "size": 7176,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-runtime.js",
+        "size": 37811,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/model-runtime.js.map",
+        "size": 77535,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/models-store.d.ts",
+        "size": 1231,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/models-store.d.ts.map",
+        "size": 1128,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/models-store.js",
+        "size": 4501,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/models-store.js.map",
+        "size": 10233,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/nested-tool-calls.d.ts",
+        "size": 4662,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/nested-tool-calls.d.ts.map",
+        "size": 2581,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/nested-tool-calls.js",
+        "size": 6870,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/nested-tool-calls.js.map",
+        "size": 15475,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/output-guard.d.ts",
+        "size": 379,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/output-guard.d.ts.map",
+        "size": 379,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/output-guard.js",
+        "size": 2836,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/output-guard.js.map",
+        "size": 6176,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/package-manager.d.ts",
+        "size": 9432,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/package-manager.d.ts.map",
+        "size": 6418,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/package-manager.js",
+        "size": 101928,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/package-manager.js.map",
+        "size": 201556,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-ai-schemas.d.ts",
+        "size": 7148,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-ai-schemas.d.ts.map",
+        "size": 615,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-ai-schemas.js",
+        "size": 1637,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-ai-schemas.js.map",
+        "size": 3164,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-manifest.d.ts",
+        "size": 282,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-manifest.d.ts.map",
+        "size": 388,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-manifest.js",
+        "size": 1051,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pi-manifest.js.map",
+        "size": 2463,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/preferred-providers.d.ts",
+        "size": 724,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/preferred-providers.d.ts.map",
+        "size": 469,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/preferred-providers.js",
+        "size": 1065,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/preferred-providers.js.map",
+        "size": 2035,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/project-trust.d.ts",
+        "size": 745,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/project-trust.d.ts.map",
+        "size": 700,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/project-trust.js",
+        "size": 2586,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/project-trust.js.map",
+        "size": 5870,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/prompt-templates.d.ts",
+        "size": 2224,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/prompt-templates.d.ts.map",
+        "size": 1050,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/prompt-templates.js",
+        "size": 10726,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/prompt-templates.js.map",
+        "size": 20595,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-composer.d.ts",
+        "size": 4541,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-composer.d.ts.map",
+        "size": 3927,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-composer.js",
+        "size": 25000,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-composer.js.map",
+        "size": 55403,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-matching.d.ts",
+        "size": 306,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-matching.d.ts.map",
+        "size": 310,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-matching.js",
+        "size": 451,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/provider-matching.js.map",
+        "size": 965,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius-mcp.d.ts",
+        "size": 628,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius-mcp.d.ts.map",
+        "size": 414,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius-mcp.js",
+        "size": 1541,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius-mcp.js.map",
+        "size": 3529,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius.d.ts",
+        "size": 401,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius.d.ts.map",
+        "size": 274,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius.js",
+        "size": 627,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/radius.js.map",
+        "size": 1102,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/remote-catalog-provider.d.ts",
+        "size": 1686,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/remote-catalog-provider.d.ts.map",
+        "size": 743,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/remote-catalog-provider.js",
+        "size": 9840,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/remote-catalog-provider.js.map",
+        "size": 17803,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resolve-config-value.d.ts",
+        "size": 2194,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resolve-config-value.d.ts.map",
+        "size": 1434,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resolve-config-value.js",
+        "size": 9362,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resolve-config-value.js.map",
+        "size": 19201,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resource-loader.d.ts",
+        "size": 8045,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resource-loader.d.ts.map",
+        "size": 6660,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resource-loader.js",
+        "size": 48158,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/resource-loader.js.map",
+        "size": 96375,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/runtime-credentials.d.ts",
+        "size": 1416,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/runtime-credentials.d.ts.map",
+        "size": 1086,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/runtime-credentials.js",
+        "size": 2134,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/runtime-credentials.js.map",
+        "size": 4839,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/sdk.d.ts",
+        "size": 5514,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/sdk.d.ts.map",
+        "size": 2147,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/sdk.js",
+        "size": 15896,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/sdk.js.map",
+        "size": 30962,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-cwd.d.ts",
+        "size": 1233,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-cwd.d.ts.map",
+        "size": 904,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-cwd.js",
+        "size": 1739,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-cwd.js.map",
+        "size": 3871,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-export.d.ts",
+        "size": 644,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-export.d.ts.map",
+        "size": 495,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-export.js",
+        "size": 1525,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-export.js.map",
+        "size": 3338,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-manager.d.ts",
+        "size": 20077,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-manager.d.ts.map",
+        "size": 9888,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-manager.js",
+        "size": 62119,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/session-manager.js.map",
+        "size": 121582,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-defaults.d.ts",
+        "size": 2284,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-defaults.d.ts.map",
+        "size": 1094,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-defaults.js",
+        "size": 1884,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-defaults.js.map",
+        "size": 3211,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-diagnostics.d.ts",
+        "size": 616,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-diagnostics.d.ts.map",
+        "size": 389,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-diagnostics.js",
+        "size": 814,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-diagnostics.js.map",
+        "size": 1871,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-manager.d.ts",
+        "size": 12629,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-manager.d.ts.map",
+        "size": 9506,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-manager.js",
+        "size": 46589,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-manager.js.map",
+        "size": 92890,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-schema.d.ts",
+        "size": 13225,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-schema.d.ts.map",
+        "size": 2508,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-schema.js",
+        "size": 17406,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/settings-schema.js.map",
+        "size": 36169,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/skills.d.ts",
+        "size": 2186,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/skills.d.ts.map",
+        "size": 1212,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/skills.js",
+        "size": 15295,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/skills.js.map",
+        "size": 29415,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/slash-commands.d.ts",
+        "size": 497,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/slash-commands.d.ts.map",
+        "size": 539,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/slash-commands.js",
+        "size": 2091,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/slash-commands.js.map",
+        "size": 4152,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/source-info.d.ts",
+        "size": 1518,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/source-info.d.ts.map",
+        "size": 1142,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/source-info.js",
+        "size": 1852,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/source-info.js.map",
+        "size": 4204,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/system-prompt.d.ts",
+        "size": 3602,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/system-prompt.d.ts.map",
+        "size": 1952,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/system-prompt.js",
+        "size": 7970,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/system-prompt.js.map",
+        "size": 16776,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/timings.d.ts",
+        "size": 395,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/timings.d.ts.map",
+        "size": 329,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/timings.js",
+        "size": 1446,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/timings.js.map",
+        "size": 3370,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/bash.d.ts",
+        "size": 4459,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/bash.d.ts.map",
+        "size": 2525,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/bash.js",
+        "size": 18474,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/bash.js.map",
+        "size": 33897,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit-diff.d.ts",
+        "size": 4960,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit-diff.d.ts.map",
+        "size": 2218,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit-diff.js",
+        "size": 26078,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit-diff.js.map",
+        "size": 48979,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit.d.ts",
+        "size": 2210,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit.d.ts.map",
+        "size": 1254,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit.js",
+        "size": 7581,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/edit.js.map",
+        "size": 14572,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/file-mutation-queue.d.ts",
+        "size": 279,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/file-mutation-queue.d.ts.map",
+        "size": 282,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/file-mutation-queue.js",
+        "size": 1786,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/file-mutation-queue.js.map",
+        "size": 3665,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/find.d.ts",
+        "size": 1911,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/find.d.ts.map",
+        "size": 1338,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/find.js",
+        "size": 18401,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/find.js.map",
+        "size": 28247,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/grep.d.ts",
+        "size": 1933,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/grep.d.ts.map",
+        "size": 1118,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/grep.js",
+        "size": 15564,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/grep.js.map",
+        "size": 24957,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/index.d.ts",
+        "size": 3535,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/index.d.ts.map",
+        "size": 3110,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/index.js",
+        "size": 5401,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/index.js.map",
+        "size": 12262,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/ls.d.ts",
+        "size": 1664,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/ls.d.ts.map",
+        "size": 1234,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/ls.js",
+        "size": 6424,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/ls.js.map",
+        "size": 11470,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/output-accumulator.d.ts",
+        "size": 2911,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/output-accumulator.d.ts.map",
+        "size": 1649,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/output-accumulator.js",
+        "size": 8861,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/output-accumulator.js.map",
+        "size": 17533,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/path-utils.d.ts",
+        "size": 521,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/path-utils.d.ts.map",
+        "size": 502,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/path-utils.js",
+        "size": 3720,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/path-utils.js.map",
+        "size": 6872,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/powershell.d.ts",
+        "size": 1227,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/powershell.d.ts.map",
+        "size": 890,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/powershell.js",
+        "size": 2825,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/powershell.js.map",
+        "size": 5404,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/read.d.ts",
+        "size": 3264,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/read.d.ts.map",
+        "size": 1581,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/read.js",
+        "size": 16327,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/read.js.map",
+        "size": 29848,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/render-utils.d.ts",
+        "size": 2609,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/render-utils.d.ts.map",
+        "size": 1815,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/render-utils.js",
+        "size": 6482,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/render-utils.js.map",
+        "size": 14192,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/bash.d.ts",
+        "size": 689,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/bash.d.ts.map",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/bash.js",
+        "size": 4609,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/bash.js.map",
+        "size": 9295,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/edit.d.ts",
+        "size": 913,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/edit.d.ts.map",
+        "size": 677,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/edit.js",
+        "size": 7179,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/edit.js.map",
+        "size": 16512,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/find.d.ts",
+        "size": 494,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/find.d.ts.map",
+        "size": 292,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/find.js",
+        "size": 2832,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/find.js.map",
+        "size": 6459,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/grep.d.ts",
+        "size": 494,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/grep.d.ts.map",
+        "size": 292,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/grep.js",
+        "size": 3082,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/grep.js.map",
+        "size": 6959,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/index.d.ts",
+        "size": 1536,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/index.d.ts.map",
+        "size": 870,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/index.js",
+        "size": 1849,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/index.js.map",
+        "size": 3308,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/ls.d.ts",
+        "size": 486,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/ls.d.ts.map",
+        "size": 288,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/ls.js",
+        "size": 2563,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/ls.js.map",
+        "size": 5833,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/read.d.ts",
+        "size": 569,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/read.d.ts.map",
+        "size": 349,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/read.js",
+        "size": 6379,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/read.js.map",
+        "size": 14127,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/write.d.ts",
+        "size": 498,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/write.d.ts.map",
+        "size": 295,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/write.js",
+        "size": 6929,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/renderers/write.js.map",
+        "size": 14813,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/tool-definition-wrapper.d.ts",
+        "size": 1934,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/tool-definition-wrapper.d.ts.map",
+        "size": 1311,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/tool-definition-wrapper.js",
+        "size": 1711,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/tool-definition-wrapper.js.map",
+        "size": 4468,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/truncate.d.ts",
+        "size": 3107,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/truncate.d.ts.map",
+        "size": 1398,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/truncate.js",
+        "size": 8701,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/truncate.js.map",
+        "size": 17015,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/write.d.ts",
+        "size": 1343,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/write.d.ts.map",
+        "size": 948,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/write.js",
+        "size": 2990,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/tools/write.js.map",
+        "size": 6105,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/trust-manager.d.ts",
+        "size": 1409,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/trust-manager.d.ts.map",
+        "size": 1044,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/trust-manager.js",
+        "size": 7453,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/trust-manager.js.map",
+        "size": 15426,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/usage-totals.d.ts",
+        "size": 890,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/usage-totals.d.ts.map",
+        "size": 755,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/usage-totals.js",
+        "size": 3470,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/usage-totals.js.map",
+        "size": 7467,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/virtual-models.d.ts",
+        "size": 6315,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/virtual-models.d.ts.map",
+        "size": 2682,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/virtual-models.js",
+        "size": 6100,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/virtual-models.js.map",
+        "size": 16205,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.d.ts",
+        "size": 1193,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.d.ts.map",
+        "size": 777,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.js",
+        "size": 36447,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.js.map",
+        "size": 70382,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.lazy.d.ts",
+        "size": 211,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.lazy.d.ts.map",
+        "size": 190,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.lazy.js",
+        "size": 186,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/execute.lazy.js.map",
+        "size": 398,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/index.d.ts",
+        "size": 1033,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/index.d.ts.map",
+        "size": 462,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/index.js",
+        "size": 1620,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/index.js.map",
+        "size": 3634,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/renderer.d.ts",
+        "size": 730,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/renderer.d.ts.map",
+        "size": 362,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/renderer.js",
+        "size": 7007,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/renderer.js.map",
+        "size": 14324,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/tool.d.ts",
+        "size": 7453,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/tool.d.ts.map",
+        "size": 2917,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/tool.js",
+        "size": 17993,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/tool.js.map",
+        "size": 35185,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/worker.d.ts",
+        "size": 348,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/worker.d.ts.map",
+        "size": 166,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/worker.js",
+        "size": 346,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/codemode/worker.js.map",
+        "size": 506,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/ask-user.d.ts",
+        "size": 1114,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/ask-user.d.ts.map",
+        "size": 785,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/ask-user.js",
+        "size": 3339,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/ask-user.js.map",
+        "size": 7242,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/binding.d.ts",
+        "size": 1191,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/binding.d.ts.map",
+        "size": 1187,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/binding.js",
+        "size": 2628,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/binding.js.map",
+        "size": 5682,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/index.d.ts",
+        "size": 586,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/index.d.ts.map",
+        "size": 456,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/index.js",
+        "size": 8369,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/downstream/index.js.map",
+        "size": 14978,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/index.d.ts",
+        "size": 84,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/index.d.ts.map",
+        "size": 170,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/index.js",
+        "size": 149,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/index.js.map",
+        "size": 323,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/l3-client/index.d.ts",
+        "size": 2060,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/l3-client/index.d.ts.map",
+        "size": 2104,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/l3-client/index.js",
+        "size": 5170,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/harness/l3-client/index.js.map",
+        "size": 11481,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/index.d.ts",
+        "size": 162,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/index.d.ts.map",
+        "size": 208,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/index.js",
+        "size": 904,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/index.js.map",
+        "size": 1782,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/client.d.ts",
+        "size": 2408,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/client.d.ts.map",
+        "size": 2566,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/client.js",
+        "size": 12879,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/client.js.map",
+        "size": 27815,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/huggingface.d.ts",
+        "size": 777,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/huggingface.d.ts.map",
+        "size": 867,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/huggingface.js",
+        "size": 5802,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/huggingface.js.map",
+        "size": 12397,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/index.d.ts",
+        "size": 167,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/index.d.ts.map",
+        "size": 243,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/index.js",
+        "size": 9834,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/index.js.map",
+        "size": 18715,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/provider.d.ts",
+        "size": 563,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/provider.d.ts.map",
+        "size": 536,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/provider.js",
+        "size": 12211,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/provider.js.map",
+        "size": 23406,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/ui.d.ts",
+        "size": 1589,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/ui.d.ts.map",
+        "size": 1801,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/ui.js",
+        "size": 17982,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/llama/ui.js.map",
+        "size": 41842,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.d.ts",
+        "size": 1125,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.d.ts.map",
+        "size": 703,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.js",
+        "size": 24114,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.js.map",
+        "size": 48296,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.lazy.d.ts",
+        "size": 200,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.lazy.d.ts.map",
+        "size": 175,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.lazy.js",
+        "size": 175,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/cli.lazy.js.map",
+        "size": 376,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/config.d.ts",
+        "size": 4105,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/config.d.ts.map",
+        "size": 1365,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/config.js",
+        "size": 8522,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/config.js.map",
+        "size": 16795,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/index.d.ts",
+        "size": 4647,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/index.d.ts.map",
+        "size": 1259,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/index.js",
+        "size": 61561,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/index.js.map",
+        "size": 109377,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/log.d.ts",
+        "size": 815,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/log.d.ts.map",
+        "size": 460,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/log.js",
+        "size": 2471,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/log.js.map",
+        "size": 4801,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/oauth.d.ts",
+        "size": 3514,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/oauth.d.ts.map",
+        "size": 1421,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/oauth.js",
+        "size": 8923,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/oauth.js.map",
+        "size": 16800,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/resources.d.ts",
+        "size": 2326,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/resources.d.ts.map",
+        "size": 1283,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/resources.js",
+        "size": 12441,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/resources.js.map",
+        "size": 24427,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.d.ts",
+        "size": 5227,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.d.ts.map",
+        "size": 3324,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.js",
+        "size": 16245,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.js.map",
+        "size": 32817,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.lazy.d.ts",
+        "size": 215,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.lazy.d.ts.map",
+        "size": 183,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.lazy.js",
+        "size": 190,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/runtime.lazy.js.map",
+        "size": 395,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/tools.d.ts",
+        "size": 3338,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/tools.d.ts.map",
+        "size": 1694,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/tools.js",
+        "size": 7211,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/tools.js.map",
+        "size": 14636,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/ui.d.ts",
+        "size": 2846,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/ui.d.ts.map",
+        "size": 2196,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/ui.js",
+        "size": 8009,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/mcp/ui.js.map",
+        "size": 17949,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/index.d.ts",
+        "size": 541,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/index.d.ts.map",
+        "size": 234,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/index.js",
+        "size": 610,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/index.js.map",
+        "size": 1112,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/tool.d.ts",
+        "size": 4606,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/tool.d.ts.map",
+        "size": 1758,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/tool.js",
+        "size": 12499,
+        "mode": 420
+      },
+      {
+        "path": "dist/extensions/tool-search/tool.js.map",
+        "size": 25450,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 12026,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "size": 7842,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 5194,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js.map",
+        "size": 17326,
+        "mode": 420
+      },
+      {
+        "path": "dist/main.d.ts",
+        "size": 783,
+        "mode": 420
+      },
+      {
+        "path": "dist/main.d.ts.map",
+        "size": 583,
+        "mode": 420
+      },
+      {
+        "path": "dist/main.js",
+        "size": 42829,
+        "mode": 420
+      },
+      {
+        "path": "dist/main.js.map",
+        "size": 79631,
+        "mode": 420
+      },
+      {
+        "path": "dist/migrations.d.ts",
+        "size": 1099,
+        "mode": 420
+      },
+      {
+        "path": "dist/migrations.d.ts.map",
+        "size": 451,
+        "mode": 420
+      },
+      {
+        "path": "dist/migrations.js",
+        "size": 10429,
+        "mode": 420
+      },
+      {
+        "path": "dist/migrations.js.map",
+        "size": 18969,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/diagnostics-stderr.d.ts",
+        "size": 353,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/diagnostics-stderr.d.ts.map",
+        "size": 268,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/diagnostics-stderr.js",
+        "size": 671,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/diagnostics-stderr.js.map",
+        "size": 1504,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/index.d.ts",
+        "size": 600,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/index.d.ts.map",
+        "size": 511,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/index.js",
+        "size": 290,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/index.js.map",
+        "size": 922,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/assets/clankolas.png",
+        "size": 539053,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/bug-report.d.ts",
+        "size": 695,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/bug-report.d.ts.map",
+        "size": 669,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/bug-report.js",
+        "size": 9883,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/bug-report.js.map",
+        "size": 20032,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/chat-viewport.d.ts",
+        "size": 850,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/chat-viewport.d.ts.map",
+        "size": 856,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/chat-viewport.js",
+        "size": 1405,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/chat-viewport.js.map",
+        "size": 3644,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/armin.d.ts",
+        "size": 1041,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/armin.d.ts.map",
+        "size": 1053,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/armin.js",
+        "size": 12581,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/armin.js.map",
+        "size": 26196,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/assistant-message.d.ts",
+        "size": 1319,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/assistant-message.d.ts.map",
+        "size": 1259,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/assistant-message.js",
+        "size": 8787,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/assistant-message.js.map",
+        "size": 17347,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/auth-url.d.ts",
+        "size": 533,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/auth-url.d.ts.map",
+        "size": 472,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/auth-url.js",
+        "size": 1445,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/auth-url.js.map",
+        "size": 3148,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bash-execution.d.ts",
+        "size": 1440,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bash-execution.d.ts.map",
+        "size": 1188,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bash-execution.js",
+        "size": 7794,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bash-execution.js.map",
+        "size": 14774,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bordered-loader.d.ts",
+        "size": 585,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bordered-loader.d.ts.map",
+        "size": 696,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bordered-loader.js",
+        "size": 1972,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/bordered-loader.js.map",
+        "size": 4653,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/branch-summary-message.d.ts",
+        "size": 979,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/branch-summary-message.d.ts.map",
+        "size": 849,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/branch-summary-message.js",
+        "size": 2653,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/branch-summary-message.js.map",
+        "size": 5927,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/compaction-summary-message.d.ts",
+        "size": 991,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/compaction-summary-message.d.ts.map",
+        "size": 857,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/compaction-summary-message.js",
+        "size": 2768,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/compaction-summary-message.js.map",
+        "size": 6137,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/config-selector.d.ts",
+        "size": 3712,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/config-selector.d.ts.map",
+        "size": 3312,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/config-selector.js",
+        "size": 32447,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/config-selector.js.map",
+        "size": 67569,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/countdown-timer.d.ts",
+        "size": 444,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/countdown-timer.d.ts.map",
+        "size": 534,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/countdown-timer.js",
+        "size": 919,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/countdown-timer.js.map",
+        "size": 2143,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-editor.d.ts",
+        "size": 1409,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-editor.d.ts.map",
+        "size": 1176,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-editor.js",
+        "size": 6018,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-editor.js.map",
+        "size": 11352,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-entry.d.ts",
+        "size": 824,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-entry.d.ts.map",
+        "size": 724,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-entry.js",
+        "size": 1882,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-entry.js.map",
+        "size": 4201,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-message.d.ts",
+        "size": 1089,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-message.d.ts.map",
+        "size": 994,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-message.js",
+        "size": 3608,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/custom-message.js.map",
+        "size": 7789,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/diff.d.ts",
+        "size": 474,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/diff.d.ts.map",
+        "size": 302,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/diff.js",
+        "size": 5448,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/diff.js.map",
+        "size": 10309,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/dynamic-border.d.ts",
+        "size": 608,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/dynamic-border.d.ts.map",
+        "size": 415,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/dynamic-border.js",
+        "size": 703,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/dynamic-border.js.map",
+        "size": 1425,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/earendil-announcement.d.ts",
+        "size": 195,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/earendil-announcement.d.ts.map",
+        "size": 263,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/earendil-announcement.js",
+        "size": 1715,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/earendil-announcement.js.map",
+        "size": 3802,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.d.ts",
+        "size": 4111,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.d.ts.map",
+        "size": 2460,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.js",
+        "size": 51466,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.js.map",
+        "size": 108601,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.lazy.d.ts",
+        "size": 451,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.lazy.d.ts.map",
+        "size": 389,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.lazy.js",
+        "size": 1060,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/easter-egg-3d.lazy.js.map",
+        "size": 2065,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-editor.d.ts",
+        "size": 1174,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-editor.d.ts.map",
+        "size": 1025,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-editor.js",
+        "size": 3968,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-editor.js.map",
+        "size": 8218,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-input.d.ts",
+        "size": 844,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-input.d.ts.map",
+        "size": 934,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-input.js",
+        "size": 2503,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-input.js.map",
+        "size": 5812,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-selector.d.ts",
+        "size": 912,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-selector.d.ts.map",
+        "size": 924,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-selector.js",
+        "size": 4086,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/extension-selector.js.map",
+        "size": 9105,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/first-time-setup.d.ts",
+        "size": 879,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/first-time-setup.d.ts.map",
+        "size": 712,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/first-time-setup.js",
+        "size": 3629,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/first-time-setup.js.map",
+        "size": 7931,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/footer.d.ts",
+        "size": 1630,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/footer.d.ts.map",
+        "size": 906,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/footer.js",
+        "size": 12383,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/footer.js.map",
+        "size": 22312,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/index.d.ts",
+        "size": 2317,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/index.d.ts.map",
+        "size": 1747,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/index.js",
+        "size": 2102,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/index.js.map",
+        "size": 4041,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/keybinding-hints.d.ts",
+        "size": 629,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/keybinding-hints.d.ts.map",
+        "size": 609,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/keybinding-hints.js",
+        "size": 1333,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/keybinding-hints.js.map",
+        "size": 3347,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/login-dialog.d.ts",
+        "size": 2332,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/login-dialog.d.ts.map",
+        "size": 1712,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/login-dialog.js",
+        "size": 11367,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/login-dialog.js.map",
+        "size": 22780,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/markdown-transform.d.ts",
+        "size": 549,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/markdown-transform.d.ts.map",
+        "size": 472,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/markdown-transform.js",
+        "size": 971,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/markdown-transform.js.map",
+        "size": 2121,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/mermaid.d.ts",
+        "size": 632,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/mermaid.d.ts.map",
+        "size": 520,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/mermaid.js",
+        "size": 4600,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/mermaid.js.map",
+        "size": 8896,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/model-selector.d.ts",
+        "size": 2066,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/model-selector.d.ts.map",
+        "size": 2065,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/model-selector.js",
+        "size": 17127,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/model-selector.js.map",
+        "size": 34051,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/oauth-selector.d.ts",
+        "size": 2390,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/oauth-selector.d.ts.map",
+        "size": 1846,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/oauth-selector.js",
+        "size": 9490,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/oauth-selector.js.map",
+        "size": 19460,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/pi-logo.d.ts",
+        "size": 755,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/pi-logo.d.ts.map",
+        "size": 307,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/pi-logo.js",
+        "size": 1559,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/pi-logo.js.map",
+        "size": 2865,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/provider-brand.d.ts",
+        "size": 992,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/provider-brand.d.ts.map",
+        "size": 582,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/provider-brand.js",
+        "size": 3129,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/provider-brand.js.map",
+        "size": 6056,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/radius-login-selector.d.ts",
+        "size": 779,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/radius-login-selector.d.ts.map",
+        "size": 582,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/radius-login-selector.js",
+        "size": 2473,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/radius-login-selector.js.map",
+        "size": 5244,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/scoped-models-selector.d.ts",
+        "size": 1776,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/scoped-models-selector.d.ts.map",
+        "size": 1648,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/scoped-models-selector.js",
+        "size": 15176,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/scoped-models-selector.js.map",
+        "size": 32107,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector-search.d.ts",
+        "size": 1173,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector-search.d.ts.map",
+        "size": 981,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector-search.js",
+        "size": 7824,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector-search.js.map",
+        "size": 16996,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector.d.ts",
+        "size": 4050,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector.d.ts.map",
+        "size": 3582,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector.js",
+        "size": 37330,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/session-selector.js.map",
+        "size": 73835,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-selector.d.ts",
+        "size": 4794,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-selector.d.ts.map",
+        "size": 4226,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-selector.js",
+        "size": 36550,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-selector.js.map",
+        "size": 66385,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-submenu.d.ts",
+        "size": 3264,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-submenu.d.ts.map",
+        "size": 2281,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-submenu.js",
+        "size": 6770,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/settings-submenu.js.map",
+        "size": 15908,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/show-images-selector.d.ts",
+        "size": 409,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/show-images-selector.d.ts.map",
+        "size": 425,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/show-images-selector.js",
+        "size": 1420,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/show-images-selector.js.map",
+        "size": 2885,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/skill-invocation-message.d.ts",
+        "size": 1066,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/skill-invocation-message.d.ts.map",
+        "size": 854,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/skill-invocation-message.js",
+        "size": 2916,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/skill-invocation-message.js.map",
+        "size": 6146,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/status-indicator.d.ts",
+        "size": 1538,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/status-indicator.d.ts.map",
+        "size": 1448,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/status-indicator.js",
+        "size": 2866,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/status-indicator.js.map",
+        "size": 7047,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/theme-selector.d.ts",
+        "size": 445,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/theme-selector.d.ts.map",
+        "size": 488,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/theme-selector.js",
+        "size": 1738,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/theme-selector.js.map",
+        "size": 3581,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/themed-text.d.ts",
+        "size": 837,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/themed-text.d.ts.map",
+        "size": 454,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/themed-text.js",
+        "size": 1039,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/themed-text.js.map",
+        "size": 1855,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/thinking-selector.d.ts",
+        "size": 983,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/thinking-selector.d.ts.map",
+        "size": 954,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/thinking-selector.js",
+        "size": 4748,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/thinking-selector.js.map",
+        "size": 10140,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tool-execution.d.ts",
+        "size": 2916,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tool-execution.d.ts.map",
+        "size": 2491,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tool-execution.js",
+        "size": 13531,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tool-execution.js.map",
+        "size": 26864,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tree-selector.d.ts",
+        "size": 3946,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tree-selector.d.ts.map",
+        "size": 2784,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tree-selector.js",
+        "size": 54866,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/tree-selector.js.map",
+        "size": 104697,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/trust-selector.d.ts",
+        "size": 909,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/trust-selector.d.ts.map",
+        "size": 915,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/trust-selector.js",
+        "size": 4105,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/trust-selector.js.map",
+        "size": 9558,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message-selector.d.ts",
+        "size": 1037,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message-selector.d.ts.map",
+        "size": 1008,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message-selector.js",
+        "size": 5445,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message-selector.js.map",
+        "size": 10956,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message.d.ts",
+        "size": 764,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message.d.ts.map",
+        "size": 787,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message.js",
+        "size": 2344,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/user-message.js.map",
+        "size": 5113,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/visual-truncate.d.ts",
+        "size": 2260,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/visual-truncate.d.ts.map",
+        "size": 959,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/visual-truncate.js",
+        "size": 2936,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/components/visual-truncate.js.map",
+        "size": 5692,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/external-editor.d.ts",
+        "size": 373,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/external-editor.d.ts.map",
+        "size": 450,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/external-editor.js",
+        "size": 2935,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/external-editor.js.map",
+        "size": 5309,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/interactive-mode.d.ts",
+        "size": 20794,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/interactive-mode.d.ts.map",
+        "size": 9498,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/interactive-mode.js",
+        "size": 296085,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/interactive-mode.js.map",
+        "size": 539060,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-catalog-refresh.d.ts",
+        "size": 495,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-catalog-refresh.d.ts.map",
+        "size": 426,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-catalog-refresh.js",
+        "size": 1550,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-catalog-refresh.js.map",
+        "size": 3474,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-search.d.ts",
+        "size": 978,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-search.d.ts.map",
+        "size": 504,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-search.js",
+        "size": 1661,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/model-search.js.map",
+        "size": 3320,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-resume-reporter.d.ts",
+        "size": 1623,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-resume-reporter.d.ts.map",
+        "size": 687,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-resume-reporter.js",
+        "size": 2493,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-resume-reporter.js.map",
+        "size": 4225,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-status-reporter.d.ts",
+        "size": 1817,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-status-reporter.d.ts.map",
+        "size": 1104,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-status-reporter.js",
+        "size": 4759,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/program-status-reporter.js.map",
+        "size": 8734,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/session-share.d.ts",
+        "size": 988,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/session-share.d.ts.map",
+        "size": 795,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/session-share.js",
+        "size": 8239,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/session-share.js.map",
+        "size": 16409,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/dark.json",
+        "size": 2250,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/light.json",
+        "size": 2248,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/system-theme.d.ts",
+        "size": 3143,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/system-theme.d.ts.map",
+        "size": 1085,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/system-theme.js",
+        "size": 24913,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/system-theme.js.map",
+        "size": 52194,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-controller.d.ts",
+        "size": 3782,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-controller.d.ts.map",
+        "size": 1816,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-controller.js",
+        "size": 9051,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-controller.js.map",
+        "size": 16234,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-schema.d.ts",
+        "size": 1635,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-schema.d.ts.map",
+        "size": 560,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-schema.js",
+        "size": 4841,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-schema.js.map",
+        "size": 9081,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-tokens.d.ts",
+        "size": 8979,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-tokens.d.ts.map",
+        "size": 1310,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-tokens.js",
+        "size": 6078,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme-tokens.js.map",
+        "size": 11433,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme.d.ts",
+        "size": 8561,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme.d.ts.map",
+        "size": 5041,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme.js",
+        "size": 35038,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/theme/theme.js.map",
+        "size": 71860,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/tui-renderer.d.ts",
+        "size": 1156,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/tui-renderer.d.ts.map",
+        "size": 954,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/tui-renderer.js",
+        "size": 3272,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/interactive/tui-renderer.js.map",
+        "size": 6973,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/json-event.d.ts",
+        "size": 1388,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/json-event.d.ts.map",
+        "size": 1040,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/json-event.js",
+        "size": 1057,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/json-event.js.map",
+        "size": 3609,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/print-mode.d.ts",
+        "size": 1013,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/print-mode.d.ts.map",
+        "size": 571,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/print-mode.js",
+        "size": 6345,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/print-mode.js.map",
+        "size": 11560,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/jsonl.d.ts",
+        "size": 710,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/jsonl.d.ts.map",
+        "size": 355,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/jsonl.js",
+        "size": 1739,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/jsonl.js.map",
+        "size": 3481,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-client.d.ts",
+        "size": 7657,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-client.d.ts.map",
+        "size": 4873,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-client.js",
+        "size": 17201,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-client.js.map",
+        "size": 34618,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-mode.d.ts",
+        "size": 1013,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-mode.d.ts.map",
+        "size": 369,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-mode.js",
+        "size": 29938,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-mode.js.map",
+        "size": 50254,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-types.d.ts",
+        "size": 10031,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-types.d.ts.map",
+        "size": 11321,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-types.js",
+        "size": 211,
+        "mode": 420
+      },
+      {
+        "path": "dist/modes/rpc/rpc-types.js.map",
+        "size": 11598,
+        "mode": 420
+      },
+      {
+        "path": "dist/package-manager-cli.d.ts",
+        "size": 589,
+        "mode": 420
+      },
+      {
+        "path": "dist/package-manager-cli.d.ts.map",
+        "size": 553,
+        "mode": 420
+      },
+      {
+        "path": "dist/package-manager-cli.js",
+        "size": 47467,
+        "mode": 420
+      },
+      {
+        "path": "dist/package-manager-cli.js.map",
+        "size": 85364,
+        "mode": 420
+      },
+      {
+        "path": "dist/rpc-entry.d.ts",
+        "size": 70,
+        "mode": 420
+      },
+      {
+        "path": "dist/rpc-entry.d.ts.map",
+        "size": 112,
+        "mode": 420
+      },
+      {
+        "path": "dist/rpc-entry.js",
+        "size": 415,
+        "mode": 420
+      },
+      {
+        "path": "dist/rpc-entry.js.map",
+        "size": 1019,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/abort.d.ts",
+        "size": 388,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/abort.d.ts.map",
+        "size": 322,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/abort.js",
+        "size": 1516,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/abort.js.map",
+        "size": 3004,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/ansi.d.ts",
+        "size": 376,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/ansi.d.ts.map",
+        "size": 281,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/ansi.js",
+        "size": 3921,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/ansi.js.map",
+        "size": 5774,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/changelog.d.ts",
+        "size": 918,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/changelog.d.ts.map",
+        "size": 635,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/changelog.js",
+        "size": 7005,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/changelog.js.map",
+        "size": 13395,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/child-process.d.ts",
+        "size": 1535,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/child-process.d.ts.map",
+        "size": 834,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/child-process.js",
+        "size": 4056,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/child-process.js.map",
+        "size": 7896,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-command.d.ts",
+        "size": 334,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-command.d.ts.map",
+        "size": 378,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-command.js",
+        "size": 2220,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-command.js.map",
+        "size": 4109,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-image.d.ts",
+        "size": 436,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-image.d.ts.map",
+        "size": 521,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-image.js",
+        "size": 7484,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard-image.js.map",
+        "size": 14411,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard.d.ts",
+        "size": 383,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard.d.ts.map",
+        "size": 342,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard.js",
+        "size": 6365,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/clipboard.js.map",
+        "size": 11557,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/exif-orientation.d.ts",
+        "size": 298,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/exif-orientation.d.ts.map",
+        "size": 323,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/exif-orientation.js",
+        "size": 5592,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/exif-orientation.js.map",
+        "size": 12655,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/flush-stdout.d.ts",
+        "size": 451,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/flush-stdout.d.ts.map",
+        "size": 188,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/flush-stdout.js",
+        "size": 1030,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/flush-stdout.js.map",
+        "size": 1675,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/frontmatter.d.ts",
+        "size": 366,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/frontmatter.d.ts.map",
+        "size": 447,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/frontmatter.js",
+        "size": 1016,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/frontmatter.js.map",
+        "size": 2655,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/fs-watch.d.ts",
+        "size": 369,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/fs-watch.d.ts.map",
+        "size": 413,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/fs-watch.js",
+        "size": 546,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/fs-watch.js.map",
+        "size": 1328,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/git.d.ts",
+        "size": 836,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/git.d.ts.map",
+        "size": 469,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/git.js",
+        "size": 6597,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/git.js.map",
+        "size": 14216,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/html.d.ts",
+        "size": 293,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/html.d.ts.map",
+        "size": 341,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/html.js",
+        "size": 1232,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/html.js.map",
+        "size": 2823,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-convert.d.ts",
+        "size": 1072,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-convert.d.ts.map",
+        "size": 567,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-convert.js",
+        "size": 2826,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-convert.js.map",
+        "size": 5375,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-process.d.ts",
+        "size": 662,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-process.d.ts.map",
+        "size": 626,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-process.js",
+        "size": 2772,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-process.js.map",
+        "size": 5894,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-core.d.ts",
+        "size": 1539,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-core.d.ts.map",
+        "size": 868,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-core.js",
+        "size": 5406,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-core.js.map",
+        "size": 10247,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-worker.d.ts",
+        "size": 60,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-worker.d.ts.map",
+        "size": 141,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-worker.js",
+        "size": 1259,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize-worker.js.map",
+        "size": 2763,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize.d.ts",
+        "size": 903,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize.d.ts.map",
+        "size": 471,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize.js",
+        "size": 4219,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/image-resize.js.map",
+        "size": 7514,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/json.d.ts",
+        "size": 198,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/json.d.ts.map",
+        "size": 178,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/json.js",
+        "size": 372,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/json.js.map",
+        "size": 879,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/management-http.d.ts",
+        "size": 1199,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/management-http.d.ts.map",
+        "size": 549,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/management-http.js",
+        "size": 2757,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/management-http.js.map",
+        "size": 5474,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/mime.d.ts",
+        "size": 227,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/mime.d.ts.map",
+        "size": 256,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/mime.js",
+        "size": 3981,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/mime.js.map",
+        "size": 8847,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/open-browser.d.ts",
+        "size": 388,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/open-browser.d.ts.map",
+        "size": 195,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/open-browser.js",
+        "size": 1191,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/open-browser.js.map",
+        "size": 1982,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/output-files.d.ts",
+        "size": 1523,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/output-files.d.ts.map",
+        "size": 728,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/output-files.js",
+        "size": 2931,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/output-files.js.map",
+        "size": 5965,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/paths.d.ts",
+        "size": 2934,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/paths.d.ts.map",
+        "size": 1346,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/paths.js",
+        "size": 6708,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/paths.js.map",
+        "size": 13231,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/photon.d.ts",
+        "size": 879,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/photon.d.ts.map",
+        "size": 273,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/photon.js",
+        "size": 3691,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/photon.js.map",
+        "size": 6940,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/pi-user-agent.d.ts",
+        "size": 212,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/pi-user-agent.d.ts.map",
+        "size": 194,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/pi-user-agent.js",
+        "size": 310,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/pi-user-agent.js.map",
+        "size": 605,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/shell.d.ts",
+        "size": 1618,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/shell.d.ts.map",
+        "size": 781,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/shell.js",
+        "size": 11962,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/shell.js.map",
+        "size": 20314,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/sleep.d.ts",
+        "size": 167,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/sleep.d.ts.map",
+        "size": 216,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/sleep.js",
+        "size": 468,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/sleep.js.map",
+        "size": 1034,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/syntax-highlight.d.ts",
+        "size": 907,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/syntax-highlight.d.ts.map",
+        "size": 738,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/syntax-highlight.js",
+        "size": 6157,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/syntax-highlight.js.map",
+        "size": 12391,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/terminal-question.d.ts",
+        "size": 405,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/terminal-question.d.ts.map",
+        "size": 352,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/terminal-question.js",
+        "size": 1015,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/terminal-question.js.map",
+        "size": 2205,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/text.d.ts",
+        "size": 313,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/text.d.ts.map",
+        "size": 292,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/text.js",
+        "size": 386,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/text.js.map",
+        "size": 898,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tool-result-images.d.ts",
+        "size": 1274,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tool-result-images.d.ts.map",
+        "size": 510,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tool-result-images.js",
+        "size": 2173,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tool-result-images.js.map",
+        "size": 4252,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tools-manager.d.ts",
+        "size": 691,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tools-manager.d.ts.map",
+        "size": 519,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tools-manager.js",
+        "size": 13835,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/tools-manager.js.map",
+        "size": 26356,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/version-check.d.ts",
+        "size": 954,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/version-check.d.ts.map",
+        "size": 879,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/version-check.js",
+        "size": 3338,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/version-check.js.map",
+        "size": 7409,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/web-url.d.ts",
+        "size": 638,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/web-url.d.ts.map",
+        "size": 257,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/web-url.js",
+        "size": 887,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/web-url.js.map",
+        "size": 1497,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/windows-self-update.d.ts",
+        "size": 222,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/windows-self-update.d.ts.map",
+        "size": 252,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/windows-self-update.js",
+        "size": 2789,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/windows-self-update.js.map",
+        "size": 5543,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/wsl.d.ts",
+        "size": 191,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/wsl.d.ts.map",
+        "size": 185,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/wsl.js",
+        "size": 448,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/wsl.js.map",
+        "size": 942,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/zip.d.ts",
+        "size": 220,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/zip.d.ts.map",
+        "size": 289,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/zip.js",
+        "size": 2535,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/zip.js.map",
+        "size": 5925,
+        "mode": 420
+      },
+      {
+        "path": "docs/cli-integration.md",
+        "size": 6285,
+        "mode": 420
+      },
+      {
+        "path": "docs/cli.md",
+        "size": 19643,
+        "mode": 420
+      },
+      {
+        "path": "docs/codemode.md",
+        "size": 15352,
+        "mode": 420
+      },
+      {
+        "path": "docs/compaction.md",
+        "size": 24093,
+        "mode": 420
+      },
+      {
+        "path": "docs/configuration.md",
+        "size": 3239,
+        "mode": 420
+      },
+      {
+        "path": "docs/containerization.md",
+        "size": 7589,
+        "mode": 420
+      },
+      {
+        "path": "docs/custom-provider.md",
+        "size": 12737,
+        "mode": 420
+      },
+      {
+        "path": "docs/docs.json",
+        "size": 5134,
+        "mode": 420
+      },
+      {
+        "path": "docs/environment-variables.md",
+        "size": 6314,
+        "mode": 420
+      },
+      {
+        "path": "docs/extensions.md",
+        "size": 159255,
+        "mode": 420
+      },
+      {
+        "path": "docs/how-pi-works.md",
+        "size": 3300,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/doom-extension.png",
+        "size": 171987,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/exy.png",
+        "size": 1510779,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/interactive-mode.png",
+        "size": 519083,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/tree-view.png",
+        "size": 281981,
+        "mode": 420
+      },
+      {
+        "path": "docs/index.md",
+        "size": 2507,
+        "mode": 420
+      },
+      {
+        "path": "docs/json.md",
+        "size": 11106,
+        "mode": 420
+      },
+      {
+        "path": "docs/keybindings.md",
+        "size": 10962,
+        "mode": 420
+      },
+      {
+        "path": "docs/llama-cpp.md",
+        "size": 7481,
+        "mode": 420
+      },
+      {
+        "path": "docs/mcp.md",
+        "size": 20459,
+        "mode": 420
+      },
+      {
+        "path": "docs/message-types.md",
+        "size": 7655,
+        "mode": 420
+      },
+      {
+        "path": "docs/models-configuration.md",
+        "size": 23598,
+        "mode": 420
+      },
+      {
+        "path": "docs/models.md",
+        "size": 15331,
+        "mode": 420
+      },
+      {
+        "path": "docs/nvidia-rtx-llama-cpp.md",
+        "size": 4411,
+        "mode": 420
+      },
+      {
+        "path": "docs/packages.md",
+        "size": 8171,
+        "mode": 420
+      },
+      {
+        "path": "docs/prompt-templates.md",
+        "size": 2848,
+        "mode": 420
+      },
+      {
+        "path": "docs/providers.md",
+        "size": 9996,
+        "mode": 420
+      },
+      {
+        "path": "docs/quickstart.md",
+        "size": 4860,
+        "mode": 420
+      },
+      {
+        "path": "docs/rpc-commands.md",
+        "size": 21688,
+        "mode": 420
+      },
+      {
+        "path": "docs/rpc-extension-ui.md",
+        "size": 6174,
+        "mode": 420
+      },
+      {
+        "path": "docs/rpc.md",
+        "size": 9459,
+        "mode": 420
+      },
+      {
+        "path": "docs/sdk.md",
+        "size": 10147,
+        "mode": 420
+      },
+      {
+        "path": "docs/security.md",
+        "size": 6542,
+        "mode": 420
+      },
+      {
+        "path": "docs/session-format.md",
+        "size": 15766,
+        "mode": 420
+      },
+      {
+        "path": "docs/sessions.md",
+        "size": 5893,
+        "mode": 420
+      },
+      {
+        "path": "docs/settings.md",
+        "size": 14614,
+        "mode": 420
+      },
+      {
+        "path": "docs/shell-aliases.md",
+        "size": 3234,
+        "mode": 420
+      },
+      {
+        "path": "docs/skills.md",
+        "size": 4793,
+        "mode": 420
+      },
+      {
+        "path": "docs/slash-commands.md",
+        "size": 2762,
+        "mode": 420
+      },
+      {
+        "path": "docs/terminal-setup.md",
+        "size": 13616,
+        "mode": 420
+      },
+      {
+        "path": "docs/termux.md",
+        "size": 3590,
+        "mode": 420
+      },
+      {
+        "path": "docs/themes.md",
+        "size": 8069,
+        "mode": 420
+      },
+      {
+        "path": "docs/tmux.md",
+        "size": 2058,
+        "mode": 420
+      },
+      {
+        "path": "docs/tui.md",
+        "size": 12894,
+        "mode": 420
+      },
+      {
+        "path": "docs/usage.md",
+        "size": 5381,
+        "mode": 420
+      },
+      {
+        "path": "docs/virtual-models.md",
+        "size": 8177,
+        "mode": 420
+      },
+      {
+        "path": "docs/windows.md",
+        "size": 6041,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/auto-commit-on-exit.ts",
+        "size": 1571,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/bash-spawn-hook.ts",
+        "size": 696,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/bookmark.ts",
+        "size": 1555,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/border-status-editor.ts",
+        "size": 4444,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/built-in-tool-renderer.ts",
+        "size": 7455,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/claude-rules.ts",
+        "size": 2488,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/commands.ts",
+        "size": 2594,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/confirm-destructive.ts",
+        "size": 1680,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-compaction.ts",
+        "size": 3971,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-footer.ts",
+        "size": 2149,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-header.ts",
+        "size": 2408,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-provider-anthropic/index.ts",
+        "size": 20094,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-provider-anthropic/package-lock.json",
+        "size": 651,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-provider-anthropic/package.json",
+        "size": 374,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-provider-gitlab-duo/index.ts",
+        "size": 12148,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-provider-gitlab-duo/package.json",
+        "size": 316,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/custom-provider-gitlab-duo/test.ts",
+        "size": 2681,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/debug-provider.ts",
+        "size": 2736,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/dirty-repo-guard.ts",
+        "size": 1479,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/doom-component.ts",
+        "size": 3645,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/doom-engine.ts",
+        "size": 4914,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/doom-keys.ts",
+        "size": 3495,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/doom/build.sh",
+        "size": 3366,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/doom/build/doom.js",
+        "size": 64607,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/doom/build/doom.wasm",
+        "size": 380169,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/doom/doomgeneric_pi.c",
+        "size": 1709,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/index.ts",
+        "size": 2117,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/README.md",
+        "size": 1322,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/doom-overlay/wad-finder.ts",
+        "size": 1719,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/dynamic-resources/dynamic.json",
+        "size": 2007,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/dynamic-resources/dynamic.md",
+        "size": 160,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/dynamic-resources/index.ts",
+        "size": 457,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/dynamic-resources/SKILL.md",
+        "size": 177,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/dynamic-tools.ts",
+        "size": 2211,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/entry-renderer.ts",
+        "size": 1288,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/event-bus.ts",
+        "size": 1348,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/file-trigger.ts",
+        "size": 1033,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/git-checkpoint.ts",
+        "size": 1485,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/git-merge-and-resolve.ts",
+        "size": 4108,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/github-issue-autocomplete.ts",
+        "size": 5282,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/gondolin/index.ts",
+        "size": 16726,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/gondolin/package-lock.json",
+        "size": 5675,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/gondolin/package.json",
+        "size": 339,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/handoff.ts",
+        "size": 5973,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/hello.ts",
+        "size": 640,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/hidden-thinking-label.ts",
+        "size": 1451,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/inline-bash.ts",
+        "size": 2958,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/input-transform-streaming.ts",
+        "size": 1213,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/input-transform.ts",
+        "size": 1444,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/interactive-shell.ts",
+        "size": 4788,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/jev-router.ts",
+        "size": 4800,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/mac-system-theme.ts",
+        "size": 1197,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/message-renderer.ts",
+        "size": 1929,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/minimal-mode.ts",
+        "size": 10806,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/modal-editor.ts",
+        "size": 2417,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/model-status.ts",
+        "size": 957,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/notify.ts",
+        "size": 2073,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/overlay-qa-tests.ts",
+        "size": 46148,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/overlay-test.ts",
+        "size": 5517,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/permission-gate.ts",
+        "size": 1019,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/pirate.ts",
+        "size": 1461,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/plan-mode/index.ts",
+        "size": 13203,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/plan-mode/README.md",
+        "size": 2009,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/plan-mode/utils.ts",
+        "size": 5549,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/preset.ts",
+        "size": 14601,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/project-trust.ts",
+        "size": 2131,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/prompt-customizer.ts",
+        "size": 1691,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/protected-paths.ts",
+        "size": 808,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/provider-payload.ts",
+        "size": 764,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/qna.ts",
+        "size": 3501,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/question.ts",
+        "size": 8494,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/questionnaire.ts",
+        "size": 13565,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/rainbow-editor.ts",
+        "size": 2386,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/README.md",
+        "size": 10211,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/reload-runtime.ts",
+        "size": 1645,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/rpc-demo.ts",
+        "size": 3632,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/send-user-message.ts",
+        "size": 2832,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/session-name.ts",
+        "size": 785,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/shutdown-command.ts",
+        "size": 2045,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/snake.ts",
+        "size": 9421,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/space-invaders.ts",
+        "size": 15174,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/ssh.ts",
+        "size": 7293,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/status-line.ts",
+        "size": 937,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/structured-output.ts",
+        "size": 2187,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/agents.ts",
+        "size": 4562,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/agents/planner.md",
+        "size": 896,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/agents/reviewer.md",
+        "size": 933,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/agents/scout.md",
+        "size": 1255,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/agents/worker.md",
+        "size": 664,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/index.ts",
+        "size": 43441,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/prompts/implement-and-review.md",
+        "size": 494,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/prompts/implement.md",
+        "size": 579,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/prompts/scout-and-plan.md",
+        "size": 496,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/subagent/README.md",
+        "size": 6901,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/summarize.ts",
+        "size": 5072,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/system-prompt-header.ts",
+        "size": 528,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/tic-tac-toe.ts",
+        "size": 35382,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/timed-confirm.ts",
+        "size": 2238,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/titlebar-spinner.ts",
+        "size": 1623,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/todo.ts",
+        "size": 9001,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/tool-override.ts",
+        "size": 4821,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/tools.ts",
+        "size": 4023,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/trigger-compact.ts",
+        "size": 1350,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/truncated-tool.ts",
+        "size": 6490,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/widget-placement.ts",
+        "size": 367,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/with-deps/index.ts",
+        "size": 1012,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/with-deps/package-lock.json",
+        "size": 892,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/with-deps/package.json",
+        "size": 395,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/working-indicator.ts",
+        "size": 3426,
+        "mode": 420
+      },
+      {
+        "path": "examples/extensions/working-message-test.ts",
+        "size": 904,
+        "mode": 420
+      },
+      {
+        "path": "examples/README.md",
+        "size": 1282,
+        "mode": 420
+      },
+      {
+        "path": "examples/rpc-client.ts",
+        "size": 1057,
+        "mode": 420
+      },
+      {
+        "path": "examples/rpc-extension-ui.ts",
+        "size": 17495,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/01-minimal.ts",
+        "size": 689,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/02-custom-model.ts",
+        "size": 1378,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/03-custom-prompt.ts",
+        "size": 1923,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/04-skills.ts",
+        "size": 1452,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/05-tools.ts",
+        "size": 1611,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/06-extensions.ts",
+        "size": 2673,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/07-context-files.ts",
+        "size": 1175,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/08-prompt-templates.ts",
+        "size": 1374,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/09-api-keys-and-oauth.ts",
+        "size": 1092,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/10-settings.ts",
+        "size": 1705,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/11-sessions.ts",
+        "size": 1825,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/12-full-control.ts",
+        "size": 2031,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/13-session-runtime.ts",
+        "size": 1889,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/14-codemode-mcp.ts",
+        "size": 1991,
+        "mode": 420
+      },
+      {
+        "path": "examples/sdk/README.md",
+        "size": 4790,
+        "mode": 420
+      },
+      {
+        "path": "examples/tsconfig.json",
+        "size": 6693,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1491,
+        "mode": 420
+      },
+      {
+        "path": "schemas/keybindings.schema.json",
+        "size": 12839,
+        "mode": 420
+      },
+      {
+        "path": "schemas/models.schema.json",
+        "size": 48683,
+        "mode": 420
+      },
+      {
+        "path": "schemas/settings.schema.json",
+        "size": 21077,
+        "mode": 420
+      },
+      {
+        "path": "schemas/theme.schema.json",
+        "size": 11378,
+        "mode": 420
+      }
+    ],
+    "entryCount": 1357,
+    "bundled": []
+  }
+]

@@ -1,0 +1,15 @@
+cwd=I:\AI\Joi-pi\.scratch\b02-path-a\repo\packages\ai
+command=node ../../node_modules/vitest/dist/cli.js --run test/model-data-validation.test.ts test/model-catalog-types.test.ts test/baseten-models.test.ts test/zai-coding-plan-models.test.ts test/anthropic-thinking-disable.test.ts
+start=2026-12-02T10:48:15.520Z
+
+ RUN  v4.1.12 I:/AI/Joi-pi/.scratch/b02-path-a/repo/packages/ai
+
+··········································-···
+
+ Test Files  5 passed (5)
+      Tests  45 passed | 1 skipped (46)
+   Start at  18:48:16
+   Duration  1.87s (transform 2.98s, setup 0ms, import 4.42s, tests 811ms, environment 1ms)
+
+
+exit=0 signal=null error=

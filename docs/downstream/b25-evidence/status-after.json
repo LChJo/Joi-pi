@@ -1,0 +1,10 @@
+{
+  "command": "git",
+  "args": [
+    "status",
+    "--short"
+  ],
+  "cwd": "I:\\AI\\Joi-pi\\",
+  "exit": 0,
+  "signal": null
+}

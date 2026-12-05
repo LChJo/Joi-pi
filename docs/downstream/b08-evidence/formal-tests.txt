@@ -1,0 +1,101 @@
+cwd=I:\AI\Joi-pi\.artifacts\b04\dist\source
+command=C:\Program Files\nodejs\node.exe --test --test-reporter=tap tests/v1/packed-storage.test.mjs tests/v1/history-recovery.test.mjs
+TAP version 13
+# Subtest: TC31 cancelling a read-only full audit through the real HTTP service leaves history intact and a new audit can complete
+ok 1 - TC31 cancelling a read-only full audit through the real HTTP service leaves history intact and a new audit can complete
+  ---
+  duration_ms: 4886.1076
+  type: 'test'
+  ...
+# Subtest: TC17 snapshot entry and archived handoff do not wait for source-observation state restoration
+ok 2 - TC17 snapshot entry and archived handoff do not wait for source-observation state restoration
+  ---
+  duration_ms: 5927.53
+  type: 'test'
+  ...
+# Subtest: TC31 subscription resumption and ordinary workspace access do not read unrelated historical snapshot bodies
+ok 3 - TC31 subscription resumption and ordinary workspace access do not read unrelated historical snapshot bodies
+  ---
+  duration_ms: 3793.067
+  type: 'test'
+  ...
+# Subtest: TC23 control readiness and RPC remain available while archive recovery is pending
+ok 4 - TC23 control readiness and RPC remain available while archive recovery is pending
+  ---
+  duration_ms: 3935.7101
+  type: 'test'
+  ...
+# Subtest: TC31 ordinary workspace access does not eagerly recover any unrelated snapshot body
+ok 5 - TC31 ordinary workspace access does not eagerly recover any unrelated snapshot body
+  ---
+  duration_ms: 3981.0833
+  type: 'test'
+  ...
+# Subtest: TC31 a new snapshot task is independent of an unrelated damaged historical body; explicit audit still detects it
+ok 6 - TC31 a new snapshot task is independent of an unrelated damaged historical body; explicit audit still detects it
+  ---
+  duration_ms: 2038.3257
+  type: 'test'
+  ...
+# Subtest: TC32 real fresh CLI service initializes packed storage; legacy roots remain explicit
+ok 7 - TC32 real fresh CLI service initializes packed storage; legacy roots remain explicit
+  ---
+  duration_ms: 7715.8752
+  type: 'test'
+  ...
+# Subtest: TC34 verified offline migration preserves original record and content bytes, deduplicates across workspaces and allows new transactions
+ok 8 - TC34 verified offline migration preserves original record and content bytes, deduplicates across workspaces and allows new transactions
+  ---
+  duration_ms: 10145.1974
+  type: 'test'
+  ...
+# Subtest: TC32 content-defined packed blocks preserve exact bytes while deduplicating repeated large paths
+ok 9 - TC32 content-defined packed blocks preserve exact bytes while deduplicating repeated large paths
+  ---
+  duration_ms: 521.6775
+  type: 'test'
+  ...
+# Subtest: TC32 25 linked worktrees share immutable model and selected skill bytes while long task batches stay isolated
+ok 10 - TC32 25 linked worktrees share immutable model and selected skill bytes while long task batches stay isolated
+  ---
+  duration_ms: 38978.4272
+  type: 'test'
+  ...
+# Subtest: TC34 corrupt referenced original prevents publishing the target format
+ok 11 - TC34 corrupt referenced original prevents publishing the target format
+  ---
+  duration_ms: 2566.2009
+  type: 'test'
+  ...
+# Subtest: TC34 explicit resume verifies prepared mappings and preserves an incomplete original journal tail
+ok 12 - TC34 explicit resume verifies prepared mappings and preserves an incomplete original journal tail
+  ---
+  duration_ms: 2523.924
+  type: 'test'
+  ...
+# Subtest: TC34 migration space gate refuses an undersized destination and stays unknown without a probe
+ok 13 - TC34 migration space gate refuses an undersized destination and stays unknown without a probe
+  ---
+  duration_ms: 0.3145
+  type: 'test'
+  ...
+# Subtest: TC32 long task delta chains are re-baselined periodically and stay exactly reconstructable
+ok 14 - TC32 long task delta chains are re-baselined periodically and stay exactly reconstructable
+  ---
+  duration_ms: 32106.6687
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96400.9177
+
+STDERR
+
+exit=0
+error=

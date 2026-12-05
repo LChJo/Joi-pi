@@ -1,0 +1,4 @@
+command: node_modules/.bin/harness-pi update self (isolated local install)
+expectation: unmanaged local install is disabled before channel access
+Error: Could not determine latest pi version.
+EXIT:1

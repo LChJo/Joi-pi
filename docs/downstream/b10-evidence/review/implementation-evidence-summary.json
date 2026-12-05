@@ -1,0 +1,420 @@
+[
+  {
+    "path": "docs/downstream/b10-evidence/build.json",
+    "sha256": "dc25668077a56be998ee310584d309edd7419fbde222757b1c211dfd40bf3a00",
+    "bytes": 1993,
+    "data": {
+      "command": "npm run build:offline",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 0,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/build.txt",
+    "sha256": "2cdae3d88663dae2484cd6eabfaaf278c2ed8e2225db1d15e34eedbcdaa524d4",
+    "bytes": 2772,
+    "lineCount": 73
+  },
+  {
+    "path": "docs/downstream/b10-evidence/bundle.json",
+    "sha256": "75fcdb123ae2a290854881848862661319cf29b12ad56b1fbfb5ef0d77702b27",
+    "bytes": 188,
+    "data": [
+      {
+        "path": "packages/coding-agent/dist/bundle/chunks/chunk-ZEBIFHSM.js",
+        "sha256": "89de923a314a9a2dbd5cb1278159e7cae7a97ab8aa7a06fbc88020f15e507561",
+        "bytes": 2626050
+      }
+    ]
+  },
+  {
+    "path": "docs/downstream/b10-evidence/check-final.json",
+    "sha256": "5439cad5444af7021b013023971a6f699b4090214f55d19158285e408c175364",
+    "bytes": 1985,
+    "data": {
+      "command": "npm run check",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 0,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/check-final.txt",
+    "sha256": "f086e80100505d02796f720333cb66f5fda264d8fc5d2274cd9e4a3227292ee5",
+    "bytes": 1151,
+    "lineCount": 40
+  },
+  {
+    "path": "docs/downstream/b10-evidence/check.json",
+    "sha256": "5439cad5444af7021b013023971a6f699b4090214f55d19158285e408c175364",
+    "bytes": 1985,
+    "data": {
+      "command": "npm run check",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 0,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/check.txt",
+    "sha256": "ade9d124c2293a345579fa0610082c07ebc86a86c433e2df49fd2407453e9cc3",
+    "bytes": 1147,
+    "lineCount": 40
+  },
+  {
+    "path": "docs/downstream/b10-evidence/config-execution.json",
+    "sha256": "c7236460be39e2d59a46d7d7da3558269cbe21ea9237ecd5e0b1832a2e78d1e0",
+    "bytes": 330,
+    "data": {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "I:\\AI\\Joi-pi\\packages\\coding-agent\\dist\\bundle\\cli.js",
+        "config"
+      ],
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exit": {
+        "exitCode": 0
+      },
+      "failure": null,
+      "environment": "OS allowlist; isolated home/config/temp; no provider credentials"
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/config-screen.txt",
+    "sha256": "00225b70e2399543c4147a1af581fee832f8230229b9576bf1c40dbb18a78877",
+    "bytes": 881,
+    "lineCount": 40
+  },
+  {
+    "path": "docs/downstream/b10-evidence/config.ansi.txt",
+    "sha256": "32d982a79b3af4063f90cd7148eaf115948731b2337742780c92de8c240c6ce2",
+    "bytes": 1149,
+    "lineCount": 9
+  },
+  {
+    "path": "docs/downstream/b10-evidence/config.json",
+    "sha256": "14fbd8e22cffcc9c4e75b3d0ded9a255e4181f2479c3c6dac86b3b20b90ea213",
+    "bytes": 2010,
+    "data": {
+      "command": "node scripts/downstream/b10-config.mjs",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 0,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/config.txt",
+    "sha256": "9df218e7211bbdc7ff72f94dc34342614765765cf64781a918bab483bd105f04",
+    "bytes": 1123,
+    "lineCount": 15
+  },
+  {
+    "path": "docs/downstream/b10-evidence/diff-guard.json",
+    "sha256": "c9c8758d49ac9c951dc5f90cfe05d99d6998ad5c1112398f6a2e084dac936bb6",
+    "bytes": 2033,
+    "data": {
+      "command": "node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 1,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/diff-guard.txt",
+    "sha256": "24c3a823aa3a2d5db132cd96a5eca8f056e98e418f9b9a5cb921c57dc57affb1",
+    "bytes": 4405,
+    "lineCount": 48
+  },
+  {
+    "path": "docs/downstream/b10-evidence/guard.json",
+    "sha256": "bc83e892822ea03145d9afa9a75c8cc2e09e1b342596ead2d632d8cf58ee6f7b",
+    "bytes": 2011,
+    "data": {
+      "command": "npm run check:patch-ledger -- --explain",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 1,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/guard.txt",
+    "sha256": "775d3da6a64aa10b0ce942f9b0735c52692811d61c30db550b8f6dcca7d26f3a",
+    "bytes": 18476,
+    "lineCount": 304
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-01.json",
+    "sha256": "da477d5efe2085b19ce4a811f2b4a28d85f8da9c89a187a63752905e39f1f876",
+    "bytes": 1992,
+    "data": {
+      "command": "npm run test:harness",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 1,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-01.txt",
+    "sha256": "b930f9072a059de5233e097eb28b1ad9ebef4b25ed9d2fe4739055d062ed43f2",
+    "bytes": 1454,
+    "lineCount": 47
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-02.json",
+    "sha256": "db0049bfc286b4e207bf982199af13acd69c7b656dfde97ecb4905306a355f48",
+    "bytes": 1992,
+    "data": {
+      "command": "npm run test:harness",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 0,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-02.txt",
+    "sha256": "b845a918aad684be55483c26df60b53843e48f2190945a6eed2b01f7ae65cf06",
+    "bytes": 693,
+    "lineCount": 24
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-final.json",
+    "sha256": "db0049bfc286b4e207bf982199af13acd69c7b656dfde97ecb4905306a355f48",
+    "bytes": 1992,
+    "data": {
+      "command": "npm run test:harness",
+      "cwd": "I:\\AI\\Joi-pi",
+      "node": "v24.22.3",
+      "platform": "win32",
+      "exitCode": 0,
+      "before": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "after": {
+        "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+        "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+        "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+        "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+        "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+        "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+        "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+        "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+        "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+      },
+      "matches": true
+    }
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-final.txt",
+    "sha256": "8f3c7ca409e62cb84a8906cc430e575d41fed55b2b5704bfd48dcae50b70264e",
+    "bytes": 693,
+    "lineCount": 24
+  },
+  {
+    "path": "docs/downstream/b10-implementation-report.md",
+    "sha256": "a5f347dafafb553c3c70cb6f075bcaa533f9c1930f863ccd6fec489ba43497a6",
+    "bytes": 9619,
+    "lineCount": 91
+  }
+]

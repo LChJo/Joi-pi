@@ -1,0 +1,23 @@
+cwd=I:\AI\Joi-pi\.scratch\b02-path-a\repo
+command=git rev-parse HEAD; npm ci --ignore-scripts
+start=2026-12-02T10:43:12.159Z
+fb0fe823539f6d04850f6e34748c01f01f212e1f
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@earendil-works/p3@0.0.1',
+npm warn EBADENGINE   required: { node: '>=26.3.1' },
+npm warn EBADENGINE   current: { node: 'v24.22.3', npm: '11.19.1' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@earendil-works/p3@0.0.1',
+npm warn EBADENGINE   required: { node: '>=26.3.1' },
+npm warn EBADENGINE   current: { node: 'v24.22.3', npm: '11.19.1' }
+npm warn EBADENGINE }
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 334 packages in 22s
+
+57 packages are looking for funding
+  run `npm fund` for details
+
+exit=0 signal=null error=

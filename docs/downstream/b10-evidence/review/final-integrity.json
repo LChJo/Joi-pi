@@ -1,0 +1,19 @@
+{
+  "headBefore": "fb0fe823539f6d04850f6e34748c01f01f212e1f",
+  "headAfter": "fb0fe823539f6d04850f6e34748c01f01f212e1f",
+  "staged": "",
+  "originalCompared": 264,
+  "originalLengthAndHashDifferences": [],
+  "reportAppend": {
+    "prefixBytes": 52570,
+    "beforeSHA256": "782f8bad2ffac6f717a50cb1698ac6346c617e4a76e543468827ab7774bf8d70",
+    "afterPrefixSHA256": "782f8bad2ffac6f717a50cb1698ac6346c617e4a76e543468827ab7774bf8d70",
+    "byteEqual": true
+  },
+  "measuredPaths": 733,
+  "reviewOwned": 469,
+  "sensitiveFilenameHits": 0,
+  "inventoryExcludesItsOwnPathAndThisFile": true,
+  "reportSHA256": "e8699db2ff10739466dcc92cca3d540485282003befe83d9ad5a1ad546a23a64",
+  "reportBytes": 53319
+}

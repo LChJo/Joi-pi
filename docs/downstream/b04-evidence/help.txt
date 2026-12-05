@@ -1,0 +1,116 @@
+COMMAND node bin/harnessl3.mjs --help
+EXIT_CODE=0
+HarnessL3 0.1.10
+Build source: unknown
+Usage: harnessl3 <command> [arguments] [--json]
+
+Commands:
+  harnessl3 init [--name <name>]
+    Create missing context files and register this directory or Git worktree; the current agent authors/reviews its project model and reports progress.
+  harnessl3 project register <path> [--repair-project-id <UUID>] [--expected-config-hash <SHA256>]
+    Register shared project context and local Git associations without changing project files; no init needed for an existing configuration.
+  harnessl3 project list
+    List registered projects from any directory.
+  harnessl3 project show <project-id>
+    Show a registered project by its stable ID.
+  harnessl3 project unregister <project-id>
+    Deactivate registration; retain source, skills and archives.
+  harnessl3 worktree register <path> [--repair-project-id <UUID>] [--expected-config-hash <SHA256>]
+    Register existing context without changing project files; associate matching Git repositories locally and preserve worktree/history IDs.
+  harnessl3 worktree list
+    List registered worktrees, optionally filtered by project.
+  harnessl3 worktree show <worktree-id>
+    Show the exact worktree path and availability.
+  harnessl3 worktree unregister <worktree-id>
+    Deactivate this worktree registration while retaining its files and history.
+  harnessl3 task start --title <purpose> [--session <session-id>] [--mode <snapshot|verified>]
+    Capture the model and skill directory without scanning source (default snapshot mode). Use --mode verified when a complete current source binding is required.
+  harnessl3 task prompt <task-id>
+    Refresh routing material for a task whose joint selection has not been recorded.
+  harnessl3 task select [<task-id>] [--file <path|->] [--read <UUID,...>] [--expand <UUID,...>] [--skill <group/name,...>] [--reason <text>] [--stage] [--compact]
+    Select context and skills. Task-owned binding/defaults are resolved automatically. --stage appends a new skill plan while preserving earlier batches.
+  harnessl3 task read <task-id> [--file <path|->] [--batch <UUID>] [--skill <group/name,...>] [--path <relative-path>]
+    Read selected archived files; --skill resolves SKILL.md and its hash from the recorded plan. Never execute files.
+  harnessl3 task show <task-id> [--batch <UUID>]
+    Restore recorded task state, optionally through one historical batch.
+  harnessl3 task handoff <task-id> [--batch <UUID>]
+    Return cumulative context and archived skill file references; do not read their bodies.
+  harnessl3 task close <task-id>
+    Close context organization; retain unresolved sync state and archived content.
+  harnessl3 task list [--limit <1..200>] [--offset <number>]
+    List tasks in this target and its 60-day context activity window.
+  harnessl3 context query <task-id> [--file <path|->] [--read <UUID,...>] [--expand <UUID,...>]
+    Batch-expand brief directories or read exact context entities for this task.
+  harnessl3 request status <request-id> [--task <UUID>]
+    Look up a running request or its original durable receipt in the resolved target; never repeat the operation. Missing evidence remains unknown.
+  harnessl3 archive audit
+    Explicitly verify the selected worktree journal, all archived references and historical records. Does not scan current source or modify history. Cancelling or disconnecting the caller stops this read-only audit; restart with a new request ID to verify again.
+  harnessl3 runtime diagnostics
+    Report bounded process/runtime resource counters and data-root capacity without scanning project source.
+  harnessl3 history list [--query <text>] [--from <YYYY-MM-DD>] [--to <YYYY-MM-DD>] [--limit <1..200>] [--offset <number>]
+    Search the 60-day window by query/date with bounded pagination.
+  harnessl3 history show <task-id> [--batch <UUID>]
+    Restore an identified historical task or batch without extending retention.
+  harnessl3 skills list
+    List the actual skill directory and diagnostics; no selection or execution.
+  harnessl3 skills refresh
+    Rescan skill files; preserve existing selections and archived bytes.
+  harnessl3 agent bind --agent <codex|claude-code> --session <session-id> --log-file <absolute-path> [--task <UUID>]
+    Bind a known Codex or Claude Code session log for read-only observation; no Hooks.
+  harnessl3 agent unbind <binding-id>
+    Stop the specified read-only log binding without deleting logs or history.
+  harnessl3 agent status [--binding <UUID>]
+    Show observation bindings and known coverage gaps.
+  harnessl3 sync status
+    Return current source/model versions, epoch, pending scope and referenced evidence diagnostics.
+  harnessl3 sync verify --file <path|->
+    Check a scoped stage declaration against current versions; not automatic semantic review.
+  harnessl3 serve start [--port <0..65535>] [--foreground]
+    Start/reuse the correct loopback-only service; foreground mode stays attached.
+  harnessl3 serve status
+    Inspect this data root service without selecting a worktree.
+  harnessl3 serve stop
+    Stop this data root service; retain committed work.
+  harnessl3 web open [--task <UUID>] [--no-open]
+    Return a Web sign-in URL for the resident service; open the browser unless --no-open is supplied.
+  harnessl3 model validate
+    Validate the current LikeC4 model without editing or marking source as synchronized.
+  harnessl3 model maintain [--mode <supplement|revise|rebuild>]
+    Prepare current-agent guidance to supplement, revise or rebuild the model and views; inspect model/view coverage without scanning source or editing project files. Default mode: supplement.
+  harnessl3 gc [--dry-run] [--apply]
+    Preview rebuildable derived-data cleanup by default; never purge history or user skills.
+  harnessl3 migrate prototype --from <directory> --worktree <UUID> [--dry-run] [--apply]
+    Preview legacy archive copying by default; apply preserves the original source.
+
+Use harnessl3 <command> --help for its options, request schema/example paths and return meaning.
+
+Global options:
+  --json
+    Emit one JSON envelope to stdout; diagnostics go to stderr. Help/version stay text.
+  --project <UUID>
+    Explicit registered project; ambiguous worktrees require --worktree.
+  --worktree <UUID>
+    Exact registered worktree; a conflicting registered cwd is rejected.
+  --data-dir <absolute-path>
+    Machine data root outside all registered worktree trees.
+  --request-id <UUID>
+    Save a request ID for reliable retries; match the JSON requestId when both are supplied.
+  --timeout-ms <1..3600000>
+    Total CLI wait budget in milliseconds; default 120000. A timeout does not cancel accepted server work; query the original request ID.
+  --quiet-progress
+    Suppress stderr progress; stdout remains one result envelope in JSON mode.
+  --help
+    Show static top-level, command-group or command help; no service startup.
+  --version
+    Show the installed package version; no service startup.
+
+Response schema: I:\AI\Joi-pi\.artifacts\b04\dist\source\docs\spec\contracts\response.schema.json
+Usage guide: I:\AI\Joi-pi\.artifacts\b04\dist\source\docs\USAGE.md
+Contracts guide: I:\AI\Joi-pi\.artifacts\b04\dist\source\docs\spec\contracts\README.md
+
+JSON results: ok:true/data or ok:false/error. Check ok before reading data; preserve error.code/details on failure. A successful envelope can still have data.status:"partial".
+Keep stdout and stderr separate and save the CLI exit code before parsing or piping output; head/parser success is not CLI success.
+Exit codes: 0 complete; 2 invalid input; 3 conflict; 4 partial; 130 cancelled; 1 other failure.
+The current agent calls HarnessL3. It does not start agents, run skills, or install Hooks.
+
+STDERR

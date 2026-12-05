@@ -1,0 +1,8 @@
+{
+  "cmd": "npm",
+  "args": [
+    "run",
+    "check"
+  ],
+  "status": 0
+}

@@ -1,0 +1,38 @@
+{
+  "originalPaths": 264,
+  "counts": {
+    "addition": 250,
+    "small": 4,
+    "exception": 9,
+    "forbidden": 0,
+    "unknown": 1
+  },
+  "unregistered": 31,
+  "unknown": [
+    {
+      "path": "packages/coding-agent/test/harness-extension.test.ts",
+      "type": "A",
+      "bytes": 3476,
+      "sha256": "fae4f5dbf87b9222b19ae44dbbe765087afed68e206b07cd8dcf2cc3b430c597",
+      "category": "unknown",
+      "registered": false,
+      "resolution": "b: exact independent v3 approval AND ledger required"
+    }
+  ],
+  "ledger": 233,
+  "oldLedgerPreserved": 209,
+  "oldLedgerCompared": 209,
+  "checkScriptEqualHEAD": true,
+  "modifiedTracked": [
+    "package.json",
+    "packages/coding-agent/src/extensions/index.ts",
+    "scripts/build-coding-agent-bundle.mjs"
+  ],
+  "addedSkipTodoLines": 0,
+  "deletedAssertionLines": 0,
+  "sourceChangesDuringReview": 0,
+  "frozenPass": 9,
+  "historicalLines": 753,
+  "b10EvidenceFilesRead": 23,
+  "sensitiveNameHits": 0
+}

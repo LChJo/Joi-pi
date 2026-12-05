@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@earendil-works/pi-schema": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-schema-1.7.0.tgz",
+    "@earendil-works/pi-telemetry": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-telemetry-1.7.0.tgz",
+    "@earendil-works/pi-ai": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-ai-1.7.0.tgz",
+    "@earendil-works/pi-agent-core": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-agent-core-1.7.0.tgz",
+    "@earendil-works/pi-codemode": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-codemode-1.7.0.tgz",
+    "@earendil-works/pi-mcp": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-mcp-1.7.0.tgz",
+    "@earendil-works/pi-tui": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-tui-1.7.0.tgz",
+    "@earendil-works/pi-coding-agent": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-coding-agent-1.7.0.tgz"
+  },
+  "overrides": {
+    "@earendil-works/pi-schema": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-schema-1.7.0.tgz",
+    "@earendil-works/pi-telemetry": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-telemetry-1.7.0.tgz",
+    "@earendil-works/pi-ai": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-ai-1.7.0.tgz",
+    "@earendil-works/pi-agent-core": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-agent-core-1.7.0.tgz",
+    "@earendil-works/pi-codemode": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-codemode-1.7.0.tgz",
+    "@earendil-works/pi-mcp": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-mcp-1.7.0.tgz",
+    "@earendil-works/pi-tui": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-tui-1.7.0.tgz",
+    "@earendil-works/pi-coding-agent": "file:I:/AI/Joi-pi/.tmp/b02-closure/tarballs/earendil-works-pi-coding-agent-1.7.0.tgz"
+  }
+}

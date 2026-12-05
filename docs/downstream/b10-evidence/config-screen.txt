@@ -1,0 +1,39 @@
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Global Resources                                tab switch mode · space toggle · escape/ctrl+c close
+~/.pi/agent/settings.json
+
+>  
+
+  Built-in
+    Extensions
+>     [x] codemode
+      [x] harness
+      [x] llama.cpp
+      [x] mcp
+      [x] tool-search
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

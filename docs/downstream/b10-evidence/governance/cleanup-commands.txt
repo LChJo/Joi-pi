@@ -1,0 +1,8 @@
+COMMAND node docs/downstream/b10-evidence/governance/cleanup-run.mjs
+Internal read-only Git commands: git ls-files -z; git status --porcelain --untracked-files=all; git diff --cached --binary; git check-ignore -q .artifacts/cleanup-quarantine/b10-browser-smoke.js
+Baseline guard command: node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0 --explain
+Baseline exit: 1
+Per-file unlink/rename actions and before/after status: cleanup-inventory.json and cleanup-post.json
+Build and full check commands/output/exit: cleanup-build.txt; cleanup-check.txt
+Final two guard commands/output/exit: cleanup-guards.txt
+No policy change or v3 exception. No negative fixtures run: policy is unchanged. Cross-platform pending.

@@ -1,0 +1,9 @@
+{
+	"name": "@harnessl3-pi/l3-client",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": "./index.ts",
+	"description": "Process-isolated HarnessL3 CLI JSON client",
+	"license": "MIT"
+}

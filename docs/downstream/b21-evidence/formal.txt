@@ -1,0 +1,40 @@
+COMMAND node scripts/downstream/b21-formal.mjs
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+✔ catalog derives group/name/file references from the same captured raw bytes (26.9726ms)
+✔ one capture selects only explicit methods and retains exact files by hash (11.6895ms)
+✔ missing related methods diagnose without automatically selecting or invalidating valid files (5.4569ms)
+✔ actual library includes 7 categories and 27 editable methods without built-in router files (38.5074ms)
+✔ TC19 grill-me alone archives a complete interview rather than a native Skill redirect (36.491ms)
+✔ bundled library navigation resolves within the seeded library without repository-only documents (7.8605ms)
+✔ TC19 each bundled method can resolve its local references from its own archive (36.3135ms)
+✔ empty existing root is a valid empty catalog and missing root is invalid (3.2168ms)
+✔ invalid skill missing frontmatter clears all current candidates with diagnostics (8.0196ms)
+✔ invalid skill missing description clears all current candidates with diagnostics (6.8365ms)
+✔ invalid skill duplicate keys clears all current candidates with diagnostics (7.2456ms)
+✔ invalid skill invalid related shape clears all current candidates with diagnostics (6.3715ms)
+✔ invalid skill reserved name clears all current candidates with diagnostics (6.5975ms)
+✔ invalid skill invalid utf8 clears all current candidates with diagnostics (5.6456ms)
+✔ duplicate display names are diagnosed rather than silently shadowing candidates (7.7993ms)
+✔ capture rejects unknown IDs, repeated IDs and empty reasons before freezing bytes (7.879ms)
+✔ hidden attachments participate in byte fingerprint and file ordering is code-unit stable (14.6884ms)
+✔ unsafe attachment names or symbolic links never escape root (7.4388ms)
+✔ seed publishes all original files once and preserves any existing directory, including empty (190.1672ms)
+✔ concurrent seed publication leaves one complete seed and no partially merged library (551.3502ms)
+✔ seed errors leave no incomplete destination and a verified dead owner can recover (170.7071ms)
+✔ seed never replaces an uncooperative publisher empty target created at publication (107.6842ms)
+✔ a publication error cannot delete a complete entity already referenced by the logical root (221.8599ms)
+✔ failed publication preserves an entity when a competing logical entry references its subtree (916.7437ms)
+✔ the default linked library passes workspace canonical guards and stays editable across init (1121.7359ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4156.2894
+
+ERROR none
+EXIT 0
+PROTECTED_CHANGED 0

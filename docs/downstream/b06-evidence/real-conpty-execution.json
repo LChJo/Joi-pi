@@ -1,0 +1,927 @@
+{
+  "at": "2026-12-02T17:52:39.918Z",
+  "os": "Windows 11 Pro",
+  "release": "10.0.26200",
+  "node": "v24.22.3",
+  "implementation": "node-pty@1.1.0 conpty",
+  "emulator": "@xterm/headless@6.0.0",
+  "size": [
+    80,
+    30
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "I:\\AI\\Joi-pi\\packages\\coding-agent\\dist\\cli.js",
+    "--no-session",
+    "--no-extensions",
+    "--no-skills",
+    "--no-context-files",
+    "--no-prompt-templates",
+    "--no-mcp",
+    "--no-tools",
+    "--tui-mode",
+    "fullscreen",
+    "-e",
+    "I:\\AI\\Joi-pi\\poc\\b06-tui-widgets\\pty-extension.ts"
+  ],
+  "cwd": "I:\\AI\\Joi-pi\\.artifacts\\b06-pty-NskEoc",
+  "environment": "OS allowlist, isolated home/config/temp, no inherited provider credentials",
+  "exit": {
+    "exitCode": 0
+  },
+  "checks": [
+    {
+      "name": "complete interactive startup with widget",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:01.504Z"
+    },
+    {
+      "name": "transcript overflow and widget coexist",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:04.633Z"
+    },
+    {
+      "name": "transcript scroll up",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:07.802Z"
+    },
+    {
+      "name": "transcript scroll down",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:15.541Z"
+    },
+    {
+      "name": "editor widget transcript coexist",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:16.150Z"
+    },
+    {
+      "name": "detail focus",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:16.759Z"
+    },
+    {
+      "name": "details scroll down",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:35.672Z"
+    },
+    {
+      "name": "details scroll up",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:36.282Z"
+    },
+    {
+      "name": "draft and focus restored after cancel",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:37.060Z"
+    },
+    {
+      "name": "draft and focus restored after confirm",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:38.035Z"
+    },
+    {
+      "name": "clean CLI exit",
+      "result": "PASS",
+      "at": "2026-12-02T17:52:39.917Z"
+    }
+  ],
+  "failure": null,
+  "events": [
+    {
+      "label": "seed transcript",
+      "at": "2026-12-02T17:52:01.504Z",
+      "data": "/b06-seed\r"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:04.633Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:04.816Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:04.999Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:05.180Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:05.363Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:05.545Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:05.728Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:05.911Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:06.094Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:06.276Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:06.458Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:06.641Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:06.824Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:07.009Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel up",
+      "at": "2026-12-02T17:52:07.190Z",
+      "data": "\u001b[<64;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:07.802Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:07.984Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:08.167Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:08.352Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:08.534Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:08.716Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:08.897Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:09.082Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:09.265Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:09.448Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:09.632Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:09.816Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:09.998Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:10.181Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:10.364Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:10.545Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:10.730Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:10.912Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:11.094Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:11.276Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:11.458Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:11.641Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:11.824Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:12.006Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:12.188Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:12.370Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:12.553Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:12.736Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:12.919Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:13.102Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:13.285Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:13.469Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:13.651Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:13.833Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:14.017Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:14.199Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:14.382Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:14.566Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:14.747Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "wheel down",
+      "at": "2026-12-02T17:52:14.929Z",
+      "data": "\u001b[<65;10;5M"
+    },
+    {
+      "label": "type draft",
+      "at": "2026-12-02T17:52:15.541Z",
+      "data": "B06-draft"
+    },
+    {
+      "label": "focus details alt+d",
+      "at": "2026-12-02T17:52:16.150Z",
+      "data": "\u001bd"
+    },
+    {
+      "label": "non-editor text",
+      "at": "2026-12-02T17:52:16.759Z",
+      "data": "x"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:16.941Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:17.124Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:17.308Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:17.491Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:17.673Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:17.855Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:18.039Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:18.221Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:18.403Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:18.586Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:18.768Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:18.952Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:19.135Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:19.317Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:19.502Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:19.686Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:19.869Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:20.053Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:20.236Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:20.419Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:20.601Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:20.785Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:20.968Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:21.151Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:21.334Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:21.517Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:21.700Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:21.884Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:22.068Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:22.253Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:22.437Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:22.620Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:22.802Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:22.986Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:23.169Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:23.352Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:23.534Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:23.716Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:23.898Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:24.082Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:24.265Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:24.447Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:24.632Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:24.814Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:24.997Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:25.180Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:25.362Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:25.546Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:25.730Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:25.911Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:26.095Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:26.277Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:26.459Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:26.642Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:26.825Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:27.006Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:27.190Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:27.374Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:27.558Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:27.741Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:27.924Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:28.108Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:28.292Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:28.475Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:28.657Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:28.839Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:29.023Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:29.206Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:29.389Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:29.573Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:29.755Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:29.938Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:30.122Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:30.304Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:30.487Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:30.669Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:30.852Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:31.033Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:31.215Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:31.397Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:31.580Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:31.763Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:31.947Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:32.131Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:32.314Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:32.496Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:32.681Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:32.865Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:33.049Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:33.231Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:33.412Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:33.596Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:33.779Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:33.963Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:34.147Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:34.331Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:34.514Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:34.697Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:34.880Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail down",
+      "at": "2026-12-02T17:52:35.061Z",
+      "data": "\u001b[B"
+    },
+    {
+      "label": "detail up",
+      "at": "2026-12-02T17:52:35.672Z",
+      "data": "\u001b[A"
+    },
+    {
+      "label": "cancel",
+      "at": "2026-12-02T17:52:36.282Z",
+      "data": "\u001b"
+    },
+    {
+      "label": "editor resumed",
+      "at": "2026-12-02T17:52:36.464Z",
+      "data": "!"
+    },
+    {
+      "label": "reopen details",
+      "at": "2026-12-02T17:52:37.060Z",
+      "data": "\u001bd"
+    },
+    {
+      "label": "confirm",
+      "at": "2026-12-02T17:52:37.242Z",
+      "data": "\r"
+    },
+    {
+      "label": "editor resumed again",
+      "at": "2026-12-02T17:52:37.424Z",
+      "data": "?"
+    },
+    {
+      "label": "clear editor",
+      "at": "2026-12-02T17:52:38.035Z",
+      "data": "\u0003"
+    },
+    {
+      "label": "exit ctrl+d",
+      "at": "2026-12-02T17:52:38.219Z",
+      "data": "\u0004"
+    }
+  ]
+}

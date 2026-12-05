@@ -1,0 +1,29 @@
+// Collect only non-secret marker and service-owner metadata from real roots.
+import { readFile, readdir, writeFile, lstat } from 'node:fs/promises';
+import path from 'node:path';
+const roots = [[ '%LOCALAPPDATA%/HarnessL3', path.join(process.env.LOCALAPPDATA, 'HarnessL3') ], ['I:/HarnessL3-data', 'I:/HarnessL3-data']];
+async function json(file) { try { return JSON.parse(await readFile(file, 'utf8')); } catch (e) { return { readError: e.code ?? e.name }; } }
+async function exists(file) { try { return (await lstat(file)).isFile(); } catch { return false; } }
+const rows = [];
+for (const [label, root] of roots) {
+ const registry = await json(path.join(root, 'registry.json'));
+ const counts = { archive: Number(await exists(path.join(root,'runtime-archive.sqlite'))), currentState: 0, currentMarker: 0, index: 0, journals: 0 };
+ const markers = new Set();
+ for (const e of await readdir(path.join(root, 'worktrees'), { withFileTypes: true })) if (e.isDirectory() && !e.isSymbolicLink()) {
+   const w = path.join(root, 'worktrees', e.name);
+   for (const [key, name] of [['currentState','current-state.sqlite'], ['currentMarker','current-state.format'], ['index','index.sqlite'], ['journals','journal.jsonl']]) counts[key] += Number(await exists(path.join(w,name)));
+   if (await exists(path.join(w,'current-state.format'))) markers.add((await readFile(path.join(w,'current-state.format'),'utf8')).trim());
+ }
+ const owners = {};
+ for (const name of ['service.json', 'service.lock']) {
+   const s = await json(path.join(root, name)); let alive = 'unknown';
+   if (Number.isInteger(s.pid) && s.pid > 0) { try { process.kill(s.pid, 0); alive = true; } catch (e) { alive = e.code === 'ESRCH' ? false : 'unknown'; } }
+   owners[name] = { pid: s.pid, alive, startedAt: s.startedAt, readError: s.readError };
+ }
+ const migration = await json(path.join(root, 'migration-report.json'));
+ rows.push({ label, marker: await json(path.join(root, 'runtime-format.json')), registry: { schemaVersion: registry.schemaVersion, projects: registry.projects?.length, worktrees: registry.worktrees?.length }, counts, currentMarkers: [...markers], owners, migration: { status: migration.status, format: migration.format, completedAt: migration.completedAt, sourceDeleted: migration.sourceDeleted, readError: migration.readError } });
+}
+const home = process.env.HARNESSL3_HOME;
+const homeLabel = !home ? 'unset' : roots.find(([,r]) => path.resolve(r).toLowerCase() === path.resolve(home).toLowerCase())?.[0] ?? 'custom-redacted';
+await writeFile('docs/downstream/b08-evidence/real-root-observation.json', JSON.stringify({ observedAt: new Date().toISOString(), command: 'node .artifacts/b08/observe.mjs', HARNESSL3_HOME: homeLabel, roots: rows, activeRoot: '未确定', reason: 'Current process environment and on-disk PID metadata do not establish the service process data-root identity; no real-root service command executed.' }, null, 2));
+console.log('Read-only marker/service metadata collected; secrets and user paths omitted.');

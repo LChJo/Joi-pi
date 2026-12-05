@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-02T17:58:55.203Z",
+  "results": [
+    {
+      "name": "regression",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "--import",
+        "./packages/coding-agent/src/experimental/source-resolver.ts",
+        "--test",
+        "poc/b06-tui-widgets/widget.test.ts"
+      ],
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "check",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "npm run check"
+      ],
+      "exitCode": 0,
+      "error": null
+    }
+  ],
+  "frozenBefore": {
+    "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+    "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+    "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+    "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+    "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+    "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+    "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+    "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+    "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+  },
+  "frozenAfter": {
+    "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+    "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+    "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+    "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+    "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+    "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+    "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+    "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+    "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+  },
+  "sources": {
+    "poc/b06-tui-widgets/real-pty.mjs": "9f5b81d2d328461ff0fa7da8acf1bccf094ca4c43abc365f59339cefed42b428",
+    "poc/b06-tui-widgets/pty-extension.ts": "4c50d5c3e07f235b59628a1eb921543dc7c622a7c65a6ef052901c0c87aa15b6",
+    "poc/b06-tui-widgets/package.json": "c0060c824ad1917096046c28c1bc0a512ca5e5c42bdd1e55c20c57d9367db909",
+    "poc/b06-tui-widgets/package-lock.json": "d3a7ae808498729b785c270fdbc6c3422ed5f02a508a38dedcaac2262168edce",
+    "poc/b06-tui-widgets/verify-real-pty.mjs": "321e9366794d262671cdd8f9dbac39c7fabd710c50afc7f4257e7ed0644ec612",
+    "packages/coding-agent/dist/cli.js": "8189b66abc4f9f431dbb70941dcba690d76d040de1fbfff212886be35a53639d",
+    "packages/coding-agent/dist/modes/interactive/interactive-mode.js": "7e5b0d760ee281e0b6c263a7460c716ab2806c5b1f576a21d2aea0780e03f388"
+  }
+}

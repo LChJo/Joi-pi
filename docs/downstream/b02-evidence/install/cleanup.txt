@@ -1,0 +1,3 @@
+TIME=2026-12-02T07:56:08.987Z
+Removed only .tmp/b02-closure (tarballs, clean consumer, cache, temporary scripts).
+EXIT_CODE=0

@@ -1,0 +1,10 @@
+BASE fb0fe823539f6d04850f6e34748c01f01f212e1f
+CHANGES 97 LEDGER 97
+COUNTS {"addition":86,"small":2,"exception":9,"forbidden":0,"unknown":0}
+UPSTREAM_FILES
+package.json
+PROTECTED_HASHES 9 checked
+PASS exact bidirectional inventory, independent path policy and nine byte hashes
+
+COMMAND=node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0
+EXIT_CODE=0

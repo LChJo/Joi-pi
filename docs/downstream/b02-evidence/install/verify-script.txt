@@ -1,0 +1,67 @@
+// Collect B-02 baseline provenance and isolated tarball installation evidence.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync, realpathSync, lstatSync, readdirSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+const root = process.cwd();
+const evidence = join(root, 'docs/downstream/b02-evidence');
+const scratch = join(root, '.tmp/b02-closure');
+const npm = process.env.npm_execpath;
+assert.ok(npm);
+function run(file, args, cwd, log, env = process.env, input = '') {
+ const r = spawnSync(file, args, {cwd, env, input, encoding:'utf8', timeout:300000, maxBuffer:32*1024*1024});
+ const text = `TIME=${new Date().toISOString()}\nCWD=${cwd}\nCOMMAND=${file} ${args.join(' ')}\nSTDOUT\n${r.stdout ?? ''}\nSTDERR\n${r.stderr ?? ''}\nEXIT_CODE=${r.status}\nERROR=${r.error?.message ?? ''}\n`;
+ writeFileSync(join(evidence, log), text, {flag:'a'});
+ console.log(`${args.join(' ')} -> ${r.status}`);
+ return r;
+}
+const check = readFileSync(join(evidence,'check/reproduce.txt'),'utf8');
+const errors = [...check.matchAll(/^(packages\/[^\n]+?)\((\d+),(\d+)\): error TS2345/gm)];
+const files = [...new Set(errors.map(m=>m[1]))];
+writeFileSync(join(evidence,'check/summary.json'), JSON.stringify({errors:errors.length,files:files.length,locations:errors.map(m=>`${m[1]}:${m[2]}:${m[3]}`)},null,2));
+for (const file of files) {
+ assert.equal(run('git',['diff','--exit-code','baseline/v1.7.0','--',file],root,'check/provenance.txt').status,0);
+ run('git',['log','-1','--format=fuller','--',file],root,'check/provenance.txt');
+ const line = errors.find(m=>m[1]===file)[2];
+ run('git',['blame','-L',`${line},${line}`,'baseline/v1.7.0','--',file],root,'check/provenance.txt');
+}
+assert.equal(run('git',['diff','--exit-code','baseline/v1.7.0','--','packages/ai/src','packages/ai/catalog','package-lock.json','package.json','tsconfig.json'],root,'check/provenance.txt').status,0);
+run('git',['rev-parse','HEAD','baseline/v1.7.0'],root,'check/provenance.txt');
+const packages = new Map();
+for (const dir of readdirSync(join(root,'packages'))) {
+ try {const p=JSON.parse(readFileSync(join(root,'packages',dir,'package.json'),'utf8')); packages.set(p.name,{...p,dir});} catch {}
+}
+const ordered=[]; const seen=new Set();
+function visit(name) { if(seen.has(name)) return; seen.add(name); const p=packages.get(name); assert.ok(p); for(const dep of Object.keys(p.dependencies ?? {})) if(packages.has(dep)) visit(dep); ordered.push(p); }
+visit('@earendil-works/pi-coding-agent');
+const tarballs=join(scratch,'tarballs'); mkdirSync(tarballs,{recursive:true});
+const specs={}; const hashes=[];
+for(const p of ordered) {
+ const r=run(process.execPath,[npm,'pack','--ignore-scripts','--json','--pack-destination',tarballs],join(root,'packages',p.dir),'install/pack.txt'); assert.equal(r.status,0);
+ const info=JSON.parse(r.stdout)[0]; const path=join(tarballs,info.filename);
+ specs[p.name]=`file:${path.replaceAll('\\','/')}`;
+ hashes.push({name:p.name,filename:info.filename,sha256:createHash('sha256').update(readFileSync(path)).digest('hex'),size:info.size});
+}
+writeFileSync(join(evidence,'install/sha256.json'),JSON.stringify(hashes,null,2));
+const consumer=join(scratch,'consumer');mkdirSync(consumer,{recursive:true});
+// Local artifacts override every internal dependency, matching the upstream consumer-install pattern.
+const manifest={private:true,type:'module',dependencies:specs,overrides:specs};
+writeFileSync(join(consumer,'package.json'),JSON.stringify(manifest,null,2));
+writeFileSync(join(evidence,'install/consumer-package.json'),JSON.stringify(manifest,null,2));
+assert.equal(run(process.execPath,[npm,'install','--prefix',consumer,'--workspaces=false','--ignore-scripts','--omit=dev','--no-audit','--no-fund','--cache',join(scratch,'npm-cache')],consumer,'install/install.txt').status,0);
+const lock=JSON.parse(readFileSync(join(consumer,'package-lock.json'),'utf8'));
+for(const p of ordered){const key=`node_modules/${p.name}`;assert.ok(lock.packages[key].resolved.startsWith('file:'));assert.equal(lstatSync(join(consumer,key)).isSymbolicLink(),false);assert.ok(realpathSync(join(consumer,key)).startsWith(consumer));}
+writeFileSync(join(evidence,'install/resolution.txt'),JSON.stringify(lock,null,2));
+const env={};for(const key of ['PATH','Path','SystemRoot','SYSTEMROOT','COMSPEC','PATHEXT','WINDIR','TEMP','TMP'])if(process.env[key]!==undefined)env[key]=process.env[key];
+Object.assign(env,{HOME:consumer,USERPROFILE:consumer,PI_CODING_AGENT_DIR:join(consumer,'agent'),PI_OFFLINE:'1',NO_COLOR:'1'});
+const bin=join(consumer,'node_modules/.bin/pi.cmd');
+function pi(args,input=''){return run(process.env.COMSPEC ?? 'cmd.exe',['/d','/s','/c',`"${bin} ${args.join(' ')}"`],consumer,'install/smoke.txt',env,input);}
+for(const args of [['--version'],['--help'],['--list-models'],['--mode','rpc','--no-session']]) {
+ const rpc=args.includes('rpc');const r=pi([...args,'--no-extensions'],rpc?' {"id":"b02-install","type":"get_state"}\n':'');assert.equal(r.status,0);
+ if(args.includes('--version'))assert.equal(r.stdout.trim(),'1.7.0');
+ if(args.includes('--help'))assert.match(r.stdout,/--mode/);
+ if(rpc)assert.ok(r.stdout.trim().split('\n').map(l=>JSON.parse(l)).some(v=>v.id==='b02-install'&&v.success===true&&v.command==='get_state'));
+}
+const inference=pi(['--print','--no-session','--no-extensions','B02 offline credential-free probe']);
+writeFileSync(join(evidence,'install/result.json'),JSON.stringify({time:new Date().toISOString(),internalPackages:ordered.map(p=>p.name),install:0,smoke:0,inferenceExit:inference.status,isolation:'all internal packages are extracted local tarballs, no symlinks; NODE_PATH absent; allowlisted child env; cwd is consumer'},null,2));

@@ -1,0 +1,4 @@
+{
+  "command": "node docs/downstream/b10-evidence/review/config-replay-v2.mjs",
+  "exit": 0
+}

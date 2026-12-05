@@ -1,0 +1,4 @@
+command: node <candidate>/dist/bundle/cli.js --version
+env: PI_OFFLINE=1 PI_SKIP_VERSION_CHECK=1 HOME=<temp> PI_CODING_AGENT_DIR=<temp>
+1.7.0+harness.1
+VERSION_EXIT:0

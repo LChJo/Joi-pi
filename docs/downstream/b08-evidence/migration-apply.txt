@@ -1,0 +1,9 @@
+cwd=I:\AI\Joi-pi\.artifacts\b04\dist\source
+command=C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\scripts\v1\migrate-packed-storage.mjs --source I:\AI\Joi-pi\.artifacts\b08\sandbox\legacy --target I:\AI\Joi-pi\.artifacts\b08\sandbox\converted --apply
+{"phase":"worktree-verified","worktree":"088e6999-429a-4bfb-8ecd-a31f9c3feb32","manifests":{"snapshot":{"count":2,"bytes":26751,"hash":"7ced9b7c57b5047126ca8dc34acad153ac38f46f68086416da54293f219e843c"},"blob":{"count":0,"bytes":0,"hash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}},"journal":{"seq":1,"bytes":37175,"hash":"2dc4cda02cadb10721c913c7f3a38d88e4dafb5536d9adc501f61bf3fc081870","tail":null},"semantic":{"status":"checked-task-state-observation","taskRecords":1,"retention":{"checked":1,"withinWindow":1,"expired":0,"windowMs":5184000000}},"unreferencedOrUnknown":0}
+{"phase":"complete","status":"verified-copy","report":"I:\\AI\\Joi-pi\\.artifacts\\b08\\sandbox\\converted\\migration-report.json","packedCounts":{"files":2,"uniqueContents":2,"commits":1,"rawBytes":26751,"uniqueBlocks":0,"packedBytes":11823},"target":{"files":65,"bytes":366578,"links":1,"other":0},"worktrees":1,"sourceRetained":true}
+
+STDERR
+
+exit=0
+error=

@@ -1,0 +1,70 @@
+
+> pi-monorepo@0.0.3 build:offline
+> node scripts/downstream/hydrate-catalog.mjs && cd packages/telemetry && npm run build && cd ../schema && npm run build && cd ../chord && npm run build && cd ../tui && npm run build && cd ../codemode && npm run build && cd ../mcp && npm run build && cd ../ai && npm run build:offline && cd ../durable && npm run build && cd ../env && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build
+
+Pinned @earendil-works/pi-ai@1.7.0 catalog SHA-256 verified: 85500ddb11453851d2a5ca425944ef3113d4365dad6fe6c58e428e051f3b0a21
+Pinned catalog hydrated; provider data validated by upstream hydrator.
+
+> @earendil-works/pi-telemetry@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-schema@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/chord@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-tui@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-codemode@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-mcp@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-ai@1.7.0 build:offline
+> npm run check:model-data && tsc -p tsconfig.build.json && node ../../scripts/package-files.mjs clean dist/providers/data && node ../../scripts/package-files.mjs copy src/providers/data dist/providers
+
+
+> @earendil-works/pi-ai@1.7.0 check:model-data
+> node scripts/check-model-data.ts
+
+Generated model data is valid.
+
+> @earendil-works/pi-durable@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-env@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-agent-core@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-coding-agent@1.7.0 build
+> npm run build:unbundled && node ../../scripts/build-coding-agent-bundle.mjs
+
+
+> @earendil-works/pi-coding-agent@1.7.0 build:unbundled
+> tsc -p tsconfig.build.json && node ../../scripts/package-files.mjs executable dist/cli.js dist/rpc-entry.js && npm run copy-assets
+
+
+> @earendil-works/pi-coding-agent@1.7.0 copy-assets
+> node ../../scripts/package-files.mjs copy "src/modes/interactive/theme/*.json" dist/modes/interactive/theme && node ../../scripts/package-files.mjs copy "src/modes/interactive/assets/*.png" dist/modes/interactive/assets && node ../../scripts/package-files.mjs copy src/core/export-html/template.html src/core/export-html/template.css src/core/export-html/template.js dist/core/export-html && node ../../scripts/package-files.mjs copy "src/core/export-html/vendor/*.js" dist/core/export-html/vendor
+
+Harness inlined: packages\coding-agent\dist\bundle\chunks\chunk-ZEBIFHSM.js
+Built packages\coding-agent\dist\bundle (89 files, 9.7 MiB)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

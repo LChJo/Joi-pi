@@ -1,0 +1,158 @@
+I:\AI\Joi-pi\.artifacts\b13-review-2\biome.json:2:3 deserialize ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Found an unknown key `command`.
+  
+    1 │ {
+  > 2 │   "command": "node",
+      │   ^^^^^^^^^
+    3 │   "args": [
+    4 │     "scripts/biome-check.mjs"
+  
+  i Known keys:
+  
+  - $schema
+  - root
+  - extends
+  - vcs
+  - files
+  - formatter
+  - linter
+  - javascript
+  - json
+  - css
+  - graphql
+  - grit
+  - html
+  - overrides
+  - plugins
+  - assist
+  
+
+I:\AI\Joi-pi\.artifacts\b13-review-2\biome.json:3:3 deserialize ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Found an unknown key `args`.
+  
+    1 │ {
+    2 │   "command": "node",
+  > 3 │   "args": [
+      │   ^^^^^^
+    4 │     "scripts/biome-check.mjs"
+    5 │   ],
+  
+  i Known keys:
+  
+  - $schema
+  - root
+  - extends
+  - vcs
+  - files
+  - formatter
+  - linter
+  - javascript
+  - json
+  - css
+  - graphql
+  - grit
+  - html
+  - overrides
+  - plugins
+  - assist
+  
+
+I:\AI\Joi-pi\.artifacts\b13-review-2\biome.json:6:3 deserialize ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Found an unknown key `startedAt`.
+  
+    4 │     "scripts/biome-check.mjs"
+    5 │   ],
+  > 6 │   "startedAt": "2026-12-03T07:51:33.842Z",
+      │   ^^^^^^^^^^^
+    7 │   "exit": 0,
+    8 │   "signal": null
+  
+  i Known keys:
+  
+  - $schema
+  - root
+  - extends
+  - vcs
+  - files
+  - formatter
+  - linter
+  - javascript
+  - json
+  - css
+  - graphql
+  - grit
+  - html
+  - overrides
+  - plugins
+  - assist
+  
+
+I:\AI\Joi-pi\.artifacts\b13-review-2\biome.json:7:3 deserialize ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Found an unknown key `exit`.
+  
+    5 │   ],
+    6 │   "startedAt": "2026-12-03T07:51:33.842Z",
+  > 7 │   "exit": 0,
+      │   ^^^^^^
+    8 │   "signal": null
+    9 │ }
+  
+  i Known keys:
+  
+  - $schema
+  - root
+  - extends
+  - vcs
+  - files
+  - formatter
+  - linter
+  - javascript
+  - json
+  - css
+  - graphql
+  - grit
+  - html
+  - overrides
+  - plugins
+  - assist
+  
+
+I:\AI\Joi-pi\.artifacts\b13-review-2\biome.json:8:3 deserialize ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Found an unknown key `signal`.
+  
+    6 │   "startedAt": "2026-12-03T07:51:33.842Z",
+    7 │   "exit": 0,
+  > 8 │   "signal": null
+      │   ^^^^^^^^
+    9 │ }
+  
+  i Known keys:
+  
+  - $schema
+  - root
+  - extends
+  - vcs
+  - files
+  - formatter
+  - linter
+  - javascript
+  - json
+  - css
+  - graphql
+  - grit
+  - html
+  - overrides
+  - plugins
+  - assist
+  
+
+configuration ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Biome exited because the configuration resulted in errors. Please fix them.
+  
+

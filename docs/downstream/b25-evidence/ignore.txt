@@ -1,0 +1,4 @@
+.artifacts/b25-candidate/index.patch
+
+
+EXIT 0

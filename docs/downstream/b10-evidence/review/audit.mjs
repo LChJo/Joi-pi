@@ -1,0 +1,24 @@
+// Read-only source audit and isolated command replay; writes only review evidence and build outputs.
+import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {execFileSync,spawnSync} from 'node:child_process';
+const root=process.cwd(), out=resolve('docs/downstream/b10-evidence/review');
+const put=(p,s)=>writeFileSync(join(out,p),typeof s==='string'?s:JSON.stringify(s,null,2),{flag:'wx'});
+const git=(...a)=>execFileSync('git',a,{encoding:'utf8',maxBuffer:32*1024*1024});
+const hash=p=>{const b=readFileSync(p);return {bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')}};
+const changes=()=>{const m=new Map();for(const flags of [[],['--cached']]){const a=git('diff',...flags,'--name-status','--no-renames','-z','HEAD','--').split('\0');for(let i=0;i<a.length-1;i+=2)m.set(a[i+1],a[i]);}for(const p of git('ls-files','--others','--exclude-standard','-z').split('\0').filter(Boolean))m.set(p,'A');return [...m].sort(([a],[b])=>a.localeCompare(b)).map(([path,type])=>({path,type,...hash(path)}));};
+const before=changes();put('before.json',{head:git('rev-parse','HEAD').trim(),branch:git('branch','--show-current').trim(),staged:git('diff','--cached','--name-only'),files:before});
+const block=p=>JSON.parse([...readFileSync(p,'utf8').matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)][0][1]);
+const frozen=block('docs/downstream/b03-exception.md');put('frozen.json',Object.entries(frozen).map(([path,expected])=>({path,expected,...hash(path),pass:hash(path).sha256===expected})));
+const ledger=block('docs/downstream/patch-ledger.md');put('ledger-summary.json',{entries:ledger.length,fields:[...new Set(ledger.flatMap(Object.keys))],missingFields:ledger.filter(e=>['id','ticket','path','type','reason','status','test','removal','upstream','authorization'].some(k=>!e[k])).length});
+const historic=[];for(const f of before.filter(x=>x.path.startsWith('docs/')||x.path.startsWith('tools/l3/'))){const text=readFileSync(f.path,'utf8');for(const [i,line] of text.split(/\r?\n/).entries())if(/PARTIAL|DEFERRED|UNVERIFIED-ENV|NOT-CLOSED|未放行|通过数/.test(line))historic.push({path:f.path,line:i+1,text:line});}put('historical-verdicts.json',historic);
+const sensitiveName=String.fromCharCode(46,65,80,73,32,107,101,121,46,116,120,116);
+const scan=before.filter(f=>f.path.startsWith('docs/downstream/b10-'));put('sensitive-scan.json',{files:scan.length,nameHits:scan.filter(f=>readFileSync(f.path,'utf8').includes(sensitiveName)).length,suspectContentFiles:scan.filter(f=>/\bsk-[a-zA-Z0-9_-]{20,}|\bAIza[\w-]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(readFileSync(f.path,'utf8'))).length,scope:'Heuristic only; credential file never read.'});
+const home=join(out,'sandbox');mkdirSync(home,{recursive:true});const env=Object.fromEntries(['SystemRoot','WINDIR','COMSPEC','PATH','PATHEXT','ProgramFiles','ProgramFiles(x86)'].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));Object.assign(env,{HOME:home,USERPROFILE:home,APPDATA:home,LOCALAPPDATA:home,TEMP:home,TMP:home,PI_CODING_AGENT_DIR:home,PI_OFFLINE:'1',TERM:'xterm-256color'});
+// Relocate the reviewed ConPTY driver without changing assertions or touching its original evidence.
+let config=readFileSync('scripts/downstream/b10-config.mjs','utf8').replace('"../../poc/', '"../../../../../../poc/').replace('"../../poc/', '"../../../../../../poc/').replace('resolve(import.meta.dirname, "../..")','process.cwd()').replace('join(root, "docs/downstream/b10-evidence")','join(root, "docs/downstream/b10-evidence/review")').replace('join(root, ".artifacts/b10-config-")','join(evidence, "config-sandbox-")').replace('rmSync(sandbox, { recursive: true, force: true });','// Keep isolated sandbox as review evidence.');put('config-replay.mjs',config);
+const commands=[['build','npm run build:offline'],['check','npm run check'],['tests','npm run test:harness'],['config','node docs/downstream/b10-evidence/review/config-replay.mjs'],['guard','npm run check:patch-ledger -- --explain'],['diff-guard','node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0 --explain']];
+for(const [label,command] of commands){const r=spawnSync(command,{cwd:root,env,shell:true,encoding:'utf8',timeout:600000,maxBuffer:32*1024*1024});put(label+'.txt',(r.stdout??'')+(r.stderr??''));put(label+'.json',{command,exit:r.status,signal:r.signal,error:r.error?.message,node:process.version,platform:process.platform});console.log(label,r.status);}
+const after=changes();const map=new Map(after.map(f=>[f.path,f]));put('after.json',{head:git('rev-parse','HEAD').trim(),staged:git('diff','--cached','--name-only'),files:after,originalChanged:before.filter(f=>!f.path.startsWith('docs/downstream/b10-evidence/review/')).filter(f=>map.get(f.path)?.sha256!==f.sha256)});
+console.log('snapshot files',before.length,'after',after.length,'historical verdict lines',historic.length);

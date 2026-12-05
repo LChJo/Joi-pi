@@ -1,0 +1,7 @@
+// Reject module resolution outside the clean consumer installation.
+import { registerHooks } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { resolve, sep } from 'node:path';
+import { appendFileSync } from 'node:fs';
+const consumer=resolve(import.meta.dirname,'consumer');
+registerHooks({resolve(specifier,context,next){const result=next(specifier,context);if(result.url.startsWith('file:')){const path=fileURLToPath(result.url);if(!path.startsWith(consumer+sep))throw new Error(`Module outside isolated consumer: ${path}`);appendFileSync(resolve(import.meta.dirname,'../../docs/downstream/b02-evidence/install/module-resolutions.txt'),path+'\n');}return result;}});

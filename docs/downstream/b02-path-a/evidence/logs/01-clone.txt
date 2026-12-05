@@ -1,0 +1,8 @@
+cwd=I:\AI\Joi-pi
+command=git clone --shared --no-checkout . .scratch/b02-path-a/repo && git -C .scratch/b02-path-a/repo checkout --detach fb0fe823539f6d04850f6e34748c01f01f212e1f
+start=2026-12-02T10:42:52.677Z
+Cloning into '.scratch/b02-path-a/repo'...
+done.
+HEAD is now at fb0fe82353 Release v1.7.0
+
+exit=0 signal=null error=

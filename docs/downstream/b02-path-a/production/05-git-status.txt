@@ -1,0 +1,10 @@
+command=git status --porcelain
+ M package.json
+?? .github/workflows/downstream-ci.yml
+?? docs/
+?? scripts/downstream/
+?? tools/
+
+command=git diff HEAD --name-only -- packages/
+
+command=git diff --cached --name-only
