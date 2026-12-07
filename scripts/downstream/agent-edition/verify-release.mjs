@@ -19,11 +19,12 @@ while (!existsSync(parent)) parent = dirname(parent);
 assert.equal(realpathSync(parent).toLowerCase(), parent.toLowerCase(), "Destination parents must not redirect writes");
 const manifest = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8"));
 assert.equal(manifest.name, "@joi-pi/joi");
-assert.equal(manifest.version, "1.7.0-agent.6");
+assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
 for (const path of ["dist/bundle/joi-cli.js", "dist/bundle/joi-server.js", "dist/joi/web/index.html", "dist/joi/web/app.js"])
   assert(existsSync(join(root, "packages/coding-agent", path)), `Missing ${path}; run npm run build:offline first`);
 mkdirSync(output, { recursive: true });
-const npmCli = join(dirname(process.execPath), "node_modules/npm/bin/npm-cli.js");
+const npmCli = process.env.npm_execpath ?? join(dirname(process.execPath), "node_modules/npm/bin/npm-cli.js");
+const online = process.env.JOI_RELEASE_ONLINE === "1";
 const cacheSource = join(root, ".artifacts/joi-incremental-20261206/npm-cache");
 const previousInstall = process.argv[4] ? realpathSync(process.argv[4]) : undefined;
 if (previousInstall) {
@@ -98,11 +99,13 @@ try {
   const tgz = join(packageStage, packed[0].filename);
   assert.equal(packed[0].name, manifest.name);
   assert.equal(packed[0].version, manifest.version);
-  assert(existsSync(cacheSource), "The reviewed offline dependency cache is required");
-  cpSync(cacheSource, join(output, "cache"), { recursive: true });
+  if (!online) {
+    assert(existsSync(cacheSource), "The reviewed offline dependency cache is required");
+    cpSync(cacheSource, join(output, "cache"), { recursive: true });
+  }
   if (!previousInstall) {
     writeFileSync(join(consumer, "package.json"), JSON.stringify({ name: "joi-release-verification", version: "1.0.0", private: true }));
-    run("install", [npmCli, "install", tgz, "--prefix", consumer, "--offline", "--ignore-scripts", "--save-exact", "--no-audit", "--no-fund", "--no-update-notifier"], consumer);
+    run("install", [npmCli, "install", tgz, "--prefix", consumer, ...(online ? [] : ["--offline"]), "--ignore-scripts", "--save-exact", "--no-audit", "--no-fund", "--no-update-notifier"], consumer);
   }
   packageDir = join(consumer, "node_modules/@joi-pi/joi");
   const installed = JSON.parse(readFileSync(join(packageDir, "package.json"), "utf8"));

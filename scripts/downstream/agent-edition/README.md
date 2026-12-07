@@ -2,6 +2,8 @@
 
 此目录是新 agent 发行配方，旧 `local-edition` 菜单与全局安装保留。合同：[joi-agent-contract.md](../../../docs/downstream/joi-agent-contract.md)。
 
+从 agent.7 起，Joi 使用独立的 GitHub Release 更新渠道。版本号、主干 CI 和各平台发行包说明见 [Joi 发行与更新](../../../docs/downstream/joi-release.md)。下文记录的是 agent.4 及以前的发行历史。
+
 ## agent.4：内置 HarnessL3（当前发行）
 
 `@joi-pi/joi@1.7.0-agent.4` 将 HarnessL3 0.1.10 的 CLI、构建后的 Web 与生产依赖作为 npm bundled dependency 纳入同一个包。默认使用相邻的 `../HarnessL3` 源码；也可通过 `JOI_HARNESS_SOURCE` 显式选择实际源码目录。先在该目录运行 `npm run build`，再在本仓库运行 `npm run build:offline` 和 `verify-release.mjs <新证据目录>`。打包从 HarnessL3 锁文件执行 `npm ci --omit=dev --ignore-scripts`，可用 `JOI_HARNESS_NPM_CACHE` 指定 npm 缓存；不从全局命令定位运行组件。`UPSTREAM.json` 记录源码、锁与运行时指纹。当前需要 Node 24.12–24.x。

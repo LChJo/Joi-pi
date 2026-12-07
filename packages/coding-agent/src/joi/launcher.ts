@@ -48,8 +48,6 @@ export async function runJoi(args: string[]): Promise<void> {
 		return;
 	}
 	setAgentEdition("joi");
-	// Joi releases are managed separately from the upstream Pi release feed.
-	process.env.PI_SKIP_VERSION_CHECK = "1";
 	useJoiBuiltInExtensions();
 	try {
 		const descriptor = await ensureWeb(root);

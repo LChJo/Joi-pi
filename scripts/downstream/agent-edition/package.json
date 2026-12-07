@@ -1,9 +1,11 @@
 {
 	"name": "@joi-pi/joi",
-	"version": "1.7.0-agent.6",
+	"version": "1.7.0-agent.7",
 	"description": "Joi coding agent with the complete Pi CLI and resident local configuration web server",
 	"type": "module",
 	"license": "MIT",
+	"repository": { "type": "git", "url": "https://github.com/LChJo/Joi-pi.git" },
+	"joiHarnessCommit": "9f5f760bd964947a07e64a9fbf717c8ba8f29c4c",
 	"bin": { "joi": "dist/bundle/joi-cli.js" },
 	"files": ["dist", "docs", "examples", "schemas", "README.md", "CHANGELOG.md", "LICENSE", "UPSTREAM.json"],
 	"piConfig": { "configDir": ".pi" },

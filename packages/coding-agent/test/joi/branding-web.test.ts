@@ -9,6 +9,7 @@ import { KeybindingsManager } from "../../src/core/keybindings.ts";
 import { BUILTIN_SLASH_COMMANDS } from "../../src/core/slash-commands.ts";
 import { agentEdition, setAgentEdition } from "../../src/joi/edition.ts";
 import { runJoi } from "../../src/joi/launcher.ts";
+import { checkForNewAgentVersion } from "../../src/joi/release.ts";
 import { startWebServer } from "../../src/joi/server.ts";
 import * as service from "../../src/joi/service.ts";
 import { main } from "../../src/main.ts";
@@ -22,7 +23,6 @@ import {
 import { InteractiveMode } from "../../src/modes/interactive/interactive-mode.ts";
 import { initTheme } from "../../src/modes/interactive/theme/theme.ts";
 import { openBrowser } from "../../src/utils/open-browser.ts";
-import { checkForNewPiVersion } from "../../src/utils/version-check.ts";
 
 vi.mock("../../src/main.ts", () => ({ main: vi.fn() }));
 vi.mock("../../src/extensions/index.ts", () => ({ useJoiBuiltInExtensions: vi.fn() }));
@@ -80,21 +80,39 @@ describe("Joi startup and /web", () => {
 		await runJoi(["--agent-dir", path]);
 		expect(main).toHaveBeenCalledOnce();
 	});
-	it("skips upstream Pi version checks even when running online", async () => {
+	it("uses only the Joi release channel when running online", async () => {
 		const path = root();
 		vi.stubEnv(ENV_AGENT_DIR, undefined);
 		vi.stubEnv("PI_OFFLINE", undefined);
 		vi.stubEnv("PI_SKIP_VERSION_CHECK", undefined);
-		const fetchMock = vi.fn(async () => Response.json({ version: "99.0.0" }));
+		const fetchMock = vi.fn(async () =>
+			Response.json({
+				tag_name: "joi-v1.7.0-agent.99",
+				draft: false,
+				prerelease: false,
+				assets: [
+					{
+						name: `joi-1.7.0-agent.99-${process.platform}-${process.arch}.tgz`,
+						state: "uploaded",
+						digest: `sha256:${"a".repeat(64)}`,
+						size: 100,
+					},
+				],
+			}),
+		);
 		vi.stubGlobal("fetch", fetchMock);
 		vi.spyOn(service, "ensureWeb").mockRejectedValueOnce(new Error("unavailable"));
 		vi.spyOn(console, "error").mockImplementation(() => {});
 		vi.mocked(main).mockImplementationOnce(async () => {
-			await expect(checkForNewPiVersion("1.7.0")).resolves.toBeUndefined();
+			await expect(checkForNewAgentVersion("1.7.0-agent.6")).resolves.toEqual({ version: "1.7.0-agent.99" });
 		});
 		await runJoi(["--agent-dir", path]);
 		expect(main).toHaveBeenCalledOnce();
-		expect(fetchMock).not.toHaveBeenCalled();
+		expect(fetchMock).toHaveBeenCalledOnce();
+		expect(fetchMock).toHaveBeenCalledWith(
+			"https://api.github.com/repos/LChJo/Joi-pi/releases/latest",
+			expect.anything(),
+		);
 	});
 	it("keeps Pi's logo and uses the distinct Joi mark and text fallback", () => {
 		expect(startupLogo(true)).toEqual(piLogoLines().join("\n"));

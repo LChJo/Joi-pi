@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   build-check:
+    if: github.repository == 'earendil-works/pi'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -63,6 +64,7 @@ jobs:
 
   # Tests are split across parallel jobs so the slowest suites do not run back to back.
   test:
+    if: github.repository == 'earendil-works/pi'
     name: test (${{ matrix.name }})
     runs-on: ubuntu-latest
     strategy:
@@ -119,6 +121,7 @@ jobs:
           npm run test --if-present "${args[@]}"
 
   mcp-conformance:
+    if: github.repository == 'earendil-works/pi'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

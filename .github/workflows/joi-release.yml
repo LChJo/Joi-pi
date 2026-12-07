@@ -1,0 +1,168 @@
+name: Joi release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/downstream/agent-edition/package.json
+      - .github/workflows/joi-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: joi-release-main
+  queue: max
+
+jobs:
+  version:
+    if: github.repository == 'LChJo/Joi-pi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      harness: ${{ steps.version.outputs.harness }}
+      build: ${{ steps.version.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./scripts/downstream/agent-edition/package.json").version')
+          harness=$(node -p 'require("./scripts/downstream/agent-edition/package.json").joiHarnessCommit')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          [[ "$harness" =~ ^[0-9a-f]{40}$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "harness=$harness" >> "$GITHUB_OUTPUT"
+          # Published release identities are immutable; a draft can be rebuilt from its original commit.
+          if gh release view "joi-v$version" --json isDraft --jq '.isDraft' > draft.txt 2>/dev/null && grep -qx false draft.txt; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: version
+    if: needs.version.outputs.build == 'true'
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-x64, arch: x64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-arm64, arch: arm64 }
+          - { runner: macos-15-intel, platform: darwin-x64, arch: x64 }
+          - { runner: macos-15, platform: darwin-arm64, arch: arm64 }
+          - { runner: windows-2025, platform: win32-x64, arch: x64 }
+          - { runner: windows-11-arm, platform: win32-arm64, arch: arm64 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      JOI_HARNESS_SOURCE: ${{ github.workspace }}/.artifacts/joi-harness-source
+      JOI_RELEASE_ONLINE: '1'
+      JOI_RELEASE_VERSION: ${{ needs.version.outputs.version }}
+      JOI_RELEASE_PLATFORM: ${{ matrix.platform }}
+    steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: LChJo/HarnessL3
+          ref: ${{ needs.version.outputs.harness }}
+          path: .artifacts/joi-harness-source
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+          architecture: ${{ matrix.arch }}
+          cache: npm
+      - name: Verify the native runner architecture
+        run: node -e 'if (`${process.platform}-${process.arch}` !== process.env.JOI_RELEASE_PLATFORM) throw Error("Wrong runner architecture")'
+      - name: Build the pinned Harness runtime
+        working-directory: .artifacts/joi-harness-source
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Build Joi from the pinned catalog
+        run: |
+          npm ci --ignore-scripts
+          npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f
+          npm run build:offline
+          npm run check
+          git diff --exit-code
+      - name: Run update and edition regression tests
+        working-directory: packages/coding-agent
+        run: node ../../node_modules/vitest/dist/cli.js --run test/joi/release.test.ts test/joi/branding-web.test.ts test/version-check.test.ts
+      - name: Pack, install and smoke-test the actual release
+        run: npm run release:joi:verify -- .artifacts/joi-release-proof
+      - name: Export only the tested archive
+        run: |
+          node -e 'const fs=require("node:fs"); const proof=require("./.artifacts/joi-release-proof/package-readback.json"); if(proof.version!==process.env.JOI_RELEASE_VERSION) throw Error("Version mismatch"); const bytes=fs.readFileSync(proof.tgz); if(require("node:crypto").createHash("sha256").update(bytes).digest("hex")!==proof.sha256) throw Error("Verified archive changed"); fs.mkdirSync("release-assets"); fs.writeFileSync(`release-assets/joi-${proof.version}-${process.env.JOI_RELEASE_PLATFORM}.tgz`, bytes)'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: joi-${{ matrix.platform }}
+          path: release-assets/*.tgz
+          if-no-files-found: error
+      - name: Retain smoke evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: proof-${{ matrix.platform }}
+          path: |
+            .artifacts/joi-release-proof/*.json
+            .artifacts/joi-release-proof/*.tmp
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: joi-*
+          merge-multiple: true
+          path: release-assets
+      - name: Validate all platform archives and publish atomically
+        run: |
+          set -euo pipefail
+          cd release-assets
+          platforms=(linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64 win32-arm64)
+          files=()
+          for platform in "${platforms[@]}"; do
+            asset="joi-$VERSION-$platform.tgz"
+            test -s "$asset"
+            files+=("$asset")
+          done
+          sha256sum "${files[@]}" > SHA256SUMS
+          tag="joi-v$VERSION"
+          if gh release view "$tag" --json isDraft,targetCommitish > existing.json 2>/dev/null; then
+            [[ "$(jq -r .isDraft existing.json)" == true ]]
+            [[ "$(jq -r .targetCommitish existing.json)" == "$GITHUB_SHA" ]]
+            gh release upload "$tag" "${files[@]}" SHA256SUMS --clobber
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --draft --title "Joi $VERSION" --notes "Verified native Joi packages for Windows, macOS and Linux (x64 and arm64)." "${files[@]}" SHA256SUMS
+          fi
+          gh api --paginate --slurp "repos/$GH_REPO/releases" | jq -e --arg tag "$tag" '[.[][] | select(.tag_name == $tag)] | if length == 1 then .[0] else error("Expected one release") end' > release.json
+          for asset in "${files[@]}" SHA256SUMS; do
+            digest="sha256:$(sha256sum "$asset" | cut -d ' ' -f 1)"
+            jq -e --arg name "$asset" --arg digest "$digest" '.assets | any(.name == $name and .state == "uploaded" and .digest == $digest)' release.json > /dev/null
+          done
+          [[ "$(jq '.assets | length' release.json)" == 7 ]]
+          gh release edit "$tag" --draft=false --latest

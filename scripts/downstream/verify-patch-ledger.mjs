@@ -49,6 +49,22 @@ const joiBrandingWiring = new Set([
 	"packages/coding-agent/src/utils/open-browser.ts",
 ]);
 const joiLlmWiring = new Set(["packages/coding-agent/src/core/agent-session-services.ts"]);
+const joiReleaseAdditions = new Set([
+	".github/workflows/joi-release.yml",
+	"packages/coding-agent/src/joi/release.ts",
+	"packages/coding-agent/src/joi/self-update.ts",
+	"packages/coding-agent/test/joi/release.test.ts",
+]);
+const joiReleaseWiring = new Set([
+	".github/workflows/build-binaries.yml",
+	".github/workflows/ci.yml",
+	".github/workflows/env.yml",
+	".github/workflows/nix.yml",
+	".github/workflows/p2-mac-nightly.yml",
+	".github/workflows/preview-packages.yml",
+	".github/workflows/publish-model-catalog.yml",
+	"packages/coding-agent/src/package-manager-cli.ts",
+]);
 const protectedHashes = {
 	"docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
 	"docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
@@ -208,6 +224,7 @@ try {
 		if (joiModelNetworkAdditions.has(path) && entry?.authorization !== "docs/downstream/joi-model-network-contract.md") errors.push(`Missing Joi model network authorization reference: ${path}`);
 		if ((joiBrandingAdditions.has(path) || joiBrandingWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-cli-branding-web.md") errors.push(`Missing Joi branding authorization reference: ${path}`);
 		if (joiLlmWiring.has(path) && entry?.authorization !== "docs/downstream/joi-agent-implementation-report.md") errors.push(`Missing Joi llm integration authorization reference: ${path}`);
+		if ((joiReleaseAdditions.has(path) || joiReleaseWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-release.md") errors.push(`Missing Joi release authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
 		if (Object.hasOwn(ptyFiles, path) && entry?.authorization !== ptyRecord) errors.push(`Missing PTY authorization reference: ${path}`);
@@ -241,6 +258,8 @@ function classify(path, type) {
 	// Ticket paths are coding-agent-relative; also reject their literal root spellings.
 	const local = path.startsWith("packages/coding-agent/") ? path.slice("packages/coding-agent/".length) : path;
 	// Joi's explicit product requirements authorize only these exact seams; other native-core restrictions remain.
+	if (type === "A" && joiReleaseAdditions.has(path)) return "addition";
+	if (type === "M" && joiReleaseWiring.has(path)) return "small";
 	if (type === "A" && (joiModelNetworkAdditions.has(path) || joiBrandingAdditions.has(path))) return "addition";
 	if (type === "M" && (joiBrandingWiring.has(path) || joiLlmWiring.has(path))) return "small";
 	if (path.startsWith("packages/tui/") || ["src/modes/interactive/interactive-mode.ts", "src/core/agent-session.ts", "src/core/session-manager.ts", "src/core/extensions/types.ts"].includes(local) || local.startsWith("src/core/tools/")) return "forbidden";

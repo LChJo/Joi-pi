@@ -31,6 +31,7 @@ const harnessManifest = JSON.parse(readFileSync(join(harnessSource, "package.jso
 const joiManifest = JSON.parse(readFileSync(join(destination, "package.json"), "utf8"));
 if (harnessManifest.name !== "harnessl3" || harnessManifest.version !== joiManifest.dependencies.harnessl3) throw new Error("Embedded HarnessL3 source identity mismatch");
 const info = JSON.parse(readFileSync(join(harnessSource, "build/build-info.json"), "utf8"));
+if (info.sourceCommit !== joiManifest.joiHarnessCommit || info.sourceDirty !== false) throw new Error("HarnessL3 must be built from the clean pinned release commit");
 const fingerprint = createHash("sha256");
 for (const directory of ["cli", "core", "service"]) {
 	for (const file of readdirSync(join(harnessSource, "build", directory)).filter(file => file.endsWith(".js")).sort()) {
@@ -49,7 +50,7 @@ const dependencyCache = process.env.JOI_HARNESS_NPM_CACHE;
 npm(["ci", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund", ...(dependencyCache ? ["--cache", dependencyCache] : [])], embedded, { stdio: ["ignore", "ignore", "inherit"] });
 writeFileSync(join(destination, "UPSTREAM.json"), JSON.stringify({
 	upstream: "Pi v1.7.0", head: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
-	uncommittedProductSlice: true, cliSha256: hash(join(destination, "dist/bundle/joi-cli.js")),
+	uncommittedProductSlice: Boolean(execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], { cwd: root, encoding: "utf8" }).trim()), cliSha256: hash(join(destination, "dist/bundle/joi-cli.js")),
 	serverSha256: hash(join(destination, "dist/bundle/joi-server.js")),
 	harness: { version: harnessManifest.version, sourceCommit: info.sourceCommit, sourceDirty: info.sourceDirty, runtimeHash: info.runtimeHash, lockHash: info.lockHash, webSha256: hash(join(embedded, "build/web/index.html")) },
 }, null, 2));

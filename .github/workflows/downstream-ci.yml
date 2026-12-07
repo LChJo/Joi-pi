@@ -2,9 +2,9 @@ name: Joi-pi downstream CI
 
 on:
   push:
-    branches: [plan-b, downstream/main]
+    branches: [main, plan-b, downstream/main]
   pull_request:
-    branches: [plan-b, downstream/main]
+    branches: [main, plan-b, downstream/main]
   workflow_dispatch:
 
 permissions:
