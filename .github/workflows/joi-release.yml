@@ -63,7 +63,8 @@ jobs:
       run:
         shell: bash
     env:
-      JOI_HARNESS_SOURCE: ${{ github.workspace }}/.artifacts/joi-harness-source
+      JOI_HARNESS_SOURCE: ${{ runner.temp }}/joi-harness-source
+      JOI_HARNESS_COMMIT: ${{ needs.version.outputs.harness }}
       JOI_RELEASE_ONLINE: '1'
       JOI_RELEASE_VERSION: ${{ needs.version.outputs.version }}
       JOI_RELEASE_PLATFORM: ${{ matrix.platform }}
@@ -74,12 +75,12 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: LChJo/HarnessL3
-          ref: ${{ needs.version.outputs.harness }}
-          path: .artifacts/joi-harness-source
-          persist-credentials: false
+      - name: Fetch the pinned Harness source outside the Joi check tree
+        run: |
+          git clone --no-checkout https://github.com/LChJo/HarnessL3.git "$JOI_HARNESS_SOURCE"
+          git -C "$JOI_HARNESS_SOURCE" checkout --detach "$JOI_HARNESS_COMMIT"
+          git -C "$JOI_HARNESS_SOURCE" apply --check "$(pwd)/scripts/downstream/agent-edition/harness-embed.patch"
+          git -C "$JOI_HARNESS_SOURCE" apply "$(pwd)/scripts/downstream/agent-edition/harness-embed.patch"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: 24.22.3
@@ -88,22 +89,27 @@ jobs:
       - name: Verify the native runner architecture
         run: node -e 'if (`${process.platform}-${process.arch}` !== process.env.JOI_RELEASE_PLATFORM) throw Error("Wrong runner architecture")'
       - name: Build the pinned Harness runtime
-        working-directory: .artifacts/joi-harness-source
+        working-directory: ${{ env.JOI_HARNESS_SOURCE }}
         run: |
           npm ci --ignore-scripts
           npm run build
+      - name: Install Joi dependencies
+        run: npm ci --ignore-scripts
+      - name: Verify the downstream patch ledger
+        run: npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f
       - name: Build Joi from the pinned catalog
+        run: npm run build:offline
+      - name: Check Joi sources
         run: |
-          npm ci --ignore-scripts
-          npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f
-          npm run build:offline
           npm run check
           git diff --exit-code
       - name: Run update and edition regression tests
         working-directory: packages/coding-agent
         run: node ../../node_modules/vitest/dist/cli.js --run test/joi/release.test.ts test/joi/branding-web.test.ts test/version-check.test.ts
       - name: Pack, install and smoke-test the actual release
-        run: npm run release:joi:verify -- .artifacts/joi-release-proof
+        run: |
+          mkdir -p .artifacts
+          npm run release:joi:verify -- .artifacts/joi-release-proof
       - name: Export only the tested archive
         run: |
           node -e 'const fs=require("node:fs"); const proof=require("./.artifacts/joi-release-proof/package-readback.json"); if(proof.version!==process.env.JOI_RELEASE_VERSION) throw Error("Version mismatch"); const bytes=fs.readFileSync(proof.tgz); if(require("node:crypto").createHash("sha256").update(bytes).digest("hex")!==proof.sha256) throw Error("Verified archive changed"); fs.mkdirSync("release-assets"); fs.writeFileSync(`release-assets/joi-${proof.version}-${process.env.JOI_RELEASE_PLATFORM}.tgz`, bytes)'

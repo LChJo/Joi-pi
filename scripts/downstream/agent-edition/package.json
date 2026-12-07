@@ -6,6 +6,7 @@
 	"license": "MIT",
 	"repository": { "type": "git", "url": "https://github.com/LChJo/Joi-pi.git" },
 	"joiHarnessCommit": "9f5f760bd964947a07e64a9fbf717c8ba8f29c4c",
+	"joiHarnessPatchSha256": "2c32632076ed6018769505ba2a9311545fb0d61a66af6546a70296d82ef50365",
 	"bin": { "joi": "dist/bundle/joi-cli.js" },
 	"files": ["dist", "docs", "examples", "schemas", "README.md", "CHANGELOG.md", "LICENSE", "UPSTREAM.json"],
 	"piConfig": { "configDir": ".pi" },
