@@ -1,4 +1,5 @@
 import { APP_NAME } from "../config.ts";
+import { agentEdition } from "../joi/edition.ts";
 import type { SourceInfo } from "./source-info.ts";
 
 export type SlashCommandSource = "extension" | "prompt" | "skill";
@@ -42,3 +43,9 @@ export const BUILTIN_SLASH_COMMANDS: ReadonlyArray<BuiltinSlashCommand> = [
 	{ name: "reload", description: "Reload keybindings, extensions, skills, prompts, themes, and context files" },
 	{ name: "quit", description: `Quit ${APP_NAME}` },
 ];
+
+export function getBuiltinSlashCommands(): ReadonlyArray<BuiltinSlashCommand> {
+	return agentEdition === "joi"
+		? [{ name: "web", description: "Open Joi web settings in your browser" }, ...BUILTIN_SLASH_COMMANDS]
+		: BUILTIN_SLASH_COMMANDS;
+}

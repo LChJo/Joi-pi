@@ -7,7 +7,7 @@ import { spawn } from "node:child_process";
  * `cmd /c start`: cmd.exe re-parses metacharacters (&, |, ^, ...) before
  * `start` runs, which would make attacker-controlled URLs injectable.
  */
-export function openBrowser(target: string): void {
+export function openBrowser(target: string, onFailure?: () => void): void {
 	const [cmd, args]: [string, string[]] =
 		process.platform === "darwin"
 			? ["open", [target]]
@@ -16,12 +16,19 @@ export function openBrowser(target: string): void {
 				: ["xdg-open", [target]];
 
 	// spawn reports launcher failures (for example, missing xdg-open) via an
-	// error event. Browser launch is best-effort: callers still present the target
-	// to the user, so keep the launcher failure from becoming a process crash.
+	// error event. Callers can surface launcher failures without exposing the target.
 	// On WSL, xdg-open launches explorer.exe, which fails when the cwd's
 	// \\wsl.localhost\... path exceeds MAX_PATH (#11592). The target is a URL,
 	// so no launcher needs pi's cwd.
-	spawn(cmd, args, { stdio: "ignore", detached: true, cwd: "/" })
-		.on("error", () => {})
-		.unref();
+	const child = spawn(cmd, args, { stdio: "ignore", detached: true, cwd: "/" });
+	const reportFailure = () => {
+		const notify = onFailure;
+		onFailure = undefined;
+		notify?.();
+	};
+	child.on("error", reportFailure);
+	child.once("exit", (code, signal) => {
+		if (code !== 0 || signal !== null) reportFailure();
+	});
+	child.unref();
 }

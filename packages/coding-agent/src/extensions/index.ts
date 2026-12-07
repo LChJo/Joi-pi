@@ -1,11 +1,12 @@
 import type { InlineExtension } from "../core/extensions/types.ts";
+import { joiHarnessWorkflow } from "../joi/harness-workflow.ts";
 import codemodeExtension from "./codemode/index.ts";
 import harnessExtension from "./harness/index.ts";
 import llamaExtension from "./llama/index.ts";
 import mcpExtension from "./mcp/index.ts";
 import toolSearchExtension from "./tool-search/index.ts";
 
-export const builtInExtensions: InlineExtension[] = [
+export let builtInExtensions: InlineExtension[] = [
 	{ name: "harness", factory: harnessExtension, builtin: true },
 	{ name: "llama.cpp", factory: llamaExtension, builtin: true },
 	// Replaceable: an extension that registers `codemode`, `tool_search`, or `/mcp` (such as a third-party
@@ -14,3 +15,10 @@ export const builtInExtensions: InlineExtension[] = [
 	{ name: "tool-search", factory: toolSearchExtension, replaceable: true, builtin: true },
 	{ name: "mcp", factory: mcpExtension, replaceable: true, builtin: true },
 ];
+
+/** Select Joi's built-in Harness workflow before creating the CLI runtime. */
+export function useJoiBuiltInExtensions(): void {
+	builtInExtensions = builtInExtensions.map((extension) =>
+		extension.name === "harness" ? { name: "harness", factory: joiHarnessWorkflow, builtin: true } : extension,
+	);
+}

@@ -7,6 +7,48 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const baseline = "fb0fe823539f6d04850f6e34748c01f01f212e1f";
+// Current IMPLEMENT authorization is confined to this product slice; historical bindings stay below.
+const joiAdditions = new Set([
+	"packages/coding-agent/src/joi-cli.ts",
+	"packages/coding-agent/src/joi/launcher.ts",
+	"packages/coding-agent/src/joi/service.ts",
+	"packages/coding-agent/src/joi/server.ts",
+	"packages/coding-agent/src/joi/harness-runtime.ts",
+	"packages/coding-agent/src/joi/harness-workflow.ts",
+	"packages/coding-agent/src/joi/server-entry.ts",
+	"packages/coding-agent/src/joi/settings.ts",
+	"packages/coding-agent/src/joi/web/index.html",
+	"packages/coding-agent/src/joi/web/app.js",
+	"packages/coding-agent/test/joi/settings.test.ts",
+	"packages/coding-agent/test/joi/service.test.ts",
+	"packages/coding-agent/test/joi/cli.test.ts",
+	"packages/coding-agent/test/joi/fixtures/faux-extension.ts",
+	"packages/coding-agent/test/suite/joi-agent.test.ts",
+]);
+const joiWiring = new Set(["packages/coding-agent/src/config.ts"]);
+const joiModelNetworkAdditions = new Set([
+	"packages/coding-agent/src/joi/model-networks.ts",
+	"packages/coding-agent/src/joi/model-network-runtime.ts",
+	"packages/coding-agent/src/joi/model-network-http.ts",
+	"packages/coding-agent/src/joi/model-network-selector.ts",
+	"packages/coding-agent/test/joi/model-networks.test.ts",
+	"packages/coding-agent/test/joi/model-network-runtime.test.ts",
+	"packages/coding-agent/test/joi/model-network-api.test.ts",
+	"packages/coding-agent/test/joi/model-network-selector.test.ts",
+]);
+const joiBrandingAdditions = new Set([
+	"packages/coding-agent/src/joi/edition.ts",
+	"packages/coding-agent/test/joi/branding-web.test.ts",
+	"packages/coding-agent/test/joi/open-browser.test.ts",
+]);
+const joiBrandingWiring = new Set([
+	"packages/coding-agent/src/core/slash-commands.ts",
+	"packages/coding-agent/src/modes/interactive/components/first-time-setup.ts",
+	"packages/coding-agent/src/modes/interactive/components/pi-logo.ts",
+	"packages/coding-agent/src/modes/interactive/interactive-mode.ts",
+	"packages/coding-agent/src/utils/open-browser.ts",
+]);
+const joiLlmWiring = new Set(["packages/coding-agent/src/core/agent-session-services.ts"]);
 const protectedHashes = {
 	"docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
 	"docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
@@ -162,6 +204,10 @@ try {
 		if (category === "forbidden" || category === "unknown") errors.push(`${category} path: ${path}; stop and obtain independent scope approval, ledger cannot authorize it`);
 		const entry = recorded.get(path);
 		if (!entry) errors.push(`Unregistered change: ${path}; add exact path/type and required fields to patch-ledger.md`);
+		if ((joiAdditions.has(path) || joiWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-agent-contract.md") errors.push(`Missing Joi product authorization reference: ${path}`);
+		if (joiModelNetworkAdditions.has(path) && entry?.authorization !== "docs/downstream/joi-model-network-contract.md") errors.push(`Missing Joi model network authorization reference: ${path}`);
+		if ((joiBrandingAdditions.has(path) || joiBrandingWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-cli-branding-web.md") errors.push(`Missing Joi branding authorization reference: ${path}`);
+		if (joiLlmWiring.has(path) && entry?.authorization !== "docs/downstream/joi-agent-implementation-report.md") errors.push(`Missing Joi llm integration authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
 		if (Object.hasOwn(ptyFiles, path) && entry?.authorization !== ptyRecord) errors.push(`Missing PTY authorization reference: ${path}`);
@@ -194,8 +240,13 @@ function jsonBlock(path) {
 function classify(path, type) {
 	// Ticket paths are coding-agent-relative; also reject their literal root spellings.
 	const local = path.startsWith("packages/coding-agent/") ? path.slice("packages/coding-agent/".length) : path;
+	// Joi's explicit product requirements authorize only these exact seams; other native-core restrictions remain.
+	if (type === "A" && (joiModelNetworkAdditions.has(path) || joiBrandingAdditions.has(path))) return "addition";
+	if (type === "M" && (joiBrandingWiring.has(path) || joiLlmWiring.has(path))) return "small";
 	if (path.startsWith("packages/tui/") || ["src/modes/interactive/interactive-mode.ts", "src/core/agent-session.ts", "src/core/session-manager.ts", "src/core/extensions/types.ts"].includes(local) || local.startsWith("src/core/tools/")) return "forbidden";
 	if (Object.hasOwn(protectedHashes, path)) return "exception";
+	if (type === "A" && joiAdditions.has(path)) return "addition";
+	if (type === "M" && joiWiring.has(path)) return "small";
 	if (type === "A" && Object.hasOwn(pocFiles, path)) return "addition";
 	if (type === "A" && Object.hasOwn(ptyFiles, path)) return "addition";
 	if (type === "A" && Object.hasOwn(harnessFiles, path)) return "addition";

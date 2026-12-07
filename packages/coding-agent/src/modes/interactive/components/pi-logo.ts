@@ -1,4 +1,6 @@
 import { backgroundAnsi, foregroundAnsi, isAppleTerminalSession, rgbColor } from "@earendil-works/pi-tui";
+import { APP_TITLE } from "../../../config.ts";
+import { agentEdition } from "../../../joi/edition.ts";
 import { theme } from "../theme/theme.ts";
 
 const CORAL = rgbColor(228, 138, 122);
@@ -37,4 +39,25 @@ export function supportsPiLogo(): boolean {
 export function piWordmark(): string {
 	const mode = theme.getColorMode();
 	return `${foregroundAnsi(CORAL, mode)}P${RESET}${foregroundAnsi(YELLOW, mode)}i${RESET}`;
+}
+
+/** Terminal title follows the edition without changing package or protocol identifiers. */
+export function startupTitle(): string {
+	return agentEdition === "joi" ? "Joi" : APP_TITLE;
+}
+
+/** Joi's two-row J mark and colored wordmark use the terminal's active color mode. */
+export function startupLogo(showGraphic = supportsPiLogo()): string {
+	if (agentEdition === "pi") return showGraphic ? piLogoLines().join("\n") : piWordmark();
+	const mode = theme.getColorMode();
+	const fg = (color: typeof CORAL) => foregroundAnsi(color, mode);
+	const wordmark = `${fg(CORAL)}J${RESET}${fg(BLUE)}o${RESET}${fg(YELLOW)}i${RESET}`;
+	if (!showGraphic) return wordmark;
+	return `${fg(CORAL)}▀▀█${RESET}  ${wordmark}\n${fg(BLUE)}▀▀▀${RESET}`;
+}
+
+/** Pair the brand with the version and hints, keeping a readable text-only fallback. */
+export function formatStartupBrand(version: string, hints: string, showGraphic = supportsPiLogo()): string {
+	const [top, bottom] = startupLogo(showGraphic).split("\n");
+	return `${top} ${theme.fg("dim", `v${version}`)}\n${bottom === undefined ? hints : `${bottom} ${hints}`}`;
 }

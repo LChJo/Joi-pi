@@ -465,6 +465,25 @@ export function getPackageJsonPath(): string {
 	return join(getPackageDir(), "package.json");
 }
 
+/** Resolve Joi's resident server entry in source checkouts and Node distributions. */
+export function getJoiServerPath(): string {
+	const packageDir = getPackageDir();
+	if (isBundledNode) return join(packageDir, "dist", "bundle", "joi-server.js");
+	const source = existsSync(join(packageDir, "src"));
+	return join(packageDir, source ? "src" : "dist", "joi", source ? "server-entry.ts" : "server-entry.js");
+}
+
+/** Resolve the static Joi information and configuration page. */
+export function getJoiWebDir(): string {
+	const packageDir = getPackageDir();
+	return join(packageDir, existsSync(join(packageDir, "src")) ? "src" : "dist", "joi", "web");
+}
+
+/** Resolve only Joi's bundled HarnessL3 CLI, never a PATH or global npm installation. */
+export function getJoiHarnessPath(): string {
+	return join(getPackageDir(), "node_modules", "harnessl3", "bin", "harnessl3.mjs");
+}
+
 /** Get path to README.md */
 export function getReadmePath(): string {
 	return resolve(join(getPackageDir(), "README.md"));

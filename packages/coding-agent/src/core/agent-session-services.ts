@@ -2,8 +2,12 @@ import { join } from "node:path";
 import type { ThinkingLevel } from "@earendil-works/pi-agent-core";
 import type { Model } from "@earendil-works/pi-ai";
 import { getAgentDir } from "../config.ts";
+import { agentEdition } from "../joi/edition.ts";
+import { ModelNetworkRuntime } from "../joi/model-network-runtime.ts";
+import { modelNetworkSelector } from "../joi/model-network-selector.ts";
 import { resolvePath } from "../utils/paths.ts";
 import type { SessionStartEvent, ToolDefinition } from "./extensions/index.ts";
+import { ModelRegistry } from "./model-registry.ts";
 import { ModelRuntime } from "./model-runtime.ts";
 import {
 	DefaultResourceLoader,
@@ -145,8 +149,25 @@ export async function createAgentSessionServices(
 			signal: options.modelRuntimeSignal,
 		}));
 	const settingsManager = options.settingsManager ?? SettingsManager.create(cwd, agentDir);
+	const networks =
+		agentEdition === "joi" ? new ModelNetworkRuntime(agentDir, new ModelRegistry(modelRuntime)) : undefined;
 	const resourceLoader = new DefaultResourceLoader({
 		...(options.resourceLoaderOptions ?? {}),
+		...(agentEdition === "joi"
+			? {
+					skillsOverride: (base) => {
+						const resolved = options.resourceLoaderOptions?.skillsOverride?.(base) ?? base;
+						return {
+							...resolved,
+							skills: resolved.skills.filter((skill) => skill.name.toLowerCase() !== "harnessl3"),
+						};
+					},
+				}
+			: {}),
+		extensionFactories: [
+			...(options.resourceLoaderOptions?.extensionFactories ?? []),
+			...(networks ? [{ name: "joi-llm", factory: modelNetworkSelector(networks, settingsManager) }] : []),
+		],
 		cwd,
 		agentDir,
 		settingsManager,
@@ -192,6 +213,17 @@ export async function createAgentSessionServices(
 	}
 	extensionsResult.runtime.pendingVirtualModelRegistrations = [];
 	await modelRuntime.refresh({ allowNetwork: false });
+	if (networks) {
+		try {
+			// Register before initial model resolution so CLI references and restored sessions use native routing.
+			await networks.refresh();
+		} catch {
+			diagnostics.push({
+				type: "warning",
+				message: "Joi model networks could not be loaded. Check /web and retry /llm.",
+			});
+		}
+	}
 	// A warning, like invalid settings: the runtime keeps working without the file's models, and an error would
 	// make the CLI exit.
 	const modelsJsonError = modelRuntime.getError();

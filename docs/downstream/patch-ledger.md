@@ -1673,7 +1673,269 @@
   {"id":"PATCH-617","ticket":"LOCAL-EDITION","path":"scripts/downstream/local-edition/test.mjs","type":"A","reason":"Scoped ordinary data and file handling regression tests","status":"delivered-not-DONE","test":".artifacts/layer-32-local-edition/acceptance.md; acceptance-work/unit-rerun.log (13/13 exit 0); runs/installed-pty-04/result.json (18/18 child exit 0); acceptance-work/install.log (offline added 1)","removal":"Retire the independent local edition, or replace with an equivalent audited ordinary local application without altering the frozen upstream paths; B-35 replay review; never delete user data","upstream":"Pi v1.7.0 Text/utility source reused unmodified; no upstream equivalent to this independent local edition","authorization":"plan-b-tickets.md §4.3; existing independent guard addition predicate for scripts/downstream/** and docs/downstream/**; owner-confirmed category; layer-32 exact-path task scope; no new exception","bytes":9886,"sha256":"02c3e639f41e401419d9263177530d180747896636812bd83d36e580fc69316f"},
   {"id":"PATCH-618","ticket":"LOCAL-EDITION","path":"docs/downstream/local-edition-gaps.md","type":"A","reason":"Limited-edition gap register: mandatory acceptance status, seven leftover B-14 unregistered paths, excluded original-ticket scope, cross-platform pending","status":"delivered-not-DONE","test":"docs/downstream/local-edition-gaps.md; .artifacts/layer-32-local-edition/acceptance.md; acceptance-work/guard-after-registration.log (exit 1, seven leftover B-14 only)","removal":"Retire the independent local edition, or replace with an equivalent audited ordinary local application without altering the frozen upstream paths; B-35 replay review; never delete user data","upstream":"v1.7.0 has no corresponding downstream delivery","authorization":"plan-b-tickets.md §4.3; existing independent guard addition predicate for scripts/downstream/** and docs/downstream/**; owner-confirmed category; layer-32 exact-path task scope; no new exception","bytes":8639,"sha256":"492ce5ada43ef5542f7dedaeb9c10ea90c41b42c6e800bc9866d183387b70faf"},
   {"id":"PATCH-619","ticket":"LOCAL-EDITION","path":"docs/downstream/local-edition-release.md","type":"A","reason":"Limited-edition install/run guide and final status with independently verified release digests","status":"delivered-not-DONE","test":"docs/downstream/local-edition-release.md; .artifacts/layer-32-local-edition/acceptance.md; acceptance-work/installed-version.log; acceptance-work/install.log","removal":"Retire the independent local edition, or replace with an equivalent audited ordinary local application without altering the frozen upstream paths; B-35 replay review; never delete user data","upstream":"v1.7.0 has no corresponding downstream delivery","authorization":"plan-b-tickets.md §4.3; existing independent guard addition predicate for scripts/downstream/** and docs/downstream/**; owner-confirmed category; layer-32 exact-path task scope; no new exception","bytes":6505,"sha256":"989f96d672b3fdd780f65e4ff3e417cff141ead7bc94f7888ec0ccedde8d8092"},
-  {"id":"PATCH-620","ticket":"LOCAL-EDITION","path":"docs/downstream/joi-user-guide.zh-CN.md","type":"A","reason":"Chinese user manual for the delivered joi 1.7.0-local.2 ordinary local edition; no product or policy change","status":"delivered-not-DONE","test":"node scripts/downstream/verify-patch-ledger.mjs --base baseline/v1.7.0; node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0; .artifacts/layer-35-repository-delivery/report.md (local documentation and preservation evidence)","removal":"Replace only with an audited current user manual or retire this local edition while retaining historical evidence; never delete user data","upstream":"Pi v1.7.0 has no manual for this private local edition","authorization":"REQ-DEL-JOI-USER-GUIDE and this Work exact-path user authorization; plan-b-tickets.md section 4.3 and unchanged independent docs/downstream addition predicate; ledger is not authorization; no new exception","bytes":20264,"sha256":"5b53b65e90520c2ee8f51716bd374dbc8d005b00b2d27fd97326b04672fea78b"}
+  {"id":"PATCH-620","ticket":"LOCAL-EDITION","path":"docs/downstream/joi-user-guide.zh-CN.md","type":"A","reason":"Chinese user manual for the delivered joi 1.7.0-local.2 ordinary local edition; no product or policy change","status":"delivered-not-DONE","test":"node scripts/downstream/verify-patch-ledger.mjs --base baseline/v1.7.0; node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0; .artifacts/layer-35-repository-delivery/report.md (local documentation and preservation evidence)","removal":"Replace only with an audited current user manual or retire this local edition while retaining historical evidence; never delete user data","upstream":"Pi v1.7.0 has no manual for this private local edition","authorization":"REQ-DEL-JOI-USER-GUIDE and this Work exact-path user authorization; plan-b-tickets.md section 4.3 and unchanged independent docs/downstream addition predicate; ledger is not authorization; no new exception","bytes":20264,"sha256":"5b53b65e90520c2ee8f51716bd374dbc8d005b00b2d27fd97326b04672fea78b"},
+  {
+    "id": "PATCH-621",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/config.ts",
+    "type": "M",
+    "reason": "Resolve Joi server and web assets through the package configuration helpers",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-622",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi-cli.ts",
+    "type": "A",
+    "reason": "Joi-owned full Pi CLI entry",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-623",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi/launcher.ts",
+    "type": "A",
+    "reason": "Full agent assembly and independent web lifecycle",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-624",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi/service.ts",
+    "type": "A",
+    "reason": "Authenticated resident service launch reuse recovery and stop",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-625",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi/server.ts",
+    "type": "A",
+    "reason": "Loopback information and restricted configuration HTTP surface",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-626",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi/server-entry.ts",
+    "type": "A",
+    "reason": "Packaged detached server entry",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-627",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi/settings.ts",
+    "type": "A",
+    "reason": "SettingsManager thinking transaction and conflict checking",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-628",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi/web/index.html",
+    "type": "A",
+    "reason": "Local information and visual thinking setting page",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-629",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/src/joi/web/app.js",
+    "type": "A",
+    "reason": "Browser session exchange and next-start save feedback",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-630",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/test/joi/settings.test.ts",
+    "type": "A",
+    "reason": "Settings validity conflict and failed persistence verification",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-631",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/test/joi/service.test.ts",
+    "type": "A",
+    "reason": "Service identity authentication concurrency crash and stop tests",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-632",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/test/joi/cli.test.ts",
+    "type": "A",
+    "reason": "Production CLI and optional isolated installed-package driver",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-633",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/test/joi/fixtures/faux-extension.ts",
+    "type": "A",
+    "reason": "Offline scripted provider through native extensions",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-634",
+    "ticket": "JOI-AGENT-1",
+    "path": "packages/coding-agent/test/suite/joi-agent.test.ts",
+    "type": "A",
+    "reason": "Harness and faux native read/write execution",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-635",
+    "ticket": "JOI-AGENT-1",
+    "path": "scripts/downstream/agent-edition/package.json",
+    "type": "A",
+    "reason": "Independent pinned Joi agent npm identity",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-636",
+    "ticket": "JOI-AGENT-1",
+    "path": "scripts/downstream/agent-edition/pack.mjs",
+    "type": "A",
+    "reason": "Isolated real package staging without lifecycle scripts",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-637",
+    "ticket": "JOI-AGENT-1",
+    "path": "scripts/downstream/agent-edition/README.md",
+    "type": "A",
+    "reason": "Reproducible isolated packaging and installed runtime verification",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-638",
+    "ticket": "JOI-AGENT-1",
+    "path": "docs/downstream/joi-agent-contract.md",
+    "type": "A",
+    "reason": "Current product scope and separation from frozen historical contracts",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-639",
+    "ticket": "JOI-AGENT-1",
+    "path": "docs/downstream/joi-agent-gap-register.md",
+    "type": "A",
+    "reason": "Authorized in-place G1-G5 implementation and evidence maintenance",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {
+    "id": "PATCH-640",
+    "ticket": "JOI-AGENT-1",
+    "path": "docs/downstream/joi-agent-implementation-report.md",
+    "type": "A",
+    "reason": "Current implementation measured results and unresolved verification",
+    "status": "implemented-verification-incomplete",
+    "test": "docs/downstream/joi-agent-implementation-report.md",
+    "removal": "Revert only this product slice after stopping its verified resident service; preserve historical records and user data",
+    "upstream": "Pi v1.7.0 CLI assembly with additional resident Joi web and configuration surface",
+    "authorization": "docs/downstream/joi-agent-contract.md"
+  },
+  {"id":"PATCH-641","ticket":"JOI-LLM","path":"docs/downstream/joi-model-network-contract.md","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-642","ticket":"JOI-LLM","path":"packages/coding-agent/src/joi/model-networks.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-643","ticket":"JOI-LLM","path":"packages/coding-agent/src/joi/model-network-runtime.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-644","ticket":"JOI-LLM","path":"packages/coding-agent/src/joi/model-network-selector.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-645","ticket":"JOI-LLM","path":"packages/coding-agent/test/joi/model-networks.test.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-646","ticket":"JOI-LLM","path":"packages/coding-agent/test/joi/model-network-runtime.test.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-647","ticket":"JOI-LLM","path":"packages/coding-agent/test/joi/model-network-api.test.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-648","ticket":"JOI-LLM","path":"packages/coding-agent/test/joi/model-network-selector.test.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-model-network-contract.md"},
+  {"id":"PATCH-649","ticket":"JOI-UI","path":"docs/downstream/joi-cli-branding-web.md","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-650","ticket":"JOI-UI","path":"packages/coding-agent/src/joi/edition.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-651","ticket":"JOI-UI","path":"packages/coding-agent/test/joi/branding-web.test.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-652","ticket":"JOI-UI","path":"packages/coding-agent/test/joi/open-browser.test.ts","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-653","ticket":"JOI-UI","path":"packages/coding-agent/src/core/slash-commands.ts","type":"M","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-654","ticket":"JOI-UI","path":"packages/coding-agent/src/modes/interactive/components/first-time-setup.ts","type":"M","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-655","ticket":"JOI-UI","path":"packages/coding-agent/src/modes/interactive/components/pi-logo.ts","type":"M","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-656","ticket":"JOI-UI","path":"packages/coding-agent/src/modes/interactive/interactive-mode.ts","type":"M","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-657","ticket":"JOI-UI","path":"packages/coding-agent/src/utils/open-browser.ts","type":"M","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-cli-branding-web.md"},
+  {"id":"PATCH-658","ticket":"JOI-LLM","path":"packages/coding-agent/src/core/agent-session-services.ts","type":"M","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-agent-implementation-report.md"},
+  {"id":"PATCH-659","ticket":"JOI-LLM","path":"scripts/downstream/agent-edition/verify-release.mjs","type":"A","reason":"Joi branding, web model networks and native session selection under the current explicit IMPLEMENT task","status":"implemented-verification-incomplete","test":".artifacts/joi-llm-20261206/; predecessor contracts retain unchanged tests","removal":"Remove when upstream provides the same edition behavior and scoped replay has been reviewed","upstream":"Pi v1.7.0 has no Joi edition or web model network selector","authorization":"docs/downstream/joi-agent-implementation-report.md"},
+  {"id":"PATCH-660","ticket":"JOI-HARNESS","path":"packages/coding-agent/src/joi/harness-runtime.ts","type":"A","reason":"Resolve the installed HarnessL3 CLI and request an authorized embed link","status":"implemented-verification-incomplete","test":"test/joi/model-network-api.test.ts; test/suite/joi-agent.test.ts","removal":"Remove when upstream provides the same edition integration","upstream":"Pi v1.7.0 has no Joi HarnessL3 Web integration","authorization":"docs/downstream/joi-agent-contract.md"},
+  {"id":"PATCH-661","ticket":"JOI-HARNESS","path":"packages/coding-agent/src/joi/harness-workflow.ts","type":"A","reason":"Default Joi native Harness workflow without the external duplicate skill","status":"implemented-verification-incomplete","test":"test/suite/joi-agent.test.ts","removal":"Remove when upstream provides the same edition integration","upstream":"Pi v1.7.0 has no Joi HarnessL3 workflow","authorization":"docs/downstream/joi-agent-contract.md"},
+  {"id":"PATCH-662","ticket":"JOI-LLM","path":"packages/coding-agent/src/joi/model-network-http.ts","type":"A","reason":"Preserve canonical request headers for LAN gateways, as requested for Joi automatic API key adaptation","status":"implemented","test":"test/joi/model-network-runtime.test.ts","removal":"Remove when the LAN gateway no longer requires explicit HTTP header framing","upstream":"Pi native fetch normalizes HTTP headers","authorization":"docs/downstream/joi-model-network-contract.md"}
 ]
 ```
 
@@ -1905,3 +2167,11 @@ Work work_c94679a0-f3be-47a5-9355-161de0eba2eb 仅向 PATCH-618 缺口文档追�
 |---|---|---:|---|---:|---|
 | PATCH-618 | docs/downstream/local-edition-gaps.md | 29298 | c7b74064e7a5251c76766682a3636e4e461bd10081f8d348c2bb35b2bf871c7e | 31992 | 934d8c4f18f31610d125266da3ee9d6499455b659473914509bff676a630f896 |
 
+
+## Joi agent 首片（2026-12-06）
+
+当前 IMPLEMENT 授权见 joi-agent-contract.md。PATCH-621–640 只登记本片明确路径；现有 extensions/index、bundler、verifier 和 ledger 的历史库存 ID/授权/冻结记录保持。新产品与旧菜单/Harness 合同分别适用，不据本节重写旧验收。当前实包及部分工程验证受环境权限阻塞，详见本轮实施报告。
+
+## Joi 网页模型网络到 /llm 联调库存（2026-12-06）
+
+当前任务 work_ce5d05ac-3b8d-4cba-a0bc-28a6ed9a74a7 明确授权前驱 UI、网络配置与原生会话接线。仅补充以上19个精确路径及其契约引用；原库存字段、顺序、历史记录、v1–v4 和冻结字节不变。verifier 仅增加这组精确接线与新增路径，其他核心/TUI 禁止规则、完整双向库存及哈希断言保持。全局安装不在本轮写范围；新配方身份 agent.2 不等于实包已构建。最终检查和环境限制见实施报告。
