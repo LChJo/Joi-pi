@@ -63,7 +63,6 @@ jobs:
       run:
         shell: bash
     env:
-      JOI_HARNESS_SOURCE: ${{ runner.temp }}/joi-harness-source
       JOI_HARNESS_COMMIT: ${{ needs.version.outputs.harness }}
       JOI_RELEASE_ONLINE: '1'
       JOI_RELEASE_VERSION: ${{ needs.version.outputs.version }}
@@ -76,7 +75,10 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Fetch the pinned Harness source outside the Joi check tree
+        env:
+          JOI_HARNESS_SOURCE: ${{ runner.temp }}/joi-harness-source
         run: |
+          echo "JOI_HARNESS_SOURCE=$JOI_HARNESS_SOURCE" >> "$GITHUB_ENV"
           git clone --no-checkout https://github.com/LChJo/HarnessL3.git "$JOI_HARNESS_SOURCE"
           git -C "$JOI_HARNESS_SOURCE" checkout --detach "$JOI_HARNESS_COMMIT"
           git -C "$JOI_HARNESS_SOURCE" apply --check "$(pwd)/scripts/downstream/agent-edition/harness-embed.patch"
@@ -89,7 +91,7 @@ jobs:
       - name: Verify the native runner architecture
         run: node -e 'if (`${process.platform}-${process.arch}` !== process.env.JOI_RELEASE_PLATFORM) throw Error("Wrong runner architecture")'
       - name: Build the pinned Harness runtime
-        working-directory: ${{ env.JOI_HARNESS_SOURCE }}
+        working-directory: ${{ runner.temp }}/joi-harness-source
         run: |
           npm ci --ignore-scripts
           npm run build
