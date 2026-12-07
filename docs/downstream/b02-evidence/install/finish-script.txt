@@ -1,0 +1,13 @@
+// Archive verification inputs and clean only this run's scratch directory.
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, readdirSync, rmSync, rmdirSync } from 'node:fs';
+import { join } from 'node:path';
+const root=process.cwd();const scratch=join(root,'.tmp/b02-closure');const evidence=join(root,'docs/downstream/b02-evidence');
+const dataDir=join(root,'packages/ai/src/providers/data');
+const hashes=readdirSync(dataDir).filter(n=>n.endsWith('.json')).map(name=>({name,sha256:createHash('sha256').update(readFileSync(join(dataDir,name))).digest('hex')}));
+const anthropic=JSON.parse(readFileSync(join(dataDir,'anthropic.json'),'utf8'));
+writeFileSync(join(evidence,'check/model-data.json'),JSON.stringify({time:new Date().toISOString(),hashes,anthropic},null,2));
+for(const name of ['verify','smoke','isolation','finish'])writeFileSync(join(evidence,`install/${name}-script.txt`),readFileSync(join(scratch,`${name}.mjs`)));
+rmSync(scratch,{recursive:true,force:true});
+try{rmdirSync(join(root,'.tmp'));}catch(error){if(error.code!=='ENOTEMPTY')throw error;}
+writeFileSync(join(evidence,'install/cleanup.txt'),`TIME=${new Date().toISOString()}\nRemoved only .tmp/b02-closure (tarballs, clean consumer, cache, temporary scripts).\nEXIT_CODE=0\n`);

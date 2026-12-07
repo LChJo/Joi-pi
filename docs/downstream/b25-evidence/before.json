@@ -1,0 +1,187 @@
+[
+  {
+    "path": "docs/plan-b-baseline.md",
+    "bytes": 5093,
+    "sha256": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd"
+  },
+  {
+    "path": "docs/plan-b-build-log.md",
+    "bytes": 8068,
+    "sha256": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "bytes": 20632,
+    "sha256": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "bytes": 77762,
+    "sha256": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "bytes": 67774,
+    "sha256": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2"
+  },
+  {
+    "path": "tools/l3/environment.mjs",
+    "bytes": 2064,
+    "sha256": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9"
+  },
+  {
+    "path": "tools/l3/environment.test.mjs",
+    "bytes": 1908,
+    "sha256": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e"
+  },
+  {
+    "path": "tools/l3/health.test.mjs",
+    "bytes": 4507,
+    "sha256": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9"
+  },
+  {
+    "path": "tools/l3/manage.mjs",
+    "bytes": 4887,
+    "sha256": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+  },
+  {
+    "path": "packages/coding-agent/src/extensions/harness/downstream/index.ts",
+    "bytes": 7329,
+    "sha256": "4dee137f67eecb67d992c4400ed3cd7f81cc0b54e19d0d05337952cd178ef7c8"
+  },
+  {
+    "path": "packages/coding-agent/src/extensions/harness/index.ts",
+    "bytes": 116,
+    "sha256": "4c2d33b39dd9d921d4f52d6c9f74999305389c616acd0f9285a0fbbdf391a50b"
+  },
+  {
+    "path": "packages/coding-agent/src/extensions/index.ts",
+    "bytes": 938,
+    "sha256": "f25f770cef91c64635beea8eb143de3ff65aaed3887fd22f4ea8ef4c409534d1"
+  },
+  {
+    "path": "packages/coding-agent/src/extensions/harness/downstream/ask-user.ts",
+    "bytes": 3446,
+    "sha256": "6000b455dec2b24786ca0af7578236994183201888582d59489073d4c353aea8"
+  },
+  {
+    "path": "packages/coding-agent/src/extensions/harness/downstream/binding.ts",
+    "bytes": 2928,
+    "sha256": "c73af0c96dd5525c598bf98a2d25a7584c2cef621619ca4cff75d33841323d3f"
+  },
+  {
+    "path": "packages/coding-agent/test/harness-ask-user.test.ts",
+    "bytes": 6492,
+    "sha256": "aa801abe16eb6b501c259dda3af744a720560fd0442d5585613dfa8d0f2f8fee"
+  },
+  {
+    "path": "packages/coding-agent/test/harness-extension.test.ts",
+    "bytes": 3426,
+    "sha256": "9bf25a1cbc8fcba8a9d2732c3457f1fb3ed577ef6ce896f37ee61fb48882eec0"
+  },
+  {
+    "path": "package.json",
+    "bytes": 5427,
+    "sha256": "0bc06841cfd3c37a57844d79f6c868d990dacbb5856a5a2528455c91a0dca194"
+  },
+  {
+    "path": "package-lock.json",
+    "bytes": 208099,
+    "sha256": "2a2523fdeacf04ccc5f707132d62ba6a091df196d0b56ff07da1d527f1ff7502"
+  },
+  {
+    "path": "packages/coding-agent/package.json",
+    "bytes": 3969,
+    "sha256": "032cb167937cb453b3d3d8565ce1e4d91cc05ccbaa01169a4794988373477583"
+  },
+  {
+    "path": "packages/coding-agent/install-lock/package-lock.json",
+    "bytes": 52151,
+    "sha256": "b5a15d21f7805cbbb35165202a1177675b675aadf7fca73a4baf24f81527dc82"
+  },
+  {
+    "path": "packages/coding-agent/install-lock/package.json",
+    "bytes": 317,
+    "sha256": "d7624bfaff7ffc52e677d48b005ce73f6507d1a57bfdcdaf6b4c328166c16202"
+  },
+  {
+    "path": "scripts/build-coding-agent-bundle.mjs",
+    "bytes": 10227,
+    "sha256": "84892f92b8d7d2663e64f1718b85d70ff7b44e6696b8e0c1a26a12e2badbf713"
+  },
+  {
+    "path": "biome.json",
+    "bytes": 1040,
+    "sha256": "ab28b614a79c84e673511f27fbf7d474b34888fe16224250be294d226b4cfc7a"
+  },
+  {
+    "path": "tsconfig.json",
+    "bytes": 5520,
+    "sha256": "0eb6ccfcbcbb97bf55c9845596d467ac99caa8990a57584cf89d2d0c28f7fb29"
+  },
+  {
+    "path": "tsconfig.base.json",
+    "bytes": 554,
+    "sha256": "eea9b73c99e36e35d2afca6fb313899ebb214840beedad7a67ec07d880857f1b"
+  },
+  {
+    "path": "scripts/downstream/diff-guard.mjs",
+    "bytes": 115,
+    "sha256": "a6b75df1192bc6fc5f60d5fd26dfef01ae257f3394873cead832cb619267b136"
+  },
+  {
+    "path": "scripts/downstream/verify-patch-ledger.mjs",
+    "bytes": 16334,
+    "sha256": "b5352daf93e2aa931eb2f27108ff17f8a769e1ad32c37a0feb9553b1b188ae98"
+  },
+  {
+    "path": "scripts/downstream/verify-patch-ledger.test.mjs",
+    "bytes": 15885,
+    "sha256": "3eff505413adb2a3c9397277feca6b52314dfcdb5a3803011a2533761f90b4ee"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "bytes": 206012,
+    "sha256": "fe1b32743be89b99655a1894d2eb7ca3efe8ac657aa7894d478c8d91f3b0b790"
+  },
+  {
+    "path": "docs/downstream/plan-b-status.md",
+    "bytes": 8485,
+    "sha256": "916508787471b7151b18bf22a9cebc2fb56c8f88bbbdf630d72f8b1ddc74fa6b"
+  },
+  {
+    "path": "docs/downstream/gap-register-2026-12-03.md",
+    "bytes": 13644,
+    "sha256": "2cd27d5d3d4d25c6f15778dd4c2e67dfce6105c3acee442a03ff3853cd74273c"
+  },
+  {
+    "path": "docs/downstream/decisions/B-07.md",
+    "bytes": 16710,
+    "sha256": "3b1b252d1dadb034dffc3ee699cfb53d8d3b0e39eb45dee73413001c38fc06a2"
+  },
+  {
+    "path": "docs/downstream/b13-closure-report.md",
+    "bytes": 8952,
+    "sha256": "353e8fa368568e4dc3accaabd7471eba15e0b08df12178ad62150ac7ae525d9b"
+  },
+  {
+    "path": "docs/downstream/b03-poc-exception-v1.md",
+    "bytes": 3628,
+    "sha256": "3ca843166b32b3a5280e97f6e427c3b80b7a9a994c27fe70c3ac3c8f2a7efbf2"
+  },
+  {
+    "path": "docs/downstream/b03-poc-exception-v2.md",
+    "bytes": 1724,
+    "sha256": "6a358a4de5e304783858d220dc7f197bac15ff22417c663f59a7e0115366f17d"
+  },
+  {
+    "path": "docs/downstream/b03-harness-test-exception-v3.md",
+    "bytes": 781,
+    "sha256": "fe42e9b89df485c8c8e8ac11c262c588c2a8685c167a67e8f86f27efafb7a098"
+  },
+  {
+    "path": "docs/downstream/b03-harness-test-exception-v4.md",
+    "bytes": 1233,
+    "sha256": "21ec055339bd79a105a70cbbaa9fb3a5d44ae0fbae79688b1ec5496005b2679f"
+  }
+]

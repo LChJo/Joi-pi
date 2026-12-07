@@ -1,0 +1,8 @@
+cwd=I:\AI\Joi-pi\.artifacts\b08\sandbox\worktree
+command=C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\bin\harnessl3.mjs task handoff 54e83764-6d76-4d2d-a2b8-42d95bf8926e --data-dir I:\AI\Joi-pi\.artifacts\b08\sandbox\data --json --quiet-progress
+{"data":{"binding":{"catalogRevision":"d9bcbd9c0d9c2cc74ecf1fa1a04bb0e7cf91f879220b451c082da9419dcd5063","mode":"snapshot","modelRevision":"a54cc781a633fe0769f5f8fd0781d1168d9db655a80eccc76f2de9026aa27041","projectId":"08114fa5-6587-4de0-ab5f-e482c80eab25","sourceScanRevision":null,"sourceVersion":{"head":null,"status":"unknown","treeHash":null},"worktreeId":"ef2d2498-a214-4bbe-aeb0-cd992dfabdff"},"completeness":"complete","kind":"handoff","observation":"archived-resources; understanding-and-execution-unknown","packet":{"contexts":[],"evidence":[],"scope":"returned-entities-only"},"skillPlan":{"batchId":"b3fa924d-137d-4d4f-b792-2ddb41d5f494","catalogRevision":"d9bcbd9c0d9c2cc74ecf1fa1a04bb0e7cf91f879220b451c082da9419dcd5063","id":"c0bf9306-b5ad-4947-8781-428020239284","observation":"selection-recorded; execution-unknown","routerVersion":"skill-hub/4","skills":[]},"status":"complete","taskId":"54e83764-6d76-4d2d-a2b8-42d95bf8926e","throughBatchId":"b3fa924d-137d-4d4f-b792-2ddb41d5f494"},"ok":true,"replayed":false,"requestId":"4dc10597-7176-4c23-8c3a-95fef9073ac1","schemaVersion":1,"target":{"projectId":"08114fa5-6587-4de0-ab5f-e482c80eab25","worktreeId":"ef2d2498-a214-4bbe-aeb0-cd992dfabdff"}}
+
+STDERR
+
+exit=0
+error=

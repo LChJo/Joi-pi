@@ -1,0 +1,18 @@
+command: node <fake-global>/node_modules/@harnessl3-pi/pi-coding-agent/dist/bundle/cli.js update self
+settings: npmCommand = [node, <mock-npm.mjs>]
+feed: { version: 1.7.0+harness.2 }
+package-manager root: <temp>/global
+Updated pi from 1.7.0+harness.1 to 1.7.0+harness.2
+EXIT:0
+--- calls ---
+["root","-g"]
+["view","@harnessl3-pi/pi-coding-agent@harness-latest","version","--json"]
+["install","-g","--ignore-scripts","--min-release-age=0","@harnessl3-pi/pi-coding-agent@1.7.0+harness.2"]
+--- installed package ---
+{
+  "name": "@harnessl3-pi/pi-coding-agent",
+  "version": "1.7.0+harness.2",
+  "bin": {
+    "harness-pi": "dist/bundle/cli.js"
+  }
+}

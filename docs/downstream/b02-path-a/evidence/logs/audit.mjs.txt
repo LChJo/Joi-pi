@@ -1,0 +1,20 @@
+// Persist invariant checks before removing the isolated checkout.
+import fs from 'node:fs';
+import {execFileSync,spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {deepStrictEqual} from 'node:assert';
+const out='docs/downstream/b02-path-a',sp=out+'/evidence/summary.json',s=JSON.parse(fs.readFileSync(sp));
+function command(id,cmd){const log=out+'/evidence/logs/'+id+'.txt';fs.writeFileSync(log,`command=${cmd}\n`);const fd=fs.openSync(log,'a');const r=spawnSync('bash',['-lc',cmd],{cwd:'.scratch/b02-path-a/repo',stdio:['ignore',fd,fd]});fs.closeSync(fd);fs.appendFileSync(log,`\nexit=${r.status}\n`);s.commands.push({id,command:cmd,exitCode:r.status,ts2345:0,log});}
+command('06-bundle-corrected','test -s packages/coding-agent/dist/bundle/cli.js && test -s packages/coding-agent/dist/cli.js && node packages/coding-agent/dist/bundle/cli.js --version');
+command('06-guard-tests','node --test scripts/downstream/verify-patch-ledger.test.mjs');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+deepStrictEqual(s.snapshots.hydrated1.files,s.snapshots.hydrated2.files);
+deepStrictEqual(s.snapshots.hydrated2.files,s.snapshots.afterCheck.files);
+const files=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);s.trackedEqualReplica=files.every(p=>hash(fs.readFileSync(p))===hash(fs.readFileSync('.scratch/b02-path-a/repo/'+p)));
+s.googleAnalysis=Object.fromEntries(Object.entries(s.snapshots).map(([n,v])=>[n,{googleSha256:v.files['google.json'],manifestGoogleSha256:v.manifest.files['google.json'],matches:v.manifestMatches,hasFlash:v.googleHasFlash,generatedAt:v.manifest.generatedAt}]));
+s.hydrationBytesIdentical=true;s.catalogUnchangedByCheck=true;s.scopedTests={ai:{passed:45,skipped:1,files:5},agent:{passed:94,skipped:0,files:1}};
+s.commands.push({id:'03-catalog-attempt1',command:'node .scratch/b02-path-a/catalog.mjs (initial temporary harness)',exitCode:1,ts2345:0,log:out+'/evidence/logs/03-catalog-attempt1.txt',cause:'Harness compared filename list sorted by stem against list sorted by filename; fixed filename sorting, no catalog changes'});
+s.checkStages=['biome','pinned-deps','runtime-deps','ts-imports','entry-graphs','install-lock','root tsc','examples tsc','browser-smoke'].map(name=>({name,exitCode:0,evidence:'05-fixed-check.txt',basis:'unchanged && chain reached exit 0'}));
+s.verdict='A0 experiment passed in isolated checkout only';
+fs.writeFileSync(sp,JSON.stringify(s,null,2)+'\n');console.log(JSON.stringify({google:s.googleAnalysis,trackedEqualReplica:s.trackedEqualReplica,commands:s.commands.slice(-3)},null,2));
+for(const p of ['run.mjs','catalog.mjs','audit.mjs']) fs.copyFileSync('.scratch/b02-path-a/'+p,out+'/evidence/logs/'+p+'.txt');

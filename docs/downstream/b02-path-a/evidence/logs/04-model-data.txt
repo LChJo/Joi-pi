@@ -1,0 +1,14 @@
+cwd=I:\AI\Joi-pi\.scratch\b02-path-a\repo
+command=npm run check:model-data
+start=2026-12-02T10:47:00.916Z
+
+> pi-monorepo@0.0.3 check:model-data
+> npm --prefix packages/ai run check:model-data
+
+
+> @earendil-works/pi-ai@1.7.0 check:model-data
+> node scripts/check-model-data.ts
+
+Generated model data is valid.
+
+exit=0 signal=null error=

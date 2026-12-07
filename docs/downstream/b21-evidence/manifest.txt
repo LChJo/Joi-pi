@@ -1,0 +1,11 @@
+COMMAND node scripts/downstream/b21-build-manifest.mjs
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+source I:\AI\Joi-pi\.artifacts\b04\dist\source\skills
+files 55 skills 27 groups 7
+catalogRevision d9bcbd9c0d9c2cc74ecf1fa1a04bb0e7cf91f879220b451c082da9419dcd5063
+manifest I:\AI\Joi-pi\packages\coding-agent\src\extensions\harness\b21-skills\seed\manifest.json
+
+ERROR none
+EXIT 0
+PROTECTED_CHANGED 0

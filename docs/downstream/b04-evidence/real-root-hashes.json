@@ -1,0 +1,37 @@
+{
+  "before": [
+    {
+      "sha256": "9a74049e377606f9e369bc2a21a1932dbc16d91a3432657138aa7682226c9bd2",
+      "files": 787
+    },
+    {
+      "sha256": "625fe6f3796cefab27f6a7b8ffaeee9d2a22c3b06e7372b6612084fce47e8276",
+      "files": 6
+    },
+    {
+      "sha256": "7fd1de75b8bf645c46b8310eb62c5c3bbc7b76009acc014ee2e327b3cafa7ef9",
+      "files": 2490
+    }
+  ],
+  "after": [
+    {
+      "sha256": "9a74049e377606f9e369bc2a21a1932dbc16d91a3432657138aa7682226c9bd2",
+      "files": 787
+    },
+    {
+      "sha256": "625fe6f3796cefab27f6a7b8ffaeee9d2a22c3b06e7372b6612084fce47e8276",
+      "files": 6
+    },
+    {
+      "sha256": "7fd1de75b8bf645c46b8310eb62c5c3bbc7b76009acc014ee2e327b3cafa7ef9",
+      "files": 2490
+    }
+  ],
+  "unchanged": true,
+  "roots": [
+    "platform-default",
+    "optional-original-env",
+    "source-local-roots"
+  ],
+  "includesMtime": true
+}

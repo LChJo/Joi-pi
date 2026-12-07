@@ -1,0 +1,9 @@
+{
+	"name": "@harnessl3-pi/b21-skills",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": "./index.ts",
+	"description": "Bundled reviewed L3 skills seed, locked manifest and installation health check",
+	"license": "MIT"
+}

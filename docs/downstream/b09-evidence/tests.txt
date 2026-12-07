@@ -1,0 +1,26 @@
+Command: node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test poc/b09-model-auth/snapshot.test.ts
+▶ B09 snapshot authentication contract
+  ✔ no credentials filters both providers (10.3295ms)
+  ✔ syntactically configured fake key is available without remote validation (6.1664ms)
+  ✔ expired OAuth remains available in local check (5.9268ms)
+  ✔ unexpired mock OAuth has the same local status (4.422ms)
+  ✔ environment source is not stored credential (5.3231ms)
+  ✔ scoped getAvailable does not update synchronous snapshot (0.3637ms)
+  ✔ availability failure preserves old snapshot and reports error (13.8541ms)
+  ✔ runtime key synchronizes locally and removal clears it (4.0801ms)
+  ✔ provider-owned filtering can narrow an authenticated catalog (10.5289ms)
+  ✔ keyless local provider may be configured without stored credentials (12.4088ms)
+  ✔ credentials are provider-scoped in a fresh runtime (8.3551ms)
+  ✔ expired mock OAuth can fail request resolution while remaining locally available (13.4022ms)
+✔ B09 snapshot authentication contract (101.9228ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1271.1165
+
+EXIT 0
+

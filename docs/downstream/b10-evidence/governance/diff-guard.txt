@@ -1,0 +1,1272 @@
+COMMAND node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0 --explain
+CWD I:\AI\Joi-pi
+START 2026-12-02T20:43:30.820Z
+NODE v24.22.3 PLATFORM win32
+M small package.json
+M small packages/coding-agent/src/extensions/index.ts
+M small scripts/build-coding-agent-bundle.mjs
+A small .github/workflows/downstream-ci.yml
+A addition docs/downstream/b02-closure.md
+A addition docs/downstream/b02-evidence/artifacts.txt
+A addition docs/downstream/b02-evidence/build.txt
+A addition docs/downstream/b02-evidence/check.txt
+A addition docs/downstream/b02-evidence/check/model-data.json
+A addition docs/downstream/b02-evidence/check/provenance.txt
+A addition docs/downstream/b02-evidence/check/reproduce.txt
+A addition docs/downstream/b02-evidence/check/summary.json
+A addition docs/downstream/b02-evidence/downstream-build-fixed.txt
+A addition docs/downstream/b02-evidence/downstream-build.txt
+A addition docs/downstream/b02-evidence/environment.txt
+A addition docs/downstream/b02-evidence/install.txt
+A addition docs/downstream/b02-evidence/install/cleanup.txt
+A addition docs/downstream/b02-evidence/install/consumer-package.json
+A addition docs/downstream/b02-evidence/install/document-validation.txt
+A addition docs/downstream/b02-evidence/install/finish-script.txt
+A addition docs/downstream/b02-evidence/install/install.txt
+A addition docs/downstream/b02-evidence/install/isolation-script.txt
+A addition docs/downstream/b02-evidence/install/module-resolutions.txt
+A addition docs/downstream/b02-evidence/install/pack.txt
+A addition docs/downstream/b02-evidence/install/resolution.txt
+A addition docs/downstream/b02-evidence/install/result.json
+A addition docs/downstream/b02-evidence/install/sha256.json
+A addition docs/downstream/b02-evidence/install/smoke-final.txt
+A addition docs/downstream/b02-evidence/install/smoke-script.txt
+A addition docs/downstream/b02-evidence/install/smoke.txt
+A addition docs/downstream/b02-evidence/install/status.txt
+A addition docs/downstream/b02-evidence/install/tui-environment.txt
+A addition docs/downstream/b02-evidence/install/verify-script.txt
+A addition docs/downstream/b02-evidence/scoped-tests.txt
+A addition docs/downstream/b02-evidence/smoke-final.txt
+A addition docs/downstream/b02-evidence/smoke.txt
+A addition docs/downstream/b02-path-a/catalog/lock.json
+A addition docs/downstream/b02-path-a/catalog/models.all.json
+A addition docs/downstream/b02-path-a/evidence/logs/00-preflight.txt
+A addition docs/downstream/b02-path-a/evidence/logs/01-clone.txt
+A addition docs/downstream/b02-path-a/evidence/logs/01-install.txt
+A addition docs/downstream/b02-path-a/evidence/logs/02-baseline-check.txt
+A addition docs/downstream/b02-path-a/evidence/logs/02b-online-build.txt
+A addition docs/downstream/b02-path-a/evidence/logs/02b-online-check.txt
+A addition docs/downstream/b02-path-a/evidence/logs/03-catalog-attempt1.txt
+A addition docs/downstream/b02-path-a/evidence/logs/03-catalog.txt
+A addition docs/downstream/b02-path-a/evidence/logs/03-google-analysis.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-hydrate-repeat.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-hydrate.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-model-data.txt
+A addition docs/downstream/b02-path-a/evidence/logs/04-offline-build.txt
+A addition docs/downstream/b02-path-a/evidence/logs/05-after.txt
+A addition docs/downstream/b02-path-a/evidence/logs/05-before.txt
+A addition docs/downstream/b02-path-a/evidence/logs/05-fixed-check.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-agent-tests.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-ai-tests.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-bundle-corrected.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-bundle.txt
+A addition docs/downstream/b02-path-a/evidence/logs/06-guard-tests.txt
+A addition docs/downstream/b02-path-a/evidence/logs/08-cleanup.txt
+A addition docs/downstream/b02-path-a/evidence/logs/audit.mjs.txt
+A addition docs/downstream/b02-path-a/evidence/logs/catalog.mjs.txt
+A addition docs/downstream/b02-path-a/evidence/logs/run.mjs.txt
+A addition docs/downstream/b02-path-a/evidence/summary.json
+A addition docs/downstream/b02-path-a/experiment-report.md
+A addition docs/downstream/b02-path-a/production-landing-report.md
+A addition docs/downstream/b02-path-a/production/01-build-offline.txt
+A addition docs/downstream/b02-path-a/production/02-check.txt
+A addition docs/downstream/b02-path-a/production/03-guard.txt
+A addition docs/downstream/b02-path-a/production/04-hashes.txt
+A addition docs/downstream/b02-path-a/production/05-git-status.txt
+A addition docs/downstream/b03-evidence/guard.txt
+A addition docs/downstream/b03-evidence/inventory.mjs
+A addition docs/downstream/b03-evidence/root-check.txt
+A addition docs/downstream/b03-evidence/summary.json
+A addition docs/downstream/b03-evidence/tests.txt
+A addition docs/downstream/b03-evidence/ticket-command.txt
+A addition docs/downstream/b03-exception.md
+A addition docs/downstream/b03-poc-exception-v1.md
+A addition docs/downstream/b03-poc-exception-v2.md
+A addition docs/downstream/b03-report.md
+A addition docs/downstream/b04-evidence/archive.txt
+A addition docs/downstream/b04-evidence/b04-snapshot-retry.txt
+A addition docs/downstream/b04-evidence/b04-snapshot.txt
+A addition docs/downstream/b04-evidence/b04-verify-retry.txt
+A addition docs/downstream/b04-evidence/b04-verify.txt
+A addition docs/downstream/b04-evidence/build.txt
+A addition docs/downstream/b04-evidence/cleanup-command.txt
+A addition docs/downstream/b04-evidence/cleanup.txt
+A addition docs/downstream/b04-evidence/environment-final.txt
+A addition docs/downstream/b04-evidence/environment-red.txt
+A addition docs/downstream/b04-evidence/extract.txt
+A addition docs/downstream/b04-evidence/git-boundary-red.txt
+A addition docs/downstream/b04-evidence/health-red.txt
+A addition docs/downstream/b04-evidence/help.txt
+A addition docs/downstream/b04-evidence/init.txt
+A addition docs/downstream/b04-evidence/initialize-command.txt
+A addition docs/downstream/b04-evidence/install.txt
+A addition docs/downstream/b04-evidence/manual-stop.txt
+A addition docs/downstream/b04-evidence/precedence.json
+A addition docs/downstream/b04-evidence/real-root-hashes.json
+A addition docs/downstream/b04-evidence/root-check.txt
+A addition docs/downstream/b04-evidence/source-files.txt
+A addition docs/downstream/b04-evidence/source-head.txt
+A addition docs/downstream/b04-evidence/source-manifest.json
+A addition docs/downstream/b04-evidence/source-status.txt
+A addition docs/downstream/b04-evidence/status.txt
+A addition docs/downstream/b04-evidence/stop.txt
+A addition docs/downstream/b04-evidence/tests.txt
+A addition docs/downstream/b04-evidence/verify-final.txt
+A addition docs/downstream/b04-evidence/version.txt
+A addition docs/downstream/b04-report.md
+A addition docs/downstream/b05-evidence/cases.json
+A addition docs/downstream/b05-evidence/execution.json
+A addition docs/downstream/b05-evidence/tests.txt
+A addition docs/downstream/b05-evidence/trace-apply-gates.jsonl
+A addition docs/downstream/b05-evidence/trace-happy.jsonl
+A addition docs/downstream/b05-evidence/trace-off-catalog.jsonl
+A addition docs/downstream/b05-evidence/trace-out-of-order.jsonl
+A addition docs/downstream/b05-evidence/trace-reentry-guard-first.jsonl
+A addition docs/downstream/b05-evidence/trace-reentry-guard-last.jsonl
+A addition docs/downstream/b05-evidence/trace-runaway-budget.jsonl
+A addition docs/downstream/b05-evidence/trace-runaway-no-cap.jsonl
+A addition docs/downstream/b05-evidence/trace-select-after-read.jsonl
+A addition docs/downstream/b06-evidence/attempt-01-execution.json
+A addition docs/downstream/b06-evidence/attempt-01-tests.txt
+A addition docs/downstream/b06-evidence/execution.json
+A addition docs/downstream/b06-evidence/real-check.txt
+A addition docs/downstream/b06-evidence/real-conpty-clean-execution.json
+A addition docs/downstream/b06-evidence/real-conpty-clean-screens.json
+A addition docs/downstream/b06-evidence/real-conpty-clean.ansi.txt
+A addition docs/downstream/b06-evidence/real-conpty-execution.json
+A addition docs/downstream/b06-evidence/real-conpty-final-execution.json
+A addition docs/downstream/b06-evidence/real-conpty-final-screens.json
+A addition docs/downstream/b06-evidence/real-conpty-final.ansi.txt
+A addition docs/downstream/b06-evidence/real-conpty-screens.json
+A addition docs/downstream/b06-evidence/real-conpty.ansi.txt
+A addition docs/downstream/b06-evidence/real-pty-report.md
+A addition docs/downstream/b06-evidence/real-regression.txt
+A addition docs/downstream/b06-evidence/real-validation.json
+A addition docs/downstream/b06-evidence/snapshots.json
+A addition docs/downstream/b06-evidence/terminal-dark-36.ansi.txt
+A addition docs/downstream/b06-evidence/terminal-dark-80.ansi.txt
+A addition docs/downstream/b06-evidence/terminal-light-36.ansi.txt
+A addition docs/downstream/b06-evidence/terminal-light-80.ansi.txt
+A addition docs/downstream/b06-evidence/tests.txt
+A addition docs/downstream/b08-acceptance-report.md
+A addition docs/downstream/b08-evidence/attempts.txt
+A addition docs/downstream/b08-evidence/backup-manifest.json
+A addition docs/downstream/b08-evidence/backup-stop.txt
+A addition docs/downstream/b08-evidence/before-audit.txt
+A addition docs/downstream/b08-evidence/before-handoff.txt
+A addition docs/downstream/b08-evidence/checkpoint-stop.txt
+A addition docs/downstream/b08-evidence/drill-summary.json
+A addition docs/downstream/b08-evidence/formal-tests.txt
+A addition docs/downstream/b08-evidence/guard.txt
+A addition docs/downstream/b08-evidence/legacy-init.txt
+A addition docs/downstream/b08-evidence/legacy-stop.txt
+A addition docs/downstream/b08-evidence/legacy-task.txt
+A addition docs/downstream/b08-evidence/marker-negative.txt
+A addition docs/downstream/b08-evidence/migrated-audit.txt
+A addition docs/downstream/b08-evidence/migrated-handoff.txt
+A addition docs/downstream/b08-evidence/migrated-stop.txt
+A addition docs/downstream/b08-evidence/migration-apply.txt
+A addition docs/downstream/b08-evidence/migration-dry.txt
+A addition docs/downstream/b08-evidence/negative-stop.txt
+A addition docs/downstream/b08-evidence/observe.mjs.txt
+A addition docs/downstream/b08-evidence/packed-init.txt
+A addition docs/downstream/b08-evidence/packed-select.txt
+A addition docs/downstream/b08-evidence/packed-task.txt
+A addition docs/downstream/b08-evidence/prepare-current-state.txt
+A addition docs/downstream/b08-evidence/real-root-observation.json
+A addition docs/downstream/b08-evidence/restored-audit.txt
+A addition docs/downstream/b08-evidence/restored-handoff.txt
+A addition docs/downstream/b08-evidence/restored-stop.txt
+A addition docs/downstream/b08-evidence/restored-sync.txt
+A addition docs/downstream/b08-evidence/run.mjs.txt
+A addition docs/downstream/b08-evidence/source-verify.txt
+A addition docs/downstream/b09-evidence/attempt-02-execution.json
+A addition docs/downstream/b09-evidence/attempt-02-tests.txt
+A addition docs/downstream/b09-evidence/cases.json
+A addition docs/downstream/b09-evidence/execution.json
+A addition docs/downstream/b09-evidence/tests.txt
+A addition docs/downstream/b10-evidence/build.json
+A addition docs/downstream/b10-evidence/build.txt
+A addition docs/downstream/b10-evidence/bundle.json
+A addition docs/downstream/b10-evidence/check-final.json
+A addition docs/downstream/b10-evidence/check-final.txt
+A addition docs/downstream/b10-evidence/check.json
+A addition docs/downstream/b10-evidence/check.txt
+A addition docs/downstream/b10-evidence/config-execution.json
+A addition docs/downstream/b10-evidence/config-screen.txt
+A addition docs/downstream/b10-evidence/config.ansi.txt
+A addition docs/downstream/b10-evidence/config.json
+A addition docs/downstream/b10-evidence/config.txt
+A addition docs/downstream/b10-evidence/diff-guard.json
+A addition docs/downstream/b10-evidence/diff-guard.txt
+A addition docs/downstream/b10-evidence/governance/before.json
+A addition docs/downstream/b10-evidence/governance/build.json
+A addition docs/downstream/b10-evidence/governance/build.txt
+A addition docs/downstream/b10-evidence/governance/capture.mjs
+A addition docs/downstream/b10-evidence/governance/check.json
+A addition docs/downstream/b10-evidence/governance/check.txt
+A addition docs/downstream/b10-evidence/governance/guard.json
+A addition docs/downstream/b10-evidence/governance/guard.txt
+A addition docs/downstream/b10-evidence/guard.json
+A addition docs/downstream/b10-evidence/guard.txt
+A addition docs/downstream/b10-evidence/review/after.json
+A addition docs/downstream/b10-evidence/review/analysis.json
+A addition docs/downstream/b10-evidence/review/analyze.mjs
+A addition docs/downstream/b10-evidence/review/audit.mjs
+A addition docs/downstream/b10-evidence/review/baseline-keys.json
+A addition docs/downstream/b10-evidence/review/before.json
+A addition docs/downstream/b10-evidence/review/build.json
+A addition docs/downstream/b10-evidence/review/build.txt
+A addition docs/downstream/b10-evidence/review/bundle.json
+A addition docs/downstream/b10-evidence/review/check.json
+A addition docs/downstream/b10-evidence/review/check.txt
+A addition docs/downstream/b10-evidence/review/config-execution.json
+A addition docs/downstream/b10-evidence/review/config-replay-v2.mjs
+A addition docs/downstream/b10-evidence/review/config-replay.mjs
+A addition docs/downstream/b10-evidence/review/config-retry.json
+A addition docs/downstream/b10-evidence/review/config-retry.txt
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/011fd5da
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/02ad2ae9
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/073a21c0
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/0dd3b7c5
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/1d2a1926
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/350fc173
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/3705f4d0
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/3d370bca
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/4d81909e
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/698759d0
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/6a825039
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/7d285949
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/83740e25
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/8b8d4de7
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/90dfac94
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/9acec572
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/a5669301
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/ae0f24f9
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/db62bd29
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/e502d640
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/e5db0957
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/f6dc2a52
+A addition docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/fe716cc5
+A addition docs/downstream/b10-evidence/review/config-screen.txt
+A addition docs/downstream/b10-evidence/review/config.ansi.txt
+A addition docs/downstream/b10-evidence/review/config.json
+A addition docs/downstream/b10-evidence/review/config.txt
+A addition docs/downstream/b10-evidence/review/diff-guard.json
+A addition docs/downstream/b10-evidence/review/diff-guard.txt
+A addition docs/downstream/b10-evidence/review/final-integrity.json
+A addition docs/downstream/b10-evidence/review/final-inventory.tsv
+A addition docs/downstream/b10-evidence/review/finalize.mjs
+A addition docs/downstream/b10-evidence/review/frozen-final.json
+A addition docs/downstream/b10-evidence/review/frozen.json
+A addition docs/downstream/b10-evidence/review/guard.json
+A addition docs/downstream/b10-evidence/review/guard.txt
+A addition docs/downstream/b10-evidence/review/historical-verdicts-expanded.json
+A addition docs/downstream/b10-evidence/review/historical-verdicts.json
+A addition docs/downstream/b10-evidence/review/implementation-evidence-summary.json
+A addition docs/downstream/b10-evidence/review/inventory-original.json
+A addition docs/downstream/b10-evidence/review/inventory-original.tsv
+A addition docs/downstream/b10-evidence/review/ledger-summary.json
+A addition docs/downstream/b10-evidence/review/replay-cli.mjs
+A addition docs/downstream/b10-evidence/review/report-retry.mjs
+A addition docs/downstream/b10-evidence/review/report-retry.txt
+A addition docs/downstream/b10-evidence/review/report-v2.mjs
+A addition docs/downstream/b10-evidence/review/report.mjs
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/01f25b65
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0274927e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/02ba21b7
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/052768c8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/05330103
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/056407a9
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/05b95c81
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0742f03e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0778b960
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/08211eb2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/090dbd98
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0aaed951
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0b4d326d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0c641507
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0d17afb7
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0dc02503
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0df68674
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0f44aab6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/10cb14e2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/10d12405
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/11ca6000
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/11e0bcf8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/128ffeb6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/133aee2d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/138070dc
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/13fbcebc
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/149c4644
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/163becca
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/164e3e5e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/16766a0a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/18ed1e1b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1a5e8e8d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1b93bf09
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1be2b9da
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1bffe019
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1c469ae5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1d663bac
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1e01f894
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1e8da686
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1ee1f213
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1ee5b179
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1f5d4d6e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1fb8f4f3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1fc63101
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1fe241a5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/205c8d02
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2131725a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/222d1c3b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/22a11d19
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/22d1fe93
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/22d2135e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2346b12a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/23be0144
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/23fba0a5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/24011fb1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2434bc16
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/24992b98
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/253ca67b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/27f2aa55
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/282982b9
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2888347a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/288b64fa
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2898560b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/28a61c69
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2ae13c45
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2b0f4b6b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2c4092c9
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2dfef59f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2e1122c4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2edd52db
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2ee0e535
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2efdc5f1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/30defcc4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/310cc71e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/31a335e9
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/327c1c07
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/32ee23a2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/33c51e20
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/343e81c6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/347b6177
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3628c445
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/369baa21
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3889e187
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/38fc941f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3929c3fd
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/396e95f5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/39932d86
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3a0d2d35
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3a8a01a8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3a9d8b43
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3aef3075
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3b261113
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3b489018
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3d0b21d9
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3d0f0362
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3d34684b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3df413b6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3fb42a37
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3ff5494a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/40280e60
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/402b9ced
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/402d22e1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/418c6632
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/42ea4611
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/43741164
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/43a02dbe
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/441aa218
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/46b235d2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/478b0f9e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/47a248f8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/49811c20
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4a6b5991
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4b9e98c6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4d38a327
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4dbb7a18
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4dca171b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4ea08a3f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4ff3b2bd
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/50aab4ea
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/50b2f904
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/512a6da0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5210925e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/53ecf786
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/543b651d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5474dcc7
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/54ce9568
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/55100888
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/55197fc5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/553b7af3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5558b83f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5651a404
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/56a9a2bb
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/57265523
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/582906d3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/59223d85
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5963f626
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5984469f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/59f42f8b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5a249081
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5b1bb164
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5cc2a5f2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5d4c732f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5db76f6b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5dd238c0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e0ed80f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e2734d7
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e44306a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e7d0d5d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5ed2b572
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5ed7f7db
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5f8deeb1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6176a9b5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/61a71c97
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/61f1d3fb
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/62eddf8a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/63d4f7f3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/64506dd0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/647d847c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/65566701
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/66b763a6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/67ef7bde
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/685371b6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/68f5b890
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6a31058b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6c2fd108
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6d57fb5d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6d58e5bb
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6eb2502a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6f74c50b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/701a046d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/70f983f3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7116147f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/716d12a6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7242c21e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/728b0581
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7313f723
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/73158906
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/73fb952b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7418e241
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/745708c8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/75d38e6f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/75d8ff37
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/75f522a1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7715fc2c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/771e5d19
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/77275b3c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/780a6805
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/789dd9a4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7a01d94e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7aa6ee01
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7b0590ed
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7de2104f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7de5f39a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7e1d748b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7f33fee5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/800e8a5f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8078686f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/812b8370
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/81bc70ec
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/81f899eb
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8206ae0a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/82884d2a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/863b37e7
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/874b7136
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/87a30202
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8862032d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/88f1dc55
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/898c22f0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8a586ea8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8a5bb9fc
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8ab70cb2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8c5d72ae
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8c62a113
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8dd99279
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8deab10b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8e3c6c89
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8e623d0b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8f19f1de
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8f2491c8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8fa9309a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9000aef3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/902c662a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/911342f2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9115bfdb
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9118f4fa
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9186e2f2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91968dc1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91a0a363
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91c7bbd0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91fe7831
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/922da448
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/92514b71
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/92f65872
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/941ef74f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/96c57777
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/97af179d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/99e350e4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9a820759
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9bb7b87b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9d0fff67
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9d4f46f1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9d5899b0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9de3f3ae
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9f70617f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9fb5e6d3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9fb85165
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a009880d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a04c762a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a0f03400
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a1194e24
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a20cefa2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a273538d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a4be7766
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a4f97284
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a51dd74d
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a55bff1b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a5f77833
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a66ae14c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a6c2c369
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a8666b05
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a86d680a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a873c003
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a8aab654
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a9054abf
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a960a675
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/aa6fafb1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ab0dca28
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ab69c9a1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ac185236
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/acc15438
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ad02c34a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ad92ba0e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ae5b14c8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ae77d203
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/af1fbec1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/af467df1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/afb5d9e8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b09573be
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b1205eb4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b17a6dec
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b1b2f9d3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b2fdad6c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b30b2046
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b3d0c11e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b53f3bd0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b629975a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b673a402
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b93d3c5f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b9b8683e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b9d3826e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bafcfb84
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bb6b8034
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bc69dc17
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bca1b093
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bec55151
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/befe29aa
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bf783b2b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bf9d4cf2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bfa67430
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bfd46e2f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c0b8f1a6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c156be25
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c1f269f7
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2c12aee
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2cd5490
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2e71370
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2e89ba5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c33c2aa8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c36203b4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c3bf3a3e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c3d43d26
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c3d72b9c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c494c4b4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c62a112f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c6a94a73
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c85b1359
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c9f25af6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/caff35bc
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cb8f2da8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cc4f384a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ccbf9915
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cd9eed22
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cdbc8c67
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ce1833ab
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ce41c404
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cf2c35d3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cfb54825
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d0008a8c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d0250ad2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d02e982a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d0bf313c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d175d850
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d1c74c93
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d285e52c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d2c313b5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d3dfb061
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d4538125
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d5d61f9a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d5da8dd9
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d6dd70fa
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d7d680db
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d8dc3671
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d8e695f3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d93f46e0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d95719e2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d9892f45
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d9a236b3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/db4dcff5
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dd2d584e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/de92b24b
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dece3299
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dedad5f3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/df85a9e4
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dff8cb13
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dfff5d1a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e1462058
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e1710fbf
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e2e49554
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e3c1f166
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e3c2381c
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e440f416
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e63ff5b9
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e65baf3a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e69219a8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e6de864e
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e70df5b2
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e7a1795f
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e84f4f9a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e8877d49
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e8b21fee
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e97dd9ef
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e99de3de
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/eabcc204
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/eb64b5cd
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ebc98ecc
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ec16b6a7
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ece6bba0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ed5e7bde
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ee3e1ad1
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ef9665b0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/efe017e6
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f0647882
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f0e87c98
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f11cf2e0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f1ffc102
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f3ff6912
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f4cb9649
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f4d77aeb
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f515c638
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f6f867a3
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f7182f57
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f73592ff
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/faaaaae8
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fbbad274
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fc986d28
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fd024c1a
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fd0b4031
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fd163170
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fdffffb0
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fe479403
+A addition docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fec5a12f
+A addition docs/downstream/b10-evidence/review/sandbox/npm-cache/_update-notifier-last-checked
+A addition docs/downstream/b10-evidence/review/sandbox/pi-browser-smoke.js
+A addition docs/downstream/b10-evidence/review/sensitive-scan.json
+A addition docs/downstream/b10-evidence/review/source-diff.txt
+A addition docs/downstream/b10-evidence/review/tests.json
+A addition docs/downstream/b10-evidence/review/tests.txt
+A addition docs/downstream/b10-evidence/tests-01.json
+A addition docs/downstream/b10-evidence/tests-01.txt
+A addition docs/downstream/b10-evidence/tests-02.json
+A addition docs/downstream/b10-evidence/tests-02.txt
+A addition docs/downstream/b10-evidence/tests-final.json
+A addition docs/downstream/b10-evidence/tests-final.txt
+A addition docs/downstream/b10-implementation-report.md
+A addition docs/downstream/baseline-before.json
+A addition docs/downstream/baseline-release-check.json
+A addition docs/downstream/baseline-release-page-check.json
+A addition docs/downstream/baseline.md
+A addition docs/downstream/branching.md
+A addition docs/downstream/decisions/B-05.md
+A addition docs/downstream/decisions/B-06.md
+A addition docs/downstream/decisions/B-07.md
+A addition docs/downstream/decisions/B-08.md
+A addition docs/downstream/decisions/B-09.md
+A addition docs/downstream/gap-register-2026-12-02.md
+A addition docs/downstream/l3-baseline.md
+A addition docs/downstream/layers/layer-12-baseline.json
+A addition docs/downstream/layers/layer-12-evidence.txt
+A addition docs/downstream/layers/layer-12-integration.md
+A addition docs/downstream/ledger-integration-evidence.txt
+A addition docs/downstream/original-root/.gitignore
+A addition docs/downstream/original-root/LICENSE
+A addition docs/downstream/patch-ledger.md
+A addition docs/downstream/plan-b-status.md
+A addition docs/downstream/reviews/B-06-evidence-review.md
+A addition docs/downstream/reviews/B-09-dto-review.md
+A addition docs/downstream/reviews/B-10-implementation-review.md
+A exception docs/plan-b-baseline.md
+A exception docs/plan-b-build-log.md
+A exception docs/plan-b-gap-register.md
+A exception docs/plan-b-tickets-digest.md
+A exception docs/plan-b-tickets.md
+A addition packages/coding-agent/src/extensions/harness/downstream/index.ts
+A addition packages/coding-agent/src/extensions/harness/downstream/package.json
+A addition packages/coding-agent/src/extensions/harness/index.ts
+A unknown packages/coding-agent/test/harness-extension.test.ts
+A addition poc/b05-extension-events/events.test.ts
+A addition poc/b05-extension-events/faults.ts
+A addition poc/b05-extension-events/harness-extension.ts
+A addition poc/b05-extension-events/run.mjs
+A addition poc/b05-extension-events/trace.ts
+A addition poc/b06-tui-widgets/package-lock.json
+A addition poc/b06-tui-widgets/package.json
+A addition poc/b06-tui-widgets/pty-extension.ts
+A addition poc/b06-tui-widgets/real-pty.mjs
+A addition poc/b06-tui-widgets/run.mjs
+A addition poc/b06-tui-widgets/verify-real-pty.mjs
+A addition poc/b06-tui-widgets/widget.test.ts
+A addition poc/b06-tui-widgets/widget.ts
+A addition poc/b09-model-auth/run.mjs
+A addition poc/b09-model-auth/snapshot.test.ts
+A addition scripts/downstream/b10-config.mjs
+A addition scripts/downstream/b10-run.mjs
+A addition scripts/downstream/build.mjs
+A addition scripts/downstream/diff-guard.mjs
+A addition scripts/downstream/hydrate-catalog.mjs
+A addition scripts/downstream/smoke.mjs
+A addition scripts/downstream/verify-patch-ledger.mjs
+A addition scripts/downstream/verify-patch-ledger.test.mjs
+A exception tools/l3/environment.mjs
+A exception tools/l3/environment.test.mjs
+A exception tools/l3/health.test.mjs
+A exception tools/l3/manage.mjs
+BASE fb0fe823539f6d04850f6e34748c01f01f212e1f
+CHANGES 743 LEDGER 233
+COUNTS {"addition":729,"small":4,"exception":9,"forbidden":0,"unknown":1}
+UPSTREAM_FILES
+package.json
+packages/coding-agent/src/extensions/index.ts
+scripts/build-coding-agent-bundle.mjs
+PROTECTED_HASHES 9 checked
+POC_HASHES 10 checked
+PTY_HASHES 5 checked
+FAIL Unregistered change: packages/coding-agent/src/extensions/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/build-coding-agent-bundle.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/build.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/build.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/bundle.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check-final.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check-final.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config-execution.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config-screen.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.ansi.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/diff-guard.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/diff-guard.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/before.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/build.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/build.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/capture.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/check.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/check.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/guard.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/governance/guard.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/guard.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/guard.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/after.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/analysis.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/analyze.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/audit.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/baseline-keys.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/before.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/build.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/build.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/bundle.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/check.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/check.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-execution.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-replay-v2.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-replay.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-retry.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-retry.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/011fd5da; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/02ad2ae9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/073a21c0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/0dd3b7c5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/1d2a1926; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/350fc173; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/3705f4d0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/3d370bca; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/4d81909e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/698759d0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/6a825039; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/7d285949; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/83740e25; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/8b8d4de7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/90dfac94; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/9acec572; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/a5669301; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/ae0f24f9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/db62bd29; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/e502d640; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/e5db0957; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/f6dc2a52; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-sandbox-W0IYQF/node-compile-cache/v24.22.3-x64-964aae3f/fe716cc5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config-screen.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config.ansi.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/config.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/diff-guard.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/diff-guard.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/final-integrity.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/final-inventory.tsv; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/finalize.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/frozen-final.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/frozen.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/guard.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/guard.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/historical-verdicts-expanded.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/historical-verdicts.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/implementation-evidence-summary.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/inventory-original.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/inventory-original.tsv; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/ledger-summary.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/replay-cli.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/report-retry.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/report-retry.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/report-v2.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/report.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/01f25b65; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0274927e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/02ba21b7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/052768c8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/05330103; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/056407a9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/05b95c81; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0742f03e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0778b960; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/08211eb2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/090dbd98; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0aaed951; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0b4d326d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0c641507; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0d17afb7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0dc02503; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0df68674; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/0f44aab6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/10cb14e2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/10d12405; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/11ca6000; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/11e0bcf8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/128ffeb6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/133aee2d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/138070dc; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/13fbcebc; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/149c4644; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/163becca; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/164e3e5e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/16766a0a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/18ed1e1b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1a5e8e8d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1b93bf09; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1be2b9da; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1bffe019; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1c469ae5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1d663bac; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1e01f894; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1e8da686; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1ee1f213; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1ee5b179; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1f5d4d6e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1fb8f4f3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1fc63101; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/1fe241a5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/205c8d02; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2131725a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/222d1c3b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/22a11d19; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/22d1fe93; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/22d2135e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2346b12a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/23be0144; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/23fba0a5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/24011fb1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2434bc16; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/24992b98; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/253ca67b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/27f2aa55; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/282982b9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2888347a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/288b64fa; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2898560b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/28a61c69; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2ae13c45; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2b0f4b6b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2c4092c9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2dfef59f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2e1122c4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2edd52db; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2ee0e535; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/2efdc5f1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/30defcc4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/310cc71e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/31a335e9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/327c1c07; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/32ee23a2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/33c51e20; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/343e81c6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/347b6177; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3628c445; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/369baa21; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3889e187; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/38fc941f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3929c3fd; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/396e95f5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/39932d86; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3a0d2d35; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3a8a01a8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3a9d8b43; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3aef3075; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3b261113; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3b489018; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3d0b21d9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3d0f0362; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3d34684b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3df413b6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3fb42a37; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/3ff5494a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/40280e60; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/402b9ced; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/402d22e1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/418c6632; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/42ea4611; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/43741164; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/43a02dbe; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/441aa218; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/46b235d2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/478b0f9e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/47a248f8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/49811c20; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4a6b5991; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4b9e98c6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4d38a327; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4dbb7a18; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4dca171b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4ea08a3f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/4ff3b2bd; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/50aab4ea; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/50b2f904; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/512a6da0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5210925e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/53ecf786; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/543b651d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5474dcc7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/54ce9568; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/55100888; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/55197fc5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/553b7af3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5558b83f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5651a404; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/56a9a2bb; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/57265523; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/582906d3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/59223d85; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5963f626; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5984469f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/59f42f8b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5a249081; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5b1bb164; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5cc2a5f2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5d4c732f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5db76f6b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5dd238c0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e0ed80f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e2734d7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e44306a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5e7d0d5d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5ed2b572; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5ed7f7db; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/5f8deeb1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6176a9b5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/61a71c97; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/61f1d3fb; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/62eddf8a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/63d4f7f3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/64506dd0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/647d847c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/65566701; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/66b763a6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/67ef7bde; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/685371b6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/68f5b890; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6a31058b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6c2fd108; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6d57fb5d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6d58e5bb; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6eb2502a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/6f74c50b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/701a046d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/70f983f3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7116147f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/716d12a6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7242c21e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/728b0581; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7313f723; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/73158906; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/73fb952b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7418e241; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/745708c8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/75d38e6f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/75d8ff37; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/75f522a1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7715fc2c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/771e5d19; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/77275b3c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/780a6805; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/789dd9a4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7a01d94e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7aa6ee01; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7b0590ed; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7de2104f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7de5f39a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7e1d748b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/7f33fee5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/800e8a5f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8078686f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/812b8370; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/81bc70ec; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/81f899eb; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8206ae0a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/82884d2a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/863b37e7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/874b7136; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/87a30202; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8862032d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/88f1dc55; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/898c22f0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8a586ea8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8a5bb9fc; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8ab70cb2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8c5d72ae; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8c62a113; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8dd99279; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8deab10b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8e3c6c89; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8e623d0b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8f19f1de; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8f2491c8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/8fa9309a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9000aef3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/902c662a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/911342f2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9115bfdb; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9118f4fa; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9186e2f2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91968dc1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91a0a363; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91c7bbd0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/91fe7831; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/922da448; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/92514b71; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/92f65872; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/941ef74f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/96c57777; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/97af179d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/99e350e4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9a820759; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9bb7b87b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9d0fff67; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9d4f46f1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9d5899b0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9de3f3ae; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9f70617f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9fb5e6d3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/9fb85165; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a009880d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a04c762a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a0f03400; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a1194e24; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a20cefa2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a273538d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a4be7766; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a4f97284; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a51dd74d; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a55bff1b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a5f77833; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a66ae14c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a6c2c369; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a8666b05; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a86d680a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a873c003; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a8aab654; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a9054abf; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/a960a675; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/aa6fafb1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ab0dca28; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ab69c9a1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ac185236; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/acc15438; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ad02c34a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ad92ba0e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ae5b14c8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ae77d203; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/af1fbec1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/af467df1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/afb5d9e8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b09573be; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b1205eb4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b17a6dec; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b1b2f9d3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b2fdad6c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b30b2046; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b3d0c11e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b53f3bd0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b629975a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b673a402; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b93d3c5f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b9b8683e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/b9d3826e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bafcfb84; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bb6b8034; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bc69dc17; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bca1b093; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bec55151; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/befe29aa; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bf783b2b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bf9d4cf2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bfa67430; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/bfd46e2f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c0b8f1a6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c156be25; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c1f269f7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2c12aee; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2cd5490; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2e71370; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c2e89ba5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c33c2aa8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c36203b4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c3bf3a3e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c3d43d26; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c3d72b9c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c494c4b4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c62a112f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c6a94a73; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c85b1359; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/c9f25af6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/caff35bc; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cb8f2da8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cc4f384a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ccbf9915; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cd9eed22; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cdbc8c67; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ce1833ab; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ce41c404; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cf2c35d3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/cfb54825; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d0008a8c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d0250ad2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d02e982a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d0bf313c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d175d850; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d1c74c93; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d285e52c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d2c313b5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d3dfb061; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d4538125; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d5d61f9a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d5da8dd9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d6dd70fa; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d7d680db; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d8dc3671; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d8e695f3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d93f46e0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d95719e2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d9892f45; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/d9a236b3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/db4dcff5; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dd2d584e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/de92b24b; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dece3299; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dedad5f3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/df85a9e4; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dff8cb13; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/dfff5d1a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e1462058; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e1710fbf; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e2e49554; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e3c1f166; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e3c2381c; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e440f416; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e63ff5b9; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e65baf3a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e69219a8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e6de864e; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e70df5b2; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e7a1795f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e84f4f9a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e8877d49; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e8b21fee; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e97dd9ef; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/e99de3de; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/eabcc204; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/eb64b5cd; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ebc98ecc; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ec16b6a7; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ece6bba0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ed5e7bde; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ee3e1ad1; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/ef9665b0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/efe017e6; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f0647882; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f0e87c98; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f11cf2e0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f1ffc102; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f3ff6912; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f4cb9649; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f4d77aeb; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f515c638; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f6f867a3; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f7182f57; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/f73592ff; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/faaaaae8; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fbbad274; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fc986d28; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fd024c1a; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fd0b4031; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fd163170; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fdffffb0; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fe479403; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/node-compile-cache/v24.22.3-x64-964aae3f/fec5a12f; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/npm-cache/_update-notifier-last-checked; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sandbox/pi-browser-smoke.js; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/sensitive-scan.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/source-diff.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/tests.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/review/tests.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-01.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-01.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-02.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-02.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-final.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-final.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-implementation-report.md; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/reviews/B-10-implementation-review.md; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/downstream/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/downstream/package.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL unknown path: packages/coding-agent/test/harness-extension.test.ts; stop and obtain independent scope approval, ledger cannot authorize it
+FAIL Unregistered change: packages/coding-agent/test/harness-extension.test.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/downstream/b10-config.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/downstream/b10-run.mjs; add exact path/type and required fields to patch-ledger.md
+
+EXIT 1
+SIGNAL null
+ERROR none

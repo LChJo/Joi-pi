@@ -1,0 +1,8 @@
+{
+  "cmd": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "packages/coding-agent/dist/bundle/cli.js",
+    "--version"
+  ],
+  "status": 0
+}

@@ -1,0 +1,10 @@
+command: node <fake-global>/.../cli.js update self
+PI_SELF_UPDATE_COMMAND: node <configured-update.mjs> install:{packageName}@{version}
+feed: 1.7.0+harness.2; installed: 1.7.0+harness.1
+Updated pi from 1.7.0+harness.1 to 1.7.0+harness.2
+EXIT:0
+--- configured args ---
+["install:@harnessl3-pi/pi-coding-agent@1.7.0+harness.2"]
+--- npm calls ---
+["root","-g"]
+["view","@harnessl3-pi/pi-coding-agent@harness-latest","version","--json"]

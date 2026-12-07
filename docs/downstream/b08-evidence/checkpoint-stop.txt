@@ -1,0 +1,8 @@
+cwd=I:\AI\Joi-pi\.artifacts\b08\sandbox\worktree
+command=C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\bin\harnessl3.mjs serve stop --data-dir I:\AI\Joi-pi\.artifacts\b08\sandbox\data --json --quiet-progress
+{"data":{"kind":"command-result","operation":"serve stop","result":{"build":null,"instanceId":null,"lifetime":"until-stopped","protocolVersion":1,"scope":"user-data-root","startedAt":null,"state":"stopped","url":null},"status":"complete"},"ok":true,"replayed":false,"requestId":"34a9b44f-f4bf-43df-aba8-6ce4f2e4b5fd","schemaVersion":1,"target":null}
+
+STDERR
+
+exit=0
+error=

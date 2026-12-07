@@ -1,0 +1,12 @@
+[
+  "ledgerCount",
+  "ledger",
+  "gateKeys",
+  "entryMetadata",
+  "absentFields",
+  "sources",
+  "protectedFiles",
+  "additions",
+  "changes",
+  "missing"
+]

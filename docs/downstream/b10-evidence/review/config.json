@@ -1,0 +1,7 @@
+{
+  "command": "node docs/downstream/b10-evidence/review/config-replay.mjs",
+  "exit": 1,
+  "signal": null,
+  "node": "v24.22.3",
+  "platform": "win32"
+}

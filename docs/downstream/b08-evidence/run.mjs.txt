@@ -1,0 +1,110 @@
+// Run B-08 acceptance experiments against the fixed, installed L3 copy only.
+import { spawnSync } from 'node:child_process';
+import { mkdir, readFile, writeFile, cp, readdir, lstat, unlink, readlink, symlink } from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { layout, isolatedEnvironment, initialize } from '../../tools/l3/environment.mjs';
+const root = process.cwd(), out = path.join(root, 'docs/downstream/b08-evidence');
+await mkdir(out, { recursive: true });
+const p = layout(path.join(root, '.artifacts/b08/sandbox'));
+p.source = path.join(root, '.artifacts/b04/dist/source');
+await initialize(p);
+const env = isolatedEnvironment(p);
+function run(name, args, cwd = p.source, expected = 0) {
+  const r = spawnSync(process.execPath, args, { cwd, env, encoding: 'utf8', timeout: 600000, maxBuffer: 64 * 1024 * 1024 });
+  const log = `cwd=${cwd}\ncommand=${process.execPath} ${args.join(' ')}\n${r.stdout ?? ''}\nSTDERR\n${r.stderr ?? ''}\nexit=${r.status}\nerror=${r.error ?? ''}\n`;
+  return writeFile(path.join(out, name + '.txt'), log).then(() => { console.log(name, r.status); assert.equal(r.status, expected, log); return r; });
+}
+if (!process.argv.includes('--resume-backup')) {
+await run('source-verify', [path.join(root, 'tools/l3/manage.mjs'), 'verify'], root);
+await run('formal-tests', ['--test', '--test-reporter=tap', 'tests/v1/packed-storage.test.mjs', 'tests/v1/history-recovery.test.mjs']);
+}
+const bin = path.join(p.source, 'bin/harnessl3.mjs');
+async function cli(name, data, args, cwd = p.worktree, expected = 0) {
+  const r = await run(name, [bin, ...args, '--data-dir', data, '--json', '--quiet-progress'], cwd, expected);
+  return JSON.parse(r.stdout);
+}
+async function manifest(folder, prefix = '') {
+  const rows = [];
+  for (const e of await readdir(folder, { withFileTypes: true })) {
+    const f = path.join(folder, e.name), rel = prefix + e.name;
+    if (e.isSymbolicLink()) {
+      const target = path.resolve(path.dirname(f), await readlink(f));
+      const relative = path.relative(path.join(folder, ...Array(prefix.split('/').filter(Boolean).length).fill('..')), target);
+      assert.ok(!relative.startsWith('..') && !path.isAbsolute(relative), 'External fixture link rejected');
+      rows.push([rel, 'link:' + relative]);
+    }
+    else if (e.isDirectory()) rows.push(...await manifest(f, rel + '/'));
+    else rows.push([rel, createHash('sha256').update(await readFile(f)).digest('hex')]);
+  }
+  return rows.sort((a,b) => a[0].localeCompare(b[0]));
+}
+async function copyRoot(source, target) {
+  await mkdir(target);
+  async function visit(relative = '') {
+    for (const e of await readdir(path.join(source, relative), { withFileTypes: true })) {
+      const rel = path.join(relative, e.name), input = path.join(source, rel), output = path.join(target, rel);
+      if (e.isSymbolicLink()) {
+        const mapped = path.relative(source, path.resolve(path.dirname(input), await readlink(input)));
+        assert.ok(!mapped.startsWith('..') && !path.isAbsolute(mapped));
+        await symlink(path.join(target, mapped), output, 'junction');
+      } else if (e.isDirectory()) { await mkdir(output); await visit(rel); }
+      else await cp(input, output, { errorOnExist: true, force: false });
+    }
+  }
+  await visit();
+}
+async function receipt(name) { const text = await readFile(path.join(out, name + '.txt'), 'utf8'); return JSON.parse(text.slice(text.indexOf('\n', text.indexOf('command=')) + 1, text.indexOf('\nSTDERR'))); }
+const resume = process.argv.includes('--resume-backup');
+const init = resume ? await receipt('packed-init') : await cli('packed-init', p.data, ['init']);
+const started = resume ? await receipt('packed-task') : await cli('packed-task', p.data, ['task', 'start', '--title', 'B08 backup binding']);
+const task = started.data.taskId, id = init.target.worktreeId;
+if (!resume) await cli('packed-select', p.data, ['task', 'select', task]);
+const handoff = resume ? await receipt('before-handoff') : await cli('before-handoff', p.data, ['task', 'handoff', task]);
+if (!resume) {
+await cli('before-audit', p.data, ['archive', 'audit']);
+await cli('backup-stop', p.data, ['serve', 'stop']);
+}
+// A successful stop is required before copying; no writer is restarted until both copies finish.
+await cli('prepare-current-state', p.data, ['sync', 'status']);
+await cli('checkpoint-stop', p.data, ['serve', 'stop']);
+const backup = path.join(path.dirname(p.data), 'whole-backup-v2'), restored = path.join(path.dirname(p.data), 'restored-v2');
+const before = await manifest(p.data);
+await copyRoot(p.data, backup);
+await copyRoot(backup, restored);
+assert.deepEqual(await manifest(backup), before); assert.deepEqual(await manifest(restored), before);
+await writeFile(path.join(out, 'backup-manifest.json'), JSON.stringify({ method: 'service stopped; complete recursive copies; internal junctions remapped to destination', files: before, copiesEqual: true }, null, 2));
+const registry = JSON.parse(await readFile(path.join(restored, 'registry.json')));
+assert.equal(registry.worktrees.some(w => w.id === id), true);
+assert.equal(JSON.parse(await readFile(path.join(restored, 'runtime-format.json'))).format, 'packed-sqlite/1');
+assert.equal(await readFile(path.join(restored, 'worktrees', id, 'current-state.format'), 'utf8'), 'harnessl3-current-state/1\n');
+const after = await cli('restored-handoff', restored, ['task', 'handoff', task]);
+assert.deepEqual(after.target, handoff.target); assert.deepEqual(after.data.packet, handoff.data.packet);
+await cli('restored-audit', restored, ['archive', 'audit']);
+await cli('restored-sync', restored, ['sync', 'status']);
+await cli('restored-stop', restored, ['serve', 'stop']);
+await unlink(path.join(restored, 'worktrees', id, 'current-state.sqlite'));
+const negative = await cli('marker-negative', restored, ['sync', 'status'], p.worktree, 1);
+assert.equal(negative.ok, false); assert.equal(negative.error.code, 'ARCHIVE_CORRUPT');
+await assert.rejects(lstat(path.join(restored, 'worktrees', id, 'current-state.sqlite')), { code: 'ENOENT' });
+await cli('negative-stop', restored, ['serve', 'stop']);
+const legacy = path.join(path.dirname(p.data), 'legacy'), converted = path.join(path.dirname(p.data), 'converted');
+await mkdir(legacy); await writeFile(path.join(legacy, 'registry.json'), '{"schemaVersion":1,"projects":[],"worktrees":[]}\n');
+await cli('legacy-init', legacy, ['init']);
+const old = await cli('legacy-task', legacy, ['task', 'start', '--title', 'B08 legacy migration']);
+await cli('legacy-stop', legacy, ['serve', 'stop']);
+const legacyBefore = await manifest(legacy);
+await copyRoot(legacy, path.join(path.dirname(p.data), 'legacy-backup'));
+const migration = path.join(p.source, 'scripts/v1/migrate-packed-storage.mjs');
+await run('migration-dry', [migration, '--source', legacy, '--target', converted]);
+await run('migration-apply', [migration, '--source', legacy, '--target', converted, '--apply']);
+assert.deepEqual(await manifest(legacy), legacyBefore);
+const report = JSON.parse(await readFile(path.join(converted, 'migration-report.json')));
+assert.equal(report.status, 'verified-copy');
+const migrated = await cli('migrated-handoff', converted, ['task', 'handoff', old.data.taskId]);
+assert.deepEqual(migrated.target, old.target);
+await cli('migrated-audit', converted, ['archive', 'audit']);
+await cli('migrated-stop', converted, ['serve', 'stop']);
+await writeFile(path.join(out, 'drill-summary.json'), JSON.stringify({ node: process.version, backupFiles: before.length, copiesEqual: true, restoredTargetEqual: true, restoredPacketEqual: true, negative: { exit: 1, error: negative.error, databaseRecreated: false }, migrationStatus: report.status, sourceUnchanged: true, sourceRetained: report.sourceDeleted === false, worktrees: report.worktrees.length }, null, 2));
+console.log('DRILLS PASS');

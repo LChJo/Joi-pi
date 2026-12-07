@@ -1,0 +1,3767 @@
+[
+  {
+    "path": "docs/downstream/b02-closure.md",
+    "line": 53,
+    "text": "因此不是“原始发行当天必然无法 check”的证明，而是“未改上游源码在当前水合快照下 check 失败”的证明。HEAD 就是基线且相关文件 diff 为空，无需另建 worktree 重复相同文件/命令。没有为本任务修改 catalog 或 fixture；后续需独立评审模型目录固定策略。根 tsc 失败使串联的 examples tsc / browser-smoke 尚未执行，不将前段通过误报为全 check 通过。"
+  },
+  {
+    "path": "docs/downstream/b02-path-a/evidence/logs/06-guard-tests.txt",
+    "line": 753,
+    "text": "ℹ pass 1"
+  },
+  {
+    "path": "docs/downstream/b02-path-a/experiment-report.md",
+    "line": 5,
+    "text": "**A0 实验通过（仅限隔离副本）。固定官方 pi-ai@1.7.0 数据后，S5 根 `npm run check` 实际退出 0；S6 指定六个测试文件全部通过，139 tests passed、1 E2E skipped。** 不宣称 B-02 DONE，不是生产接入批准。"
+  },
+  {
+    "path": "docs/downstream/b02-path-a/experiment-report.md",
+    "line": 84,
+    "text": "本机隔离副本证明 A0 可以令完整根 check 退出 0，满足本实验判定规则；**B-02 不能据此直接 DONE**：生产接缝 A0 等价性或 A1 package script 尚未批准/接入；三平台 CI、双独立副本断网安装与构建复现未执行。此次仅同副本双水合，不宣称完整构建离线、双副本复现或 bundle 字节可复现。旧模型存在于历史 catalog 不代表今天可真实推理；真实推理和 TUI 非本实验范围。"
+  },
+  {
+    "path": "docs/downstream/b02-path-a/production-landing-report.md",
+    "line": 3,
+    "text": "日期：2026-12-02。范围仅限 owner 批准的 REQ-CON-A0-OFFLINE-BUILD；B-02/B-03 均不标 DONE，不提交、不推送。"
+  },
+  {
+    "path": "docs/downstream/b02-path-a/production-landing-report.md",
+    "line": 101,
+    "text": "- **B-02/B-03 仍未 DONE，本报告只交付生产 A0 接缝与本机证据。**"
+  },
+  {
+    "path": "docs/downstream/b03-evidence/inventory.mjs",
+    "line": 19,
+    "text": "\t\tstatus: \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/b03-evidence/inventory.mjs",
+    "line": 26,
+    "text": "writeFileSync(\"docs/downstream/patch-ledger.md\", `# Plan B patch ledger\\n\\n逐文件账本；type=A/M/D 对应相对固定基线的净变更。包含未提交与未忽略文件。\\n状态 delivered-not-DONE 不表示 ticket 验收通过。ledger 不是路径授权来源。\\n维护及模板见 [B-03 流程](b03-report.md)。唯一 JSON 块为机器输入；禁止通配路径。\\n\\n\\`\\`\\`json\\n${JSON.stringify(entries, null, 2)}\\n\\`\\`\\`\\n`);"
+  },
+  {
+    "path": "docs/downstream/b03-evidence/summary.json",
+    "line": 3,
+    "text": "  \"status\": \"delivered-with-gaps-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/b03-evidence/tests.txt",
+    "line": 752,
+    "text": "ℹ pass 1"
+  },
+  {
+    "path": "docs/downstream/b03-poc-exception-v1.md",
+    "line": 6,
+    "text": "批准来源：用户裁定“另开独立复核与精确路径例外任务”（USER_DEFAULT 任务决策，不替代本人签署）；独立只读复核 ACCEPT：work_f73f5338-74c7-4aab-ab9d-7ad0a7410cb9，结果 action_d5192b04-e328-48fb-89cd-0f0cce6fe77a。仅接受清单，不代表三票 DONE 或整合放行。"
+  },
+  {
+    "path": "docs/downstream/b03-poc-exception-v2.md",
+    "line": 7,
+    "text": "仅接纳以下五个字面路径、类型 A 的普通文件、精确 SHA-256 和字节数；无 glob、目录授权或后续任意改字节许可。缺失、畸形、增键、替换路径、变更类型或字节均阻断。v1 十文件和九冻结文件原样保留，禁改优先；分类键与其他谓词不变。B-35 重放前复审，不沿用至新基线。不代表票级 DONE、B-10 开工或发布许可。"
+  },
+  {
+    "path": "docs/downstream/b03-report.md",
+    "line": 5,
+    "text": "实现仅限 B-03，未实施 B-34/B-35。B-02 根 check 与远程三平台 CI 仍阻塞 DONE；本地实现与自证不能替代 CI 或人工模板评审。"
+  },
+  {
+    "path": "docs/downstream/b03-report.md",
+    "line": 26,
+    "text": "5. CI 使用 `npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain` 拦截漏记/越界；本地 baseline tag 尚未发布，显式传相同固定 SHA 避免依赖该 tag。guard 仍拒绝不同 SHA。日志归档 `.artifacts/downstream-ci/patch-ledger.txt`。PR 评审 ledger/policy/例外记录，不能只看绿灯。模板尚待独立人工评审。"
+  },
+  {
+    "path": "docs/downstream/b04-evidence/environment-final.txt",
+    "line": 6,
+    "text": "ℹ pass 3"
+  },
+  {
+    "path": "docs/downstream/b04-evidence/environment-red.txt",
+    "line": 24,
+    "text": "ℹ pass 0"
+  },
+  {
+    "path": "docs/downstream/b04-evidence/git-boundary-red.txt",
+    "line": 6,
+    "text": "ℹ pass 2"
+  },
+  {
+    "path": "docs/downstream/b04-evidence/health-red.txt",
+    "line": 24,
+    "text": "ℹ pass 0"
+  },
+  {
+    "path": "docs/downstream/b04-evidence/tests.txt",
+    "line": 7,
+    "text": "ℹ pass 4"
+  },
+  {
+    "path": "docs/downstream/b05-evidence/tests.txt",
+    "line": 15,
+    "text": "ℹ pass 9"
+  },
+  {
+    "path": "docs/downstream/b06-evidence/attempt-01-tests.txt",
+    "line": 9,
+    "text": "\u001b[34mℹ pass 3\u001b[39m"
+  },
+  {
+    "path": "docs/downstream/b06-evidence/real-pty-report.md",
+    "line": 5,
+    "text": "**go（附装配约束）**：Windows 上真实 ConPTY 驱动本仓库构建出的完整 InteractiveMode，最终 **12/12 PASS**，CLI 与驱动进程均退出 **0**。E1/E2 已闭合；不代表 B-06 票级 DONE、独立评审完成或 B-10 获准实施。未实施后续票。"
+  },
+  {
+    "path": "docs/downstream/b06-evidence/real-regression.txt",
+    "line": 9,
+    "text": "\u001b[34mℹ pass 5\u001b[39m"
+  },
+  {
+    "path": "docs/downstream/b06-evidence/tests.txt",
+    "line": 9,
+    "text": "\u001b[34mℹ pass 5\u001b[39m"
+  },
+  {
+    "path": "docs/downstream/b08-acceptance-report.md",
+    "line": 3,
+    "text": "日期：2026-12-02。结论：运行证据已补齐；活动根仍未确定，交付路径的自动检查元数据需更新。不自行标 DONE，不代表 Plan B 全项目验收。"
+  },
+  {
+    "path": "docs/downstream/b08-evidence/formal-tests.txt",
+    "line": 91,
+    "text": "# pass 14"
+  },
+  {
+    "path": "docs/downstream/b09-evidence/attempt-02-tests.txt",
+    "line": 18,
+    "text": "ℹ pass 11"
+  },
+  {
+    "path": "docs/downstream/b09-evidence/tests.txt",
+    "line": 18,
+    "text": "ℹ pass 13"
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-01.txt",
+    "line": 14,
+    "text": "ℹ pass 3"
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-02.txt",
+    "line": 14,
+    "text": "ℹ pass 4"
+  },
+  {
+    "path": "docs/downstream/b10-evidence/tests-final.txt",
+    "line": 14,
+    "text": "ℹ pass 4"
+  },
+  {
+    "path": "docs/downstream/b10-implementation-report.md",
+    "line": 7,
+    "text": "B-10 生产骨架、默认装配、开关契约、bundle 内联及真实 `pi config` 验证已交付。**不是票级 DONE：diff guard 仍退出 1，待独立复核与整合。** 未实施 B-11 及以后。跨平台待补。"
+  },
+  {
+    "path": "docs/downstream/b10-implementation-report.md",
+    "line": 17,
+    "text": "| diff guard 通过 | `npm run check:patch-ledger -- --explain` 退出 1（`guard.txt`）；票面直接入口另见 `diff-guard.txt`。新增路径尚未登记；测试路径另被独立路径谓词判为 unknown。九冻结文件校验无 mismatch | **未通过，阻断整合** |"
+  },
+  {
+    "path": "docs/downstream/b10-implementation-report.md",
+    "line": 83,
+    "text": "1. **patch ledger 尚未登记**。本 Work 按硬边界不登记任何新路径、不修改 guard。下一层登记所有新增生产/测试/证据和两个修改接缝，根 package.json 原条目也需反映 test:harness。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-05.md",
+    "line": 1,
+    "text": "# B-05 · 扩展事件时序 PoC（go/no-go）— 结论：go（附装配约束）"
+  },
+  {
+    "path": "docs/downstream/decisions/B-05.md",
+    "line": 12,
+    "text": "本结论是 PoC 判定，不是 B-05 DONE：第二人评审由独立 Work 完成，尚未进行；ledger 登记由本层统一整合 Work 完成。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-06.md",
+    "line": 5,
+    "text": "**go（附装配约束）**。真实 ConPTY 已启动本仓库构建的完整 InteractiveMode，最终 **12/12 屏幕断言 PASS**，CLI 与驱动退出 **0**；此前 E1/E2 证据缺口闭合。不新增 mode，不转 C。此为 B-06 技术可行性决定，**不宣称票级 DONE、独立复核完成或 B-10 获准开工**；本 Work 未实施后续票。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-06.md",
+    "line": 21,
+    "text": "以下全文保留首次 no-go、局部实验及当时未执行项；其中“当前”“未重跑”等仅指该历史轮，不是最终状态。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-06.md",
+    "line": 27,
+    "text": "**当前验收 no-go（证据未闭合），不宣布 B-06 DONE，不放行 B-10。**"
+  },
+  {
+    "path": "docs/downstream/decisions/B-06.md",
+    "line": 111,
+    "text": "当前 no-go 是证据不全，**不构成 widgets 已失败的事实**。新 mode 的入口保持关闭，先补 E1/E2；若补证确认常驻主视图需要多个独立焦点区、不能与官方 transcript/editor 共存，须提供失败轨迹和最小不可表达需求，owner 选择："
+  },
+  {
+    "path": "docs/downstream/decisions/B-07.md",
+    "line": 3,
+    "text": "日期：2026-12-02。状态：决策已落盘并登记（ledger PATCH-167）；B-07 不自行标 DONE，由 Joi 依证据判定。本 Work 只写决策文档与 ledger，不实施 B-25、不安装社区包、不改代码。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-07.md",
+    "line": 80,
+    "text": "| (b) 接入 `pi-web-access` | 候选存在且包自身 MIT、SSRF 有源码与测试；但依赖树、传递依赖脚本、运行时安全用例、1.7.0 兼容性未完成审查 | 未通过审查，不能接入 | 0.80（“未达门槛”判断） |"
+  },
+  {
+    "path": "docs/downstream/decisions/B-07.md",
+    "line": 99,
+    "text": "结论：按 B-07 的 (b) 验收口径，这张表仍有多个“未完成”，**不能写成“候选通过审查”**。未通过的理由是证据不完整："
+  },
+  {
+    "path": "docs/downstream/decisions/B-07.md",
+    "line": 166,
+    "text": "- 本文件不改变 B-07、B-25 的票面状态；B-07 是否 DONE 由 Joi 依证据判定。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-07.md",
+    "line": 197,
+    "text": "- 本文件登记为 `PATCH-167`（`docs/downstream/patch-ledger.md`），ticket `B-07`，type `A`，status `delivered-not-DONE`。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-08.md",
+    "line": 3,
+    "text": "日期：2026-12-02。决策票证据交付，不标记 DONE；最终由 Joi 判定。用户已批准将原 `research/decisions/B-08.md` 改为本路径，不修改冻结票据或 guard。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-08.md",
+    "line": 44,
+    "text": "2. 初次准备被 skills junction 安全断言阻断，尚未复制。改为内部链接映射后，首次备份发现 snapshot 任务尚未物化 current-state，未宣称通过；调用 sync status 后停服，另建 v2 备份/恢复根成功。原失败副本保留在忽略目录，未覆盖或删除未知数据。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-09.md",
+    "line": 5,
+    "text": "- 状态：PoC 已交付，DTO 语义为待独立评审的建议规范；不自行宣布 B-09 DONE 或后继票可开工。"
+  },
+  {
+    "path": "docs/downstream/decisions/B-09.md",
+    "line": 100,
+    "text": "| configured | 已知 provider 的 getProviderAuthStatus.configured=true，但该模型不在当前资格快照，或资格刷新尚未完成 | 已配置，尚未取得本地资格（不推断具体过滤原因） |"
+  },
+  {
+    "path": "docs/downstream/gap-register-2026-12-02.md",
+    "line": 7,
+    "text": "更新：2026-12-02，B-02 收口后、B-03 重建前。来源：本层 owner 裁定（Workbench goal conclusion `r7:q2`）、[B-02 收口记录](b02-closure.md)、[B-04 报告](b04-report.md)及两份证据目录。只登记增量，不改写上文既有结论；B-03、B-05–B-38 未通过，B-02 不因本增量升级为全项通过。"
+  },
+  {
+    "path": "docs/downstream/gap-register-2026-12-02.md",
+    "line": 14,
+    "text": "| B-02 | 主体与发行包安装已实证；根 check 未通过，未全项通过 | [b02-closure.md](b02-closure.md)；[pack.txt](b02-evidence/install/pack.txt) 8 包 pack 全 0；[install.txt](b02-evidence/install/install.txt) 干净目录安装 123 包；[smoke-final.txt](b02-evidence/install/smoke-final.txt) `pi --version`=1.7.0、RPC `get_state` success；[sha256.json](b02-evidence/install/sha256.json) CLI tarball SHA-256 `fa8e0b719afc7b3752fe0de98b1f4f42d0dbc570cfa8df593e5eb9b3a9f302c0`；[summary.json](b02-evidence/check/summary.json) 根 check exit 1（56 TS2345 / 34 文件，逐文件 baseline diff 全 0）；b02-closure 归因为上游 v1.7.0 基线代码与当前水合模型快照不匹配，非下游补丁引入，未改上游源码、未放宽检查 |"
+  },
+  {
+    "path": "docs/downstream/gap-register-2026-12-02.md",
+    "line": 68,
+    "text": "| G-11 B-05–B-09 决策结论空缺 | 主登记 F-DEC05、F-DEC06、F-DEC07、F-DEC08、F-DEC09；仓库内无对应决策记录 | B-10、B-11、B-25、B-27 等依赖票缺少 go/no-go、webfetch 官方性、数据根格式、鉴权语义输入 | 按依赖顺序做 PoC/决策并归档；结论以运行证据为准，不以计划代替。需用户动作：B-08 若无可只读检查的真实数据根，需指定路径 |"
+  },
+  {
+    "path": "docs/downstream/gap-register-2026-12-02.md",
+    "line": 75,
+    "text": "- 当前仓库内没有 `docs/downstream/patch-ledger.md`、`scripts/downstream/diff-guard.mjs`，也没有在现有下游文档中检索到九文件清单（2026-12-02 只读 grep 无结果）。因此本增量只登记“九文件例外尚未被 guard 实证”，不把任何观测值写成已绑定基线。"
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 10,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 22,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 34,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 46,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 58,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 70,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 82,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 94,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 106,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 118,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 130,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 142,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 154,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 166,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 178,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 190,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 202,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 214,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 226,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 238,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 250,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 262,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 274,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 286,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 298,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 310,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 322,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 334,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 346,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 358,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 370,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 382,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 394,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 406,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 418,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 430,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 442,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 454,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 466,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 478,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 490,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 502,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 514,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 526,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 538,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 550,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 562,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 574,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 586,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 598,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 610,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 622,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 634,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 646,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 658,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 670,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 682,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 694,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 706,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 718,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 730,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 742,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 754,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 766,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 778,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 790,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 802,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 814,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 826,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 838,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 850,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 862,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 874,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 886,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 898,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 910,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 922,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 934,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 946,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 958,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 970,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 982,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 994,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1006,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1018,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1030,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1042,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1054,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1066,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1078,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1090,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1102,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1114,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1126,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1138,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1150,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1162,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1174,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1186,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1198,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1210,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1222,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1234,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1246,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1258,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1270,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1282,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1294,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1306,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1318,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1330,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1342,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1354,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1366,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1378,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1390,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1402,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1414,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1426,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1438,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1450,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1462,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1474,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1486,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1498,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1510,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1522,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1534,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1546,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1558,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1570,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1582,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1594,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1606,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1618,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1630,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1642,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1654,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1666,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1678,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1690,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1702,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1714,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1726,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1738,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1750,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1762,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1774,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1786,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1798,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1810,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1822,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1834,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1846,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1858,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1870,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1882,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1894,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1906,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1918,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1930,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1942,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1954,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1966,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1978,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 1990,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2002,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2014,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2026,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2038,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2050,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2062,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2074,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2086,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2098,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2110,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2122,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2134,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2146,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2158,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2170,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2182,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2194,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2206,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2218,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2230,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2242,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2254,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2266,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2278,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2290,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2302,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2314,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2326,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2337,
+    "text": "      \"reason\": \"保留 UI no-go 与缺口\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2338,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2350,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2362,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2374,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2386,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2398,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2410,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2422,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2434,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2446,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2458,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2470,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2482,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2494,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2506,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2524,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2531,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2538,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2545,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2552,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2559,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2566,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2573,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2580,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2587,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2594,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2601,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2608,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2615,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2622,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2629,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2636,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2643,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2650,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2657,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2664,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2671,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2678,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2685,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2692,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2699,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2706,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2713,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2720,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2727,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2734,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2741,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2748,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2755,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2762,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2769,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2776,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2783,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2790,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2797,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2804,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2811,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2818,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2825,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2832,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2839,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2846,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2853,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2860,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2867,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2874,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2881,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2888,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2895,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2902,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2909,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2916,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2923,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2930,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2937,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2944,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2951,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2958,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2965,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2972,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2979,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2986,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 2993,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3000,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3007,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3014,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3021,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3028,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3035,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3042,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3049,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3056,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3063,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3070,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3077,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3084,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3091,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3098,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3105,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3112,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3119,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3126,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3133,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3140,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3147,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3154,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3161,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3168,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3175,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3182,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3189,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3196,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3203,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3210,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3217,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3224,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3231,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3238,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3245,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3252,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3259,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3266,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3273,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3280,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3287,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3294,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3301,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3308,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3315,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3322,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3329,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3336,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3343,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3350,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3357,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3364,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3371,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3378,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3385,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3392,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3399,
+    "text": "      \"status\": \"experiment-only-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3406,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3413,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3420,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3427,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3434,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3441,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3448,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3455,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3462,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3469,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3476,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3483,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3490,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3497,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3504,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3511,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3518,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3525,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3532,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3539,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3546,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3553,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3560,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3567,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3574,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3581,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3588,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3595,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3602,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3609,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3616,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3623,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3630,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3637,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3644,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3651,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3658,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3665,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3672,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3679,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3686,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3693,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3700,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3707,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3714,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3721,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3728,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3735,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3742,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3749,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3756,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3763,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3770,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3777,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3784,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3791,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3798,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3805,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3812,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3819,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3826,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3833,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3840,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3847,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3854,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3861,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3868,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3875,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3882,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3889,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3896,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3903,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3910,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3917,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3924,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3931,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3938,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3945,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3952,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3959,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3966,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3973,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-baseline.json",
+    "line": 3980,
+    "text": "      \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-evidence.txt",
+    "line": 3232,
+    "text": "ℹ pass 1"
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-integration.md",
+    "line": 3,
+    "text": "日期：2026-12-03；Windows 基准，跨平台待补。不实施 B-10–B-38，不签署票级 DONE 或里程碑放行。"
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-integration.md",
+    "line": 7,
+    "text": "B-06 最终为 go（附装配约束），独立证据复核 ACCEPT：10/10 屏幕逐字匹配、源码 7/7，CLI 正常退出有原始记录；驱动自身退出码缺独立外层日志，仍不作为独立证实事实。B-09 DTO 评审 ACCEPT，阻断 0、建议 5；available 不等于已验证可调用，后续设计须吸收 stale/epoch/seq、非聊天类型等建议。原 no-go、失败尝试及历史限制不改判。"
+  },
+  {
+    "path": "docs/downstream/layers/layer-12-integration.md",
+    "line": 38,
+    "text": "B-10–B-38 尚未实施；B-06/B-09 票级裁定待 owner 核定。真实 LLM 推理未验证，符合凭据边界的通道待用户提供。跨平台待补。真实 PTY 仅 dark/80×30/fullscreen，不扩张为 light/窄屏/IME/流式模型等通过。安装与发行启动沿用既有有效 Windows 证据，本层不重装、不新增依赖；本层构建/check 与 guard 单独留证。无 commit/push/tag/publish，不处理本地凭据，不清理他人文件。"
+  },
+  {
+    "path": "docs/downstream/ledger-integration-evidence.txt",
+    "line": 2708,
+    "text": "ℹ pass 1"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 4,
+    "text": "状态 delivered-not-DONE 不表示 ticket 验收通过。ledger 不是路径授权来源。"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 15,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 27,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 39,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 51,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 63,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 75,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 87,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 99,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 111,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 123,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 135,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 147,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 159,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 171,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 183,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 195,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 207,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 219,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 231,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 243,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 255,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 267,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 279,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 291,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 303,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 315,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 327,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 339,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 351,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 363,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 375,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 387,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 399,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 411,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 423,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 435,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 447,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 459,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 471,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 483,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 495,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 507,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 519,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 531,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 543,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 555,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 567,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 579,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 591,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 603,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 615,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 627,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 639,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 651,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 663,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 675,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 687,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 699,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 711,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 723,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 735,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 747,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 759,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 771,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 783,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 795,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 807,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 819,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 831,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 843,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 855,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 867,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 879,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 891,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 903,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 915,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 927,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 939,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 951,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 963,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 975,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 987,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 999,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1011,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1023,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1035,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1047,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1059,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1071,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1083,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1095,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1107,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1119,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1131,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1143,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1155,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1167,
+    "text": "    \"status\": \"delivered-not-DONE\","
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1173,
+    "text": "  {\"id\":\"PATCH-098\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/experiment-report.md\",\"type\":\"A\",\"reason\":\"A0 隔离实验结论\",\"status\":\"experiment-only-not-DONE\",\"test\":\"evidence/summary.json; S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"复用官方离线 hydrator\",\"authorization\":\"本任务明确批准 S7 交付路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1174,
+    "text": "  {\"id\":\"PATCH-099\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/catalog/lock.json\",\"type\":\"A\",\"reason\":\"固定官方归档数据身份\",\"status\":\"experiment-only-not-DONE\",\"test\":\"03-catalog.txt; S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方发布模型数据\",\"authorization\":\"本任务明确批准 S7 交付路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1175,
+    "text": "  {\"id\":\"PATCH-100\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/catalog/models.all.json\",\"type\":\"A\",\"reason\":\"已校验发布数据的公开布局输入\",\"status\":\"experiment-only-not-DONE\",\"test\":\"lock.json inputSha256; S5 check\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方发布模型数据及 hydrator\",\"authorization\":\"本任务明确批准 S7 交付路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1176,
+    "text": "  {\"id\":\"PATCH-101\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/summary.json\",\"type\":\"A\",\"reason\":\"逐命令退出码与哈希\",\"status\":\"experiment-only-not-DONE\",\"test\":\"原始 logs; S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验汇总\",\"authorization\":\"本任务明确批准 S7 交付路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1177,
+    "text": "  {\"id\":\"PATCH-102\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/00-preflight.txt\",\"type\":\"A\",\"reason\":\"S0 原始预检输出\",\"status\":\"experiment-only-not-DONE\",\"test\":\"S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1178,
+    "text": "  {\"id\":\"PATCH-103\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/01-clone.txt\",\"type\":\"A\",\"reason\":\"S1 真实副本证据\",\"status\":\"experiment-only-not-DONE\",\"test\":\"S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1179,
+    "text": "  {\"id\":\"PATCH-104\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/01-install.txt\",\"type\":\"A\",\"reason\":\"S1 安装证据\",\"status\":\"experiment-only-not-DONE\",\"test\":\"S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1180,
+    "text": "  {\"id\":\"PATCH-105\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/02-baseline-check.txt\",\"type\":\"A\",\"reason\":\"S2 完整失败对照\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json 逐文件计数\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"原样根 check\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1181,
+    "text": "  {\"id\":\"PATCH-106\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/02b-online-build.txt\",\"type\":\"A\",\"reason\":\"S2b 在线构建对照\",\"status\":\"experiment-only-not-DONE\",\"test\":\"S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"原样根 build\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1182,
+    "text": "  {\"id\":\"PATCH-107\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/02b-online-check.txt\",\"type\":\"A\",\"reason\":\"S2b 在线数据检查对照\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json 逐文件计数\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"原样根 check\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1183,
+    "text": "  {\"id\":\"PATCH-108\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/03-catalog-attempt1.txt\",\"type\":\"A\",\"reason\":\"保留临时脚本排序断言失败\",\"status\":\"experiment-only-not-DONE\",\"test\":\"report 辅助失败归因\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1184,
+    "text": "  {\"id\":\"PATCH-109\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/03-catalog.txt\",\"type\":\"A\",\"reason\":\"归档 integrity 及转换验证\",\"status\":\"experiment-only-not-DONE\",\"test\":\"catalog/lock.json\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方发布数据\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1185,
+    "text": "  {\"id\":\"PATCH-110\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/03-google-analysis.txt\",\"type\":\"A\",\"reason\":\"Google 现场字段对照\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json 哈希\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方模型字段\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1186,
+    "text": "  {\"id\":\"PATCH-111\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/04-hydrate-repeat.txt\",\"type\":\"A\",\"reason\":\"重复水合原始输出\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json 两次哈希\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方 hydrator\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1187,
+    "text": "  {\"id\":\"PATCH-112\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/04-hydrate.txt\",\"type\":\"A\",\"reason\":\"首次水合原始输出\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json 两次哈希\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方 hydrator\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1188,
+    "text": "  {\"id\":\"PATCH-113\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/04-model-data.txt\",\"type\":\"A\",\"reason\":\"水合数据完整校验\",\"status\":\"experiment-only-not-DONE\",\"test\":\"S8 guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方数据验证器\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1189,
+    "text": "  {\"id\":\"PATCH-114\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/04-offline-build.txt\",\"type\":\"A\",\"reason\":\"真实离线 catalog 构建输出\",\"status\":\"experiment-only-not-DONE\",\"test\":\"S5 check; bundle --version\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"根 build:offline\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1190,
+    "text": "  {\"id\":\"PATCH-115\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/05-after.txt\",\"type\":\"A\",\"reason\":\"check 后状态及 diff\",\"status\":\"experiment-only-not-DONE\",\"test\":\"05-before.txt 对照\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1191,
+    "text": "  {\"id\":\"PATCH-116\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/05-before.txt\",\"type\":\"A\",\"reason\":\"check 前状态及 diff\",\"status\":\"experiment-only-not-DONE\",\"test\":\"05-after.txt 对照\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1192,
+    "text": "  {\"id\":\"PATCH-117\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/05-fixed-check.txt\",\"type\":\"A\",\"reason\":\"关键完整根 check 退出 0 证据\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json S5\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"原样根 check\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1193,
+    "text": "  {\"id\":\"PATCH-118\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/06-agent-tests.txt\",\"type\":\"A\",\"reason\":\"args scoped tests 输出\",\"status\":\"experiment-only-not-DONE\",\"test\":\"94 passed\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"现有 scoped tests\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1194,
+    "text": "  {\"id\":\"PATCH-119\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/06-ai-tests.txt\",\"type\":\"A\",\"reason\":\"AI 五文件 scoped tests 输出\",\"status\":\"experiment-only-not-DONE\",\"test\":\"45 passed 1 skipped\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"现有 scoped tests\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1195,
+    "text": "  {\"id\":\"PATCH-120\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/06-bundle-corrected.txt\",\"type\":\"A\",\"reason\":\"正确 bundle 入口存在及版本输出\",\"status\":\"experiment-only-not-DONE\",\"test\":\"exit 0\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"官方 bundle CLI\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1196,
+    "text": "  {\"id\":\"PATCH-121\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/06-bundle.txt\",\"type\":\"A\",\"reason\":\"保留辅助入口路径误判失败\",\"status\":\"experiment-only-not-DONE\",\"test\":\"report 失败归因\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1197,
+    "text": "  {\"id\":\"PATCH-122\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/06-guard-tests.txt\",\"type\":\"A\",\"reason\":\"副本 guard 七场景测试\",\"status\":\"experiment-only-not-DONE\",\"test\":\"exit 0\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游 guard\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1198,
+    "text": "  {\"id\":\"PATCH-123\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/audit.mjs.txt\",\"type\":\"A\",\"reason\":\"临时审计脚本源码记录\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json 审计断言\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验脚本\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1199,
+    "text": "  {\"id\":\"PATCH-124\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/catalog.mjs.txt\",\"type\":\"A\",\"reason\":\"临时归档转换脚本源码记录\",\"status\":\"experiment-only-not-DONE\",\"test\":\"03-catalog.txt\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"复用 hydrator 输入布局\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1200,
+    "text": "  {\"id\":\"PATCH-125\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/run.mjs.txt\",\"type\":\"A\",\"reason\":\"临时阶段执行器源码记录\",\"status\":\"experiment-only-not-DONE\",\"test\":\"S0–S6 原始输出\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验脚本\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1201,
+    "text": "  {\"id\":\"PATCH-126\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/evidence/logs/08-cleanup.txt\",\"type\":\"A\",\"reason\":\"S8 清理与最终 guard 及文件验证\",\"status\":\"experiment-only-not-DONE\",\"test\":\"summary.json cleanup\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游实验日志\",\"authorization\":\"本任务明确批准证据路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1202,
+    "text": "  {\"id\":\"PATCH-127\",\"ticket\":\"B-02\",\"path\":\"scripts/downstream/hydrate-catalog.mjs\",\"type\":\"A\",\"reason\":\"校验固定官方输入 SHA-256 并调用上游 hydrator\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/b02-path-a/production/01-build-offline.txt; production/02-check.txt\",\"removal\":\"上游提供等价固定输入入口后经 B-35 复审移除\",\"upstream\":\"官方 hydrate-model-catalog.ts\",\"authorization\":\"owner REQ-CON-A0-OFFLINE-BUILD 最小辅助脚本\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1203,
+    "text": "  {\"id\":\"PATCH-128\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/production-landing-report.md\",\"type\":\"A\",\"reason\":\"生产落地实证及剩余缺口\",\"status\":\"delivered-not-DONE\",\"test\":\"production/01-build-offline.txt; production/02-check.txt; production/03-guard.txt\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游生产报告\",\"authorization\":\"owner 批准生产报告精确路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1204,
+    "text": "  {\"id\":\"PATCH-129\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/production/01-build-offline.txt\",\"type\":\"A\",\"reason\":\"生产完整构建输出与退出码\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0; production-landing-report.md\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"根 build:offline\",\"authorization\":\"owner 批准 production 日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1205,
+    "text": "  {\"id\":\"PATCH-130\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/production/02-check.txt\",\"type\":\"A\",\"reason\":\"生产完整 check 输出与退出码\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0; TS2345=0\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"原样完整 check\",\"authorization\":\"owner 批准 production 日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1206,
+    "text": "  {\"id\":\"PATCH-131\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/production/03-guard.txt\",\"type\":\"A\",\"reason\":\"生产落地后账本与路径门禁\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游 guard\",\"authorization\":\"owner 批准 production 日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1207,
+    "text": "  {\"id\":\"PATCH-132\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/production/04-hashes.txt\",\"type\":\"A\",\"reason\":\"预检与冻结文件前后 SHA-256\",\"status\":\"delivered-not-DONE\",\"test\":\"MATCH 9/9; guard\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游冻结记录\",\"authorization\":\"owner 批准 production 日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1208,
+    "text": "  {\"id\":\"PATCH-133\",\"ticket\":\"B-02\",\"path\":\"docs/downstream/b02-path-a/production/05-git-status.txt\",\"type\":\"A\",\"reason\":\"最终状态与源码及 index 边界\",\"status\":\"delivered-not-DONE\",\"test\":\"guard; production-landing-report.md\",\"removal\":\"B-35 复审归档策略后\",\"upstream\":\"无下游状态记录\",\"authorization\":\"owner 批准 production 日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1209,
+    "text": "  {\"id\":\"PATCH-134\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/decisions/B-08.md\",\"type\":\"A\",\"reason\":\"存储决策及恢复策略\",\"status\":\"delivered-not-DONE\",\"test\":\"b08-acceptance-report.md\",\"removal\":\"B-35 复审后\",\"upstream\":\"无下游决策\",\"authorization\":\"用户明确批准新路径\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1210,
+    "text": "  {\"id\":\"PATCH-135\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-acceptance-report.md\",\"type\":\"A\",\"reason\":\"逐项验收证据\",\"status\":\"delivered-not-DONE\",\"test\":\"b08-evidence/guard.txt\",\"removal\":\"B-35 复审后\",\"upstream\":\"无下游报告\",\"authorization\":\"本任务执行要求 6\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1211,
+    "text": "  {\"id\":\"PATCH-136\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/backup-manifest.json\",\"type\":\"A\",\"reason\":\"整根复制清单\",\"status\":\"delivered-not-DONE\",\"test\":\"b08-acceptance-report.md\",\"removal\":\"B-35 复审后\",\"upstream\":\"无下游演练证据\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1212,
+    "text": "  {\"id\":\"PATCH-137\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/backup-stop.txt\",\"type\":\"A\",\"reason\":\"副本停服日志\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1213,
+    "text": "  {\"id\":\"PATCH-138\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/before-audit.txt\",\"type\":\"A\",\"reason\":\"恢复前审计\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1214,
+    "text": "  {\"id\":\"PATCH-139\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/before-handoff.txt\",\"type\":\"A\",\"reason\":\"恢复前收据\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1215,
+    "text": "  {\"id\":\"PATCH-140\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/checkpoint-stop.txt\",\"type\":\"A\",\"reason\":\"复制前停服\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1216,
+    "text": "  {\"id\":\"PATCH-141\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/drill-summary.json\",\"type\":\"A\",\"reason\":\"演练断言结果\",\"status\":\"delivered-not-DONE\",\"test\":\"run.mjs.txt\",\"removal\":\"B-35 复审后\",\"upstream\":\"无下游汇总\",\"authorization\":\"本任务要求保留证据\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1217,
+    "text": "  {\"id\":\"PATCH-142\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/formal-tests.txt\",\"type\":\"A\",\"reason\":\"两个正式测试完整输出\",\"status\":\"delivered-not-DONE\",\"test\":\"14 pass; exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 L3 测试\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1218,
+    "text": "  {\"id\":\"PATCH-143\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/legacy-init.txt\",\"type\":\"A\",\"reason\":\"旧根初始化\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1219,
+    "text": "  {\"id\":\"PATCH-144\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/legacy-stop.txt\",\"type\":\"A\",\"reason\":\"旧根停服\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1220,
+    "text": "  {\"id\":\"PATCH-145\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/legacy-task.txt\",\"type\":\"A\",\"reason\":\"旧根真实任务\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1221,
+    "text": "  {\"id\":\"PATCH-146\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/marker-negative.txt\",\"type\":\"A\",\"reason\":\"缺库拒绝绑定负例\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=1 ARCHIVE_CORRUPT\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1222,
+    "text": "  {\"id\":\"PATCH-147\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/migrated-audit.txt\",\"type\":\"A\",\"reason\":\"迁移后审计\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1223,
+    "text": "  {\"id\":\"PATCH-148\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/migrated-handoff.txt\",\"type\":\"A\",\"reason\":\"迁移后绑定\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1224,
+    "text": "  {\"id\":\"PATCH-149\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/migrated-stop.txt\",\"type\":\"A\",\"reason\":\"迁移副本停服\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1225,
+    "text": "  {\"id\":\"PATCH-150\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/migration-apply.txt\",\"type\":\"A\",\"reason\":\"独立迁移执行\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0 verified-copy\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方迁移脚本\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1226,
+    "text": "  {\"id\":\"PATCH-151\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/migration-dry.txt\",\"type\":\"A\",\"reason\":\"迁移预览\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方迁移脚本\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1227,
+    "text": "  {\"id\":\"PATCH-152\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/negative-stop.txt\",\"type\":\"A\",\"reason\":\"负例副本停服\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1228,
+    "text": "  {\"id\":\"PATCH-153\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/packed-init.txt\",\"type\":\"A\",\"reason\":\"packed 新根\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1229,
+    "text": "  {\"id\":\"PATCH-154\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/packed-select.txt\",\"type\":\"A\",\"reason\":\"新根任务选择\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1230,
+    "text": "  {\"id\":\"PATCH-155\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/packed-task.txt\",\"type\":\"A\",\"reason\":\"新根任务生成\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1231,
+    "text": "  {\"id\":\"PATCH-156\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/prepare-current-state.txt\",\"type\":\"A\",\"reason\":\"物化同步状态\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1232,
+    "text": "  {\"id\":\"PATCH-157\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/real-root-observation.json\",\"type\":\"A\",\"reason\":\"脱敏只读 marker 证据\",\"status\":\"delivered-not-DONE\",\"test\":\"observe.mjs.txt\",\"removal\":\"B-35 复审后\",\"upstream\":\"真实根元数据\",\"authorization\":\"本任务执行要求 5\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1233,
+    "text": "  {\"id\":\"PATCH-158\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/restored-audit.txt\",\"type\":\"A\",\"reason\":\"恢复审计\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1234,
+    "text": "  {\"id\":\"PATCH-159\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/restored-handoff.txt\",\"type\":\"A\",\"reason\":\"恢复后绑定及 packet\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1235,
+    "text": "  {\"id\":\"PATCH-160\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/restored-stop.txt\",\"type\":\"A\",\"reason\":\"恢复副本停服\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1236,
+    "text": "  {\"id\":\"PATCH-161\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/restored-sync.txt\",\"type\":\"A\",\"reason\":\"恢复同步值读取\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"官方 CLI\",\"authorization\":\"本任务要求保留日志\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1237,
+    "text": "  {\"id\":\"PATCH-162\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/source-verify.txt\",\"type\":\"A\",\"reason\":\"固定源码复核\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"B-04 固定源\",\"authorization\":\"本任务执行要求 1\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1238,
+    "text": "  {\"id\":\"PATCH-163\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/run.mjs.txt\",\"type\":\"A\",\"reason\":\"实验执行记录\",\"status\":\"delivered-not-DONE\",\"test\":\"drill-summary.json\",\"removal\":\"B-35 复审后\",\"upstream\":\"无下游实验记录\",\"authorization\":\"本任务要求可复现证据\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1239,
+    "text": "  {\"id\":\"PATCH-164\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/observe.mjs.txt\",\"type\":\"A\",\"reason\":\"只读采样执行记录\",\"status\":\"delivered-not-DONE\",\"test\":\"real-root-observation.json\",\"removal\":\"B-35 复审后\",\"upstream\":\"无下游采样记录\",\"authorization\":\"本任务要求可复现证据\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1240,
+    "text": "  {\"id\":\"PATCH-165\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/attempts.txt\",\"type\":\"A\",\"reason\":\"失败与续执行记录\",\"status\":\"delivered-not-DONE\",\"test\":\"b08-acceptance-report.md\",\"removal\":\"B-35 复审后\",\"upstream\":\"无下游执行记录\",\"authorization\":\"本任务要求如实报告\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1241,
+    "text": "  {\"id\":\"PATCH-166\",\"ticket\":\"B-08\",\"path\":\"docs/downstream/b08-evidence/guard.txt\",\"type\":\"A\",\"reason\":\"最终门禁日志\",\"status\":\"delivered-not-DONE\",\"test\":\"exit=0\",\"removal\":\"B-35 复审后\",\"upstream\":\"既有 guard\",\"authorization\":\"本任务执行要求 7\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1242,
+    "text": "  {\"id\":\"PATCH-167\",\"ticket\":\"B-07\",\"path\":\"docs/downstream/decisions/B-07.md\",\"type\":\"A\",\"reason\":\"webfetch 来源三选一、候选审查与 B-25 默认兜底决策\",\"status\":\"delivered-not-DONE\",\"test\":\"node scripts/downstream/verify-patch-ledger.mjs --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain; docs/downstream/decisions/B-07.md\",\"removal\":\"B-35 复审后；官方提供 webfetch 或决策重开时由后续票替代\",\"upstream\":\"v1.7.0 无 webfetch 实现或背书；候选 tag 由 B-35 重新核查\",\"authorization\":\"本 Work 明确要求 docs/downstream/decisions/B-07.md（按 owner 已批 B-08 同规则）\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1243,
+    "text": "  {\"id\":\"PATCH-168\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/cases.json\",\"type\":\"A\",\"reason\":\"PoC 证据\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1244,
+    "text": "  {\"id\":\"PATCH-169\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/execution.json\",\"type\":\"A\",\"reason\":\"PoC 执行证据\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1245,
+    "text": "  {\"id\":\"PATCH-170\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/tests.txt\",\"type\":\"A\",\"reason\":\"PoC 测试证据\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1246,
+    "text": "  {\"id\":\"PATCH-171\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-apply-gates.jsonl\",\"type\":\"A\",\"reason\":\"闸门轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1247,
+    "text": "  {\"id\":\"PATCH-172\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-happy.jsonl\",\"type\":\"A\",\"reason\":\"主流程轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1248,
+    "text": "  {\"id\":\"PATCH-173\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-off-catalog.jsonl\",\"type\":\"A\",\"reason\":\"目录外轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1249,
+    "text": "  {\"id\":\"PATCH-174\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-out-of-order.jsonl\",\"type\":\"A\",\"reason\":\"乱序轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1250,
+    "text": "  {\"id\":\"PATCH-175\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-reentry-guard-first.jsonl\",\"type\":\"A\",\"reason\":\"重入守卫先加载轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1251,
+    "text": "  {\"id\":\"PATCH-176\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-reentry-guard-last.jsonl\",\"type\":\"A\",\"reason\":\"重入守卫后加载轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1252,
+    "text": "  {\"id\":\"PATCH-177\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-runaway-budget.jsonl\",\"type\":\"A\",\"reason\":\"预算轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1253,
+    "text": "  {\"id\":\"PATCH-178\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-runaway-no-cap.jsonl\",\"type\":\"A\",\"reason\":\"无预算事实轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1254,
+    "text": "  {\"id\":\"PATCH-179\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/b05-evidence/trace-select-after-read.jsonl\",\"type\":\"A\",\"reason\":\"重选轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1255,
+    "text": "  {\"id\":\"PATCH-180\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/attempt-01-execution.json\",\"type\":\"A\",\"reason\":\"保留首次尝试\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1256,
+    "text": "  {\"id\":\"PATCH-181\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/attempt-01-tests.txt\",\"type\":\"A\",\"reason\":\"保留首次尝试输出\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1257,
+    "text": "  {\"id\":\"PATCH-182\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/execution.json\",\"type\":\"A\",\"reason\":\"UI 执行证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1258,
+    "text": "  {\"id\":\"PATCH-183\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/snapshots.json\",\"type\":\"A\",\"reason\":\"UI 快照\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1259,
+    "text": "  {\"id\":\"PATCH-184\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/terminal-dark-36.ansi.txt\",\"type\":\"A\",\"reason\":\"暗色窄屏证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1260,
+    "text": "  {\"id\":\"PATCH-185\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/terminal-dark-80.ansi.txt\",\"type\":\"A\",\"reason\":\"暗色宽屏证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1261,
+    "text": "  {\"id\":\"PATCH-186\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/terminal-light-36.ansi.txt\",\"type\":\"A\",\"reason\":\"亮色窄屏证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1262,
+    "text": "  {\"id\":\"PATCH-187\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/terminal-light-80.ansi.txt\",\"type\":\"A\",\"reason\":\"亮色宽屏证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1263,
+    "text": "  {\"id\":\"PATCH-188\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/tests.txt\",\"type\":\"A\",\"reason\":\"UI 测试证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-06.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1264,
+    "text": "  {\"id\":\"PATCH-189\",\"ticket\":\"B-09\",\"path\":\"docs/downstream/b09-evidence/attempt-02-execution.json\",\"type\":\"A\",\"reason\":\"保留尝试记录\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-09.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1265,
+    "text": "  {\"id\":\"PATCH-190\",\"ticket\":\"B-09\",\"path\":\"docs/downstream/b09-evidence/attempt-02-tests.txt\",\"type\":\"A\",\"reason\":\"保留尝试输出\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-09.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1266,
+    "text": "  {\"id\":\"PATCH-191\",\"ticket\":\"B-09\",\"path\":\"docs/downstream/b09-evidence/cases.json\",\"type\":\"A\",\"reason\":\"鉴权用例证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-09.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1267,
+    "text": "  {\"id\":\"PATCH-192\",\"ticket\":\"B-09\",\"path\":\"docs/downstream/b09-evidence/execution.json\",\"type\":\"A\",\"reason\":\"鉴权执行证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-09.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1268,
+    "text": "  {\"id\":\"PATCH-193\",\"ticket\":\"B-09\",\"path\":\"docs/downstream/b09-evidence/tests.txt\",\"type\":\"A\",\"reason\":\"鉴权测试证据\",\"status\":\"delivered-not-DONE\",\"test\":\"decisions/B-09.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1269,
+    "text": "  {\"id\":\"PATCH-194\",\"ticket\":\"B-05\",\"path\":\"docs/downstream/decisions/B-05.md\",\"type\":\"A\",\"reason\":\"事件时序决策\",\"status\":\"delivered-not-DONE\",\"test\":\"b05-evidence/tests.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游决策\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1270,
+    "text": "  {\"id\":\"PATCH-195\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/decisions/B-06.md\",\"type\":\"A\",\"reason\":\"保留 UI no-go 与缺口\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/tests.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游决策\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1271,
+    "text": "  {\"id\":\"PATCH-196\",\"ticket\":\"B-09\",\"path\":\"docs/downstream/decisions/B-09.md\",\"type\":\"A\",\"reason\":\"鉴权决策与待评审 DTO\",\"status\":\"delivered-not-DONE\",\"test\":\"b09-evidence/tests.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游决策\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1272,
+    "text": "  {\"id\":\"PATCH-197\",\"ticket\":\"B-05\",\"path\":\"poc/b05-extension-events/events.test.ts\",\"type\":\"A\",\"reason\":\"固定字节 PoC 测试\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1273,
+    "text": "  {\"id\":\"PATCH-198\",\"ticket\":\"B-05\",\"path\":\"poc/b05-extension-events/faults.ts\",\"type\":\"A\",\"reason\":\"固定字节故障注入\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1274,
+    "text": "  {\"id\":\"PATCH-199\",\"ticket\":\"B-05\",\"path\":\"poc/b05-extension-events/harness-extension.ts\",\"type\":\"A\",\"reason\":\"固定字节 PoC 扩展\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1275,
+    "text": "  {\"id\":\"PATCH-200\",\"ticket\":\"B-05\",\"path\":\"poc/b05-extension-events/run.mjs\",\"type\":\"A\",\"reason\":\"固定字节 PoC runner\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1276,
+    "text": "  {\"id\":\"PATCH-201\",\"ticket\":\"B-05\",\"path\":\"poc/b05-extension-events/trace.ts\",\"type\":\"A\",\"reason\":\"固定字节轨迹记录\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1277,
+    "text": "  {\"id\":\"PATCH-202\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/run.mjs\",\"type\":\"A\",\"reason\":\"固定字节 UI runner\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1278,
+    "text": "  {\"id\":\"PATCH-203\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/widget.test.ts\",\"type\":\"A\",\"reason\":\"固定字节 UI 测试\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1279,
+    "text": "  {\"id\":\"PATCH-204\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/widget.ts\",\"type\":\"A\",\"reason\":\"固定字节 UI 原型\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1280,
+    "text": "  {\"id\":\"PATCH-205\",\"ticket\":\"B-09\",\"path\":\"poc/b09-model-auth/run.mjs\",\"type\":\"A\",\"reason\":\"固定字节鉴权 runner\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1281,
+    "text": "  {\"id\":\"PATCH-206\",\"ticket\":\"B-09\",\"path\":\"poc/b09-model-auth/snapshot.test.ts\",\"type\":\"A\",\"reason\":\"固定字节鉴权用例\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v1.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1282,
+    "text": "  {\"id\":\"PATCH-207\",\"ticket\":\"B-03\",\"path\":\"docs/downstream/b03-poc-exception-v1.md\",\"type\":\"A\",\"reason\":\"独立复核的十文件版本化记录\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游例外\",\"authorization\":\"本任务用户裁定及独立复核 work_f73f5338\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1283,
+    "text": "  {\"id\":\"PATCH-208\",\"ticket\":\"B-03\",\"path\":\"docs/downstream/plan-b-status.md\",\"type\":\"A\",\"reason\":\"按用户口径登记状态与跨平台缺口\",\"status\":\"delivered-not-DONE\",\"test\":\"ledger-integration-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游状态板\",\"authorization\":\"本任务要求状态板\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1284,
+    "text": "  {\"id\":\"PATCH-209\",\"ticket\":\"B-03\",\"path\":\"docs/downstream/ledger-integration-evidence.txt\",\"type\":\"A\",\"reason\":\"整合命令日志与守恒证据\",\"status\":\"delivered-not-DONE\",\"test\":\"npm run check:patch-ledger\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游日志\",\"authorization\":\"本任务要求保存实测证据\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1285,
+    "text": "  {\"id\":\"PATCH-210\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-check.txt\",\"type\":\"A\",\"reason\":\"PTY 轮完整 check 留存\",\"status\":\"delivered-not-DONE\",\"test\":\"layers/layer-12-integration.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1286,
+    "text": "  {\"id\":\"PATCH-211\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-clean-execution.json\",\"type\":\"A\",\"reason\":\"最终 PTY 轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"reviews/B-06-evidence-review.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1287,
+    "text": "  {\"id\":\"PATCH-212\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-clean-screens.json\",\"type\":\"A\",\"reason\":\"最终 PTY 屏幕\",\"status\":\"delivered-not-DONE\",\"test\":\"reviews/B-06-evidence-review.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1288,
+    "text": "  {\"id\":\"PATCH-213\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-clean.ansi.txt\",\"type\":\"A\",\"reason\":\"最终 PTY 原始输出\",\"status\":\"delivered-not-DONE\",\"test\":\"reviews/B-06-evidence-review.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1289,
+    "text": "  {\"id\":\"PATCH-214\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-execution.json\",\"type\":\"A\",\"reason\":\"保留首次 PTY 轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/real-pty-report.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1290,
+    "text": "  {\"id\":\"PATCH-215\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-final-execution.json\",\"type\":\"A\",\"reason\":\"保留中间 PTY 轨迹\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/real-pty-report.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1291,
+    "text": "  {\"id\":\"PATCH-216\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-final-screens.json\",\"type\":\"A\",\"reason\":\"保留中间 PTY 屏幕\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/real-pty-report.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1292,
+    "text": "  {\"id\":\"PATCH-217\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-final.ansi.txt\",\"type\":\"A\",\"reason\":\"保留中间 PTY 输出\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/real-pty-report.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1293,
+    "text": "  {\"id\":\"PATCH-218\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty-screens.json\",\"type\":\"A\",\"reason\":\"保留首次 PTY 屏幕\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/real-pty-report.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1294,
+    "text": "  {\"id\":\"PATCH-219\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-conpty.ansi.txt\",\"type\":\"A\",\"reason\":\"保留首次 PTY 输出\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/real-pty-report.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1295,
+    "text": "  {\"id\":\"PATCH-220\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-pty-report.md\",\"type\":\"A\",\"reason\":\"真实 PTY 增量结论\",\"status\":\"delivered-not-DONE\",\"test\":\"reviews/B-06-evidence-review.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游报告\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1296,
+    "text": "  {\"id\":\"PATCH-221\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-regression.txt\",\"type\":\"A\",\"reason\":\"组件回归留存\",\"status\":\"delivered-not-DONE\",\"test\":\"b06-evidence/real-pty-report.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1297,
+    "text": "  {\"id\":\"PATCH-222\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/b06-evidence/real-validation.json\",\"type\":\"A\",\"reason\":\"PTY 轮哈希与退出码\",\"status\":\"delivered-not-DONE\",\"test\":\"reviews/B-06-evidence-review.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1298,
+    "text": "  {\"id\":\"PATCH-223\",\"ticket\":\"B-06\",\"path\":\"docs/downstream/reviews/B-06-evidence-review.md\",\"type\":\"A\",\"reason\":\"独立证据复核 ACCEPT\",\"status\":\"delivered-not-DONE\",\"test\":\"layers/layer-12-integration.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游评审\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1299,
+    "text": "  {\"id\":\"PATCH-224\",\"ticket\":\"B-09\",\"path\":\"docs/downstream/reviews/B-09-dto-review.md\",\"type\":\"A\",\"reason\":\"DTO 独立评审 ACCEPT\",\"status\":\"delivered-not-DONE\",\"test\":\"layers/layer-12-integration.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游评审\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1300,
+    "text": "  {\"id\":\"PATCH-225\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/package-lock.json\",\"type\":\"A\",\"reason\":\"精确绑定 PTY 依赖锁\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v2.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1301,
+    "text": "  {\"id\":\"PATCH-226\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/package.json\",\"type\":\"A\",\"reason\":\"精确绑定 PTY 依赖声明\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v2.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1302,
+    "text": "  {\"id\":\"PATCH-227\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/pty-extension.ts\",\"type\":\"A\",\"reason\":\"精确绑定 PTY 扩展\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v2.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1303,
+    "text": "  {\"id\":\"PATCH-228\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/real-pty.mjs\",\"type\":\"A\",\"reason\":\"精确绑定 PTY 驱动\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v2.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1304,
+    "text": "  {\"id\":\"PATCH-229\",\"ticket\":\"B-06\",\"path\":\"poc/b06-tui-widgets/verify-real-pty.mjs\",\"type\":\"A\",\"reason\":\"精确绑定 PTY 断言\",\"status\":\"delivered-not-DONE\",\"test\":\"docs/downstream/layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游 PoC\",\"authorization\":\"docs/downstream/b03-poc-exception-v2.md\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1305,
+    "text": "  {\"id\":\"PATCH-230\",\"ticket\":\"B-03\",\"path\":\"docs/downstream/b03-poc-exception-v2.md\",\"type\":\"A\",\"reason\":\"任务 v9 五文件增量例外\",\"status\":\"delivered-not-DONE\",\"test\":\"layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游例外\",\"authorization\":\"本轮任务 v9 精确字节例外授权\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1306,
+    "text": "  {\"id\":\"PATCH-231\",\"ticket\":\"B-03\",\"path\":\"docs/downstream/layers/layer-12-baseline.json\",\"type\":\"A\",\"reason\":\"施工前 ledger 与脚本哈希基线\",\"status\":\"delivered-not-DONE\",\"test\":\"layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1307,
+    "text": "  {\"id\":\"PATCH-232\",\"ticket\":\"B-03\",\"path\":\"docs/downstream/layers/layer-12-evidence.txt\",\"type\":\"A\",\"reason\":\"本层原始命令与退出码\",\"status\":\"delivered-not-DONE\",\"test\":\"layers/layer-12-integration.md\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游证据\",\"authorization\":\"§4.3 新增文档\"},"
+  },
+  {
+    "path": "docs/downstream/patch-ledger.md",
+    "line": 1308,
+    "text": "  {\"id\":\"PATCH-233\",\"ticket\":\"B-03\",\"path\":\"docs/downstream/layers/layer-12-integration.md\",\"type\":\"A\",\"reason\":\"本层整合报告与剩余缺口\",\"status\":\"delivered-not-DONE\",\"test\":\"layers/layer-12-evidence.txt\",\"removal\":\"B-35 复审\",\"upstream\":\"无下游报告\",\"authorization\":\"本任务交付要求\"}"
+  },
+  {
+    "path": "docs/downstream/plan-b-status.md",
+    "line": 7,
+    "text": "| B-01 | DONE |"
+  },
+  {
+    "path": "docs/downstream/plan-b-status.md",
+    "line": 8,
+    "text": "| B-02 | DONE |"
+  },
+  {
+    "path": "docs/downstream/plan-b-status.md",
+    "line": 10,
+    "text": "| B-04 | DONE |"
+  },
+  {
+    "path": "docs/downstream/plan-b-status.md",
+    "line": 13,
+    "text": "| B-07 | DONE |"
+  },
+  {
+    "path": "docs/downstream/plan-b-status.md",
+    "line": 14,
+    "text": "| B-08 | DONE |"
+  },
+  {
+    "path": "docs/downstream/plan-b-status.md",
+    "line": 22,
+    "text": "第 12 层登记 B-06 真实 PTY 增量、B-06 证据复核及 B-09 DTO 评审，接入五文件精确字节 v2 例外；整合实测见层报告。B-06 完整 InteractiveMode、transcript 双向滚动、editor/widget 共存已有真实 ConPTY 证据，独立复核 ACCEPT（10/10 屏幕匹配、源码 7/7）；驱动自身退出码缺独立外层记录，不作为独立证实事实。B-09 DTO 可作为后续语义输入，available 不等于已验证可调用，五项建议须交下游吸收。B-05 go 附装配约束，第二人接受结论与证据一致性，不代表 DONE。历史 no-go 和失败记录保留，不改判；B-10–B-38 尚未实施，不据此宣布开工或里程碑放行。真实 LLM 推理未验证，符合现有凭据边界的通道待用户提供。既有 DONE 标签未由本轮重新核定。"
+  },
+  {
+    "path": "docs/downstream/reviews/B-06-evidence-review.md",
+    "line": 9,
+    "text": "**对 B-10 的明确判断：B-06 的 E1/E2 技术证据不再构成阻断，但不能据本报告直接放行 B-10。** 新路径/刷新证据的 ledger、精确路径授权与 guard 整合仍待完成，B-10 还依赖 B-03、B-05，由 owner 核定全部前置。本复核不宣布任何票开工或 DONE。"
+  },
+  {
+    "path": "docs/downstream/reviews/B-06-evidence-review.md",
+    "line": 90,
+    "text": "- **O2 状态同步缺口**：`plan-b-status.md:22` 仍写“B-06 保留 no-go：完整 InteractiveMode 及 transcript/editor/widget 组合交互证据未闭合”，ledger PATCH-195 仍说明“保留 UI no-go 与缺口”；决策顶部则为增量 go。应由既定整合 Work 追加说明新证据与适用轮次，保留历史 no-go，不由本复核改动。它不反证最终 PTY 轨迹。"
+  },
+  {
+    "path": "docs/downstream/reviews/B-06-evidence-review.md",
+    "line": 94,
+    "text": "历史扫描依据：已分页读取全部 **34 条结果索引**（含 FAILED/UNKNOWN/WAITING_INPUT 身份），并读取 B-06 原 no-go 与本轮 go 的完整结果；本地只读扫描全部 docs 的指定判词标记，命中 **11 文件、28 处匹配**，逐行查看。没有把索引存在误称为所有历史结果正文已逐字审完，也不作其他票的历史闭合裁定。"
+  },
+  {
+    "path": "docs/downstream/reviews/B-06-evidence-review.md",
+    "line": 96,
+    "text": "须显式报告的实质变化：B-06 由历史“当前验收 no-go（证据未闭合）”变成顶部“go（附装配约束）”，这是作者的新一轮决定，不是旧轮 5/5 自动变成真实终端通过。本次独立重放支持 E1/E2 增量，原 no-go 在决策历史段及原发布结果仍可见。"
+  },
+  {
+    "path": "docs/downstream/reviews/B-06-evidence-review.md",
+    "line": 98,
+    "text": "失败保留核验：attempt-01 日志 **3 pass / 2 fail / EXIT 1**；首轮 conpty 与 conpty-final 均 **11/11、CLI 0**，各原始 ANSI **78717 bytes**，仍含 Alt+D 冲突；clean 才为 Alt+J、**12/12**、无冲突。旧组件失败未改判，首次驱动 timeout 未冒充成功。所有历史 PARTIAL/DEFERRED/UNVERIFIED-ENV/NOT-CLOSED 等限制未由本次升格。此前 B-03 复核已指出状态板 B-02/B-07/B-08 的 DONE 与历史“不代表 DONE”有差异；本次不追认这些标签。"
+  },
+  {
+    "path": "docs/downstream/reviews/B-09-dto-review.md",
+    "line": 12,
+    "text": "**对 B-27/B-28 的输入判断：可用。** 三态模型、来源/脱敏、刷新时间与 stale/epoch/seq 语义自洽，与真实源码及留存证据一致，可作为 B-27/B-28 的最终语义输入。O1、O2 是决策已明确委托给 B-27/B-28 设计阶段的规则缺口，须由下游在设计中吸收（见各条修复方向），不构成对 B-09 结论的返工。本评审不代表 B-09 票级 DONE（票级裁定属 owner），不改变状态板与 ledger。"
+  },
+  {
+    "path": "docs/downstream/reviews/B-09-dto-review.md",
+    "line": 18,
+    "text": "| 12 子用例 + 1 父测试 = 13/13 PASS，fail/skip=0，EXIT 0 | `docs/downstream/b09-evidence/tests.txt`：逐条列出 12 个子测试名（与 C01–C12 顺序一致）+ 父测试；`tests 13 / pass 13 / fail 0 / skipped 0`；末行 `EXIT 0` | 有日志支撑 |"
+  },
+  {
+    "path": "docs/downstream/reviews/B-09-dto-review.md",
+    "line": 21,
+    "text": "| 失败尝试保留不改判 | `attempt-02-tests.txt`：C12 `0 !== 41`（断言位于当时测试 :149），tests 13 / pass 11 / fail 2，`EXIT 1`；`attempt-02-execution.json` exitCode 1 | 有日志支撑，与决策 §4“执行尝试与并发发现”叙述一致 |"
+  },
+  {
+    "path": "docs/downstream/reviews/B-09-dto-review.md",
+    "line": 24,
+    "text": "| 登记状态一致 | `patch-ledger.md` B-09 条目 PATCH-189–193、196、205、206 均 `delivered-not-DONE`；`plan-b-status.md` B-09“本轮交付、待复核”，保留 DTO 独立评审缺口 | 无矛盾 |"
+  },
+  {
+    "path": "docs/downstream/reviews/B-09-dto-review.md",
+    "line": 134,
+    "text": "本 ACCEPT 仅覆盖 DTO 语义独立评审维度；B-09 票级 DONE、ledger/guard 整合与后续票放行不由本评审宣称。"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "line": 14,
+    "text": "| S2 待澄清 | SRC B-26/30 | B-26 验收前向引用 B-30 | DONE 顺序 | 将 Web 联测显式延到 B-30 | 无 |"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "line": 36,
+    "text": "| F-DEC05 待 PoC | OBJ B-05 | 无事件时序结论 | B-10 go/no-go | 留运行轨迹和第二人评审，失败按票转 C | 无 |"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "line": 65,
+    "text": "B-02 已补齐 TS2345 归因与本机本地发行包安装/非交互启动证据，见 [b02-closure.md](downstream/b02-closure.md)。仍不标记完整 DONE：V-CHECK 为基线代码与当前水合快照的不匹配，尚未修复；V-CI 未执行；TUI/真实推理受环境限制。本次无源码补丁、不实施 B-03+。后续应单独评审根 check 的基线/模型快照策略，再验证三平台；已有证据不等于全部 38 票完成。"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "line": 69,
+    "text": "更新：2026-12-02，B-02 收口后、B-03 重建前。来源：本层 owner 裁定（Workbench goal conclusion `r7:q2`）、[B-02 收口记录](downstream/b02-closure.md)、[B-04 报告](downstream/b04-report.md)及两份证据目录。只登记增量，不改写上文既有结论；B-03、B-05–B-38 未通过，B-02 不因本增量升级为全项通过。"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "line": 76,
+    "text": "| B-02 | 主体与发行包安装已实证；根 check 未通过，未全项通过 | [b02-closure.md](downstream/b02-closure.md)；[pack.txt](downstream/b02-evidence/install/pack.txt) 8 包 pack 全 0；[install.txt](downstream/b02-evidence/install/install.txt) 干净目录安装 123 包；[smoke-final.txt](downstream/b02-evidence/install/smoke-final.txt) `pi --version`=1.7.0、RPC `get_state` success；[sha256.json](downstream/b02-evidence/install/sha256.json) CLI tarball SHA-256 `fa8e0b719afc7b3752fe0de98b1f4f42d0dbc570cfa8df593e5eb9b3a9f302c0`；[summary.json](downstream/b02-evidence/check/summary.json) 根 check exit 1（56 TS2345 / 34 文件，逐文件 baseline diff 全 0）；b02-closure 归因为上游 v1.7.0 基线代码与当前水合模型快照不匹配，非下游补丁引入，未改上游源码、未放宽检查 |"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "line": 130,
+    "text": "| G-11 B-05–B-09 决策结论空缺 | 本文件 F-DEC05、F-DEC06、F-DEC07、F-DEC08、F-DEC09；仓库内无对应决策记录 | B-10、B-11、B-25、B-27 等依赖票缺少 go/no-go、webfetch 官方性、数据根格式、鉴权语义输入 | 按依赖顺序做 PoC/决策并归档；结论以运行证据为准，不以计划代替。需用户动作：B-08 若无可只读检查的真实数据根，需指定路径 |"
+  },
+  {
+    "path": "docs/plan-b-gap-register.md",
+    "line": 137,
+    "text": "- 当前仓库内没有 `docs/downstream/patch-ledger.md`、`scripts/downstream/diff-guard.mjs`，也没有在现有下游文档中检索到九文件清单（2026-12-02 只读 grep 无结果）。因此本增量只登记“九文件例外尚未被 guard 实证”，不把任何观测值写成已绑定基线。"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 18,
+    "text": "- **决策闸门**：B-05/B-06 为方案 B 的 **go/no-go** 闸门（失败按 O §4 转 C，不在 B 内暗藏第二 runtime）；B-07/B-08/B-09 为「先验证再实现」决策票，结论未登记则对应实现票不得开始。B-06 另可触发「新 mode 闸门」（受控扩张，须重估）。"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 85,
+    "text": "- **实施要点**：1) 本地跑 `npm ci --ignore-scripts && npm run build && npm run check`，记录基线耗时与产物。2) CI 三平台矩阵（Windows 含 longpaths）；步骤 install→build→check→上游 scoped tests→bundle 产物校验（`dist/bundle/cli.js` 存在、`validateExternalImports` 无未放行外部导入）。3) 下游冒烟：`node dist/bundle/cli.js --version`、`--list-models`（离线/mock）、`--mode rpc` 启动即关。4) 缓存 npm/构建产物；失败日志归档。"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 122,
+    "text": "#### B-05 · 扩展事件时序 PoC（go/no-go）"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 133,
+    "text": "- **产出物**：PoC 扩展、事件轨迹、go/no-go 决策。"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 660,
+    "text": "- `READY` 当且仅当全部前置依赖为 `DONE`；**决策票还须结论已登记**。"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 663,
+    "text": "- **M1 结束须有** B-05/B-06 go/no-go 与 B-07/B-08/B-09 三项结论；任一「先验证」票结论未登记，对应实现票不得开始。"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 665,
+    "text": "### 5.2 B-05 / B-06：方案 B 的 go/no-go 闸门"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 667,
+    "text": "| 闸门 | go 条件（通过） | no-go 条件（失败处置） |"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 693,
+    "text": "| **S2** | B-26 验收前向引用 | B-26 验收第 3 项仍为「L3 Web 可显示执行状态（联测 B-30）」；已标注联测票号，但仍列为 B-26 验收项，未显式「延至 B-30、非本票阻塞项」。B-30 属 M5 且依赖 B-26 下游链，按 §1.2 DoD（验收全过）B-26 无法先于 B-30 DONE。对比 B-17 有显式延后措辞「Web 完整验收在 M5，此处用 L3 现有 view 验证关联」 | **未完全写入 → 待修订**（建议显式延后或移入 B-30 验收） |"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 19,
+    "text": "| `status` | `TODO / READY / IN_PROGRESS / BLOCKED / IN_REVIEW / DONE / ROLLED_BACK` | `READY` 当且仅当全部前置依赖为 `DONE`（决策票还须结论已登记） |"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 28,
+    "text": "一张票标记 `DONE` 必须同时满足："
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 40,
+    "text": "- **决策票先行**：B-07（webfetch）、B-08（L3 数据根）、B-09（模型快照鉴权）是「先验证再实现」票，其结论决定下游实现票的分支；未登记结论不得开始对应实现票。B-05/B-06 是 B 的 go/no-go 闸门，失败则按 O §4 转 C，不在 B 内暗藏第二 runtime。"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 53,
+    "text": "| L1 薄 fork | 发行身份、默认装配、自更新接管 | CLI 是 esbuild 单文件 bundle，workspace 包被内联（`scripts/build-coding-agent-bundle.mjs:84/106`，`validateExternalImports` 拒绝未放行外部导入）；自更新 `PI_SELF_UPDATE_COMMAND`/`selfUpdateCommand`（`src/config.ts:338–345`）；lockstep 发布（`scripts/publish.mjs:34`） | 整仓 fork + `upstream` remote；只改注册行/发行脚本；**新增默认内置扩展必须进 fork 构建，不能只发独立 npm 包**（P §1.6） |"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 241,
+    "text": "| B-05 | 扩展事件时序 PoC（go/no-go） | M1 | B-02 | 1.5–2 |"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 354,
+    "text": "  2. CI：三平台矩阵（Windows 含 longpaths）；步骤 = install→build→check→上游 scoped tests→bundle 产物校验（`dist/bundle/cli.js` 存在、`validateExternalImports` 无未放行外部导入）。"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 389,
+    "text": "#### B-05 · 扩展事件时序 PoC（go/no-go）"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 400,
+    "text": "- **估算**：1.5–2 人日。**产出物**：PoC 扩展、事件轨迹、go/no-go 决策。"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 896,
+    "text": "| R1 | hook 时序/重入/模型不按目录选取，B 可行性未运行时证明 | G1；B §7 | **B-05**（go/no-go）、B-06、B-15、B-17 | 时序不足 → 转 C，不暗藏第二 runtime |"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 915,
+    "text": "**决策点汇总**：M1 结束须有 B-05/B-06 go/no-go 与 B-07/B-08/B-09 三项结论；任一「先验证」票结论未登记，对应实现票不得开始。"
+  }
+]

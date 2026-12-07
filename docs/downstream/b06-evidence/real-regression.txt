@@ -1,0 +1,17 @@
+Command: C:\Program Files\nodejs\node.exe --import ./packages/coding-agent/src/experimental/source-resolver.ts --test poc/b06-tui-widgets/widget.test.ts
+[32m✔ dark/80: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(436.376ms)[39m[39m
+[32m✔ dark/36: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(406.8599ms)[39m[39m
+[32m✔ light/80: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(407.4341ms)[39m[39m
+[32m✔ light/36: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(408.5565ms)[39m[39m
+[32m✔ fullscreen production renderer scrolls transcript with wheel input [90m(90.752ms)[39m[39m
+[34mℹ tests 5[39m
+[34mℹ suites 0[39m
+[34mℹ pass 5[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 2974.6515[39m
+
+EXIT 0
+

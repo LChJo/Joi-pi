@@ -1,0 +1,4 @@
+COMMAND tar -xf harnessl3-source.tar -C source
+EXIT_CODE=0
+
+STDERR

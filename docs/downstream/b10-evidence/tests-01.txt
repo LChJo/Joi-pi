@@ -1,0 +1,46 @@
+COMMAND npm run test:harness
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+
+> pi-monorepo@0.0.3 test:harness
+> node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test packages/coding-agent/test/harness-extension.test.ts
+
+✔ Harness registration and settings default (7.3549ms)
+✔ Harness registration and settings -builtin:harness (2.9723ms)
+✖ Harness registration and settings -builtin:harness,+builtin:harness (3.3569ms)
+✔ Harness skeleton preserves real session event order without continuation or business tools (47.2723ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1368.263
+
+✖ failing tests:
+
+test at packages\coding-agent\test\harness-extension.test.ts:14:2
+✖ Harness registration and settings -builtin:harness,+builtin:harness (3.3569ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'builtin:harness'
+  - ]
+  
+      at TestContext.<anonymous> (file:///I:/AI/Joi-pi/packages/coding-agent/test/harness-extension.test.ts:27:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'builtin:harness' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+ERROR none
+EXIT 1
+FROZEN_MATCH true

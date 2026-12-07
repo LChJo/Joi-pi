@@ -1,0 +1,8 @@
+{"kind":"input","text":"reenter me","source":"interactive","action":"continue","seq":0}
+{"kind":"reentry_attempt","text":"reenter me","depth":1,"seq":1}
+{"kind":"input","text":"reenter me","source":"extension","action":"reentry-blocked","seq":2}
+{"kind":"context","injected":true,"messageCount":1,"seq":3}
+{"kind":"before_provider_request","payloadBytes":6287,"catalogPresent":true,"seq":4}
+{"kind":"turn_end","turnIndex":0,"outcome":"completed","incomingContinue":false,"grantsUsed":0,"budget":2,"seq":5}
+{"kind":"agent_before_settle","outcome":"completed","incomingContinue":false,"grantsUsed":0,"budget":2,"seq":6}
+{"kind":"agent_settled","aborted":false,"seq":7}

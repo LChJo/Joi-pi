@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "I:\\AI\\Joi-pi\\packages\\coding-agent\\dist\\bundle\\cli.js",
+    "config"
+  ],
+  "node": "v24.22.3",
+  "platform": "win32",
+  "exit": {
+    "exitCode": 0
+  },
+  "failure": null,
+  "environment": "OS allowlist; isolated home/config/temp; no provider credentials"
+}

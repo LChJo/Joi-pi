@@ -1,0 +1,9 @@
+{
+	"name": "@harnessl3-pi/harness-extension",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": "./index.ts",
+	"description": "Embedded downstream Harness extension; bundled with Pi",
+	"license": "MIT"
+}

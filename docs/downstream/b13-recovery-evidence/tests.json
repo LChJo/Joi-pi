@@ -1,0 +1,12 @@
+{
+  "cmd": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "--import",
+    "./packages/coding-agent/src/experimental/source-resolver.ts",
+    "--test",
+    "packages/coding-agent/test/harness-ask-user.test.ts",
+    "packages/coding-agent/test/harness-extension.test.ts",
+    "packages/coding-agent/src/extensions/harness/downstream/binding.test.mjs"
+  ],
+  "status": 0
+}

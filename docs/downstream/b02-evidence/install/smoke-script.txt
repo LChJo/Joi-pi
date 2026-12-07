@@ -1,0 +1,23 @@
+// Exercise the installed Windows CLI shim using an isolated offline environment.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const root=process.cwd();const consumer=join(root,'.tmp/b02-closure/consumer');
+const env={};for(const key of ['PATH','Path','SystemRoot','SYSTEMROOT','COMSPEC','PATHEXT','WINDIR','TEMP','TMP'])if(process.env[key]!==undefined)env[key]=process.env[key];
+Object.assign(env,{HOME:consumer,USERPROFILE:consumer,PI_CODING_AGENT_DIR:join(consumer,'agent'),PI_OFFLINE:'1',NO_COLOR:'1',NODE_OPTIONS:`--import=${pathToFileURL(join(root,'.tmp/b02-closure/isolation.mjs')).href}`});
+function pi(args,input='') {
+ const command=`${join(consumer,'node_modules/.bin/pi.cmd')} ${args.join(' ')}`;
+ const r=spawnSync(process.env.COMSPEC,['/d','/s','/c',command],{cwd:consumer,env,input,encoding:'utf8',timeout:30000,maxBuffer:4*1024*1024,windowsVerbatimArguments:true});
+ writeFileSync(join(root,'docs/downstream/b02-evidence/install/smoke-final.txt'),`TIME=${new Date().toISOString()}\nCWD=${consumer}\nCOMMAND=cmd.exe /d /s /c ${command}\nSTDOUT\n${r.stdout}\nSTDERR\n${r.stderr}\nEXIT_CODE=${r.status}\nERROR=${r.error?.message ?? ''}\n`,{flag:'a'});
+ console.log(`${args.join(' ')}: ${r.status}`);return r;
+}
+for(const args of [['--version'],['--help'],['--list-models'],['--mode','rpc','--no-session']]) {
+ const rpc=args.includes('rpc');const r=pi([...args,'--no-extensions'],rpc?'{"id":"b02-install","type":"get_state"}\n':'');assert.equal(r.status,0);
+ if(args.includes('--version'))assert.equal(r.stdout.trim(),'1.7.0');
+ if(args.includes('--help'))assert.match(r.stdout,/--mode/);
+ if(rpc)assert.ok(r.stdout.trim().split('\n').map(l=>JSON.parse(l)).some(v=>v.id==='b02-install'&&v.success===true&&v.command==='get_state'));
+}
+const inference=pi(['--print','--no-session','--no-extensions','B02-offline-credential-free-probe']);
+writeFileSync(join(root,'docs/downstream/b02-evidence/install/result.json'),JSON.stringify({time:new Date().toISOString(),install:0,smoke:0,inferenceExit:inference.status,isolation:'internal packages extracted from local tarballs, no symlinks; NODE_PATH absent; allowlisted child env; cwd is consumer'},null,2));

@@ -1,0 +1,16 @@
+
+> pi-monorepo@0.0.3 test:harness
+> node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test packages/coding-agent/test/harness-extension.test.ts
+
+✔ Harness registration and settings default (6.8345ms)
+✔ Harness registration and settings -builtin:harness (3.2428ms)
+✔ Harness registration and settings +builtin:harness (1.9015ms)
+✔ Harness skeleton preserves real session event order without continuation or business tools (46.1502ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1274.052

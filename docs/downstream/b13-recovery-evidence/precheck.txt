@@ -1,0 +1,4 @@
+$ C:\Program Files\nodejs\node.exe scripts/biome-check.mjs
+Checked 2724 files in 23s. No fixes applied.
+
+EXIT 0

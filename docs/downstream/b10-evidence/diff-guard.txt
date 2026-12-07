@@ -1,0 +1,47 @@
+COMMAND node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+BASE fb0fe823539f6d04850f6e34748c01f01f212e1f
+CHANGES 262 LEDGER 233
+COUNTS {"addition":248,"small":4,"exception":9,"forbidden":0,"unknown":1}
+UPSTREAM_FILES
+package.json
+packages/coding-agent/src/extensions/index.ts
+scripts/build-coding-agent-bundle.mjs
+PROTECTED_HASHES 9 checked
+POC_HASHES 10 checked
+PTY_HASHES 5 checked
+FAIL Unregistered change: packages/coding-agent/src/extensions/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/build-coding-agent-bundle.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/build.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/build.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/bundle.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check-final.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check-final.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/check.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config-execution.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config-screen.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.ansi.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/config.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/guard.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/guard.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-01.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-01.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-02.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-02.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-final.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-evidence/tests-final.txt; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: docs/downstream/b10-implementation-report.md; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/downstream/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/downstream/package.json; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: packages/coding-agent/src/extensions/harness/index.ts; add exact path/type and required fields to patch-ledger.md
+FAIL unknown path: packages/coding-agent/test/harness-extension.test.ts; stop and obtain independent scope approval, ledger cannot authorize it
+FAIL Unregistered change: packages/coding-agent/test/harness-extension.test.ts; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/downstream/b10-config.mjs; add exact path/type and required fields to patch-ledger.md
+FAIL Unregistered change: scripts/downstream/b10-run.mjs; add exact path/type and required fields to patch-ledger.md
+
+ERROR none
+EXIT 1
+FROZEN_MATCH true

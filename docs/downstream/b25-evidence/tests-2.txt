@@ -1,0 +1,35 @@
+✔ registration is inert and exposes only one URL argument; results are untrusted text and metadata (1.6177ms)
+✔ tool preserves safe rejection without exposing the input URL (0.4836ms)
+✔ permits only globally routable IPv4 candidates (6.1875ms)
+✔ accepts normal public-intended HTTP and HTTPS document names, no extra authority (1.0434ms)
+✔ redirect policy permits same-origin targets only (0.4492ms)
+✔ public UTF-8 text is evidence, with no headers, raw URL, or verified status (6.2948ms)
+✔ invalid target and embedded credentials are refused before DNS; output does not echo secrets (1.4105ms)
+✔ empty, private, mixed, and unsupported address answers cause zero GET calls (0.9361ms)
+✔ ordinary same-origin redirect closes response, re-resolves and pins the new approved address (0.8269ms)
+✔ private or cross-origin redirect is denied before any next resolution or GET (0.8242ms)
+✔ same-origin redirect stops if the newly resolved address is not public (0.3306ms)
+✔ redirect count is bounded, never reads redirect bodies (0.5184ms)
+✔ declared oversize denies before any body read (0.3207ms)
+✔ streamed bytes enforce the same cap even without a declaration or with a small declaration (0.8238ms)
+✔ invalid and mismatched lengths, wrong status, unsupported media and compressed content are refused (0.656ms)
+✔ declared Windows-1252 decodes, malformed UTF-8 rejects, HTML remains raw untrusted text (0.6526ms)
+✔ transport errors are mapped to fixed messages without credentials (0.2534ms)
+✔ deadline covers stalled DNS and prevents dispatch after a late answer (35.6821ms)
+✔ deadline covers headers and closes any late response (29.8304ms)
+✔ deadline covers stalled body and propagates cancellation, with cleanup (45.9486ms)
+✔ pre-cancelled and in-flight caller cancellation deny without dispatching subsequent requests (14.792ms)
+✔ resolver uses a fully qualified A lookup and can cancel (13.6018ms)
+✔ https: native request uses pinned numeric address, fixed headers and owned agent (2.8249ms)
+✔ http: native request uses pinned numeric address, fixed headers and owned agent (0.7259ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 554.9233
+
+
+EXIT 0

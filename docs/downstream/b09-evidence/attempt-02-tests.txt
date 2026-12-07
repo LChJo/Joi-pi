@@ -1,0 +1,47 @@
+Command: node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test poc/b09-model-auth/snapshot.test.ts
+▶ B09 snapshot authentication contract
+  ✔ no credentials filters both providers (9.0416ms)
+  ✔ syntactically configured fake key is available without remote validation (4.7795ms)
+  ✔ expired OAuth remains available in local check (4.8195ms)
+  ✔ unexpired mock OAuth has the same local status (3.9513ms)
+  ✔ environment source is not stored credential (4.3532ms)
+  ✔ scoped getAvailable does not update synchronous snapshot (0.363ms)
+  ✔ availability failure preserves old snapshot and reports error (13.6593ms)
+  ✔ runtime key synchronizes locally and removal clears it (3.9715ms)
+  ✔ provider-owned filtering can narrow an authenticated catalog (7.3591ms)
+  ✔ keyless local provider may be configured without stored credentials (8.2577ms)
+  ✔ credentials are provider-scoped in a fresh runtime (7.438ms)
+  ✖ expired mock OAuth can fail request resolution while remaining locally available (7.2627ms)
+✖ B09 snapshot authentication contract (81.4547ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1066.9006
+
+✖ failing tests:
+
+test at poc\b09-model-auth\snapshot.test.ts:137:10
+✖ expired mock OAuth can fail request resolution while remaining locally available (7.2627ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 41
+  
+      at TestContext.<anonymous> (file:///I:/AI/Joi-pi/poc/b09-model-auth/snapshot.test.ts:149:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///I:/AI/Joi-pi/poc/b09-model-auth/snapshot.test.ts:137:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 41,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+EXIT 1
+

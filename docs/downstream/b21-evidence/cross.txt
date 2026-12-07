@@ -1,0 +1,11 @@
+COMMAND node scripts/downstream/b21-cross-check.mjs
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+real L3 scanSkills(bundled): valid 27/7 revision d9bcbd9c0d9c2cc74ecf1fa1a04bb0e7cf91f879220b451c082da9419dcd5063
+real L3 seedSkills(bundled) -> created; downstream health present matched=55 healthy
+real L3 seedSkills(bundled, empty root) -> already-present; root stays empty
+downstream seedBuiltinSkills(bundled) -> created; real L3 scanSkills accepts 27/7 with locked revision
+
+ERROR none
+EXIT 0
+PROTECTED_CHANGED 0

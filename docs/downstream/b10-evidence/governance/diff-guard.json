@@ -1,0 +1,9 @@
+{
+  "label": "diff-guard",
+  "command": "node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0 --explain",
+  "exitCode": 1,
+  "signal": null,
+  "error": null,
+  "start": "2026-12-02T20:43:30.820Z",
+  "end": "2026-12-02T20:43:31.133Z"
+}

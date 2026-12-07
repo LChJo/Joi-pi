@@ -1,0 +1,23 @@
+Command: node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test poc/b05-extension-events/events.test.ts
+▶ B-05 extension event timing PoC
+  ✔ happy path: catalog -> select -> read -> apply -> one bounded continue -> settle (67.9981ms)
+  ✔ fault: out-of-order read/apply are blocked and the flow recovers (30.8724ms)
+  ✔ fault: selection outside the catalog is blocked and corrected (39.1491ms)
+  ✔ fault: re-selection after the body was read is blocked (32.3974ms)
+  ✔ fault: path escape and a second apply are blocked (28.1658ms)
+  ✔ fault: reentry resubmission is swallowed when the guard loads first (27.5507ms)
+  ✔ fact: a reentry guard loaded after the reentering extension cannot stop the recursion (15.0305ms)
+  ✔ fault: infinite continue attempt is stopped by the extension budget at both boundaries (22.0856ms)
+  ✔ fact: the runtime has no built-in continue cap; an external abort stops the runaway (37.1715ms)
+✔ B-05 extension event timing PoC (302.1588ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2128.2024
+
+EXIT 0
+

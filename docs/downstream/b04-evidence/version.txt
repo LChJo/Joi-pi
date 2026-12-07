@@ -1,0 +1,5 @@
+COMMAND node bin/harnessl3.mjs --version
+EXIT_CODE=0
+0.1.10
+
+STDERR

@@ -1,0 +1,4177 @@
+{
+  "ledgerCount": 209,
+  "ledger": [
+    {
+      "id": "PATCH-001",
+      "ticket": "B-03",
+      "path": ".github/workflows/downstream-ci.yml",
+      "type": "A",
+      "reason": "B-03 门禁及 owner 批准的 B-02 A0 固定 catalog 构建接入；见 production-landing-report.md",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "本任务明确批准 CI 及最小 npm script"
+    },
+    {
+      "id": "PATCH-002",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-closure.md",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-003",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/artifacts.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-004",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/build.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-005",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/check.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-006",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/check/model-data.json",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-007",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/check/provenance.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-008",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/check/reproduce.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-009",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/check/summary.json",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-010",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/downstream-build-fixed.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-011",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/downstream-build.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-012",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/environment.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-013",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-014",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/cleanup.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-015",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/consumer-package.json",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-016",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/document-validation.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-017",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/finish-script.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-018",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/install.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-019",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/isolation-script.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-020",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/module-resolutions.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-021",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/pack.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-022",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/resolution.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-023",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/result.json",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-024",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/sha256.json",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-025",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/smoke-final.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-026",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/smoke-script.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-027",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/smoke.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-028",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/status.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-029",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/tui-environment.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-030",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/install/verify-script.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-031",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/scoped-tests.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-032",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/smoke-final.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-033",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-evidence/smoke.txt",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-034",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-evidence/guard.txt",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-035",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-evidence/inventory.mjs",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-036",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-evidence/root-check.txt",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-037",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-evidence/summary.json",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-038",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-evidence/tests.txt",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-039",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-evidence/ticket-command.txt",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-040",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-exception.md",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-041",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-report.md",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-042",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/archive.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-043",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/b04-snapshot-retry.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-044",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/b04-snapshot.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-045",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/b04-verify-retry.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-046",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/b04-verify.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-047",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/build.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-048",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/cleanup-command.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-049",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/cleanup.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-050",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/environment-final.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-051",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/environment-red.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-052",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/extract.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-053",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/git-boundary-red.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-054",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/health-red.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-055",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/help.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-056",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/init.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-057",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/initialize-command.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-058",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/install.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-059",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/manual-stop.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-060",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/precedence.json",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-061",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/real-root-hashes.json",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-062",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/root-check.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-063",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/source-files.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-064",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/source-head.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-065",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/source-manifest.json",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-066",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/source-status.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-067",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/status.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-068",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/stop.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-069",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/tests.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-070",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/verify-final.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-071",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-evidence/version.txt",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-072",
+      "ticket": "B-04",
+      "path": "docs/downstream/b04-report.md",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-073",
+      "ticket": "B-01",
+      "path": "docs/downstream/baseline-before.json",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-074",
+      "ticket": "B-01",
+      "path": "docs/downstream/baseline-release-check.json",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-075",
+      "ticket": "B-01",
+      "path": "docs/downstream/baseline-release-page-check.json",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-076",
+      "ticket": "B-01",
+      "path": "docs/downstream/baseline.md",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-077",
+      "ticket": "B-01",
+      "path": "docs/downstream/branching.md",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-078",
+      "ticket": "B-03",
+      "path": "docs/downstream/gap-register-2026-12-02.md",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-079",
+      "ticket": "B-04",
+      "path": "docs/downstream/l3-baseline.md",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-080",
+      "ticket": "B-01",
+      "path": "docs/downstream/original-root/.gitignore",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-081",
+      "ticket": "B-01",
+      "path": "docs/downstream/original-root/LICENSE",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-082",
+      "ticket": "B-03",
+      "path": "docs/downstream/patch-ledger.md",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-083",
+      "ticket": "B-01",
+      "path": "docs/plan-b-baseline.md",
+      "type": "A",
+      "reason": "固定真实官方源码基线及取源审计",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/baseline.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-084",
+      "ticket": "B-02",
+      "path": "docs/plan-b-build-log.md",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-085",
+      "ticket": "B-03",
+      "path": "docs/plan-b-gap-register.md",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-086",
+      "ticket": "B-03",
+      "path": "docs/plan-b-tickets-digest.md",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-087",
+      "ticket": "B-03",
+      "path": "docs/plan-b-tickets.md",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-088",
+      "ticket": "B-03",
+      "path": "package.json",
+      "type": "M",
+      "reason": "B-03 guard 入口及 owner 批准的 B-02 A0：既有 build:offline 前添加固定输入校验与水合，不改变 check",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "本任务明确批准 CI 及最小 npm script"
+    },
+    {
+      "id": "PATCH-089",
+      "ticket": "B-02",
+      "path": "scripts/downstream/build.mjs",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-090",
+      "ticket": "B-03",
+      "path": "scripts/downstream/diff-guard.mjs",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-091",
+      "ticket": "B-02",
+      "path": "scripts/downstream/smoke.mjs",
+      "type": "A",
+      "reason": "下游构建、安装、启动与未闭环检查证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-closure.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-092",
+      "ticket": "B-03",
+      "path": "scripts/downstream/verify-patch-ledger.mjs",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-093",
+      "ticket": "B-03",
+      "path": "scripts/downstream/verify-patch-ledger.test.mjs",
+      "type": "A",
+      "reason": "B-03 门禁、票据与缺口审计及逐文件自证",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "plan-b-tickets.md §4.3 允许新增（独立 guard 分类）"
+    },
+    {
+      "id": "PATCH-094",
+      "ticket": "B-04",
+      "path": "tools/l3/environment.mjs",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-095",
+      "ticket": "B-04",
+      "path": "tools/l3/environment.test.mjs",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-096",
+      "ticket": "B-04",
+      "path": "tools/l3/health.test.mjs",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-097",
+      "ticket": "B-04",
+      "path": "tools/l3/manage.mjs",
+      "type": "A",
+      "reason": "L3 固定源与隔离环境及执行证据",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b04-report.md",
+      "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
+      "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
+      "authorization": "docs/downstream/b03-exception.md"
+    },
+    {
+      "id": "PATCH-098",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/experiment-report.md",
+      "type": "A",
+      "reason": "A0 隔离实验结论",
+      "status": "experiment-only-not-DONE",
+      "test": "evidence/summary.json; S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "复用官方离线 hydrator",
+      "authorization": "本任务明确批准 S7 交付路径"
+    },
+    {
+      "id": "PATCH-099",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/catalog/lock.json",
+      "type": "A",
+      "reason": "固定官方归档数据身份",
+      "status": "experiment-only-not-DONE",
+      "test": "03-catalog.txt; S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方发布模型数据",
+      "authorization": "本任务明确批准 S7 交付路径"
+    },
+    {
+      "id": "PATCH-100",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/catalog/models.all.json",
+      "type": "A",
+      "reason": "已校验发布数据的公开布局输入",
+      "status": "experiment-only-not-DONE",
+      "test": "lock.json inputSha256; S5 check",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方发布模型数据及 hydrator",
+      "authorization": "本任务明确批准 S7 交付路径"
+    },
+    {
+      "id": "PATCH-101",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/summary.json",
+      "type": "A",
+      "reason": "逐命令退出码与哈希",
+      "status": "experiment-only-not-DONE",
+      "test": "原始 logs; S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验汇总",
+      "authorization": "本任务明确批准 S7 交付路径"
+    },
+    {
+      "id": "PATCH-102",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/00-preflight.txt",
+      "type": "A",
+      "reason": "S0 原始预检输出",
+      "status": "experiment-only-not-DONE",
+      "test": "S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-103",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/01-clone.txt",
+      "type": "A",
+      "reason": "S1 真实副本证据",
+      "status": "experiment-only-not-DONE",
+      "test": "S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-104",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/01-install.txt",
+      "type": "A",
+      "reason": "S1 安装证据",
+      "status": "experiment-only-not-DONE",
+      "test": "S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-105",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/02-baseline-check.txt",
+      "type": "A",
+      "reason": "S2 完整失败对照",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json 逐文件计数",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "原样根 check",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-106",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/02b-online-build.txt",
+      "type": "A",
+      "reason": "S2b 在线构建对照",
+      "status": "experiment-only-not-DONE",
+      "test": "S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "原样根 build",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-107",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/02b-online-check.txt",
+      "type": "A",
+      "reason": "S2b 在线数据检查对照",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json 逐文件计数",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "原样根 check",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-108",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/03-catalog-attempt1.txt",
+      "type": "A",
+      "reason": "保留临时脚本排序断言失败",
+      "status": "experiment-only-not-DONE",
+      "test": "report 辅助失败归因",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-109",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/03-catalog.txt",
+      "type": "A",
+      "reason": "归档 integrity 及转换验证",
+      "status": "experiment-only-not-DONE",
+      "test": "catalog/lock.json",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方发布数据",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-110",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/03-google-analysis.txt",
+      "type": "A",
+      "reason": "Google 现场字段对照",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json 哈希",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方模型字段",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-111",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-hydrate-repeat.txt",
+      "type": "A",
+      "reason": "重复水合原始输出",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json 两次哈希",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方 hydrator",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-112",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-hydrate.txt",
+      "type": "A",
+      "reason": "首次水合原始输出",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json 两次哈希",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方 hydrator",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-113",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-model-data.txt",
+      "type": "A",
+      "reason": "水合数据完整校验",
+      "status": "experiment-only-not-DONE",
+      "test": "S8 guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方数据验证器",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-114",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-offline-build.txt",
+      "type": "A",
+      "reason": "真实离线 catalog 构建输出",
+      "status": "experiment-only-not-DONE",
+      "test": "S5 check; bundle --version",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "根 build:offline",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-115",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/05-after.txt",
+      "type": "A",
+      "reason": "check 后状态及 diff",
+      "status": "experiment-only-not-DONE",
+      "test": "05-before.txt 对照",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-116",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/05-before.txt",
+      "type": "A",
+      "reason": "check 前状态及 diff",
+      "status": "experiment-only-not-DONE",
+      "test": "05-after.txt 对照",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-117",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/05-fixed-check.txt",
+      "type": "A",
+      "reason": "关键完整根 check 退出 0 证据",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json S5",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "原样根 check",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-118",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-agent-tests.txt",
+      "type": "A",
+      "reason": "args scoped tests 输出",
+      "status": "experiment-only-not-DONE",
+      "test": "94 passed",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "现有 scoped tests",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-119",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-ai-tests.txt",
+      "type": "A",
+      "reason": "AI 五文件 scoped tests 输出",
+      "status": "experiment-only-not-DONE",
+      "test": "45 passed 1 skipped",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "现有 scoped tests",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-120",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-bundle-corrected.txt",
+      "type": "A",
+      "reason": "正确 bundle 入口存在及版本输出",
+      "status": "experiment-only-not-DONE",
+      "test": "exit 0",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "官方 bundle CLI",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-121",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-bundle.txt",
+      "type": "A",
+      "reason": "保留辅助入口路径误判失败",
+      "status": "experiment-only-not-DONE",
+      "test": "report 失败归因",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-122",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-guard-tests.txt",
+      "type": "A",
+      "reason": "副本 guard 七场景测试",
+      "status": "experiment-only-not-DONE",
+      "test": "exit 0",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游 guard",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-123",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/audit.mjs.txt",
+      "type": "A",
+      "reason": "临时审计脚本源码记录",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json 审计断言",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验脚本",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-124",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/catalog.mjs.txt",
+      "type": "A",
+      "reason": "临时归档转换脚本源码记录",
+      "status": "experiment-only-not-DONE",
+      "test": "03-catalog.txt",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "复用 hydrator 输入布局",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-125",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/run.mjs.txt",
+      "type": "A",
+      "reason": "临时阶段执行器源码记录",
+      "status": "experiment-only-not-DONE",
+      "test": "S0–S6 原始输出",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验脚本",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-126",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/evidence/logs/08-cleanup.txt",
+      "type": "A",
+      "reason": "S8 清理与最终 guard 及文件验证",
+      "status": "experiment-only-not-DONE",
+      "test": "summary.json cleanup",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游实验日志",
+      "authorization": "本任务明确批准证据路径"
+    },
+    {
+      "id": "PATCH-127",
+      "ticket": "B-02",
+      "path": "scripts/downstream/hydrate-catalog.mjs",
+      "type": "A",
+      "reason": "校验固定官方输入 SHA-256 并调用上游 hydrator",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/b02-path-a/production/01-build-offline.txt; production/02-check.txt",
+      "removal": "上游提供等价固定输入入口后经 B-35 复审移除",
+      "upstream": "官方 hydrate-model-catalog.ts",
+      "authorization": "owner REQ-CON-A0-OFFLINE-BUILD 最小辅助脚本"
+    },
+    {
+      "id": "PATCH-128",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/production-landing-report.md",
+      "type": "A",
+      "reason": "生产落地实证及剩余缺口",
+      "status": "delivered-not-DONE",
+      "test": "production/01-build-offline.txt; production/02-check.txt; production/03-guard.txt",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游生产报告",
+      "authorization": "owner 批准生产报告精确路径"
+    },
+    {
+      "id": "PATCH-129",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/production/01-build-offline.txt",
+      "type": "A",
+      "reason": "生产完整构建输出与退出码",
+      "status": "delivered-not-DONE",
+      "test": "exit=0; production-landing-report.md",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "根 build:offline",
+      "authorization": "owner 批准 production 日志"
+    },
+    {
+      "id": "PATCH-130",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/production/02-check.txt",
+      "type": "A",
+      "reason": "生产完整 check 输出与退出码",
+      "status": "delivered-not-DONE",
+      "test": "exit=0; TS2345=0",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "原样完整 check",
+      "authorization": "owner 批准 production 日志"
+    },
+    {
+      "id": "PATCH-131",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/production/03-guard.txt",
+      "type": "A",
+      "reason": "生产落地后账本与路径门禁",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游 guard",
+      "authorization": "owner 批准 production 日志"
+    },
+    {
+      "id": "PATCH-132",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/production/04-hashes.txt",
+      "type": "A",
+      "reason": "预检与冻结文件前后 SHA-256",
+      "status": "delivered-not-DONE",
+      "test": "MATCH 9/9; guard",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游冻结记录",
+      "authorization": "owner 批准 production 日志"
+    },
+    {
+      "id": "PATCH-133",
+      "ticket": "B-02",
+      "path": "docs/downstream/b02-path-a/production/05-git-status.txt",
+      "type": "A",
+      "reason": "最终状态与源码及 index 边界",
+      "status": "delivered-not-DONE",
+      "test": "guard; production-landing-report.md",
+      "removal": "B-35 复审归档策略后",
+      "upstream": "无下游状态记录",
+      "authorization": "owner 批准 production 日志"
+    },
+    {
+      "id": "PATCH-134",
+      "ticket": "B-08",
+      "path": "docs/downstream/decisions/B-08.md",
+      "type": "A",
+      "reason": "存储决策及恢复策略",
+      "status": "delivered-not-DONE",
+      "test": "b08-acceptance-report.md",
+      "removal": "B-35 复审后",
+      "upstream": "无下游决策",
+      "authorization": "用户明确批准新路径"
+    },
+    {
+      "id": "PATCH-135",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-acceptance-report.md",
+      "type": "A",
+      "reason": "逐项验收证据",
+      "status": "delivered-not-DONE",
+      "test": "b08-evidence/guard.txt",
+      "removal": "B-35 复审后",
+      "upstream": "无下游报告",
+      "authorization": "本任务执行要求 6"
+    },
+    {
+      "id": "PATCH-136",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/backup-manifest.json",
+      "type": "A",
+      "reason": "整根复制清单",
+      "status": "delivered-not-DONE",
+      "test": "b08-acceptance-report.md",
+      "removal": "B-35 复审后",
+      "upstream": "无下游演练证据",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-137",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/backup-stop.txt",
+      "type": "A",
+      "reason": "副本停服日志",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-138",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/before-audit.txt",
+      "type": "A",
+      "reason": "恢复前审计",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-139",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/before-handoff.txt",
+      "type": "A",
+      "reason": "恢复前收据",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-140",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/checkpoint-stop.txt",
+      "type": "A",
+      "reason": "复制前停服",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-141",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/drill-summary.json",
+      "type": "A",
+      "reason": "演练断言结果",
+      "status": "delivered-not-DONE",
+      "test": "run.mjs.txt",
+      "removal": "B-35 复审后",
+      "upstream": "无下游汇总",
+      "authorization": "本任务要求保留证据"
+    },
+    {
+      "id": "PATCH-142",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/formal-tests.txt",
+      "type": "A",
+      "reason": "两个正式测试完整输出",
+      "status": "delivered-not-DONE",
+      "test": "14 pass; exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 L3 测试",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-143",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/legacy-init.txt",
+      "type": "A",
+      "reason": "旧根初始化",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-144",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/legacy-stop.txt",
+      "type": "A",
+      "reason": "旧根停服",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-145",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/legacy-task.txt",
+      "type": "A",
+      "reason": "旧根真实任务",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-146",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/marker-negative.txt",
+      "type": "A",
+      "reason": "缺库拒绝绑定负例",
+      "status": "delivered-not-DONE",
+      "test": "exit=1 ARCHIVE_CORRUPT",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-147",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/migrated-audit.txt",
+      "type": "A",
+      "reason": "迁移后审计",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-148",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/migrated-handoff.txt",
+      "type": "A",
+      "reason": "迁移后绑定",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-149",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/migrated-stop.txt",
+      "type": "A",
+      "reason": "迁移副本停服",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-150",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/migration-apply.txt",
+      "type": "A",
+      "reason": "独立迁移执行",
+      "status": "delivered-not-DONE",
+      "test": "exit=0 verified-copy",
+      "removal": "B-35 复审后",
+      "upstream": "官方迁移脚本",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-151",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/migration-dry.txt",
+      "type": "A",
+      "reason": "迁移预览",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方迁移脚本",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-152",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/negative-stop.txt",
+      "type": "A",
+      "reason": "负例副本停服",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-153",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/packed-init.txt",
+      "type": "A",
+      "reason": "packed 新根",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-154",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/packed-select.txt",
+      "type": "A",
+      "reason": "新根任务选择",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-155",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/packed-task.txt",
+      "type": "A",
+      "reason": "新根任务生成",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-156",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/prepare-current-state.txt",
+      "type": "A",
+      "reason": "物化同步状态",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-157",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/real-root-observation.json",
+      "type": "A",
+      "reason": "脱敏只读 marker 证据",
+      "status": "delivered-not-DONE",
+      "test": "observe.mjs.txt",
+      "removal": "B-35 复审后",
+      "upstream": "真实根元数据",
+      "authorization": "本任务执行要求 5"
+    },
+    {
+      "id": "PATCH-158",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/restored-audit.txt",
+      "type": "A",
+      "reason": "恢复审计",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-159",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/restored-handoff.txt",
+      "type": "A",
+      "reason": "恢复后绑定及 packet",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-160",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/restored-stop.txt",
+      "type": "A",
+      "reason": "恢复副本停服",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-161",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/restored-sync.txt",
+      "type": "A",
+      "reason": "恢复同步值读取",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "官方 CLI",
+      "authorization": "本任务要求保留日志"
+    },
+    {
+      "id": "PATCH-162",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/source-verify.txt",
+      "type": "A",
+      "reason": "固定源码复核",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "B-04 固定源",
+      "authorization": "本任务执行要求 1"
+    },
+    {
+      "id": "PATCH-163",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/run.mjs.txt",
+      "type": "A",
+      "reason": "实验执行记录",
+      "status": "delivered-not-DONE",
+      "test": "drill-summary.json",
+      "removal": "B-35 复审后",
+      "upstream": "无下游实验记录",
+      "authorization": "本任务要求可复现证据"
+    },
+    {
+      "id": "PATCH-164",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/observe.mjs.txt",
+      "type": "A",
+      "reason": "只读采样执行记录",
+      "status": "delivered-not-DONE",
+      "test": "real-root-observation.json",
+      "removal": "B-35 复审后",
+      "upstream": "无下游采样记录",
+      "authorization": "本任务要求可复现证据"
+    },
+    {
+      "id": "PATCH-165",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/attempts.txt",
+      "type": "A",
+      "reason": "失败与续执行记录",
+      "status": "delivered-not-DONE",
+      "test": "b08-acceptance-report.md",
+      "removal": "B-35 复审后",
+      "upstream": "无下游执行记录",
+      "authorization": "本任务要求如实报告"
+    },
+    {
+      "id": "PATCH-166",
+      "ticket": "B-08",
+      "path": "docs/downstream/b08-evidence/guard.txt",
+      "type": "A",
+      "reason": "最终门禁日志",
+      "status": "delivered-not-DONE",
+      "test": "exit=0",
+      "removal": "B-35 复审后",
+      "upstream": "既有 guard",
+      "authorization": "本任务执行要求 7"
+    },
+    {
+      "id": "PATCH-167",
+      "ticket": "B-07",
+      "path": "docs/downstream/decisions/B-07.md",
+      "type": "A",
+      "reason": "webfetch 来源三选一、候选审查与 B-25 默认兜底决策",
+      "status": "delivered-not-DONE",
+      "test": "node scripts/downstream/verify-patch-ledger.mjs --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain; docs/downstream/decisions/B-07.md",
+      "removal": "B-35 复审后；官方提供 webfetch 或决策重开时由后续票替代",
+      "upstream": "v1.7.0 无 webfetch 实现或背书；候选 tag 由 B-35 重新核查",
+      "authorization": "本 Work 明确要求 docs/downstream/decisions/B-07.md（按 owner 已批 B-08 同规则）"
+    },
+    {
+      "id": "PATCH-168",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/cases.json",
+      "type": "A",
+      "reason": "PoC 证据",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-169",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/execution.json",
+      "type": "A",
+      "reason": "PoC 执行证据",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-170",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/tests.txt",
+      "type": "A",
+      "reason": "PoC 测试证据",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-171",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-apply-gates.jsonl",
+      "type": "A",
+      "reason": "闸门轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-172",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-happy.jsonl",
+      "type": "A",
+      "reason": "主流程轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-173",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-off-catalog.jsonl",
+      "type": "A",
+      "reason": "目录外轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-174",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-out-of-order.jsonl",
+      "type": "A",
+      "reason": "乱序轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-175",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-reentry-guard-first.jsonl",
+      "type": "A",
+      "reason": "重入守卫先加载轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-176",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-reentry-guard-last.jsonl",
+      "type": "A",
+      "reason": "重入守卫后加载轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-177",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-runaway-budget.jsonl",
+      "type": "A",
+      "reason": "预算轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-178",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-runaway-no-cap.jsonl",
+      "type": "A",
+      "reason": "无预算事实轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-179",
+      "ticket": "B-05",
+      "path": "docs/downstream/b05-evidence/trace-select-after-read.jsonl",
+      "type": "A",
+      "reason": "重选轨迹",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-180",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/attempt-01-execution.json",
+      "type": "A",
+      "reason": "保留首次尝试",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-181",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/attempt-01-tests.txt",
+      "type": "A",
+      "reason": "保留首次尝试输出",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-182",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/execution.json",
+      "type": "A",
+      "reason": "UI 执行证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-183",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/snapshots.json",
+      "type": "A",
+      "reason": "UI 快照",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-184",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/terminal-dark-36.ansi.txt",
+      "type": "A",
+      "reason": "暗色窄屏证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-185",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/terminal-dark-80.ansi.txt",
+      "type": "A",
+      "reason": "暗色宽屏证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-186",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/terminal-light-36.ansi.txt",
+      "type": "A",
+      "reason": "亮色窄屏证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-187",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/terminal-light-80.ansi.txt",
+      "type": "A",
+      "reason": "亮色宽屏证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-188",
+      "ticket": "B-06",
+      "path": "docs/downstream/b06-evidence/tests.txt",
+      "type": "A",
+      "reason": "UI 测试证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-06.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-189",
+      "ticket": "B-09",
+      "path": "docs/downstream/b09-evidence/attempt-02-execution.json",
+      "type": "A",
+      "reason": "保留尝试记录",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-09.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-190",
+      "ticket": "B-09",
+      "path": "docs/downstream/b09-evidence/attempt-02-tests.txt",
+      "type": "A",
+      "reason": "保留尝试输出",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-09.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-191",
+      "ticket": "B-09",
+      "path": "docs/downstream/b09-evidence/cases.json",
+      "type": "A",
+      "reason": "鉴权用例证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-09.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-192",
+      "ticket": "B-09",
+      "path": "docs/downstream/b09-evidence/execution.json",
+      "type": "A",
+      "reason": "鉴权执行证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-09.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-193",
+      "ticket": "B-09",
+      "path": "docs/downstream/b09-evidence/tests.txt",
+      "type": "A",
+      "reason": "鉴权测试证据",
+      "status": "delivered-not-DONE",
+      "test": "decisions/B-09.md",
+      "removal": "B-35 复审",
+      "upstream": "无下游证据",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-194",
+      "ticket": "B-05",
+      "path": "docs/downstream/decisions/B-05.md",
+      "type": "A",
+      "reason": "事件时序决策",
+      "status": "delivered-not-DONE",
+      "test": "b05-evidence/tests.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游决策",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-195",
+      "ticket": "B-06",
+      "path": "docs/downstream/decisions/B-06.md",
+      "type": "A",
+      "reason": "保留 UI no-go 与缺口",
+      "status": "delivered-not-DONE",
+      "test": "b06-evidence/tests.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游决策",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-196",
+      "ticket": "B-09",
+      "path": "docs/downstream/decisions/B-09.md",
+      "type": "A",
+      "reason": "鉴权决策与待评审 DTO",
+      "status": "delivered-not-DONE",
+      "test": "b09-evidence/tests.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游决策",
+      "authorization": "§4.3 新增文档"
+    },
+    {
+      "id": "PATCH-197",
+      "ticket": "B-05",
+      "path": "poc/b05-extension-events/events.test.ts",
+      "type": "A",
+      "reason": "固定字节 PoC 测试",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-198",
+      "ticket": "B-05",
+      "path": "poc/b05-extension-events/faults.ts",
+      "type": "A",
+      "reason": "固定字节故障注入",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-199",
+      "ticket": "B-05",
+      "path": "poc/b05-extension-events/harness-extension.ts",
+      "type": "A",
+      "reason": "固定字节 PoC 扩展",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-200",
+      "ticket": "B-05",
+      "path": "poc/b05-extension-events/run.mjs",
+      "type": "A",
+      "reason": "固定字节 PoC runner",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-201",
+      "ticket": "B-05",
+      "path": "poc/b05-extension-events/trace.ts",
+      "type": "A",
+      "reason": "固定字节轨迹记录",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-202",
+      "ticket": "B-06",
+      "path": "poc/b06-tui-widgets/run.mjs",
+      "type": "A",
+      "reason": "固定字节 UI runner",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-203",
+      "ticket": "B-06",
+      "path": "poc/b06-tui-widgets/widget.test.ts",
+      "type": "A",
+      "reason": "固定字节 UI 测试",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-204",
+      "ticket": "B-06",
+      "path": "poc/b06-tui-widgets/widget.ts",
+      "type": "A",
+      "reason": "固定字节 UI 原型",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-205",
+      "ticket": "B-09",
+      "path": "poc/b09-model-auth/run.mjs",
+      "type": "A",
+      "reason": "固定字节鉴权 runner",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-206",
+      "ticket": "B-09",
+      "path": "poc/b09-model-auth/snapshot.test.ts",
+      "type": "A",
+      "reason": "固定字节鉴权用例",
+      "status": "delivered-not-DONE",
+      "test": "docs/downstream/ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游 PoC",
+      "authorization": "docs/downstream/b03-poc-exception-v1.md"
+    },
+    {
+      "id": "PATCH-207",
+      "ticket": "B-03",
+      "path": "docs/downstream/b03-poc-exception-v1.md",
+      "type": "A",
+      "reason": "独立复核的十文件版本化记录",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游例外",
+      "authorization": "本任务用户裁定及独立复核 work_f73f5338"
+    },
+    {
+      "id": "PATCH-208",
+      "ticket": "B-03",
+      "path": "docs/downstream/plan-b-status.md",
+      "type": "A",
+      "reason": "按用户口径登记状态与跨平台缺口",
+      "status": "delivered-not-DONE",
+      "test": "ledger-integration-evidence.txt",
+      "removal": "B-35 复审",
+      "upstream": "无下游状态板",
+      "authorization": "本任务要求状态板"
+    },
+    {
+      "id": "PATCH-209",
+      "ticket": "B-03",
+      "path": "docs/downstream/ledger-integration-evidence.txt",
+      "type": "A",
+      "reason": "整合命令日志与守恒证据",
+      "status": "delivered-not-DONE",
+      "test": "npm run check:patch-ledger",
+      "removal": "B-35 复审",
+      "upstream": "无下游日志",
+      "authorization": "本任务要求保存实测证据"
+    }
+  ],
+  "gateKeys": [
+    "addition",
+    "small",
+    "exception",
+    "forbidden",
+    "unknown"
+  ],
+  "entryMetadata": [
+    {
+      "id": "PATCH-001",
+      "path": ".github/workflows/downstream-ci.yml",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-002",
+      "path": "docs/downstream/b02-closure.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-003",
+      "path": "docs/downstream/b02-evidence/artifacts.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-004",
+      "path": "docs/downstream/b02-evidence/build.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-005",
+      "path": "docs/downstream/b02-evidence/check.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-006",
+      "path": "docs/downstream/b02-evidence/check/model-data.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-007",
+      "path": "docs/downstream/b02-evidence/check/provenance.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-008",
+      "path": "docs/downstream/b02-evidence/check/reproduce.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-009",
+      "path": "docs/downstream/b02-evidence/check/summary.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-010",
+      "path": "docs/downstream/b02-evidence/downstream-build-fixed.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-011",
+      "path": "docs/downstream/b02-evidence/downstream-build.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-012",
+      "path": "docs/downstream/b02-evidence/environment.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-013",
+      "path": "docs/downstream/b02-evidence/install.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-014",
+      "path": "docs/downstream/b02-evidence/install/cleanup.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-015",
+      "path": "docs/downstream/b02-evidence/install/consumer-package.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-016",
+      "path": "docs/downstream/b02-evidence/install/document-validation.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-017",
+      "path": "docs/downstream/b02-evidence/install/finish-script.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-018",
+      "path": "docs/downstream/b02-evidence/install/install.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-019",
+      "path": "docs/downstream/b02-evidence/install/isolation-script.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-020",
+      "path": "docs/downstream/b02-evidence/install/module-resolutions.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-021",
+      "path": "docs/downstream/b02-evidence/install/pack.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-022",
+      "path": "docs/downstream/b02-evidence/install/resolution.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-023",
+      "path": "docs/downstream/b02-evidence/install/result.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-024",
+      "path": "docs/downstream/b02-evidence/install/sha256.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-025",
+      "path": "docs/downstream/b02-evidence/install/smoke-final.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-026",
+      "path": "docs/downstream/b02-evidence/install/smoke-script.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-027",
+      "path": "docs/downstream/b02-evidence/install/smoke.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-028",
+      "path": "docs/downstream/b02-evidence/install/status.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-029",
+      "path": "docs/downstream/b02-evidence/install/tui-environment.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-030",
+      "path": "docs/downstream/b02-evidence/install/verify-script.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-031",
+      "path": "docs/downstream/b02-evidence/scoped-tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-032",
+      "path": "docs/downstream/b02-evidence/smoke-final.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-033",
+      "path": "docs/downstream/b02-evidence/smoke.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-034",
+      "path": "docs/downstream/b03-evidence/guard.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-035",
+      "path": "docs/downstream/b03-evidence/inventory.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-036",
+      "path": "docs/downstream/b03-evidence/root-check.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-037",
+      "path": "docs/downstream/b03-evidence/summary.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-038",
+      "path": "docs/downstream/b03-evidence/tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-039",
+      "path": "docs/downstream/b03-evidence/ticket-command.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-040",
+      "path": "docs/downstream/b03-exception.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-041",
+      "path": "docs/downstream/b03-report.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-042",
+      "path": "docs/downstream/b04-evidence/archive.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-043",
+      "path": "docs/downstream/b04-evidence/b04-snapshot-retry.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-044",
+      "path": "docs/downstream/b04-evidence/b04-snapshot.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-045",
+      "path": "docs/downstream/b04-evidence/b04-verify-retry.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-046",
+      "path": "docs/downstream/b04-evidence/b04-verify.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-047",
+      "path": "docs/downstream/b04-evidence/build.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-048",
+      "path": "docs/downstream/b04-evidence/cleanup-command.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-049",
+      "path": "docs/downstream/b04-evidence/cleanup.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-050",
+      "path": "docs/downstream/b04-evidence/environment-final.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-051",
+      "path": "docs/downstream/b04-evidence/environment-red.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-052",
+      "path": "docs/downstream/b04-evidence/extract.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-053",
+      "path": "docs/downstream/b04-evidence/git-boundary-red.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-054",
+      "path": "docs/downstream/b04-evidence/health-red.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-055",
+      "path": "docs/downstream/b04-evidence/help.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-056",
+      "path": "docs/downstream/b04-evidence/init.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-057",
+      "path": "docs/downstream/b04-evidence/initialize-command.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-058",
+      "path": "docs/downstream/b04-evidence/install.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-059",
+      "path": "docs/downstream/b04-evidence/manual-stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-060",
+      "path": "docs/downstream/b04-evidence/precedence.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-061",
+      "path": "docs/downstream/b04-evidence/real-root-hashes.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-062",
+      "path": "docs/downstream/b04-evidence/root-check.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-063",
+      "path": "docs/downstream/b04-evidence/source-files.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-064",
+      "path": "docs/downstream/b04-evidence/source-head.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-065",
+      "path": "docs/downstream/b04-evidence/source-manifest.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-066",
+      "path": "docs/downstream/b04-evidence/source-status.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-067",
+      "path": "docs/downstream/b04-evidence/status.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-068",
+      "path": "docs/downstream/b04-evidence/stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-069",
+      "path": "docs/downstream/b04-evidence/tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-070",
+      "path": "docs/downstream/b04-evidence/verify-final.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-071",
+      "path": "docs/downstream/b04-evidence/version.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-072",
+      "path": "docs/downstream/b04-report.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-073",
+      "path": "docs/downstream/baseline-before.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-074",
+      "path": "docs/downstream/baseline-release-check.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-075",
+      "path": "docs/downstream/baseline-release-page-check.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-076",
+      "path": "docs/downstream/baseline.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-077",
+      "path": "docs/downstream/branching.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-078",
+      "path": "docs/downstream/gap-register-2026-12-02.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-079",
+      "path": "docs/downstream/l3-baseline.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-080",
+      "path": "docs/downstream/original-root/.gitignore",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-081",
+      "path": "docs/downstream/original-root/LICENSE",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-082",
+      "path": "docs/downstream/patch-ledger.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-083",
+      "path": "docs/plan-b-baseline.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-084",
+      "path": "docs/plan-b-build-log.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-085",
+      "path": "docs/plan-b-gap-register.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-086",
+      "path": "docs/plan-b-tickets-digest.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-087",
+      "path": "docs/plan-b-tickets.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-088",
+      "path": "package.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-089",
+      "path": "scripts/downstream/build.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-090",
+      "path": "scripts/downstream/diff-guard.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-091",
+      "path": "scripts/downstream/smoke.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-092",
+      "path": "scripts/downstream/verify-patch-ledger.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-093",
+      "path": "scripts/downstream/verify-patch-ledger.test.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-094",
+      "path": "tools/l3/environment.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-095",
+      "path": "tools/l3/environment.test.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-096",
+      "path": "tools/l3/health.test.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-097",
+      "path": "tools/l3/manage.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-098",
+      "path": "docs/downstream/b02-path-a/experiment-report.md",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-099",
+      "path": "docs/downstream/b02-path-a/catalog/lock.json",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-100",
+      "path": "docs/downstream/b02-path-a/catalog/models.all.json",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-101",
+      "path": "docs/downstream/b02-path-a/evidence/summary.json",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-102",
+      "path": "docs/downstream/b02-path-a/evidence/logs/00-preflight.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-103",
+      "path": "docs/downstream/b02-path-a/evidence/logs/01-clone.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-104",
+      "path": "docs/downstream/b02-path-a/evidence/logs/01-install.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-105",
+      "path": "docs/downstream/b02-path-a/evidence/logs/02-baseline-check.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-106",
+      "path": "docs/downstream/b02-path-a/evidence/logs/02b-online-build.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-107",
+      "path": "docs/downstream/b02-path-a/evidence/logs/02b-online-check.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-108",
+      "path": "docs/downstream/b02-path-a/evidence/logs/03-catalog-attempt1.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-109",
+      "path": "docs/downstream/b02-path-a/evidence/logs/03-catalog.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-110",
+      "path": "docs/downstream/b02-path-a/evidence/logs/03-google-analysis.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-111",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-hydrate-repeat.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-112",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-hydrate.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-113",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-model-data.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-114",
+      "path": "docs/downstream/b02-path-a/evidence/logs/04-offline-build.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-115",
+      "path": "docs/downstream/b02-path-a/evidence/logs/05-after.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-116",
+      "path": "docs/downstream/b02-path-a/evidence/logs/05-before.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-117",
+      "path": "docs/downstream/b02-path-a/evidence/logs/05-fixed-check.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-118",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-agent-tests.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-119",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-ai-tests.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-120",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-bundle-corrected.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-121",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-bundle.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-122",
+      "path": "docs/downstream/b02-path-a/evidence/logs/06-guard-tests.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-123",
+      "path": "docs/downstream/b02-path-a/evidence/logs/audit.mjs.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-124",
+      "path": "docs/downstream/b02-path-a/evidence/logs/catalog.mjs.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-125",
+      "path": "docs/downstream/b02-path-a/evidence/logs/run.mjs.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-126",
+      "path": "docs/downstream/b02-path-a/evidence/logs/08-cleanup.txt",
+      "status": "experiment-only-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-127",
+      "path": "scripts/downstream/hydrate-catalog.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-128",
+      "path": "docs/downstream/b02-path-a/production-landing-report.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-129",
+      "path": "docs/downstream/b02-path-a/production/01-build-offline.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-130",
+      "path": "docs/downstream/b02-path-a/production/02-check.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-131",
+      "path": "docs/downstream/b02-path-a/production/03-guard.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-132",
+      "path": "docs/downstream/b02-path-a/production/04-hashes.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-133",
+      "path": "docs/downstream/b02-path-a/production/05-git-status.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-134",
+      "path": "docs/downstream/decisions/B-08.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-135",
+      "path": "docs/downstream/b08-acceptance-report.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-136",
+      "path": "docs/downstream/b08-evidence/backup-manifest.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-137",
+      "path": "docs/downstream/b08-evidence/backup-stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-138",
+      "path": "docs/downstream/b08-evidence/before-audit.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-139",
+      "path": "docs/downstream/b08-evidence/before-handoff.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-140",
+      "path": "docs/downstream/b08-evidence/checkpoint-stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-141",
+      "path": "docs/downstream/b08-evidence/drill-summary.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-142",
+      "path": "docs/downstream/b08-evidence/formal-tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-143",
+      "path": "docs/downstream/b08-evidence/legacy-init.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-144",
+      "path": "docs/downstream/b08-evidence/legacy-stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-145",
+      "path": "docs/downstream/b08-evidence/legacy-task.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-146",
+      "path": "docs/downstream/b08-evidence/marker-negative.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-147",
+      "path": "docs/downstream/b08-evidence/migrated-audit.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-148",
+      "path": "docs/downstream/b08-evidence/migrated-handoff.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-149",
+      "path": "docs/downstream/b08-evidence/migrated-stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-150",
+      "path": "docs/downstream/b08-evidence/migration-apply.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-151",
+      "path": "docs/downstream/b08-evidence/migration-dry.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-152",
+      "path": "docs/downstream/b08-evidence/negative-stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-153",
+      "path": "docs/downstream/b08-evidence/packed-init.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-154",
+      "path": "docs/downstream/b08-evidence/packed-select.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-155",
+      "path": "docs/downstream/b08-evidence/packed-task.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-156",
+      "path": "docs/downstream/b08-evidence/prepare-current-state.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-157",
+      "path": "docs/downstream/b08-evidence/real-root-observation.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-158",
+      "path": "docs/downstream/b08-evidence/restored-audit.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-159",
+      "path": "docs/downstream/b08-evidence/restored-handoff.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-160",
+      "path": "docs/downstream/b08-evidence/restored-stop.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-161",
+      "path": "docs/downstream/b08-evidence/restored-sync.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-162",
+      "path": "docs/downstream/b08-evidence/source-verify.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-163",
+      "path": "docs/downstream/b08-evidence/run.mjs.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-164",
+      "path": "docs/downstream/b08-evidence/observe.mjs.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-165",
+      "path": "docs/downstream/b08-evidence/attempts.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-166",
+      "path": "docs/downstream/b08-evidence/guard.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-167",
+      "path": "docs/downstream/decisions/B-07.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-168",
+      "path": "docs/downstream/b05-evidence/cases.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-169",
+      "path": "docs/downstream/b05-evidence/execution.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-170",
+      "path": "docs/downstream/b05-evidence/tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-171",
+      "path": "docs/downstream/b05-evidence/trace-apply-gates.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-172",
+      "path": "docs/downstream/b05-evidence/trace-happy.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-173",
+      "path": "docs/downstream/b05-evidence/trace-off-catalog.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-174",
+      "path": "docs/downstream/b05-evidence/trace-out-of-order.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-175",
+      "path": "docs/downstream/b05-evidence/trace-reentry-guard-first.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-176",
+      "path": "docs/downstream/b05-evidence/trace-reentry-guard-last.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-177",
+      "path": "docs/downstream/b05-evidence/trace-runaway-budget.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-178",
+      "path": "docs/downstream/b05-evidence/trace-runaway-no-cap.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-179",
+      "path": "docs/downstream/b05-evidence/trace-select-after-read.jsonl",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-180",
+      "path": "docs/downstream/b06-evidence/attempt-01-execution.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-181",
+      "path": "docs/downstream/b06-evidence/attempt-01-tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-182",
+      "path": "docs/downstream/b06-evidence/execution.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-183",
+      "path": "docs/downstream/b06-evidence/snapshots.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-184",
+      "path": "docs/downstream/b06-evidence/terminal-dark-36.ansi.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-185",
+      "path": "docs/downstream/b06-evidence/terminal-dark-80.ansi.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-186",
+      "path": "docs/downstream/b06-evidence/terminal-light-36.ansi.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-187",
+      "path": "docs/downstream/b06-evidence/terminal-light-80.ansi.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-188",
+      "path": "docs/downstream/b06-evidence/tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-189",
+      "path": "docs/downstream/b09-evidence/attempt-02-execution.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-190",
+      "path": "docs/downstream/b09-evidence/attempt-02-tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-191",
+      "path": "docs/downstream/b09-evidence/cases.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-192",
+      "path": "docs/downstream/b09-evidence/execution.json",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-193",
+      "path": "docs/downstream/b09-evidence/tests.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-194",
+      "path": "docs/downstream/decisions/B-05.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-195",
+      "path": "docs/downstream/decisions/B-06.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-196",
+      "path": "docs/downstream/decisions/B-09.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-197",
+      "path": "poc/b05-extension-events/events.test.ts",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-198",
+      "path": "poc/b05-extension-events/faults.ts",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-199",
+      "path": "poc/b05-extension-events/harness-extension.ts",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-200",
+      "path": "poc/b05-extension-events/run.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-201",
+      "path": "poc/b05-extension-events/trace.ts",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-202",
+      "path": "poc/b06-tui-widgets/run.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-203",
+      "path": "poc/b06-tui-widgets/widget.test.ts",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-204",
+      "path": "poc/b06-tui-widgets/widget.ts",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-205",
+      "path": "poc/b09-model-auth/run.mjs",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-206",
+      "path": "poc/b09-model-auth/snapshot.test.ts",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-207",
+      "path": "docs/downstream/b03-poc-exception-v1.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-208",
+      "path": "docs/downstream/plan-b-status.md",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    },
+    {
+      "id": "PATCH-209",
+      "path": "docs/downstream/ledger-integration-evidence.txt",
+      "status": "delivered-not-DONE",
+      "reasonCode": null,
+      "mechanicalStatus": null
+    }
+  ],
+  "absentFields": [
+    "reasonCode",
+    "mechanicalStatus"
+  ],
+  "sources": [
+    {
+      "path": "scripts/downstream/verify-patch-ledger.mjs",
+      "bytes": 9401,
+      "sha256": "a37962b65a48015a39184f7f0fd136a93331ac6d07df0ce5735674de4a48d7ce"
+    },
+    {
+      "path": "scripts/downstream/diff-guard.mjs",
+      "bytes": 115,
+      "sha256": "a6b75df1192bc6fc5f60d5fd26dfef01ae257f3394873cead832cb619267b136"
+    },
+    {
+      "path": "scripts/downstream/verify-patch-ledger.test.mjs",
+      "bytes": 6458,
+      "sha256": "fdd144346e7581088fd3054cbf87f8b3d5cf3bfa3375e04468294a50e9ddf300"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "docs/plan-b-baseline.md",
+      "expected": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+      "actual": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+      "matched": true
+    },
+    {
+      "path": "docs/plan-b-build-log.md",
+      "expected": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+      "actual": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+      "matched": true
+    },
+    {
+      "path": "docs/plan-b-gap-register.md",
+      "expected": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+      "actual": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+      "matched": true
+    },
+    {
+      "path": "docs/plan-b-tickets.md",
+      "expected": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+      "actual": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+      "matched": true
+    },
+    {
+      "path": "docs/plan-b-tickets-digest.md",
+      "expected": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+      "actual": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+      "matched": true
+    },
+    {
+      "path": "tools/l3/environment.mjs",
+      "expected": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+      "actual": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+      "matched": true
+    },
+    {
+      "path": "tools/l3/environment.test.mjs",
+      "expected": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+      "actual": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+      "matched": true
+    },
+    {
+      "path": "tools/l3/health.test.mjs",
+      "expected": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+      "actual": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+      "matched": true
+    },
+    {
+      "path": "tools/l3/manage.mjs",
+      "expected": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a",
+      "actual": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a",
+      "matched": true
+    }
+  ],
+  "additions": [
+    {
+      "path": "poc/b06-tui-widgets/package.json",
+      "bytes": 153,
+      "sha256": "c0060c824ad1917096046c28c1bc0a512ca5e5c42bdd1e55c20c57d9367db909",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/package-lock.json",
+      "bytes": 1287,
+      "sha256": "d3a7ae808498729b785c270fdbc6c3422ed5f02a508a38dedcaac2262168edce",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/pty-extension.ts",
+      "bytes": 1170,
+      "sha256": "4c50d5c3e07f235b59628a1eb921543dc7c622a7c65a6ef052901c0c87aa15b6",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/real-pty.mjs",
+      "bytes": 6126,
+      "sha256": "9f5b81d2d328461ff0fa7da8acf1bccf094ca4c43abc365f59339cefed42b428",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/verify-real-pty.mjs",
+      "bytes": 2995,
+      "sha256": "321e9366794d262671cdd8f9dbac39c7fabd710c50afc7f4257e7ed0644ec612",
+      "type": "A"
+    }
+  ],
+  "changes": 229,
+  "missing": [
+    {
+      "path": "docs/downstream/b06-evidence/real-check.txt",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-clean-execution.json",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-clean-screens.json",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-clean.ansi.txt",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-execution.json",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-final-execution.json",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-final-screens.json",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-final.ansi.txt",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty-screens.json",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-conpty.ansi.txt",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-pty-report.md",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-regression.txt",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/b06-evidence/real-validation.json",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/reviews/B-06-evidence-review.md",
+      "type": "A"
+    },
+    {
+      "path": "docs/downstream/reviews/B-09-dto-review.md",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/package-lock.json",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/package.json",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/pty-extension.ts",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/real-pty.mjs",
+      "type": "A"
+    },
+    {
+      "path": "poc/b06-tui-widgets/verify-real-pty.mjs",
+      "type": "A"
+    }
+  ]
+}

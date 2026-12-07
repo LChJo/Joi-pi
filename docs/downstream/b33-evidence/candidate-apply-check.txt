@@ -1,0 +1,7 @@
+git apply --check <patch> for each B-33 candidate
+config.patch EXIT:0
+install-lock-package-json.patch EXIT:0
+install-lock-package-lock.patch EXIT:0
+package-json.patch EXIT:0
+package-manager-cli.patch EXIT:0
+version-check.patch EXIT:0

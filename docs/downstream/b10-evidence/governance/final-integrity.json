@@ -1,0 +1,224 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32",
+  "commands": [
+    {
+      "command": "npm run check:patch-ledger -- --explain",
+      "exitCode": 1,
+      "error": null,
+      "keyOutput": [
+        "CHANGES 748 LEDGER 233",
+        "COUNTS {\"addition\":734,\"small\":4,\"exception\":9,\"forbidden\":0,\"unknown\":1}",
+        "PROTECTED_HASHES 9 checked",
+        "POC_HASHES 10 checked",
+        "PTY_HASHES 5 checked",
+        "FAIL unknown path: packages/coding-agent/test/harness-extension.test.ts; stop and obtain independent scope approval, ledger cannot authorize it"
+      ]
+    },
+    {
+      "command": "node scripts/downstream/diff-guard.mjs --base baseline/v1.7.0 --explain",
+      "exitCode": 1,
+      "error": null,
+      "keyOutput": [
+        "CHANGES 750 LEDGER 233",
+        "COUNTS {\"addition\":736,\"small\":4,\"exception\":9,\"forbidden\":0,\"unknown\":1}",
+        "PROTECTED_HASHES 9 checked",
+        "POC_HASHES 10 checked",
+        "PTY_HASHES 5 checked",
+        "FAIL unknown path: packages/coding-agent/test/harness-extension.test.ts; stop and obtain independent scope approval, ledger cannot authorize it"
+      ]
+    }
+  ],
+  "unexpected": [],
+  "allowedUpdated": [
+    {
+      "path": "docs/downstream/plan-b-status.md",
+      "bytes": 4742,
+      "sha256": "fa4d486d19b491332e60bdf65338fd34d6dc01d855ac9e962f854061da5db24f",
+      "expected": "331695f3f3a4506daf0bcfab6bf03f0f3119f8f27207a38029949dd7efa42973"
+    }
+  ],
+  "ledgerCount": 233,
+  "ledgerAdded": 0,
+  "keysEqual": true,
+  "guards": [
+    {
+      "path": "scripts/downstream/verify-patch-ledger.mjs",
+      "bytes": 11417,
+      "sha256": "856f7347047267926d0f158196d16d8188800d8581aa31c87989c4b0b05d0bda",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/downstream/diff-guard.mjs",
+      "bytes": 115,
+      "sha256": "a6b75df1192bc6fc5f60d5fd26dfef01ae257f3394873cead832cb619267b136",
+      "unchanged": true
+    }
+  ],
+  "frozen": [
+    {
+      "path": "docs/plan-b-baseline.md",
+      "bytes": 5093,
+      "sha256": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+      "expected": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+      "pass": true
+    },
+    {
+      "path": "docs/plan-b-build-log.md",
+      "bytes": 8068,
+      "sha256": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+      "expected": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+      "pass": true
+    },
+    {
+      "path": "docs/plan-b-gap-register.md",
+      "bytes": 20632,
+      "sha256": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+      "expected": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+      "pass": true
+    },
+    {
+      "path": "docs/plan-b-tickets.md",
+      "bytes": 77762,
+      "sha256": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+      "expected": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+      "pass": true
+    },
+    {
+      "path": "docs/plan-b-tickets-digest.md",
+      "bytes": 67774,
+      "sha256": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+      "expected": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+      "pass": true
+    },
+    {
+      "path": "tools/l3/environment.mjs",
+      "bytes": 2064,
+      "sha256": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+      "expected": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+      "pass": true
+    },
+    {
+      "path": "tools/l3/environment.test.mjs",
+      "bytes": 1908,
+      "sha256": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+      "expected": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+      "pass": true
+    },
+    {
+      "path": "tools/l3/health.test.mjs",
+      "bytes": 4507,
+      "sha256": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+      "expected": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+      "pass": true
+    },
+    {
+      "path": "tools/l3/manage.mjs",
+      "bytes": 4887,
+      "sha256": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a",
+      "expected": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a",
+      "pass": true
+    }
+  ],
+  "frozenPass": 9,
+  "reviewVisible": 46,
+  "documentChecks": [
+    {
+      "path": "docs/downstream/plan-b-status.md",
+      "bytes": 4742,
+      "sha256": "fa4d486d19b491332e60bdf65338fd34d6dc01d855ac9e962f854061da5db24f",
+      "hasCrossPlatformPending": true,
+      "hasNeedsRevise": true
+    },
+    {
+      "path": "docs/downstream/gap-register-2026-12-03.md",
+      "bytes": 8431,
+      "sha256": "9a55790ce15361810228cf2b49ce1c2b655ae670abaf2a21d82a3efe0cbf15cd",
+      "hasCrossPlatformPending": true,
+      "hasNeedsRevise": true
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\after.json",
+      "bytes": 51348,
+      "sha256": "941ed2e9856640a0f1ad355e329b7bc6530111ae57b89fb97254c72eb3ec369c"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\before.json",
+      "bytes": 93974,
+      "sha256": "9817c19181b97ee088e7560cc8ff200a544b1ff77c9c0b428f378571babb62eb"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\build.json",
+      "bytes": 188,
+      "sha256": "fc9b3470973f9b948f590c9e2f4d54c9448f4a3097744a498dac536f4a95da2c"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\build.txt",
+      "bytes": 3006,
+      "sha256": "54d30c5f51a07f6dfe0c1ff9d03fa7f5d92b1f43b7617336d78af976906c0ec1"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\capture.mjs",
+      "bytes": 4068,
+      "sha256": "3915e46e8e7ba493c22e7930f4d0e03b44a5f91468b75b43a52468405b58c382"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\check.json",
+      "bytes": 180,
+      "sha256": "a7f6b18f2bef54564d40b47b941818bed1e53fd60b8551904cf3c08529e31b52"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\check.txt",
+      "bytes": 1176,
+      "sha256": "34edae99e0275890acae07b2962368de312dda07eb6dc39c00dcf67cc3f6129e"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\diff-guard.json",
+      "bytes": 243,
+      "sha256": "475c6df09550ee261013485342cef3d9b2c6a6bd72eea838b4cc3401cef0e81e"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\diff-guard.txt",
+      "bytes": 152331,
+      "sha256": "a3fb4d5f25ae18612dc0351a5d83f3183938c10f4908ac1c441fa29b0fc10dcc"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\final-diff-guard.json",
+      "bytes": 508,
+      "sha256": "56765c34730c7da4590d24b0d0419ad9aa4e8109fc82e3e6ab567b926b6de3ea"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\final-diff-guard.txt",
+      "bytes": 153692,
+      "sha256": "b835c4b0cb8745796759ff774556d1dacd22a5811db2124efa6211d1a4ad95ee"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\final-guard.json",
+      "bytes": 476,
+      "sha256": "e0cb3bef0073d6467c11a791494ca743e9a4d5abd3e43de48fa5dd4d69f9a48c"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\final-guard.txt",
+      "bytes": 153364,
+      "sha256": "b497793fa0d9d19d0e0eb034386e5a0c00be2889a17605485231ec44279f50ff"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\finalize.mjs",
+      "bytes": 4549,
+      "sha256": "dd54f871d8f2d2f45c35fa182dca6d007b4793382634034af5d69e995558d3cf"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\guard.json",
+      "bytes": 206,
+      "sha256": "f1c54959fe20b332c62df8f512cc0bece1e2c9c1756811d636841523319b98a7"
+    },
+    {
+      "path": "docs\\downstream\\b10-evidence\\governance\\guard.txt",
+      "bytes": 152027,
+      "sha256": "fd550b33be8c6b4b0a91253323f6d7daed20d0ef8c6080a8ca24c293f1cbe555"
+    }
+  ],
+  "note": "Final integrity lists existing files before writing itself. Guard logs are written after their inventory snapshot; counts are time-bound, not a claim of closure. No mutation experiments or restoration were necessary: no original input except the authorized status board was edited."
+}

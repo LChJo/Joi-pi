@@ -1,0 +1,43 @@
+COMMAND node --test packages/coding-agent/src/extensions/harness/b21-skills/manifest.test.mjs packages/coding-agent/src/extensions/harness/b21-skills/seed.test.mjs packages/coding-agent/src/extensions/harness/b21-skills/health.test.mjs
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+✔ absent and empty roots are reported distinctly and never written (6.7548ms)
+✔ a seeded root reports every builtin file matched with license and provenance present (226.9884ms)
+✔ user edits, additions and deletions are reported without being overwritten (1040.6304ms)
+✔ a non-directory root reports invalid with a reason (8.3497ms)
+✔ the check command exits 0 for a healthy root and 1 for absent or corrupt resources (2221.3563ms)
+✔ bundled manifest parses and every bundled file matches its locked fingerprint (62.4826ms)
+✖ parse rejects malformed manifests at the file boundary (2.0594ms)
+✔ verify reports missing, extra, modified and linked files without writing the seed (32.7714ms)
+✔ seed publishes the bundled library once and preserves any existing root, including empty (293.5997ms)
+✔ concurrent seeds leave one complete library and no partially merged destination (911.5499ms)
+✔ a missing seed source rejects and leaves no incomplete destination or lock (12.0153ms)
+✔ a verified dead owner lock is recovered and a symbolic lock is rejected (396.622ms)
+✔ seed source and target directories must not overlap (119.0853ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3648.9039
+
+✖ failing tests:
+
+test at packages\coding-agent\src\extensions\harness\b21-skills\manifest.test.mjs:66:1
+✖ parse rejects malformed manifests at the file boundary (2.0594ms)
+  Error: Invalid seed manifest: files must be sorted by path and unique
+      at fail (file:///I:/AI/Joi-pi/packages/coding-agent/src/extensions/harness/b21-skills/manifest.ts:36:9)
+      at parseSeedManifest (file:///I:/AI/Joi-pi/packages/coding-agent/src/extensions/harness/b21-skills/manifest.ts:67:61)
+      at TestContext.<anonymous> (file:///I:/AI/Joi-pi/packages/coding-agent/src/extensions/harness/b21-skills/manifest.test.mjs:92:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+ERROR none
+EXIT 1
+PROTECTED_CHANGED 0

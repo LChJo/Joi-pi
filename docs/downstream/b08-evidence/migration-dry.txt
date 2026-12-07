@@ -1,0 +1,8 @@
+cwd=I:\AI\Joi-pi\.artifacts\b04\dist\source
+command=C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\scripts\v1\migrate-packed-storage.mjs --source I:\AI\Joi-pi\.artifacts\b08\sandbox\legacy --target I:\AI\Joi-pi\.artifacts\b08\sandbox\converted
+{"mode":"dry-run","source":"I:\\AI\\Joi-pi\\.artifacts\\b08\\sandbox\\legacy","target":"I:\\AI\\Joi-pi\\.artifacts\\b08\\sandbox\\converted","registryHash":"e33ba109262f5b52e8f921d3dde7eb694b32797701d2ccd9d442f6f84a07ddd4","registeredWorktrees":1,"totals":{"files":8,"bytes":83823,"links":0,"other":0,"derivedIndex":{"files":1,"bytes":1028},"journal":{"files":1,"bytes":37175},"snapshots":{"files":2,"bytes":26751},"tasks":{"files":1,"bytes":18186}},"targetFreeBytes":1494077853696,"spaceSufficient":true,"sourceModified":false,"targetCreated":false}
+
+STDERR
+
+exit=0
+error=

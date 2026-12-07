@@ -1,0 +1,131 @@
+
+> pi-monorepo@0.0.3 build
+> cd packages/telemetry && npm run build && cd ../schema && npm run build && cd ../chord && npm run build && cd ../tui && npm run build && cd ../codemode && npm run build && cd ../mcp && npm run build && cd ../ai && npm run build && cd ../durable && npm run build && cd ../env && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build
+
+
+> @earendil-works/pi-telemetry@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-schema@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/chord@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-tui@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-codemode@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-mcp@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-ai@1.7.0 build
+> npm run generate-models && npm run build:offline
+
+
+> @earendil-works/pi-ai@1.7.0 generate-models
+> node catalog/generate.ts --strict
+
+Fetching models.dev catalog...
+Fetching models.dev decision models...
+Fetching NVIDIA NIM models...
+Fetching OpenRouter models...
+Fetching Vercel AI Gateway models...
+Fetching Radius models...
+Generated provider catalogs and src/models.generated.ts
+Generated JSON model values under src/providers/data/
+
+Model Statistics:
+  Total tool-capable models: 1660
+  Reasoning-capable models: 1444
+  amazon-bedrock: 206 chat models, 0 image models, 0 classifier models
+  ant-ling: 5 chat models, 0 image models, 0 classifier models
+  anthropic: 16 chat models, 0 image models, 0 classifier models
+  azure: 42 chat models, 0 image models, 0 classifier models
+  baseten: 12 chat models, 0 image models, 0 classifier models
+  cerebras: 2 chat models, 0 image models, 0 classifier models
+  cloudflare-ai-gateway: 56 chat models, 0 image models, 0 classifier models
+  cloudflare-workers-ai: 13 chat models, 0 image models, 5 classifier models
+  deepseek: 2 chat models, 0 image models, 0 classifier models
+  fireworks: 42 chat models, 0 image models, 0 classifier models
+  github-copilot: 33 chat models, 0 image models, 2 classifier models
+  google-vertex: 14 chat models, 0 image models, 0 classifier models
+  google: 24 chat models, 0 image models, 0 classifier models
+  groq: 4 chat models, 0 image models, 0 classifier models
+  huggingface: 91 chat models, 0 image models, 0 classifier models
+  kimi-coding: 6 chat models, 0 image models, 0 classifier models
+  meta: 7 chat models, 0 image models, 0 classifier models
+  minimax-cn: 4 chat models, 0 image models, 0 classifier models
+  minimax: 4 chat models, 0 image models, 0 classifier models
+  mistral: 21 chat models, 0 image models, 0 classifier models
+  moonshotai-cn: 6 chat models, 0 image models, 0 classifier models
+  moonshotai: 6 chat models, 0 image models, 0 classifier models
+  nvidia: 11 chat models, 0 image models, 0 classifier models
+  openai-codex: 10 chat models, 0 image models, 0 classifier models
+  openai: 41 chat models, 0 image models, 1 classifier models
+  opencode-go: 29 chat models, 0 image models, 0 classifier models
+  opencode: 81 chat models, 0 image models, 2 classifier models
+  openrouter: 413 chat models, 69 image models, 46 classifier models
+  qwen-token-plan-cn: 20 chat models, 0 image models, 0 classifier models
+  qwen-token-plan-individual: 13 chat models, 0 image models, 0 classifier models
+  qwen-token-plan-individual-cn: 13 chat models, 0 image models, 0 classifier models
+  qwen-token-plan: 20 chat models, 0 image models, 0 classifier models
+  radius: 39 chat models, 7 image models, 7 classifier models
+  together: 23 chat models, 0 image models, 0 classifier models
+  typesafe: 0 chat models, 0 image models, 1 classifier models
+  vercel-ai-gateway: 307 chat models, 0 image models, 26 classifier models
+  xai: 4 chat models, 0 image models, 0 classifier models
+  xiaomi-token-plan-ams: 2 chat models, 0 image models, 0 classifier models
+  xiaomi-token-plan-cn: 2 chat models, 0 image models, 0 classifier models
+  xiaomi-token-plan-sgp: 2 chat models, 0 image models, 0 classifier models
+  xiaomi: 3 chat models, 0 image models, 0 classifier models
+  zai-coding-cn: 3 chat models, 0 image models, 0 classifier models
+  zai: 8 chat models, 0 image models, 0 classifier models
+
+> @earendil-works/pi-ai@1.7.0 build:offline
+> npm run check:model-data && tsc -p tsconfig.build.json && node ../../scripts/package-files.mjs clean dist/providers/data && node ../../scripts/package-files.mjs copy src/providers/data dist/providers
+
+
+> @earendil-works/pi-ai@1.7.0 check:model-data
+> node scripts/check-model-data.ts
+
+Generated model data is valid.
+
+> @earendil-works/pi-durable@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-env@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-agent-core@1.7.0 build
+> tsc -p tsconfig.build.json
+
+
+> @earendil-works/pi-coding-agent@1.7.0 build
+> npm run build:unbundled && node ../../scripts/build-coding-agent-bundle.mjs
+
+
+> @earendil-works/pi-coding-agent@1.7.0 build:unbundled
+> tsc -p tsconfig.build.json && node ../../scripts/package-files.mjs executable dist/cli.js dist/rpc-entry.js && npm run copy-assets
+
+
+> @earendil-works/pi-coding-agent@1.7.0 copy-assets
+> node ../../scripts/package-files.mjs copy "src/modes/interactive/theme/*.json" dist/modes/interactive/theme && node ../../scripts/package-files.mjs copy "src/modes/interactive/assets/*.png" dist/modes/interactive/assets && node ../../scripts/package-files.mjs copy src/core/export-html/template.html src/core/export-html/template.css src/core/export-html/template.js dist/core/export-html && node ../../scripts/package-files.mjs copy "src/core/export-html/vendor/*.js" dist/core/export-html/vendor
+
+Built packages\coding-agent\dist\bundle (89 files, 9.6 MiB)
+Joi-pi: upstream build and validateExternalImports completed
+
+real	0m25.898s
+user	0m0.168s
+sys	0m0.184s
+EXIT_CODE=0

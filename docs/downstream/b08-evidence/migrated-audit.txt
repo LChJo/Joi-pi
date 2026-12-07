@@ -1,0 +1,8 @@
+cwd=I:\AI\Joi-pi\.artifacts\b08\sandbox\worktree
+command=C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\bin\harnessl3.mjs archive audit --data-dir I:\AI\Joi-pi\.artifacts\b08\sandbox\converted --json --quiet-progress
+{"data":{"kind":"command-result","operation":"archive audit","result":{"diagnostics":[],"freshnessRecords":0,"seq":1,"taskRecords":1,"verificationScope":"workspace","workspaceIntegrity":"ready"},"status":"complete"},"ok":true,"replayed":false,"requestId":"b82dc924-7116-4ea5-a76d-662e035d8458","schemaVersion":1,"target":{"projectId":"08114fa5-6587-4de0-ab5f-e482c80eab25","worktreeId":"088e6999-429a-4bfb-8ecd-a31f9c3feb32"}}
+
+STDERR
+
+exit=0
+error=

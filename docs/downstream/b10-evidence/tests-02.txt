@@ -1,0 +1,23 @@
+COMMAND npm run test:harness
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+
+> pi-monorepo@0.0.3 test:harness
+> node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test packages/coding-agent/test/harness-extension.test.ts
+
+✔ Harness registration and settings default (7.3456ms)
+✔ Harness registration and settings -builtin:harness (3.6502ms)
+✔ Harness registration and settings +builtin:harness (3.2198ms)
+✔ Harness skeleton preserves real session event order without continuation or business tools (46.4563ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1455.6829
+
+ERROR none
+EXIT 0
+FROZEN_MATCH true

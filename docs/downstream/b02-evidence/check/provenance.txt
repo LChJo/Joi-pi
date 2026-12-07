@@ -1,0 +1,1778 @@
+TIME=2026-12-02T07:53:32.883Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/anthropic-thinking-disable.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:32.980Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/anthropic-thinking-disable.test.ts
+STDOUT
+commit 5c1a2977bc5f22e497e4db4e67164bdc834d85d8
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Tue Jun 30 22:12:48 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Tue Jun 30 22:12:48 2026 +0200
+
+    fix(ai): update generated model catalogue
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.087Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 114,114 baseline/v1.7.0 -- packages/ai/test/anthropic-thinking-disable.test.ts
+STDOUT
+6129971c04d (Mario Zechner 2026-03-22 19:38:54 +0100 114) 		const payload = await capturePayload(getModel("anthropic", "claude-sonnet-4-5"));
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.131Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/baseten-models.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.188Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/baseten-models.test.ts
+STDOUT
+commit e5fe9777b965b67bc0c448a14f769bab6a802c1c
+Author:     David Brailovsky <davidbrai@gmail.com>
+AuthorDate: Wed Oct 21 10:10:55 2026 +0200
+Commit:     David Brailovsky <davidbrai@gmail.com>
+CommitDate: Wed Oct 21 10:10:55 2026 +0200
+
+    fix(ai,coding-agent): drop models retired upstream
+    
+    models.dev deprecated several Baseten, GitHub Copilot, and Together models,
+    which broke type checks and the default-model test.
+    
+    - Default GitHub Copilot model: gpt-5.4 -> gpt-6.1-sol
+    - Move Copilot live tests to gpt-6-luna/gpt-6-sol
+    - Remove tests and generator entries for retired models, including the
+      Together reasoning-only model list
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.266Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 18,18 baseline/v1.7.0 -- packages/ai/test/baseten-models.test.ts
+STDOUT
+22940a62f5b (Panoplos 2026-09-03 11:10:33 +0200 18) 		expect(getModel("baseten", "zai-org/GLM-5.2-Fast").input).toEqual(["text"]);
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.309Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/context-overflow.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.365Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/context-overflow.test.ts
+STDOUT
+commit 8c47efc7b4f07210b89a1c0207f98be05abfc82d
+Author:     Petr Houška <houskape@gmail.com>
+AuthorDate: Mon Nov 23 21:22:13 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Nov 23 21:22:13 2026 +0100
+
+    fix(ai): drop shut down Groq models and undocumented mistral-medium-3.5 (#12453)
+    
+    Follow-up to #12450, which removes OpenAI's hand-added
+    `gpt-5-chat-latest`. This PR covers two more providers where `/model`
+    lists models that no longer work.
+    
+    **Groq: `skipDeprecated: true`**
+    
+    `/model` lists `llama-3.1-8b-instant`, `llama-3.3-70b-versatile` (Groq
+    shutdown 2026-08-16) and `qwen/qwen3.6-27b` (shutdown 2026-09-14).
+    models.dev marks them deprecated but has not deleted them yet.
+    
+    Turning on `skipDeprecated` is safe for Groq because models.dev has only
+    marked Groq models after their shutdown, never before (models.dev git
+    history against https://console.groq.com/docs/deprecations):
+    
+    | Model | Groq shutdown | models.dev marked deprecated |
+    |---|---|---|
+    | `gemma2-9b-it`, `kimi-k2-instruct`, `deepseek-r1-distill-llama-70b`,
+    `llama3-*-8192`, `mistral-saba-24b`, `llama-guard-3-8b` | Jun to Oct
+    2025 | 2025-11-13 |
+    | `qwen-qwq-32b` | 2025-07-14 | 2026-01-04 |
+    | `llama-4-maverick`, `llama-guard-4-12b` | 2026-03-05 / 03-09 |
+    2026-03-26 |
+    | `llama-3.1-8b-instant`, `llama-3.3-70b-versatile` | 2026-08-16 |
+    2026-10-21 |
+    | `qwen/qwen3.6-27b` | 2026-09-14 | 2026-10-21 |
+    
+    Caveat: the Llama 3.x shutdown covers free and developer tiers.
+    Enterprise contracts keep them; those users can still add them as custom
+    models.
+    
+    The `qwen/qwen3.6-27b` thinking rule in `groq.ts` and its test go too,
+    since they only applied to that model. Its successor `qwen/qwen3.8-27b`
+    takes the standard effort levels. The Groq e2e context-overflow test
+    moves to `openai/gpt-oss-120b`.
+    
+    **Mistral: keep `skipDeprecated` off, remove `mistral-medium-3.5`**
+    
+    models.dev marks Mistral models deprecated when Mistral announces their
+    retirement, while they still work. Example: `devstral-2512` was marked
+    2026-06-02 and retired 2026-07-31;
+    `voxtral-mini-transcribe-realtime-2602` was marked 2026-11-23 and
+    retires 2027-04-30. A comment in `mistral.ts` records this.
+    
+    `mistral-medium-3.5` was added by hand in #4009 until models.dev had
+    Mistral Medium 3.5 (models.dev PR anomalyco/models.dev#1645, merged
+    2026-04-30). Mistral documents the model only as `mistral-medium-3-5`,
+    `mistral-medium-2604` and `mistral-medium-latest`
+    (https://docs.mistral.ai/models/mistral-medium-3-5-26-04). Gateways that
+    forward to Mistral (OpenRouter, Requesty, LLM Gateway, Eden AI) use
+    `mistral-medium-3-5`; only resellers with their own naming use a dot.
+    models.dev lists `mistral-medium-2604` and `mistral-medium-latest` (pi's
+    Mistral default), so the hand-added entry is removed.
+    
+    **Catalog diff** (`npm run diff:model-catalog -- groq mistral`): exactly
+    four removals.
+    - `groq/llama-3.1-8b-instant`
+    - `groq/llama-3.3-70b-versatile`
+    - `groq/qwen/qwen3.6-27b`
+    - `mistral/mistral-medium-3.5`
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.521Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 589,589 baseline/v1.7.0 -- packages/ai/test/context-overflow.test.ts
+STDOUT
+a325c1c7d1d (Mario Zechner 2025-12-06 21:24:15 +0100 589) 			const model = getModel("openrouter", "google/gemini-2.5-flash");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.573Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/google-thinking-disable.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.678Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/google-thinking-disable.test.ts
+STDOUT
+commit 8a0903ebf2db9d708b3d733119638f7407cdef49
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Wed Jun 10 21:17:12 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Wed Jun 10 21:17:12 2026 +0200
+
+    feat(ai): compat entrypoint, core-only root barrel (phase 5)
+    
+    The root barrel is now core-only and side-effect free: types,
+    createModels/createProvider, auth substrate, lazyStream/lazyApi, faux,
+    utils. Generated catalogs, api-registry, env-api-keys, images, global
+    stream functions, and per-API lazy wrappers leave the root.
+    
+    New @earendil-works/pi-ai/compat preserves the old surface verbatim as
+    a strict superset of the root: api-dispatch stream/complete with env
+    key injection, the builtin registration side effect (skip-if-present so
+    it cannot clobber earlier overrides), deprecated getModel/getModels/
+    getProviders aliases of the new getBuiltin* reads in providers/all,
+    lazy api wrappers + setBedrockProviderModule, and image generation.
+    Compat dies with the coding-agent ModelManager migration.
+    
+    Packaging: exports map gains ./compat, ./providers/*, ./api/*;
+    sideEffects array lists only the effectful modules.
+    
+    Old-global imports across agent/coding-agent/examples and pi-ai tests
+    switch to /compat (path-only; compat is a superset). The coding-agent
+    extension loader resolves the pi-ai ROOT specifier to compat, so
+    existing user extensions using the old global API keep working at
+    runtime until compat is removed. vitest configs alias /compat to src;
+    browser smoke imports old globals from /compat.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.838Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 94,94 baseline/v1.7.0 -- packages/ai/test/google-thinking-disable.test.ts
+STDOUT
+d1613e3f538 (Mario Zechner 2026-03-22 20:27:44 +0100 94) 		await expectThinkingDisabledE2E(getModel("anthropic", "claude-sonnet-4-5"), {
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.882Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/image-tool-result.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:33.931Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/image-tool-result.test.ts
+STDOUT
+commit 4d6a37d080a3b44c80f6dcb399f853dc7d8ea18f
+Author:     Petr Houška <houskape@gmail.com>
+AuthorDate: Mon Nov 23 20:16:07 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Nov 23 20:16:07 2026 +0100
+
+    fix(ai,coding-agent): replace retired Mistral models devstral-medium-latest and pixtral-12b (#12449)
+    
+    CI on `main` fails because two Mistral model IDs no longer exist in the
+    generated catalog.
+    
+    ## Cause
+    
+    CI rebuilds the model catalog from models.dev on every run. models.dev
+    merged sst/models.dev#14333 on 2026-11-23, which removed Mistral models
+    that Mistral has retired, including `devstral-medium-latest` and
+    `pixtral-12b`. This repo still used both IDs:
+    
+    - `test (coding-agent)`: `model-resolver.test.ts` fails with `mistral
+    default devstral-medium-latest should exist in its generated catalog`,
+    because `defaultModelPerProvider.mistral` was `devstral-medium-latest`.
+    - `build-check`: 12 files in `packages/ai/test` fail to type check with
+    TS2345, because `getModel("mistral", "devstral-medium-latest" |
+    "pixtral-12b")` is no longer a valid model ID.
+    
+    ## Fix
+    
+    - Make `mistral-medium-latest` the default Mistral model. The models.dev
+    PR found that requests to `devstral-medium-latest` are now answered by
+    Mistral Medium 3.5.
+    - In the ai tests, replace `devstral-medium-latest` with
+    `mistral-medium-latest`, and `pixtral-12b` with `ministral-14b-latest`.
+    Pixtral requests are now answered by `ministral-14b-latest`, which takes
+    image input.
+    
+    Released clients still have `devstral-medium-latest` as the default. If
+    it is missing from their catalog, `buildFallbackModel` uses the
+    provider's first model, so they keep working.
+    
+    ## Verification
+    
+    - Without the fix, `model-resolver.test.ts` fails with the same
+    assertion as in CI. With the fix, all 64 tests pass.
+    - `npm run check` passes, so the TS2345 errors are gone.
+    - The non-e2e Mistral tests (`mistral-tool-schema`,
+    `mistral-raw-stop-reason`) pass.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.082Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 476,476 baseline/v1.7.0 -- packages/ai/test/image-tool-result.test.ts
+STDOUT
+95fcda58872 (Mario Zechner 2025-12-20 19:38:38 +0100 476) 		const model = getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.123Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/openai-responses-reasoning-replay-e2e.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.194Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/openai-responses-reasoning-replay-e2e.test.ts
+STDOUT
+commit 911309429175254550837167baee245d5f9dbcb6
+Author:     David Brailovsky <davidbrai@gmail.com>
+AuthorDate: Thu Oct 15 19:38:33 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Thu Oct 15 19:38:33 2026 +0200
+
+    fix(ai): drop thinking from other models instead of sending it as text (#11000)
+    
+    When switching models, thinking blocks from earlier assistant messages
+    produced by a different model were sent as plain text. The new model saw
+    the old model's reasoning as part of its replies and could start writing
+    its own reasoning into the visible answer. These blocks are now dropped;
+    text and tool calls are kept.
+    
+    closes #10995
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.341Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 191,191 baseline/v1.7.0 -- packages/ai/test/openai-responses-reasoning-replay-e2e.test.ts
+STDOUT
+d327b9c7681 (Mario Zechner 2026-01-22 00:58:49 +0100 191) 			const anthropicModel = getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.393Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/openrouter-cache-write-repro.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.495Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/openrouter-cache-write-repro.test.ts
+STDOUT
+commit 8a0903ebf2db9d708b3d733119638f7407cdef49
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Wed Jun 10 21:17:12 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Wed Jun 10 21:17:12 2026 +0200
+
+    feat(ai): compat entrypoint, core-only root barrel (phase 5)
+    
+    The root barrel is now core-only and side-effect free: types,
+    createModels/createProvider, auth substrate, lazyStream/lazyApi, faux,
+    utils. Generated catalogs, api-registry, env-api-keys, images, global
+    stream functions, and per-API lazy wrappers leave the root.
+    
+    New @earendil-works/pi-ai/compat preserves the old surface verbatim as
+    a strict superset of the root: api-dispatch stream/complete with env
+    key injection, the builtin registration side effect (skip-if-present so
+    it cannot clobber earlier overrides), deprecated getModel/getModels/
+    getProviders aliases of the new getBuiltin* reads in providers/all,
+    lazy api wrappers + setBedrockProviderModule, and image generation.
+    Compat dies with the coding-agent ModelManager migration.
+    
+    Packaging: exports map gains ./compat, ./providers/*, ./api/*;
+    sideEffects array lists only the effectful modules.
+    
+    Old-global imports across agent/coding-agent/examples and pi-ai tests
+    switch to /compat (path-only; compat is a superset). The coding-agent
+    extension loader resolves the pi-ai ROOT specifier to compat, so
+    existing user extensions using the old global API keep working at
+    runtime until compat is removed. vitest configs alias /compat to src;
+    browser smoke imports old globals from /compat.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.607Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 18,18 baseline/v1.7.0 -- packages/ai/test/openrouter-cache-write-repro.test.ts
+STDOUT
+6044cabb157 (Mario Zechner 2026-04-04 21:39:11 +0200 18) 			const model = getModel("openrouter", "google/gemini-2.5-flash");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.648Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/responseid.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.692Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/responseid.test.ts
+STDOUT
+commit 4d6a37d080a3b44c80f6dcb399f853dc7d8ea18f
+Author:     Petr Houška <houskape@gmail.com>
+AuthorDate: Mon Nov 23 20:16:07 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Nov 23 20:16:07 2026 +0100
+
+    fix(ai,coding-agent): replace retired Mistral models devstral-medium-latest and pixtral-12b (#12449)
+    
+    CI on `main` fails because two Mistral model IDs no longer exist in the
+    generated catalog.
+    
+    ## Cause
+    
+    CI rebuilds the model catalog from models.dev on every run. models.dev
+    merged sst/models.dev#14333 on 2026-11-23, which removed Mistral models
+    that Mistral has retired, including `devstral-medium-latest` and
+    `pixtral-12b`. This repo still used both IDs:
+    
+    - `test (coding-agent)`: `model-resolver.test.ts` fails with `mistral
+    default devstral-medium-latest should exist in its generated catalog`,
+    because `defaultModelPerProvider.mistral` was `devstral-medium-latest`.
+    - `build-check`: 12 files in `packages/ai/test` fail to type check with
+    TS2345, because `getModel("mistral", "devstral-medium-latest" |
+    "pixtral-12b")` is no longer a valid model ID.
+    
+    ## Fix
+    
+    - Make `mistral-medium-latest` the default Mistral model. The models.dev
+    PR found that requests to `devstral-medium-latest` are now answered by
+    Mistral Medium 3.5.
+    - In the ai tests, replace `devstral-medium-latest` with
+    `mistral-medium-latest`, and `pixtral-12b` with `ministral-14b-latest`.
+    Pixtral requests are now answered by `ministral-14b-latest`, which takes
+    image input.
+    
+    Released clients still have `devstral-medium-latest` as the default. If
+    it is missing from their catalog, `buildFallbackModel` uses the
+    provider's first model, so they keep working.
+    
+    ## Verification
+    
+    - Without the fix, `model-resolver.test.ts` fails with the same
+    assertion as in CI. With the fix, all 64 tests pass.
+    - `npm run check` passes, so the TS2345 errors are gone.
+    - The non-e2e Mistral tests (`mistral-tool-schema`,
+    `mistral-raw-stop-reason`) pass.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.799Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 73,73 baseline/v1.7.0 -- packages/ai/test/responseid.test.ts
+STDOUT
+dd53eb56eed (Mario Zechner 2026-03-17 17:11:18 +0100 73) 		const llm = getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.838Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/supports-xhigh.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:34.885Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/supports-xhigh.test.ts
+STDOUT
+commit cead615b48b80d1c61eecab2f0b576d16eeaf4c5
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Tue Nov 17 20:10:18 2026 +0100
+Commit:     Armin Ronacher <armin.ronacher@active-4.com>
+CommitDate: Tue Nov 17 20:10:18 2026 +0100
+
+    fix(ai): use Codex's context windows for GPT-6.2 (500K Sol, 272K Astra)
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.005Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 82,82 baseline/v1.7.0 -- packages/ai/test/supports-xhigh.test.ts
+STDOUT
+ee53b536890 (Mario Zechner 2026-02-05 22:57:43 +0100 82) 		const model = getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.049Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/total-tokens.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.088Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/total-tokens.test.ts
+STDOUT
+commit 22f5f29950e45667fc21c6f978699b335043a3aa
+Author:     Petr Houška <houskape@gmail.com>
+AuthorDate: Wed Nov 25 21:51:48 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Nov 25 21:51:48 2026 +0100
+
+    fix(ai,coding-agent): replace models removed from the upstream catalog (#12552)
+    
+    CI on main and every PR fails because `npm run build` regenerates the
+    model catalog from models.dev, and upstream dropped models we reference:
+    
+    - Qwen Token Plan: `qwen4-max-preview` is marked deprecated (preview
+    retired 2026-11-25); `qwen4-max` is GA. The Individual allowlist still
+    named the preview, so `qwen-token-plan-models.test.ts` failed (main run
+    45643407768).
+    - Cloudflare Workers AI: `@cf/moonshotai/kimi-k2.6` and `kimi-k2.7-code`
+    are deprecated by Cloudflare (2026-11-20) and gone from models.dev.
+    `build-check` failed with TS errors in 8 `packages/ai` tests, and `test
+    (coding-agent)` failed on the missing Cloudflare default models (run
+    45691833002).
+    
+    Changes:
+    
+    - Qwen Token Plan Individual allowlist: `qwen4-max-preview` ->
+    `qwen4-max`.
+    - Default model for `cloudflare-workers-ai` / `cloudflare-ai-gateway`:
+    `@cf/zai-org/glm-5.3` (Cloudflare's flagship agentic coding model on
+    Workers AI: reasoning, tools, 1M context).
+    - Tests and README use `@cf/zai-org/glm-5.3` instead of Kimi K2.6; none
+    relied on Kimi-specific properties.
+    
+    `npm run check` clean; affected tests pass.
+    
+    Also moves the #12523 changelog entry, which its merge put in the
+    released `[1.6.1]` section, to `[Unreleased]` so
+    `check:released-changelogs` passes.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.193Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 110,110 baseline/v1.7.0 -- packages/ai/test/total-tokens.test.ts
+STDOUT
+e58d631c89c (Mario Zechner 2026-04-21 23:42:19 +0200 110) 				const llm = getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.234Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/test/zai-coding-plan-models.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.296Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/ai/test/zai-coding-plan-models.test.ts
+STDOUT
+commit 482c1381a00d8d00bc81697e4a980c593db6803e
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Sun Oct 18 02:15:33 2026 +0000
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Sun Oct 18 02:15:33 2026 +0000
+
+    fix(ai): update GLM-4.6V Coding Plan cache read price in test
+    
+    models.dev now lists cache_read 0.05 for glm-4.6v, which the Coding Plan
+    entries take as their reference cost.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.370Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 5,5 baseline/v1.7.0 -- packages/ai/test/zai-coding-plan-models.test.ts
+STDOUT
+87205484bf7 (David Brailovsky 2026-08-17 16:22:49 +0200 5) 	const model = getBuiltinModel("zai-coding-cn", "glm-4.6v");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.410Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/examples/sdk/12-full-control.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.483Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/examples/sdk/12-full-control.ts
+STDOUT
+commit fed6009cc9ccfb15088bc55244120918b5fe23f2
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Tue Aug 4 00:00:12 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Tue Aug 4 00:03:52 2026 +0200
+
+    fix(coding-agent): make model refresh cancellation caller-owned
+    
+    Add generation-safe catalog publication, cancellable auth and storage operations, locally consistent credential mutations, and cache-first interactive model flows.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.571Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 25,25 baseline/v1.7.0 -- packages/coding-agent/examples/sdk/12-full-control.ts
+STDOUT
+604ac652d03 (Armin Ronacher 2026-07-05 22:45:18 +0200 25) const model = getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.611Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-auto-compaction-queue.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.746Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-auto-compaction-queue.test.ts
+STDOUT
+commit b9e5c5d941a74f40e8dfc60c607d7555231d40a1
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Tue Jul 21 18:34:56 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Tue Jul 21 18:37:07 2026 +0200
+
+    fix(agent): restore streamFn extension compatibility
+    
+    Keep streamFn required for typed callers while preserving the legacy runtime fallback for extensions that omit it.\n\nfixes #6915
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.857Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 25,25 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-auto-compaction-queue.test.ts
+STDOUT
+b050c582a1e (Mario Zechner 2026-02-06 11:30:43 +0100 25) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.898Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-branching.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:35.983Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-branching.test.ts
+STDOUT
+commit 9993c96907bb0c97260d2c353c31a3464f211122
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Tue Jul 14 17:48:45 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Tue Jul 14 17:48:45 2026 +0200
+
+    feat(coding-agent): replace model registry with model runtime
+    
+    Move provider auth and OAuth flows onto pi-ai Models, compose models.json and extension overlays through ModelRuntime, and retain ModelRegistry as an extension compatibility facade.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.119Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 48,48 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-branching.test.ts
+STDOUT
+3d35e7c469e (Mario Zechner 2025-12-10 22:41:32 +0100 48) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.163Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-compaction.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.255Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-compaction.test.ts
+STDOUT
+commit b9e5c5d941a74f40e8dfc60c607d7555231d40a1
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Tue Jul 21 18:34:56 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Tue Jul 21 18:37:07 2026 +0200
+
+    fix(agent): restore streamFn extension compatibility
+    
+    Keep streamFn required for typed callers while preserving the legacy runtime fallback for extensions that omit it.\n\nfixes #6915
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.433Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 49,49 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-compaction.test.ts
+STDOUT
+5a9d844f9a1 (Mario Zechner 2025-12-09 21:43:49 +0100 49) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.471Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-concurrent.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.535Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-concurrent.test.ts
+STDOUT
+commit a447ba11f3e7760fcff91e924bda8c20033953ea
+Author:     David Brailovsky <davidbrai@gmail.com>
+AuthorDate: Mon Oct 12 09:53:24 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Oct 12 09:53:24 2026 +0200
+
+    fix(coding-agent): emit before_agent_start for runs started by custom messages (#10739)
+    
+    Runs started by pi.sendMessage(..., { triggerTurn: true }) skipped before_agent_start. After their first tool call, the next-turn refresh fell back to the base prompt options and patched away the sections handlers had added, changing the system prompt mid-run and breaking the provider prompt cache.
+    
+    These runs now go through the same setup as prompt(): compaction check, before_agent_start, tool loadout, nextTurn messages, handler messages, and the system patch. BeforeAgentStartEvent is a union on messageType ("user" or "custom"); custom events carry the starting message.
+    
+    The session counts as busy from the start of setup, so messages sent while handlers run go into the starting run instead of starting a second one, and an abort requested meanwhile aborts the run once it starts.
+    
+    closes #10267, closes #5581, closes #10639, closes #10289
+    partly fixes #10606
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.671Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 71,71 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-concurrent.test.ts
+STDOUT
+5ef3cc90d1b (Mario Zechner 2026-01-02 21:52:45 +0100 71) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.710Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-dynamic-provider.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.797Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-dynamic-provider.test.ts
+STDOUT
+commit 1235c0ec649b5fbd2c7cd2328aa8d7786f565d8c
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Mon Jul 20 17:54:17 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Mon Jul 20 17:54:36 2026 +0200
+
+    fix(agent): decouple agent streams from compat
+    
+    closes #6851
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.886Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 16,16 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-dynamic-provider.test.ts
+STDOUT
+019e4ad687d (Mario Zechner 2026-07-17 10:58:24 +0200 16) 	const model = { ...getModel("anthropic", "claude-sonnet-4-5")!, baseUrl };
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:36.927Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-dynamic-tools.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.006Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-dynamic-tools.test.ts
+STDOUT
+commit 4259686d9290c0d73ae7192b796aee3e530a9779
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Tue Sep 29 10:51:01 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Tue Sep 29 10:51:01 2026 +0200
+
+    refactor(coding-agent): resolve built-in extensions as builtin:<name> paths (#10159)
+    
+    Built-in extensions (mcp, llama.cpp, codemode, tool-search) are now extension resources like files: the package manager resolves them as builtin:<name>, the extensions setting disables them with -builtin:<name> (per project too), pi config lists them, and --no-extensions turns them off unless loaded with -e builtin:<name>. They load after project trust is resolved and after file and package extensions.
+    
+    Built-in extensions and tools are named builtin:<name> in errors, diagnostics, RPC source info, and bug reports.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.103Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 64,64 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-dynamic-tools.test.ts
+STDOUT
+bb3d7d399c0 (Armin Ronacher 2026-07-22 20:15:02 +0200 64) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.160Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-retry.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.232Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-retry.test.ts
+STDOUT
+commit f284a2460cce76f9e0ac466f01bdae97294c421f
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Tue Oct 6 20:26:27 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Tue Oct 6 20:26:27 2026 +0200
+
+    fix(ai): time responses with private fields; use the real stream in proxy and test mocks
+    
+    Replaces the WeakMap workaround. streamProxy and the agent and coding-agent test
+    mocks reimplemented AssistantMessageEventStream as plain EventStream subclasses;
+    they now use createAssistantMessageEventStream().
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.341Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 70,70 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-retry.test.ts
+STDOUT
+8903299074b (Mario Zechner 2026-03-02 23:20:16 +0100 70) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.385Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/agent-session-stats.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.457Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/agent-session-stats.test.ts
+STDOUT
+commit c596d09d9cef6fdf0db2dd08f3eec8582b7fe8ba
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Sat Sep 19 21:18:15 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Sep 19 21:18:15 2026 +0200
+
+    feat(coding-agent): add prompt cache warming (#9668)
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.560Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 18,18 baseline/v1.7.0 -- packages/coding-agent/test/agent-session-stats.test.ts
+STDOUT
+835296b1d7d (Mario Zechner 2026-03-24 03:08:51 +0100 18) const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.600Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/builtin-tool-strict-mode.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.677Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/builtin-tool-strict-mode.test.ts
+STDOUT
+commit fcff255b004a6cde812b5b7a714e0bfe9c540986
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Sat Sep 5 23:54:02 2026 +0200
+Commit:     Armin Ronacher <armin.ronacher@active-4.com>
+CommitDate: Sat Sep 5 23:54:20 2026 +0200
+
+    feat(coding-agent): prefer strict sampling for built-in tools by default
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.750Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 80,80 baseline/v1.7.0 -- packages/coding-agent/test/builtin-tool-strict-mode.test.ts
+STDOUT
+fcff255b004 (Armin Ronacher 2026-09-05 23:54:02 +0200 80) 					model: getModel("anthropic", "claude-sonnet-4-5"),
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.791Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/cache-warmer.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.840Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/cache-warmer.test.ts
+STDOUT
+commit c9552c7d8d4c82a87d4b1535e289ed712dccbdd4
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Sun Nov 8 13:02:51 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sun Nov 8 13:02:51 2026 +0100
+
+    feat: prompt cache warming in p2 (#11857)
+    
+    This implements the same cache warming for p2 as in pi itself as an experimental extension
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.910Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 38,38 baseline/v1.7.0 -- packages/coding-agent/test/cache-warmer.test.ts
+STDOUT
+c596d09d9ce (Armin Ronacher 2026-09-19 21:18:15 +0200 38) 	...getBuiltinModel("anthropic", "claude-sonnet-4-5"),
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:37.951Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/compaction-extensions.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.042Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/compaction-extensions.test.ts
+STDOUT
+commit b9e5c5d941a74f40e8dfc60c607d7555231d40a1
+Author:     Mario Zechner <badlogicgames@gmail.com>
+AuthorDate: Tue Jul 21 18:34:56 2026 +0200
+Commit:     Mario Zechner <badlogicgames@gmail.com>
+CommitDate: Tue Jul 21 18:37:07 2026 +0200
+
+    fix(agent): restore streamFn extension compatibility
+    
+    Keep streamFn required for typed callers while preserving the legacy runtime fallback for extensions that omit it.\n\nfixes #6915
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.182Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 89,89 baseline/v1.7.0 -- packages/coding-agent/test/compaction-extensions.test.ts
+STDOUT
+1e1a92ea47e packages/coding-agent/test/compaction-hooks.test.ts (Nico Bailon 2025-12-24 02:26:29 -0800 89) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.232Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/compaction.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.269Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/compaction.test.ts
+STDOUT
+commit e73029b8e4f4394f9616ab4dc11a40e2c45ee7c2
+Author:     robopipi[bot] <336283572+robopipi[bot]@users.noreply.github.com>
+AuthorDate: Thu Nov 26 16:14:36 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Thu Nov 26 16:14:36 2026 +0100
+
+    fix(coding-agent): do not count !! output in context token estimate (#12592)
+    
+    A `!!` command is stored as a `bashExecution` message with
+    `excludeFromContext: true`. `convertToLlm()` drops these messages, so
+    the model never sees them. But `estimateTokens()` in `compaction.ts`
+    still counted the command and its output. As a result, large `!!` output
+    inflated the context estimate, which could trigger auto-compaction
+    early, and it used up the `keepRecentTokens` budget during cut-point
+    selection, so compaction kept less real history.
+    
+    `estimateTokens()` now returns 0 for `bashExecution` messages with
+    `excludeFromContext` set. Plain `!` commands are estimated as before.
+    
+    The other callers already handle a 0 estimate:
+    - `findCutPoint` and the projected cut-point search skip zero-token
+    entries.
+    - Branch summarization and bug-report message selection convert through
+    `convertToLlm()` before sending, so a cost of 0 matches what is actually
+    sent.
+    
+    `excludeFromContext` exists only in coding-agent, so no copies in other
+    packages needed changing.
+    
+    **Testing**
+    - Added a test in `test/compaction.test.ts`. With a usage anchor, an
+    excluded `!!` message adds 0 trailing tokens to
+    `estimateContextTokens()`, and the same message without the flag adds
+    202. The test fails without the fix.
+    - `npm run check` passes, and so does `test/compaction.test.ts`.
+    - The reproduction from the issue (`convertToLlm([msg]).length,
+    estimateTokens(msg)`) printed `0 202` before the fix and `0 0` after.
+    
+    Fixes #12513
+    
+    Requested by @davidbrai
+    
+    Co-authored-by: triagent <triagent@localhost>
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.411Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 623,623 baseline/v1.7.0 -- packages/coding-agent/test/compaction.test.ts
+STDOUT
+6c2360af283 (Mario Zechner 2025-12-04 00:07:53 +0100 623) 		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.450Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/default-tools-setting.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.507Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/default-tools-setting.test.ts
+STDOUT
+commit bd3c9b823762b7383954aa49e13ee350471015fe
+Author:     David Brailovsky <davidbrai@gmail.com>
+AuthorDate: Wed Oct 21 16:38:53 2026 +0200
+Commit:     David Brailovsky <davidbrai@gmail.com>
+CommitDate: Wed Oct 21 16:39:13 2026 +0200
+
+    fix(coding-agent): activate extension tools registered after the branch recorded its loadout
+    
+    Resume and /tree restored exactly the tools the branch recorded, so extension
+    tools registered later stayed inactive. Registered extension tools that the
+    branch never added or removed are now activated unless they use
+    defaultActive: false. The whole branch is searched, so tools removed before a
+    compaction stay inactive. Also fixes the /tree case from #11075.
+    
+    closes #11062
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.592Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 49,49 baseline/v1.7.0 -- packages/coding-agent/test/default-tools-setting.test.ts
+STDOUT
+4d9aa837c2e (Armin Ronacher 2026-08-12 15:26:42 +0200 49) 				model: getModel("anthropic", "claude-sonnet-4-5")!,
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.637Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/export-jsonl-share.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.713Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/export-jsonl-share.test.ts
+STDOUT
+commit 460191cfcf27d60ff81fc0178812f4ff09e8df06
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Sun Aug 23 20:45:14 2026 +0200
+Commit:     Armin Ronacher <armin.ronacher@active-4.com>
+CommitDate: Sun Aug 23 20:45:14 2026 +0200
+
+    feat(coding-agent): include context in Radius session shares
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.823Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 31,31 baseline/v1.7.0 -- packages/coding-agent/test/export-jsonl-share.test.ts
+STDOUT
+460191cfcf2 (Armin Ronacher 2026-08-23 20:45:14 +0200 31) 			model: getModel("anthropic", "claude-sonnet-4-5")!,
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.862Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/model-resolver.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.901Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/model-resolver.test.ts
+STDOUT
+commit 9627ebab8e34bac905627500ac62c368d50c40b9
+Author:     David Brailovsky <davidbrai@gmail.com>
+AuthorDate: Wed Nov 25 21:59:42 2026 +0100
+Commit:     David Brailovsky <davidbrai@gmail.com>
+CommitDate: Wed Nov 25 21:59:42 2026 +0100
+
+    feat(ai,coding-agent): load Ant Ling models from models.dev
+    
+    The ant-ling provider now maps models.dev's "bailing" entry instead of a
+    hardcoded list, replacing the retired Ling 2.6 and Ring 2.6 models with the
+    Ling 3.x models. Ant Ling only turns thinking off with thinking.type
+    "disabled" and ignores effort values, so models expose off and high and use
+    the deepseek thinking format. Removes the "ant-ling" thinking format and
+    changes the default model to Ling-3.1-flash.
+    
+    Based on #11800 by @lvisei.
+    
+    closes #12201
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:38.988Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 797,797 baseline/v1.7.0 -- packages/coding-agent/test/model-resolver.test.ts
+STDOUT
+8fa7eebd235 (Cristina Poncela Cubeiro 2026-08-25 17:49:28 +0200 797) 		const sonnet = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.027Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/rpc-prompt-response-semantics.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.068Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/rpc-prompt-response-semantics.test.ts
+STDOUT
+commit 31b407dc6313eb3b232342d3fd59db70f661ded3
+Author:     Petr Houška <houskape@gmail.com>
+AuthorDate: Sat Nov 21 00:06:04 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Nov 21 00:06:04 2026 +0100
+
+    fix(coding-agent): run shutdown cleanup when the Windows console closes (#11889)
+    
+    ## Problem
+    
+    pi listens for SIGHUP only on POSIX (`process.platform !== "win32"` in
+    interactive, print and RPC mode). The check came with the first SIGHUP
+    handler (5d440b055, #3212), and neither the commit nor the issue
+    mentions Windows.
+    
+    On Windows, Node never emits SIGTERM (`TerminateProcess` cannot be
+    caught), but libuv does emit SIGHUP when the console window or terminal
+    tab is closed (`CTRL_CLOSE_EVENT`). Windows then ends the process about
+    5 s later (measured 4.8-5.1 s). With no SIGHUP listener, closing the
+    window ran no `session_shutdown` and killed no process trees:
+    
+    ```
+    pi in a conhost window, bash tool running `bash -c "sleep 300"`, close the window
+    before: pi exits at once, no session_shutdown, ping/sleep.exe + bash.exe keep running
+    ```
+    
+    Libuv's job object kills the bash process Node spawned, but not what
+    bash started.
+    
+    Enabling SIGHUP alone was not enough. On Windows,
+    `killTrackedDetachedChildren()` started an asynchronous `taskkill /F /T`
+    per pid, and the shutdown paths call `process.exit` right after it. pi's
+    exit kills the shell (libuv's job), and `taskkill /T` walks parent pids,
+    so it no longer finds the shell's descendants. Killing a shell and
+    exiting at once left `sleep.exe` + bash 6 out of 6 times.
+    
+    ## Solution
+    
+    - Interactive, print and RPC mode listen for SIGHUP on all platforms.
+    - On Windows, `killTrackedDetachedChildren()` runs one `taskkill /F /T
+    /PID a /PID b ...` and waits for it (`spawnSync`, 2 s timeout, well
+    below the ~5 s Windows allows after a close). `windowsHide` gives
+    taskkill its own hidden console, so it does not receive the closing
+    console's close event. This also fixes the same race on the
+    dead-terminal and crash exit paths, which already call it.
+    - Normal quit in interactive mode (Ctrl+D, `/quit`) and RPC `shutdown()`
+    call `killTrackedDetachedChildren()` after `dispose()`. `dispose()` only
+    starts the asynchronous kill of a running user `!` command or RPC `bash`
+    command, which had the same race: quitting while `!ping -n 3000
+    127.0.0.1` ran left `ping.exe` and two `bash.exe` on Windows (before and
+    after enabling SIGHUP). Agent bash tool commands were not affected,
+    since dispose waits for the aborted tool.
+    - `docs/extensions.md` notes that on Windows `session_shutdown` has
+    about 5 s after a console close.
+    
+    ## Testing
+    
+    Windows 11 x64, Git Bash, built pi started in a new `conhost.exe` or
+    `wt.exe -w new` window by a PowerShell script, with a test extension
+    whose fake model runs one bash tool call and which logs
+    `session_shutdown`. The window was closed by posting `WM_CLOSE` to the
+    console window; Ctrl+D and `/quit` were typed with `WriteConsoleInput`.
+    
+    | Case | Before | After |
+    |---|---|---|
+    | conhost close, print / RPC | exit 1 after ~20 ms, no
+    `session_shutdown`, ping + 2 bash left | exit 129 after 270-370 ms,
+    `session_shutdown` runs, nothing left |
+    | conhost close, interactive | same | exit 0 after 390-600 ms, nothing
+    left |
+    | Windows Terminal window close, all 3 modes | same as conhost | same as
+    conhost |
+    | `session_shutdown` hook taking 3 s | - | completes, exit at ~3.3 s |
+    | `session_shutdown` hook taking 8 s | - | Windows kills pi at 5.03 s
+    (`0xC000013A`); processes already gone, since the kill runs before
+    `session_shutdown` |
+    | Ctrl+D / `/quit` while a `!` command runs; RPC stdin EOF while a
+    `bash` command runs | command left running | nothing left |
+    
+    - Writes to the closed console do not throw or hang (no EPIPE);
+    interactive runs reached the normal exit path.
+    - The waited taskkill takes 190-330 ms, only when a command is running;
+    otherwise `killTrackedDetachedChildren()` returns at once.
+    - Linux (WSL), real pi: SIGHUP exits 129, SIGTERM 143, both run
+    `session_shutdown` and leave nothing; RPC stdin EOF exits 0. Same before
+    and after.
+    - New tests: SIGHUP on win32 in `print-mode.test.ts` (fails without the
+    change), the single waited taskkill and unchanged POSIX behaviour in
+    `shell-kill-process-tree.test.ts`, kill after dispose on RPC stdin EOF
+    in `rpc-prompt-response-semantics.test.ts` (fails without the change).
+    These and `bash-close-hang-windows` pass.
+    - `npm run check`: clean apart from `check:install-lock:coding-agent`,
+    which fails on Windows on unmodified `main` too (the generator orders
+    the `chalk` entry differently); the steps after it pass.
+    
+    ## Notes
+    
+    - `taskkill /T` still misses processes whose parent already exited, for
+    example `sleep` in `bash -c "sleep 300; echo x"`, `sleep 300 | cat` or
+    `sleep 300 &` in Git Bash. This is the gap #11854 closes with a job
+    object. #11854 touches the same signal handlers and
+    `killTrackedDetachedChildren()`; whichever lands second needs a rebase.
+    - Not tested: closing a single tab of a Windows Terminal window with
+    several tabs (same close event, only whole windows were closed).
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.193Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 104,104 baseline/v1.7.0 -- packages/coding-agent/test/rpc-prompt-response-semantics.test.ts
+STDOUT
+441c12956a6 (Mario Zechner 2026-04-15 21:59:45 +0200 104) 	const model = options.model ?? getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.242Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/sdk-session-manager.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.317Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/sdk-session-manager.test.ts
+STDOUT
+commit 9e05370b298d0a6b8d9bc2c02e4bfae189ef1616
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Wed Sep 16 15:54:07 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Sep 16 15:54:07 2026 +0200
+
+    Mid conversation system messages (#9548)
+    
+    This change makes system prompt text and tool changes part of the transcript rather than silently rewriting its starting conditions. This lets Pi record when instructions changed or tools became available, restore that state after resuming or navigating branches, and preserve cached prompt prefixes where the upstream supports it.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.443Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 29,29 baseline/v1.7.0 -- packages/coding-agent/test/sdk-session-manager.test.ts
+STDOUT
+6c8ac01947d (Mario Zechner 2026-03-20 12:12:18 +0100 29) 		const model = getModel("anthropic", "claude-sonnet-4-5");
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.487Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/suite/regressions/2835-tools-allowlist-filters-extension-tools.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.561Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/suite/regressions/2835-tools-allowlist-filters-extension-tools.test.ts
+STDOUT
+commit 9e05370b298d0a6b8d9bc2c02e4bfae189ef1616
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Wed Sep 16 15:54:07 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Sep 16 15:54:07 2026 +0200
+
+    Mid conversation system messages (#9548)
+    
+    This change makes system prompt text and tool changes part of the transcript rather than silently rewriting its starting conditions. This lets Pi record when instructions changed or tools became available, restore that state after resuming or navigating branches, and preserve cached prompt prefixes where the upstream supports it.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.675Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 58,58 baseline/v1.7.0 -- packages/coding-agent/test/suite/regressions/2835-tools-allowlist-filters-extension-tools.test.ts
+STDOUT
+27c15448392 (Mario Zechner 2026-04-20 21:53:07 +0200 58) 			model: getModel("anthropic", "claude-sonnet-4-5")!,
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.720Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/suite/regressions/3592-no-builtin-tools-keeps-extension-tools.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.798Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/suite/regressions/3592-no-builtin-tools-keeps-extension-tools.test.ts
+STDOUT
+commit 9e05370b298d0a6b8d9bc2c02e4bfae189ef1616
+Author:     Armin Ronacher <armin.ronacher@active-4.com>
+AuthorDate: Wed Sep 16 15:54:07 2026 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Sep 16 15:54:07 2026 +0200
+
+    Mid conversation system messages (#9548)
+    
+    This change makes system prompt text and tool changes part of the transcript rather than silently rewriting its starting conditions. This lets Pi record when instructions changed or tools became available, restore that state after resuming or navigating branches, and preserve cached prompt prefixes where the upstream supports it.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.920Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 62,62 baseline/v1.7.0 -- packages/coding-agent/test/suite/regressions/3592-no-builtin-tools-keeps-extension-tools.test.ts
+STDOUT
+e38647f376e (Mario Zechner 2026-04-23 20:39:34 +0200 62) 			model: getModel("anthropic", "claude-sonnet-4-5")!,
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:39.960Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/system-prompt-updates.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.019Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/system-prompt-updates.test.ts
+STDOUT
+commit b9e3eef6c2e192f69f387c8f95245639c413d549
+Author:     robopipi[bot] <336283572+robopipi[bot]@users.noreply.github.com>
+AuthorDate: Wed Oct 28 10:09:41 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Wed Oct 28 10:09:41 2026 +0100
+
+    fix(coding-agent): keep active tool order when the same tools are set again (#11514)
+    
+    The system prompt lists tool snippets and per-tool guidelines in the
+    order of the active tools. When an extension called
+    `pi.setActiveTools()` with the same tools in a different order (for
+    example `[...pi.getActiveTools()].reverse()`), the "tools" and "rules"
+    sections came out different. pi then recorded a "System Prompt Update:
+    tools, rules" message even though the active tools had not changed. On
+    providers without mid-conversation system messages, this also rewrites
+    the prompt head and loses the cache.
+    
+    `_applyToolLoadout` in `agent-session.ts` now treats the requested names
+    as a set:
+    - tools that stay active keep their current order;
+    - newly activated tools are appended at the end.
+    
+    Reordering the same set therefore leaves the prompt unchanged. Adding a
+    tool only appends its bullet. The same rule covers tool lists changed by
+    `before_agent_start` handlers, since they go through the same function.
+    
+    Testing:
+    - Added a test in `test/system-prompt-updates.test.ts`: it reverses the
+    active tools between two prompts and expects a single system message. It
+    fails without the change (a second message patches `tools` and `rules`)
+    and passes with it.
+    - `npm run check` passes.
+    - `./test.sh`: all coding-agent suites pass. The only failure is an
+    unrelated Anthropic model metadata test in `packages/ai`.
+    
+    Fixes #11495
+    
+    Requested by @badlogic
+    
+    Co-authored-by: triagent <triagent@localhost>
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.106Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 81,81 baseline/v1.7.0 -- packages/coding-agent/test/system-prompt-updates.test.ts
+STDOUT
+9e05370b298 (Armin Ronacher 2026-09-16 15:54:07 +0200 81) 				model: getModel("anthropic", "claude-sonnet-4-5")!,
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.147Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/tool-renderer-examples.test.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.194Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/tool-renderer-examples.test.ts
+STDOUT
+commit b7bb7ca905b818bcd6734cb013bb00e5a3d89be9
+Author:     Petr Houška <houskape@gmail.com>
+AuthorDate: Mon Nov 16 23:24:25 2026 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Nov 16 23:24:25 2026 +0100
+
+    fix(tui,coding-agent): make fullscreen scroll frames O(viewport) (#11968)
+    
+    Refs #9549 (fullscreen scroll part; regular-mode resize and the
+    regular-mode spinner cost remain open)
+    
+    ## Problem
+    
+    In fullscreen mode pi draws scrolling itself. Every wheel event (up to
+    60 frames/s) rebuilt the whole transcript:
+    
+    1. `renderLayoutFrame` started each frame with an empty cache, so the
+    whole transcript document was rendered.
+    2. `Container.render()` copied every line of every child into a new
+    array, once per nesting level (~5 levels in the transcript). `Box` then
+    compared all child lines one by one.
+    3. Only after that did the layout cut out the ~40 visible rows.
+    
+    In regular mode the terminal scrolls its own scrollback, so pi does no
+    work. That is why switching `tuiMode` removes the cost, and why it shows
+    strongly on Windows Terminal with few cores. The cause itself is
+    platform-independent.
+    
+    Measured with the real transcript components on real sessions:
+    
+    | Transcript | Scroll frame, full render | Scroll frame, view-only |
+    Frame where content changed |
+    |---|---|---|---|
+    | 26k lines | 4.2 ms | 1.0 ms | 3.0 ms |
+    | 104k lines | 15.3 ms | 1.1 ms | 12.8 ms |
+    
+    Measured after rebasing on main. Before container caching, content
+    frames at 60k lines took ~10.5 ms; with it, ~6 ms.
+    
+    ## Changes
+    
+    - **View-only frames** (`tui.ts`, `layout.ts`, `tui-alt-screen.ts`):
+    wheel, page/line keys, top/bottom, prompt jumps, scrollbar drag and
+    selection auto-scroll call `requestViewRender()`, which reuses the
+    previous frame's component output. `requestRender()`, input to the
+    focused component, resize and focus changes still render everything.
+    - **Containers keep their output** (`tui.ts`, `box.ts`): `Container` and
+    `Box` share `renderChildLines()`, which returns the previous array when
+    children and their lines are unchanged, so ancestors skip their copy
+    too.
+    - **Faster column slicing** (`utils.ts`): `sliceWithWidth` and
+    `getGraphemeCellRange` skip `Intl.Segmenter` for runs of characters that
+    always form their own grapheme (ASCII, Latin, punctuation, arrows, box
+    drawing, CJK, kana, fullwidth forms). Only stretches around marks,
+    joiners, variation selectors and astral characters are segmented.
+    Single-character widths are cached. Verified against the previous
+    implementation on 30k random strings (0 differences). This was 88% of a
+    scroll frame after the other fixes, because the scrollbar slices every
+    visible row.
+    - **`Component.render()` returns `readonly string[]`**: `Container`,
+    `Box`, `Text`, `Markdown`, `Image`, `MouseRegion`, `ScrollView`,
+    `SettingsList` declare it; components that build a new array (`Editor`,
+    `Input`, `SelectList`, ...) keep `string[]`.
+    `AssistantMessageComponent`, `UserMessageComponent` and the radius login
+    selector modified `Container` output in place (OSC 133 markers would
+    accumulate every frame); they now copy.
+    - Docs (`packages/tui/README.md`, `packages/coding-agent/docs/tui.md`)
+    now state that render output is read-only. Neither said anything about
+    it before.
+    
+    ## Breaking change
+    
+    Code that modifies render output in place, including `super.render()` in
+    a `Container` subclass or another component's output, must copy first. A
+    scan of the 300 most-downloaded `pi-package` npm packages found one real
+    break: `@xynogen/pix-runtime` splices tab rows into an embedded panel's
+    output every frame, which now grows if the panel is a `Container`.
+    `gentle-pi` pads `Container` output in place, which stays harmless.
+    `Text`, `Markdown`, `Box` and `Image` already returned cached arrays, so
+    the rule existed by implication; `Container` was the exception.
+    
+    ## Known limits
+    
+    - A component that changes state without calling `requestRender()` now
+    stays stale while scrolling, instead of being refreshed by the scroll.
+    It was already stale without scrolling.
+    - Selection drag without scrolling still renders everything; it could
+    use view-only frames too.
+    - Regular-mode resize (scrollback rewrite) and the regular-mode spinner
+    (`applyLineResets` over the whole transcript) are not addressed.
+    - Not tested interactively in a real terminal yet.
+    
+    ## Tests
+    
+    - `packages/tui/test/container.test.ts`: output reuse, invalidation on
+    change, mouse dispatch by child heights.
+    - `packages/tui/test/tui-alt-screen.test.ts`: wheel and keyboard
+    scrolling do not re-render components until content changes.
+    - `packages/tui/test/slice-graphemes.test.ts`: slicing across standalone
+    characters and clusters.
+    - `assistant-message.test.ts`, `user-message.test.ts`: OSC 133 markers
+    are added once across repeated renders.
+    - Build passes; root and examples `tsc`, browser smoke and biome pass.
+    `npm run check` stops early on this machine at the install-lock step
+    (unrelated; this PR changes no dependencies), so those steps were run
+    directly.
+    - tui tests pass except two pre-existing Windows path failures in
+    `terminal-image.test.ts`; 19 related coding-agent test files pass.
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.271Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 55,55 baseline/v1.7.0 -- packages/coding-agent/test/tool-renderer-examples.test.ts
+STDOUT
+ee602414c70 (Christian Klotz 2026-09-30 08:56:08 +0100 55) 			model: getModel("anthropic", "claude-sonnet-4-5"),
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.331Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/coding-agent/test/utilities.ts
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.423Z
+CWD=I:\AI\Joi-pi
+COMMAND=git log -1 --format=fuller -- packages/coding-agent/test/utilities.ts
+STDOUT
+commit ff72faba28d10c86611863d0aaa5d3122f2d8cb0
+Author:     David Brailovsky <davidbrai@gmail.com>
+AuthorDate: Fri Sep 25 16:27:23 2026 +0200
+Commit:     David Brailovsky <davidbrai@gmail.com>
+CommitDate: Fri Sep 25 16:27:51 2026 +0200
+
+    fix(coding-agent): save new session file at the first user message
+    
+    A new session was only written to disk once the first assistant message
+    existed. If pi exited during the first turn (Ctrl+C twice while streaming,
+    or the process was killed), the user's prompt was lost and the session
+    never appeared in /resume.
+    
+    The file is now created as soon as the session has a user or assistant
+    message. A session with only setup entries (model, thinking level) still
+    stays in memory, so starting pi and quitting without chatting leaves no
+    file. Forking uses the same rule through a shared helper, so the two paths
+    cannot drift apart and write the header twice (#1672).
+    
+    closes #10000
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.570Z
+CWD=I:\AI\Joi-pi
+COMMAND=git blame -L 257,257 baseline/v1.7.0 -- packages/coding-agent/test/utilities.ts
+STDOUT
+31c5cd38d1f (Mario Zechner 2025-12-29 20:30:13 +0100 257) 	const model = getModel("anthropic", "claude-sonnet-4-5")!;
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.640Z
+CWD=I:\AI\Joi-pi
+COMMAND=git diff --exit-code baseline/v1.7.0 -- packages/ai/src packages/ai/catalog package-lock.json package.json tsconfig.json
+STDOUT
+
+STDERR
+
+EXIT_CODE=0
+ERROR=
+TIME=2026-12-02T07:53:40.674Z
+CWD=I:\AI\Joi-pi
+COMMAND=git rev-parse HEAD baseline/v1.7.0
+STDOUT
+fb0fe823539f6d04850f6e34748c01f01f212e1f
+fb0fe823539f6d04850f6e34748c01f01f212e1f
+
+STDERR
+
+EXIT_CODE=0
+ERROR=

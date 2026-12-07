@@ -1,0 +1,8 @@
+COMMAND node --version
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+v24.22.3
+
+ERROR none
+EXIT 0
+PROTECTED_CHANGED 0

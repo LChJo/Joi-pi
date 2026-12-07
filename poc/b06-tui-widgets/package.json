@@ -1,0 +1,9 @@
+{
+  "name": "b06-real-pty-poc",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "node-pty": "1.1.0",
+    "@xterm/headless": "6.0.0"
+  }
+}

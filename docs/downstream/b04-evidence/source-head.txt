@@ -1,0 +1,5 @@
+COMMAND git rev-parse HEAD
+EXIT_CODE=0
+a4bc94fa64b6f4170139a86fd2239cf0a8cb2b23
+
+STDERR

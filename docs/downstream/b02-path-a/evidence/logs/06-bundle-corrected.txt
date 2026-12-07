@@ -1,0 +1,4 @@
+command=test -s packages/coding-agent/dist/bundle/cli.js && test -s packages/coding-agent/dist/cli.js && node packages/coding-agent/dist/bundle/cli.js --version
+1.7.0
+
+exit=0

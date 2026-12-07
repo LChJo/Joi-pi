@@ -1,0 +1,9 @@
+{
+	"name": "@harnessl3-pi/b15-gate",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": "./index.ts",
+	"description": "Default-deny execution gate and finite continuation budget for downstream Harness",
+	"license": "MIT"
+}

@@ -1,0 +1,103 @@
+packages\agent\dist: 24 files, 251559 bytes
+packages\ai\dist: 916 files, 4572710 bytes
+packages\chord\dist: 1312 files, 9437899 bytes
+packages\codemode\dist: 64 files, 352262 bytes
+packages\coding-agent\dist: 1154 files, 20106679 bytes
+packages\durable\dist: 408 files, 4535542 bytes
+packages\env\dist: 36 files, 324567 bytes
+packages\mcp\dist: 120 files, 599565 bytes
+packages\schema\dist: 172 files, 633762 bytes
+packages\telemetry\dist: 32 files, 192331 bytes
+packages\tui\dist: 188 files, 2248372 bytes
+BUNDLE: 89 files, 10113430 bytes
+packages\coding-agent\dist\bundle\cli-runtime.js 1155 bytes sha256=2c62c0dc4bf105476a1ec440e0a0f8761cf740f09935d735545a7a6a2622098a
+packages\coding-agent\dist\bundle\cli.js 160 bytes sha256=e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774
+packages\coding-agent\dist\bundle\index.js 7101 bytes sha256=2fc8b059200f2153c1f4db6fbaa729671e0cc1946b8b2f8d31ffd023a8482d60
+packages\coding-agent\dist\bundle\rpc-entry.js 1153 bytes sha256=7337e3051104649c311d8e79b88cebd713b2d625e5c799f9e5fcf68b0f44da0b
+packages\coding-agent\dist\bundle\chunks\anthropic-messages-VOAE66ME.js 36999 bytes sha256=1939beec8269bf20f5507fd5652214133481a81e81e0e4d00579154722cf4ae0
+packages\coding-agent\dist\bundle\chunks\anthropic.js 14498 bytes sha256=f76fb47980e8fd82a13fc356e420a9a2f554bba0fefd4eb3f5d97812583309a8
+packages\coding-agent\dist\bundle\chunks\azure-openai-responses-FWQRNMCY.js 6215 bytes sha256=4f654ef65a89c73e9c35afb736d72cb98eab75a50962672ff993ff898a711562
+packages\coding-agent\dist\bundle\chunks\bedrock-converse-stream.js 898989 bytes sha256=0804aac3ad003910c923d46dc4c2437741e29357968ed30ca02678780cdcb72c
+packages\coding-agent\dist\bundle\chunks\chunk-2BKJ4UF2.js 1513 bytes sha256=bae1dbb9f6c217b77d136f7af428edfa21dacab777d30565104e1a6a40083c78
+packages\coding-agent\dist\bundle\chunks\chunk-2HV66XRA.js 3041 bytes sha256=4585c9b9161b793d9ad2eb4fe2bb82ef698bb42c996dd8a4cc44b0b812dcdca8
+packages\coding-agent\dist\bundle\chunks\chunk-5AGIVGSV.js 112077 bytes sha256=5c90a831ae8d5f5aa8e66e2fa3c76b5e2f6046df80429172654385d23c6c9b73
+packages\coding-agent\dist\bundle\chunks\chunk-6QGV3IWD.js 12059 bytes sha256=8849fd570c6155bcea2df8962b65e6b1b01ed88c5c25a1b29fba535ca07df35a
+packages\coding-agent\dist\bundle\chunks\chunk-7CBJINYJ.js 293583 bytes sha256=ba573c7e16ac49ca552f399dee4476b7bdc255212fd9a4bfda632158d1f37ef6
+packages\coding-agent\dist\bundle\chunks\chunk-7DDKXS2Q.js 777 bytes sha256=b5c1320c3a3648f71ce27577893cb1a538f139dc86f23c8f2669f576478175dc
+packages\coding-agent\dist\bundle\chunks\chunk-7ZC4UXSL.js 406 bytes sha256=c5057baea590a53e2534934d8d86fe358705859839f9e393f1482442593f41d2
+packages\coding-agent\dist\bundle\chunks\chunk-AIIDHDL2.js 55243 bytes sha256=8ad9373ed0be3750ba4326f0f91b3eba9160f7784cded40839bbcc3ccc4316bd
+packages\coding-agent\dist\bundle\chunks\chunk-ARDROFM7.js 96598 bytes sha256=dbddc2a1e31a3df34692644d3bb18d08d0fe5a1ad3ac9a75abd7ca1fbe7c007d
+packages\coding-agent\dist\bundle\chunks\chunk-AS7TDGKS.js 2625750 bytes sha256=0a39f79b9700a6cffd93103bb5d5dc6d835d501d3ca195fb2eb6994137e5d5dd
+packages\coding-agent\dist\bundle\chunks\chunk-D5E4JUBX.js 30225 bytes sha256=f9e839ab59f353f298ec27b735f9e6bb371b76dd563aa985189fba6df456fce0
+packages\coding-agent\dist\bundle\chunks\chunk-D5U74ZAG.js 17801 bytes sha256=2c35d9577f3b464b79fe974936ba0ef26e5a3a35026b1b69ab56aeb6d01d0d5d
+packages\coding-agent\dist\bundle\chunks\chunk-E3GEPN3H.js 5664 bytes sha256=bf4f89f9b7d75181bdd9ee48f57b118b975cdfe11486dd5bb6957d7447caa9fe
+packages\coding-agent\dist\bundle\chunks\chunk-FFMDRXC4.js 16900 bytes sha256=cbc3f54b5179a1ce8c4608e06cb8da72463a9ed378713e6a6d455c2fc23081ac
+packages\coding-agent\dist\bundle\chunks\chunk-G5K7SYL7.js 41537 bytes sha256=4715a39fdd87adcd62a5761de46a30a699ee52b823a61f1160dd23d0dd5f200a
+packages\coding-agent\dist\bundle\chunks\chunk-GBB3EUD7.js 21545 bytes sha256=57f1d7997d37186ae5082088eda91864b0d6e9cdae7160dece6cdd54a372e270
+packages\coding-agent\dist\bundle\chunks\chunk-GMDZZCKH.js 1340 bytes sha256=308bbfde6e7311556c4334e800bf9479503692442f95c6372e76d4f52ba936d1
+packages\coding-agent\dist\bundle\chunks\chunk-HFTJRRFR.js 44914 bytes sha256=b8b6610d4cac8e647c12371bbb6731381bd47e7502bce9cd631c65a3a3685513
+packages\coding-agent\dist\bundle\chunks\chunk-IEBK4HQA.js 1526 bytes sha256=6167a1ed49cb3d62d754218b4e4cef61e0809105404cbad5760b9ef126547d1e
+packages\coding-agent\dist\bundle\chunks\chunk-INODY4DR.js 5287 bytes sha256=43ad5faac32a69008fb0dce842f6fce14e2cca7f80328e5bcdc317e1130cb73c
+packages\coding-agent\dist\bundle\chunks\chunk-IOF7AZCL.js 6861 bytes sha256=0f3ee7787ebfa3abed47a898e41dd655e5dbbaf5fb9369a66457bf754ff5c598
+packages\coding-agent\dist\bundle\chunks\chunk-J35HXFD7.js 3612 bytes sha256=4d0ce45888677e86dff45d157a06fbd1fd89fd1edc607cb2ec3c47a95f1dcc80
+packages\coding-agent\dist\bundle\chunks\chunk-JXWJOIH4.js 1649 bytes sha256=2857397f268829d29c5b22ff366e723ba9c98f2a13fc290ff64ffe921ba1686a
+packages\coding-agent\dist\bundle\chunks\chunk-L2ZPNLYD.js 278 bytes sha256=eeac72dce2d349ec26278d12cfc96e666a165e85fd4132a9fb1cdd2b8a893e3f
+packages\coding-agent\dist\bundle\chunks\chunk-LPXNMA2W.js 3014 bytes sha256=82078b13cabe692e5bb3495c1d1c2bd29b9290a1e5a4065234c507f4b668a8d9
+packages\coding-agent\dist\bundle\chunks\chunk-LVVZS2NO.js 131073 bytes sha256=536c349d1d8fcc0c0e550fde15978b1db87b45e9cc0ef23b035a485d4b8270f3
+packages\coding-agent\dist\bundle\chunks\chunk-LWG2CUTI.js 670473 bytes sha256=f4d88372905d6642015e9d790a5f235c783708b9267d285fa7c91d17977e8f53
+packages\coding-agent\dist\bundle\chunks\chunk-MDJ5LWZA.js 1080538 bytes sha256=cf10cbe5984a63fbf71d991dca2a6913a884b17aeacd89607e556fba0d2731fc
+packages\coding-agent\dist\bundle\chunks\chunk-O5MXS5TI.js 193154 bytes sha256=7d87b77e5285e53e5d5a2849c7eb934da8d96e824176c56e000fee916c1ed245
+packages\coding-agent\dist\bundle\chunks\chunk-OVXT2WQH.js 2849 bytes sha256=133e88581f1a6e07b7b7b1cb3fef129d34df2c6d184eefba49cba855bf579a38
+packages\coding-agent\dist\bundle\chunks\chunk-P7FPUEYA.js 1042 bytes sha256=5e6e981a9554b58c73b7a586c8ef8916f503fb022fff32a9d0b2a318e9089b19
+packages\coding-agent\dist\bundle\chunks\chunk-PGXDEOVV.js 770 bytes sha256=b6187ec855046de0f97de34bc7f4ad8057e9b9d51ff057f65acf6432d2373f37
+packages\coding-agent\dist\bundle\chunks\chunk-PJACZCIR.js 499 bytes sha256=5aaa7984c9ef7e2db07b44323b0e21660926302599b1e76820a538a1d7ae538b
+packages\coding-agent\dist\bundle\chunks\chunk-PRRNXB7S.js 297 bytes sha256=87fdebf0992e87432f8bfb873e901cdc8eb2b473c5da3444650ef6d933f5f232
+packages\coding-agent\dist\bundle\chunks\chunk-PST3NXKM.js 4732 bytes sha256=cdc2155ffc6cb3198db2480a1e3e006a7184aaa7df71fd850f6a4b77859c5b56
+packages\coding-agent\dist\bundle\chunks\chunk-RDZVAGPR.js 810 bytes sha256=657242b8d4b3ab52369ceaf5374ea7e9da241cb64752142855eb99f32be7de81
+packages\coding-agent\dist\bundle\chunks\chunk-S2GRKWHT.js 10097 bytes sha256=7313b82d1ae1ddd180421193b833784b8b0f73e8fb2ba09e077b9a2abc7b4458
+packages\coding-agent\dist\bundle\chunks\chunk-T6A3LZAW.js 11964 bytes sha256=8d3690fe9599b489407fae9d9ce5ed67adf6528ed02436a6ad657fc57c330945
+packages\coding-agent\dist\bundle\chunks\chunk-TMTOQ7H7.js 2381 bytes sha256=23eb2a77f71ee7e42cba6f9cf7557f8f8f2f80c9f3deb5d2ecd6d34bdb2aa5a3
+packages\coding-agent\dist\bundle\chunks\chunk-UTB4DTYQ.js 624 bytes sha256=956609841588139d975e018004d520ce4eee345fde5f948239a9f72a748fa91c
+packages\coding-agent\dist\bundle\chunks\chunk-V7D5E4XS.js 477002 bytes sha256=7cfce7f2688f8e85001e2e1b981899904384de9dcfd3352f6aa3102d46027427
+packages\coding-agent\dist\bundle\chunks\chunk-XC3OSRM5.js 1376462 bytes sha256=d9c36573a7d1328009b2c9576511549359c5872afb77f2575b82033685685f4a
+packages\coding-agent\dist\bundle\chunks\chunk-Z2XZSUHM.js 1175 bytes sha256=c7c3c893625f071e60c07aeec7800db83a11eae7d74280c35d1a8cb60721fd3d
+packages\coding-agent\dist\bundle\chunks\chunk-ZG74NES2.js 603 bytes sha256=75791fb8ea55039975147e848a7785c930a5a21dae79c3a2eb1120513fdf4de7
+packages\coding-agent\dist\bundle\chunks\cli-TGCT4ST6.js 16788 bytes sha256=ad6dc4ad8ea231abe385d64496e30f70af2083746e98d56eaead7f4da4f8b6d0
+packages\coding-agent\dist\bundle\chunks\cloudflare-workers-ai-system-one-Z73UPEZ7.js 1741 bytes sha256=0071d9155aa5d930057c19aa41c86110cce8e01db884b5792ea89b0fd8b33a39
+packages\coding-agent\dist\bundle\chunks\codemode-worker.js 78709 bytes sha256=e68f1da328891a985d6fbf6db72094688b4d8d0a1ea732e39a84a03e326b357a
+packages\coding-agent\dist\bundle\chunks\easter-egg-3d-BOWYTYMI.js 26110 bytes sha256=045f6c3daaa5088c21cf8fbe1b7cb7bf427e4e7d96eb07be5a7a8afbfff07c69
+packages\coding-agent\dist\bundle\chunks\execute-UXTJZEKY.js 52402 bytes sha256=7af4458135f42400ba8150abbb4526d3f3ac89a3da549452a4e81c951f9ebcc4
+packages\coding-agent\dist\bundle\chunks\github-copilot.js 40895 bytes sha256=fddc7cc30b679bed6770ac004ec532ea2ddfde8751d5a0e13053ed9d30694192
+packages\coding-agent\dist\bundle\chunks\google-generative-ai-VI7CGXA2.js 9340 bytes sha256=21afda49c782f1855a5af47b8fd51854c634fe3388ec4e8360f1fb804a6799be
+packages\coding-agent\dist\bundle\chunks\google-vertex-UGCMSJWH.js 11378 bytes sha256=1bad5196f067c8e7840959717e824aa21006a444f90ca1b0577fa3745b2a00ed
+packages\coding-agent\dist\bundle\chunks\https-proxy-agent-LVOO5TPL.js 25947 bytes sha256=6d2593a18653f9f6dfd06af44a9fce0a254981c5fe273f56691f8a7858cecdbc
+packages\coding-agent\dist\bundle\chunks\image-resize-worker.js 8424 bytes sha256=554367f8f1877b669efed456fcc07f7304a2fe80a89889e23d6ca119f859cac0
+packages\coding-agent\dist\bundle\chunks\jiti-loader-GL4HJFAD.js 201917 bytes sha256=be2d0f1bb460e726bf4e1df1c0d20955f673f1ffa192435fd65440aa6073f38f
+packages\coding-agent\dist\bundle\chunks\jiti-static-loader-2RCDI6B4.js 369 bytes sha256=5e088689059655c592551fac8376f9bb9eef58d00b903a07260a8d13e62ed17c
+packages\coding-agent\dist\bundle\chunks\kimi-coding.js 9631 bytes sha256=92615955d9595dec134dcc1f0906c0fb155014c22664eb339d1a1957a337292c
+packages\coding-agent\dist\bundle\chunks\lib-4AVRLBHM.js 966765 bytes sha256=1ada30d2ddabb60ad5f86e95d7a13d7826ae737a81e8ad2da5efe90994f18c3a
+packages\coding-agent\dist\bundle\chunks\llama-cpp-classify-SKDW7RUG.js 10584 bytes sha256=bb196b4bf4de638378ef94b61638bea5d23d57024de41060b5639087254789c4
+packages\coding-agent\dist\bundle\chunks\meta.js 6717 bytes sha256=0bf7dd14521e13e6b3cc594aca9b4522bf8f3590691d093fce850cc0c62b7b39
+packages\coding-agent\dist\bundle\chunks\mistral-conversations-F2GKIAZI.js 19251 bytes sha256=4faf83b203734fbc3ae2cf4d2cced0600f0e53b479a8cd6e0d52aff6522d5afe
+packages\coding-agent\dist\bundle\chunks\multipart-parser-FMGQ7342.js 6493 bytes sha256=73e0ee9663313882b6146146d8fe18ca677115bb8bd1ca4a8c37aba65bc7308a
+packages\coding-agent\dist\bundle\chunks\node-AUOGOBCN.js 276 bytes sha256=6f5759eda9ea48b430e4c41d59e36d8e27a8b860fa392f82943b44e1feaa47b4
+packages\coding-agent\dist\bundle\chunks\node-KCMANYC2.js 62805 bytes sha256=755da427e754c8fff14d7486e36fac29e9c20f777c72d5a648e46d71ebc62c53
+packages\coding-agent\dist\bundle\chunks\openai-chatgpt.js 12028 bytes sha256=47a5c6b7d31ccbd99c407d388f0453272514219770f1f0e89de3ef0211c70136
+packages\coding-agent\dist\bundle\chunks\openai-codex-responses-B54DADY4.js 38298 bytes sha256=f2a86ed8358f0dfe34bfeb28d14fe9c1af615a2f9b9f7174a239d75eb3ba903c
+packages\coding-agent\dist\bundle\chunks\openai-codex.js 18698 bytes sha256=c52c5a3ff9088bcbf38e46399f079512d2693f91afc22d6038289dc15d82693d
+packages\coding-agent\dist\bundle\chunks\openai-completions-5UNXROMA.js 39227 bytes sha256=892a4622c714ee7e140556af38a611edc32e0174f8fcde76da9a94871f5dad4b
+packages\coding-agent\dist\bundle\chunks\openai-decisions-IN2F5D4R.js 4682 bytes sha256=5e11b7631089b8d32feec148eba76643c3b3a8533ab35458def0ca2f653d92d3
+packages\coding-agent\dist\bundle\chunks\openai-responses-2567WJBU.js 11120 bytes sha256=5317abc09e500c4b851ecf76517354b05bc770efa39b961cdb05811e25c9ad90
+packages\coding-agent\dist\bundle\chunks\openrouter-images-MPCL4RTO.js 5244 bytes sha256=91051c5a603fc057a805acb1212e62d91406d17805f086357eb0d5b01126c0fc
+packages\coding-agent\dist\bundle\chunks\openrouter.js 11592 bytes sha256=53a48b9b030a46029f2e0f185cbc01fa43cb88ba6f5f357745e28579a2d87aa6
+packages\coding-agent\dist\bundle\chunks\pi-decision-GZ2BG2JB.js 3924 bytes sha256=15cf3e8033acd687729452e2ae74788d34c24c41854eb77562d9f93766fa68eb
+packages\coding-agent\dist\bundle\chunks\pi-image-CXEQM6AW.js 2620 bytes sha256=a247de6dc63b822f4f678404455b11f61e618ebfe25655add3f469adb4d6ceed
+packages\coding-agent\dist\bundle\chunks\pi-messages-PDCTBGXV.js 7967 bytes sha256=d6a8a5e669805eca2b5122e80af3ccb55ac6c30a62f7f32a96685e315decaf7a
+packages\coding-agent\dist\bundle\chunks\radius.js 14793 bytes sha256=25b3334da1619c0a6766a35a2096514c66bc2c019efb34b8d0ce18e72ceeaade
+packages\coding-agent\dist\bundle\chunks\runtime-JESTW74H.js 512 bytes sha256=607ac6ae1b570c5dde7a141b8079c2565ee560b94738be7e5c6cf216918430aa
+packages\coding-agent\dist\bundle\chunks\src-QKGKDFSU.js 30182 bytes sha256=78f9cd0e05f671111ec9d1722d7b7551864c3bd58c8f025d5c305495f288aa42
+packages\coding-agent\dist\bundle\chunks\typesafe-system-one-6M47QHZX.js 1040 bytes sha256=dc5247d6239dcee67766592a96c31d2e06fb9d42e41b24424f647a99c678840a
+packages\coding-agent\dist\bundle\chunks\virtual-modules-XPSVGCIS.js 11971 bytes sha256=87f0f9199abe3752889b27540fb38f2bfc9bd97bc44f90f6d2c423042d3ee9a2
+packages\coding-agent\dist\bundle\chunks\xai.js 6975 bytes sha256=1551bf9d2db9fec7be60b87c72e5b6b7163c828c1e39adfff31b146374332d9b
+docs/plan-b-tickets.md sha256=6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f
+package-lock.json sha256=2a2523fdeacf04ccc5f707132d62ba6a091df196d0b56ff07da1d527f1ff7502

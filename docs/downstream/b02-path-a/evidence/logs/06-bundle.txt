@@ -1,0 +1,5 @@
+cwd=I:\AI\Joi-pi\.scratch\b02-path-a\repo
+command=test -s packages/coding-agent/dist/bundle/entry.js && test -s packages/coding-agent/dist/cli.js
+start=2026-12-02T10:48:19.983Z
+
+exit=1 signal=null error=

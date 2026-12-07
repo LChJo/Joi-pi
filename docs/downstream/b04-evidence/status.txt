@@ -1,0 +1,5 @@
+COMMAND node bin/harnessl3.mjs serve status --json --quiet-progress
+EXIT_CODE=0
+{"data":{"kind":"command-result","operation":"serve status","result":{"build":{"packageVersion":"0.1.10","runtimeHash":"18b52664fa310083459589f06967351108a9db7dd819da6491f87d176c2d5e85","sourceCommit":null,"sourceDirty":null},"diagnostic":{"recovery":{"completedWorktrees":0,"failures":0,"scope":"observation-subscriptions","state":"complete","totalWorktrees":0},"state":"running"},"instanceId":"529e2e71-d75f-4dad-963b-2839c713cedd","lifetime":"until-stopped","protocolVersion":1,"scope":"user-data-root","startedAt":"2026-12-02T08:12:38.456Z","state":"running","url":"http://127.0.0.1:53264"},"status":"complete"},"ok":true,"replayed":false,"requestId":"5736efba-2cd3-4e2b-89ab-47915556e0f7","schemaVersion":1,"target":null}
+
+STDERR

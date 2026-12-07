@@ -1,0 +1,12 @@
+✔ layout keeps source, data, configuration, cache and worktree separate (0.7828ms)
+✔ environment allowlists OS essentials and replaces user paths and credentials (0.8366ms)
+✔ initialization is repeatable; cleanup removes runtime only and preserves source (128.4152ms)
+✔ real build: root precedence, init, service health, shutdown, cleanup and real-root invariance (119445.1738ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119560.4286

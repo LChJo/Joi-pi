@@ -1,0 +1,36 @@
+✔ registration is inert and exposes only one URL argument; results are untrusted text and metadata (1.6665ms)
+✔ tool preserves safe rejection without exposing the input URL (0.5208ms)
+✔ permits only globally routable IPv4 candidates (6.9165ms)
+✔ accepts normal public-intended HTTP and HTTPS document names, no extra authority (1.0249ms)
+✔ redirect policy permits same-origin targets only (0.4827ms)
+✔ public UTF-8 text is evidence, with no headers, raw URL, or verified status (7.0403ms)
+✔ invalid target and embedded credentials are refused before DNS; output does not echo secrets (1.5785ms)
+✔ empty, private, mixed, and unsupported address answers cause zero GET calls (1.1241ms)
+✔ ordinary same-origin redirect closes response, re-resolves and pins the new approved address (0.966ms)
+✔ private or cross-origin redirect is denied before any next resolution or GET (1.001ms)
+✔ same-origin redirect stops if the newly resolved address is not public (0.3601ms)
+✔ redirect count is bounded, never reads redirect bodies (0.3625ms)
+✔ declared oversize denies before any body read (0.2288ms)
+✔ streamed bytes enforce the same cap even without a declaration or with a small declaration (0.6798ms)
+✔ invalid and mismatched lengths, wrong status, unsupported media and compressed content are refused (0.7321ms)
+✔ declared Windows-1252 decodes, malformed UTF-8 rejects, HTML remains raw untrusted text (0.5019ms)
+✔ transport errors are mapped to fixed messages without credentials (0.1862ms)
+✔ deadline covers stalled DNS and prevents dispatch after a late answer (25.1416ms)
+✔ deadline covers headers and closes any late response (45.6286ms)
+✔ deadline covers stalled body and propagates cancellation, with cleanup (45.3024ms)
+✔ pre-cancelled and in-flight caller cancellation deny without dispatching subsequent requests (14.7365ms)
+✔ resolver uses a fully qualified A lookup and can cancel (12.5995ms)
+✔ https: native request uses pinned numeric address, fixed headers and owned agent (3.2551ms)
+✔ http: native request uses pinned numeric address, fixed headers and owned agent (0.6674ms)
+✔ protocol upgrade is refused and the simulated socket is destroyed (0.5683ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 578.9843
+
+
+EXIT 0

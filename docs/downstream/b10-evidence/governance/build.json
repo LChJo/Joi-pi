@@ -1,0 +1,9 @@
+{
+  "label": "build",
+  "command": "npm run build:offline",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "start": "2026-12-02T20:42:32.016Z",
+  "end": "2026-12-02T20:42:50.691Z"
+}

@@ -1,0 +1,11 @@
+S3 registry archive verification
+{
+  "url": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.7.0.tgz",
+  "integrity": "sha512-iKryMlUYniwWbU7YU0uS7W0+cGd9c6oJ6PzRLOn8j4+1njG4c+BQq1cNawctx/npDqGeOx8ME7Gkgl6K6arPuw==",
+  "actual": "sha512-iKryMlUYniwWbU7YU0uS7W0+cGd9c6oJ6PzRLOn8j4+1njG4c+BQq1cNawctx/npDqGeOx8ME7Gkgl6K6arPuw==",
+  "bytes": 929576
+}
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    'amazon-bedrock.json',\n    'ant-ling.json',\n    'anthropic.json',\n    'azure.json',\n...\n    'github-copilot.json',\n+   'google.json',\n    'google-vertex.json',\n-   'google.json',\n    'groq.json',\n    'huggingface.json',\n    'kimi-coding.json',\n    'meta.json',\n+   'minimax.json',\n    'minimax-cn.json',\n-   'minimax.json',\n    'mistral.json',\n+   'moonshotai.json',\n    'moonshotai-cn.json',\n-   'moonshotai.json',\n    'nvidia.json',\n+   'openai.json',\n    'openai-codex.json',\n+   'opencode.json',\n-   'openai.json',\n    'opencode-go.json',\n-   'opencode.json',\n    'openrouter.json',\n+   'qwen-token-plan.json',\n    'qwen-token-plan-cn.json',\n+   'qwen-token-plan-individual.json',\n    'qwen-token-plan-individual-cn.json',\n-   'qwen-token-plan-individual.json',\n-   'qwen-token-plan.json',\n    'radius.json',\n    'together.json',\n    'typesafe.json',\n    'vercel-ai-gateway.json',\n    'xai.json',\n+   'xiaomi.json',\n    'xiaomi-token-plan-ams.json',\n    'xiaomi-token-plan-cn.json',\n    'xiaomi-token-plan-sgp.json',\n+   'zai.json',\n-   'xiaomi.json',\n    'zai-coding-cn.json',\n-   'zai.json'\n  ]\n\n    at file:///I:/AI/Joi-pi/.scratch/b02-path-a/catalog.mjs:21:2\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "exitCode": 1
+}

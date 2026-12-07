@@ -1,0 +1,5 @@
+cwd=I:\AI\Joi-pi\.scratch\b02-path-a\repo
+command=node packages/ai/scripts/hydrate-model-catalog.ts ../models.all.json
+start=2026-12-02T10:46:59.304Z
+
+exit=0 signal=null error=

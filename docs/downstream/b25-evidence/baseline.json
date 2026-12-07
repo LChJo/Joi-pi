@@ -1,0 +1,10 @@
+{
+  "command": "git",
+  "args": [
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "I:\\AI\\Joi-pi\\",
+  "exit": 0,
+  "signal": null
+}

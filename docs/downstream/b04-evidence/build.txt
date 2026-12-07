@@ -1,0 +1,26 @@
+COMMAND C:\WINDOWS\system32\cmd.exe /d /s /c npm run build
+EXIT_CODE=0
+
+> harnessl3@0.1.10 build
+> npm run build:cli && npm run build:web
+
+
+> harnessl3@0.1.10 build:cli
+> tsc -p tsconfig.cli.json && node scripts/write-build-info.mjs
+
+
+> harnessl3@0.1.10 build:web
+> tsc -p tsconfig.web.json && vite build --config vite.cli.config.ts
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 4576 modules transformed.
+rendering chunks...
+computing gzip size...
+build/web/index.html                   0.50 kB │ gzip:   0.35 kB
+build/web/assets/index-D6dJblLN.css   43.76 kB │ gzip:   8.56 kB
+build/web/assets/index-B8GAV_d7.js   342.34 kB │ gzip: 104.38 kB
+
+✓ built in 1.05s
+
+STDERR

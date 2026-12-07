@@ -1,0 +1,4 @@
+COMMAND git status --porcelain=v1 --untracked-files=normal
+EXIT_CODE=0
+
+STDERR

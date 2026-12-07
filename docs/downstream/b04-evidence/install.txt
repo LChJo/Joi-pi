@@ -1,0 +1,6 @@
+COMMAND C:\WINDOWS\system32\cmd.exe /d /s /c npm ci --ignore-scripts --no-audit --no-fund
+EXIT_CODE=0
+
+added 69 packages in 18s
+
+STDERR

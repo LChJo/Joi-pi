@@ -1,0 +1,10 @@
+{
+  "cmd": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "scripts/downstream/diff-guard.mjs",
+    "--base",
+    "baseline/v1.7.0",
+    "--explain"
+  ],
+  "status": 1
+}

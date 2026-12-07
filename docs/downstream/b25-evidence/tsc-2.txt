@@ -1,0 +1,49 @@
+packages/coding-agent/src/utils/syntax-highlight.ts(1,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/core.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/core.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/core.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(2,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/bash.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/bash.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/bash.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(3,15): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/c.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/c.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/c.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(4,17): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/cpp.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/cpp.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/cpp.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(5,20): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/csharp.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/csharp.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/csharp.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(6,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/dart.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/dart.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/dart.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(7,16): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/go.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/go.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/go.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(8,20): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/groovy.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/groovy.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/groovy.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(9,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/java.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/java.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/java.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(10,24): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/javascript.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/javascript.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/javascript.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(11,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/json.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/json.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/json.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(12,20): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/kotlin.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/kotlin.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/kotlin.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(13,17): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/lua.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/lua.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/lua.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(14,17): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/nix.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/nix.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/nix.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(15,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/perl.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/perl.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/perl.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(16,17): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/php.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/php.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/php.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(17,20): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/python.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/python.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/python.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(18,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/ruby.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/ruby.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/ruby.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(19,18): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/rust.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/rust.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/rust.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(20,19): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/scala.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/scala.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/scala.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(21,19): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/swift.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/swift.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/swift.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(22,24): error TS7016: Could not find a declaration file for module 'highlight.js/lib/languages/typescript.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/languages/typescript.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/languages/typescript.js';`
+packages/coding-agent/src/utils/syntax-highlight.ts(59,17): error TS7016: Could not find a declaration file for module 'highlight.js/lib/index.js'. 'I:/AI/Joi-pi/node_modules/highlight.js/lib/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/highlight.js` if it exists or add a new declaration (.d.ts) file containing `declare module 'highlight.js/lib/index.js';`
+
+
+EXIT 1

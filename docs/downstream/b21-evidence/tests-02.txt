@@ -1,0 +1,28 @@
+COMMAND node --test packages/coding-agent/src/extensions/harness/b21-skills/manifest.test.mjs packages/coding-agent/src/extensions/harness/b21-skills/seed.test.mjs packages/coding-agent/src/extensions/harness/b21-skills/health.test.mjs
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+✔ absent and empty roots are reported distinctly and never written (6.7646ms)
+✔ a seeded root reports every builtin file matched with license and provenance present (231.039ms)
+✔ user edits, additions and deletions are reported without being overwritten (1000.3668ms)
+✔ a non-directory root reports invalid with a reason (7.3735ms)
+✔ the check command exits 0 for a healthy root and 1 for absent or corrupt resources (2894.9392ms)
+✔ bundled manifest parses and every bundled file matches its locked fingerprint (65.3111ms)
+✔ parse rejects malformed manifests at the file boundary (1.3421ms)
+✔ verify reports missing, extra, modified and linked files without writing the seed (30.9975ms)
+✔ seed publishes the bundled library once and preserves any existing root, including empty (297.9448ms)
+✔ concurrent seeds leave one complete library and no partially merged destination (915.9553ms)
+✔ a missing seed source rejects and leaves no incomplete destination or lock (12.1631ms)
+✔ a verified dead owner lock is recovered and a symbolic lock is rejected (672.5556ms)
+✔ seed source and target directories must not overlap (293.1556ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4274.0794
+
+ERROR none
+EXIT 0
+PROTECTED_CHANGED 0

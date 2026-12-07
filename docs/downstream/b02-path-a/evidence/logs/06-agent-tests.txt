@@ -1,0 +1,15 @@
+cwd=I:\AI\Joi-pi\.scratch\b02-path-a\repo\packages\coding-agent
+command=node ../../node_modules/vitest/dist/cli.js --run test/args.test.ts
+start=2026-12-02T10:48:18.449Z
+
+ RUN  v4.1.12 I:/AI/Joi-pi/.scratch/b02-path-a/repo/packages/coding-agent
+
+······························································································
+
+ Test Files  1 passed (1)
+      Tests  94 passed (94)
+   Start at  18:48:19
+   Duration  517ms (transform 127ms, setup 0ms, import 301ms, tests 16ms, environment 0ms)
+
+
+exit=0 signal=null error=

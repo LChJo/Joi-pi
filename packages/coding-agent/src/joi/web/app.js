@@ -1,0 +1,323 @@
+// Exchange the local bootstrap capability for an HttpOnly same-site browser session.
+const connection = document.getElementById("connection");
+const result = document.getElementById("result");
+const thinking = document.getElementById("thinking");
+const save = document.getElementById("save");
+let settings;
+const settingsTab = document.getElementById("settings-tab");
+const harnessTab = document.getElementById("harness-tab");
+const harnessFrame = document.getElementById("harness-frame");
+const harnessStatus = document.getElementById("harness-status");
+const harnessReload = document.getElementById("harness-reload");
+const harnessExternal = document.getElementById("harness-external");
+const harnessToolbar = document.getElementById("harness-toolbar");
+const harnessPlaceholder = document.getElementById("harness-placeholder");
+const harnessMessage = document.getElementById("harness-message");
+let harnessConnected = false;
+
+function selectTab(harness) {
+	settingsTab.setAttribute("aria-selected", String(!harness));
+	harnessTab.setAttribute("aria-selected", String(harness));
+	document.getElementById("settings-panel").hidden = harness;
+	document.getElementById("harness-panel").hidden = !harness;
+	harnessToolbar.hidden = !harness;
+	document.body.classList.toggle("harness-view", harness);
+}
+
+async function connectHarness() {
+	if (harnessReload.disabled) return;
+	harnessReload.disabled = true;
+	harnessStatus.textContent = "连接中…";
+	harnessStatus.dataset.state = "loading";
+	harnessStatus.removeAttribute("title");
+	if (!harnessConnected) harnessMessage.textContent = "正在连接 HarnessL3 工作台…";
+	try {
+		const { url } = await request("/api/harness-web", { method: "POST" });
+		harnessFrame.src = url;
+		harnessFrame.hidden = false;
+		harnessPlaceholder.hidden = true;
+		harnessExternal.href = url;
+		harnessExternal.hidden = false;
+		harnessConnected = true;
+		harnessStatus.textContent = "链接已就绪";
+		harnessStatus.dataset.state = "ready";
+	} catch (error) {
+		harnessStatus.textContent = "连接失败";
+		harnessStatus.dataset.state = "error";
+		harnessStatus.title = error.message;
+		if (!harnessConnected) harnessMessage.textContent = `${error.message}，请使用顶部的重新连接。`;
+	} finally { harnessReload.disabled = false; }
+}
+
+settingsTab.addEventListener("click", () => selectTab(false));
+harnessTab.addEventListener("click", () => { selectTab(true); if (!harnessConnected) void connectHarness(); });
+harnessReload.addEventListener("click", connectHarness);
+
+async function request(path, options = {}) {
+	const response = await fetch(path, { ...options, credentials: "same-origin" });
+	const body = await response.json();
+	if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+	return body;
+}
+
+async function load() {
+	const token = location.hash.slice(1);
+	history.replaceState(null, "", "/");
+	if (token) await request("/api/session", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+	const identity = await request("/api/identity");
+	document.getElementById("identity-version").textContent = `${identity.package} · ${identity.version}`;
+	document.getElementById("identity-listener").textContent = `本机监听 · ${identity.listener}`;
+	const list = document.getElementById("identity");
+	for (const [name, value] of [["实包", identity.package], ["版本", identity.version], ["实例", identity.instanceId], ["配置根标识", identity.rootId], ["监听", identity.listener], ["启动时间", identity.startedAt]]) {
+		const label = document.createElement("dt");
+		const content = document.createElement("dd");
+		label.textContent = name;
+		content.textContent = value;
+		list.append(label, content);
+	}
+	settings = await request("/api/settings");
+	thinking.value = settings.defaultThinkingLevel ?? "";
+	thinking.disabled = false;
+	save.disabled = !thinking.value;
+	await loadNetworks();
+	connection.textContent = "本机后台已连接";
+	connection.dataset.state = "online";
+}
+
+thinking.addEventListener("change", () => { save.disabled = false; });
+document.getElementById("settings").addEventListener("submit", async (event) => {
+	event.preventDefault();
+	save.disabled = true;
+	result.textContent = "正在保存并读回确认…";
+	try {
+		settings = await request("/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: settings.version, rootId: settings.rootId, revision: settings.revision, defaultThinkingLevel: thinking.value }) });
+		result.textContent = "已保存并读回确认。下次启动 agent 生效。";
+	} catch (error) {
+		result.textContent = `${error.message}。请刷新后重试；本次未确认保存。`;
+	} finally { save.disabled = false; }
+});
+
+const field = (id) => document.getElementById(`network-${id}`);
+let networkSettings;
+let networkPresets;
+let editingId;
+let modelEditors = [];
+
+// Match Joi's decimal context-window and binary output-token presets.
+const contextTiers = [[3000000, "3M"], [2000000, "2M"], [1000000, "1M"], [500000, "500K"], [200000, "200K"], [128000, "128K"], [100000, "100K"], [64000, "64K"], [32000, "32K"]];
+const outputTiers = [[524288, "512K"], [307200, "300K"], [262144, "256K"], [131072, "128K"], [65536, "64K"], [32768, "32K"], [16384, "16K"], [8192, "8K"], [4096, "4K"]];
+
+function fillOptions(select, entries) {
+	select.replaceChildren(...entries.map(([value, label]) => {
+		const option = document.createElement("option");
+		option.value = value;
+		option.textContent = label;
+		return option;
+	}));
+}
+
+async function loadNetworks() {
+	const [configuration, catalog] = await Promise.all([request("/api/model-networks"), request("/api/model-network-presets")]);
+	networkSettings = configuration;
+	networkPresets = catalog;
+	fillOptions(field("preset"), [["", "通用自定义"], ...catalog.presets.map((preset, index) => [String(index), `${preset.name} · ${preset.api}`])]);
+	fillOptions(field("api"), catalog.protocols.map((api) => [api, api]));
+	refreshNetworkList();
+	for (const id of ["list", "new", "reload", "fields"]) field(id).disabled = false;
+}
+
+function refreshNetworkList(selected) {
+	fillOptions(field("list"), networkSettings.networks.length
+		? networkSettings.networks.map((network) => [network.id, network.name]) : [["", "尚无已保存网络"]]);
+	const network = networkSettings.networks.find(({ id }) => id === selected) ?? networkSettings.networks[0];
+	if (network) field("list").value = network.id;
+	editNetwork(network);
+}
+
+function editNetwork(network) {
+	editingId = network?.id ?? crypto.randomUUID();
+	field("id").textContent = editingId;
+	field("name").value = network?.name ?? "";
+	field("provider").value = network?.provider ?? "custom";
+	field("url").value = network?.baseUrl ?? "";
+	field("api").value = network?.api ?? "openai-completions";
+	field("preset").value = "";
+	field("auth").value = network?.auth.kind === "none" ? "api-key" : network?.auth.kind ?? "api-key";
+	field("auth-details").open = ["env", "header"].includes(field("auth").value);
+	field("variable").value = network?.auth.kind === "env" ? network.auth.variable : "";
+	field("header").value = network?.auth.kind === "header" ? network.auth.name : "Authorization";
+	field("secret").value = "";
+	field("secret-state").textContent = network?.auth.secretConfigured
+		? "已设置密钥；留空保留，填写将替换。" : "本机 OpenAI 兼容服务可留空。Anthropic 兼容接口自动适配 API Key / Bearer 认证。";
+	field("delete").disabled = !network;
+	field("models").replaceChildren();
+	modelEditors = [];
+	for (const model of network?.models ?? [{}]) addModel(model);
+	updateAuthFields();
+	updateCatalog();
+}
+
+function updateAuthFields() {
+	const kind = field("auth").value;
+	field("variable-label").hidden = kind !== "env";
+	field("variable").required = kind === "env";
+	field("header-label").hidden = kind !== "header";
+	field("header").required = kind === "header";
+	field("secret-label").hidden = !["api-key", "header"].includes(kind);
+	field("secret-label").firstChild.textContent = kind === "header" ? "完整认证头值" : "API Key";
+}
+
+function limitEditor(wrapper, tiers, current) {
+	const select = document.createElement("select");
+	const custom = document.createElement("input");
+	custom.type = "number";
+	custom.min = "1";
+	custom.max = "10000000";
+	custom.step = "1";
+	custom.value = current;
+	const selected = tiers.some(([value]) => value === current) ? String(current) : "custom";
+	fillOptions(select, [...tiers, ["custom", "自定义"]]);
+	select.value = selected;
+	const update = () => { custom.hidden = select.value !== "custom"; custom.required = !custom.hidden; };
+	select.addEventListener("change", update);
+	update();
+	wrapper.append(select, custom);
+	return { read: () => Number(select.value === "custom" ? custom.value : select.value) };
+}
+
+function updateCatalog() {
+	const preset = networkPresets.presets.find((entry) => entry.provider === field("provider").value && entry.api === field("api").value);
+	fillOptions(field("catalog"), (preset?.models ?? []).map((model) => [model.id, `${model.name} (${model.id})`]));
+	field("add-catalog").disabled = !preset?.models.length;
+}
+
+function addModel(model) {
+	const container = document.createElement("div");
+	container.className = "model";
+	const head = document.createElement("div");
+	head.className = "model-head";
+	const title = document.createElement("h4");
+	title.textContent = model.name || "自定义模型";
+	head.append(title);
+	container.append(head);
+	const inputs = {};
+	for (const [key, label, type, value] of [
+		["id", "模型 ID", "text", model.id ?? ""],
+		["name", "显示名称", "text", model.name ?? ""],
+		["contextWindow", "上下文窗口（tokens）", "limit", model.contextWindow ?? 1000000],
+		["maxTokens", "最大输出（tokens）", "limit", model.maxTokens ?? 131072],
+		["reasoning", "支持思考", "checkbox", model.reasoning ?? false],
+		["image", "支持图片输入", "checkbox", model.input?.includes("image") ?? false],
+	]) {
+		const wrapper = document.createElement("label");
+		wrapper.textContent = label;
+		if (type === "checkbox") wrapper.className = "checkbox-field";
+		if (type === "limit") {
+			inputs[key] = limitEditor(wrapper, key === "contextWindow" ? contextTiers : outputTiers, value);
+			container.append(wrapper);
+			continue;
+		}
+		const input = document.createElement("input");
+		input.type = type;
+		if (type === "checkbox") input.checked = value;
+		else { input.value = value; input.required = true; }
+		if (type === "number") { input.min = "1"; input.max = "10000000"; input.step = "1"; }
+		wrapper.append(input);
+		container.append(wrapper);
+		inputs[key] = input;
+	}
+	const remove = document.createElement("button");
+	remove.type = "button";
+	remove.textContent = "移除此模型";
+	remove.className = "danger";
+	inputs.name.addEventListener("input", () => { title.textContent = inputs.name.value.trim() || "自定义模型"; });
+	const editor = { container, read: () => ({
+		...model, id: inputs.id.value.trim(), name: inputs.name.value.trim(),
+		contextWindow: inputs.contextWindow.read(), maxTokens: inputs.maxTokens.read(),
+		reasoning: inputs.reasoning.checked, input: inputs.image.checked ? ["text", "image"] : ["text"],
+	}) };
+	remove.addEventListener("click", () => { container.remove(); modelEditors = modelEditors.filter((entry) => entry !== editor); });
+	head.append(remove);
+	field("models").append(container);
+	modelEditors.push(editor);
+}
+
+function writableNetwork(network) {
+	const { secretConfigured: _masked, ...auth } = network.auth;
+	return { ...network, auth };
+}
+
+async function saveNetworks(networks, selected) {
+	field("fields").disabled = true;
+	for (const id of ["list", "new", "reload"]) field(id).disabled = true;
+	field("result").textContent = "正在保存并读回确认…";
+	try {
+		networkSettings = await request("/api/model-networks", {
+			method: "PUT", headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ version: networkSettings.version, rootId: networkSettings.rootId, revision: networkSettings.revision, networks }),
+		});
+		refreshNetworkList(selected);
+		field("result").textContent = "已保存并从文件读回确认。远端模型调用尚未验证。";
+	} catch (error) {
+		field("result").textContent = `${error.message}。本次未确认保存；重新载入后可核查当前配置。`;
+	} finally {
+		// Secrets live only in the password field and the completed request, never in retained configuration state.
+		field("secret").value = "";
+		field("fields").disabled = false;
+		for (const id of ["list", "new", "reload"]) field(id).disabled = false;
+	}
+}
+
+field("auth").addEventListener("change", () => { field("secret").value = ""; updateAuthFields(); });
+field("api").addEventListener("change", updateCatalog);
+field("provider").addEventListener("input", updateCatalog);
+field("list").addEventListener("change", () => editNetwork(networkSettings.networks.find(({ id }) => id === field("list").value)));
+field("new").addEventListener("click", () => { editNetwork(); field("result").textContent = "新网络尚未保存。"; });
+field("reload").addEventListener("click", () => loadNetworks().then(() => { field("result").textContent = "已重新载入。"; }).catch((error) => { field("result").textContent = error.message; }));
+field("add-model").addEventListener("click", () => addModel({}));
+field("add-catalog").addEventListener("click", () => {
+	const preset = networkPresets.presets.find((entry) => entry.provider === field("provider").value && entry.api === field("api").value);
+	const model = preset?.models.find(({ id }) => id === field("catalog").value);
+	if (model) {
+		if (modelEditors.length === 1 && !modelEditors[0].read().id && !modelEditors[0].read().name) {
+			modelEditors[0].container.remove();
+			modelEditors = [];
+		}
+		addModel(model);
+	}
+});
+field("preset").addEventListener("change", () => {
+	const preset = networkPresets.presets[Number(field("preset").value)];
+	if (field("preset").value === "" || !preset) return;
+	field("provider").value = preset.provider;
+	field("url").value = preset.baseUrl;
+	field("api").value = preset.api;
+	if (!field("name").value) field("name").value = preset.name;
+	updateCatalog();
+});
+field("editor").addEventListener("submit", (event) => {
+	event.preventDefault();
+	let kind = field("auth").value;
+	const previous = networkSettings.networks.find(({ id }) => id === editingId);
+	if (kind === "api-key" && !field("secret").value && previous?.auth.kind !== "api-key") {
+		const url = new URL(field("url").value);
+		if (field("api").value.startsWith("openai-") && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) kind = "none";
+	}
+	const auth = { kind };
+	if (kind === "env") auth.variable = field("variable").value.trim();
+	if (kind === "header") auth.name = field("header").value.trim();
+	if (["api-key", "header"].includes(kind) && field("secret").value) auth.secret = field("secret").value;
+	const network = { id: editingId, name: field("name").value.trim(), provider: field("provider").value.trim(), baseUrl: field("url").value.trim(), api: field("api").value, auth, models: modelEditors.map((editor) => editor.read()) };
+	const networks = networkSettings.networks.filter(({ id }) => id !== editingId).map(writableNetwork);
+	networks.push(network);
+	void saveNetworks(networks, editingId);
+});
+field("delete").addEventListener("click", () => {
+	if (confirm("删除此网络及其保存的凭据？")) void saveNetworks(networkSettings.networks.filter(({ id }) => id !== editingId).map(writableNetwork));
+});
+
+load().catch((error) => { connection.textContent = `网页不可用：${error.message}`; connection.dataset.state = "error"; });
+setInterval(async () => {
+	try { await request("/api/identity"); }
+	catch { connection.textContent = "后台连接已断开"; connection.title = "请运行 joi web start 并重新打开认证地址。"; connection.dataset.state = "error"; save.disabled = true; }
+}, 15000);

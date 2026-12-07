@@ -1,0 +1,92 @@
+COMMAND node --test packages/coding-agent/src/extensions/harness/b21-skills/manifest.test.mjs packages/coding-agent/src/extensions/harness/b21-skills/seed.test.mjs packages/coding-agent/src/extensions/harness/b21-skills/health.test.mjs
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'I:\AI\Joi-pi\packages\coding-agent\src\extensions\harness\b21-skills\index.ts' imported from I:\AI\Joi-pi\packages\coding-agent\src\extensions\harness\b21-skills\health.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///I:/AI/Joi-pi/packages/coding-agent/src/extensions/harness/b21-skills/index.ts'
+}
+
+Node.js v24.22.3
+✖ packages\coding-agent\src\extensions\harness\b21-skills\health.test.mjs (74.3562ms)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'I:\AI\Joi-pi\packages\coding-agent\src\extensions\harness\b21-skills\index.ts' imported from I:\AI\Joi-pi\packages\coding-agent\src\extensions\harness\b21-skills\manifest.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///I:/AI/Joi-pi/packages/coding-agent/src/extensions/harness/b21-skills/index.ts'
+}
+
+Node.js v24.22.3
+✖ packages\coding-agent\src\extensions\harness\b21-skills\manifest.test.mjs (70.409ms)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'I:\AI\Joi-pi\packages\coding-agent\src\extensions\harness\b21-skills\index.ts' imported from I:\AI\Joi-pi\packages\coding-agent\src\extensions\harness\b21-skills\seed.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///I:/AI/Joi-pi/packages/coding-agent/src/extensions/harness/b21-skills/index.ts'
+}
+
+Node.js v24.22.3
+✖ packages\coding-agent\src\extensions\harness\b21-skills\seed.test.mjs (67.0393ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.7052
+
+✖ failing tests:
+
+test at packages\coding-agent\src\extensions\harness\b21-skills\health.test.mjs:1:1
+✖ packages\coding-agent\src\extensions\harness\b21-skills\health.test.mjs (74.3562ms)
+  'test failed'
+
+test at packages\coding-agent\src\extensions\harness\b21-skills\manifest.test.mjs:1:1
+✖ packages\coding-agent\src\extensions\harness\b21-skills\manifest.test.mjs (70.409ms)
+  'test failed'
+
+test at packages\coding-agent\src\extensions\harness\b21-skills\seed.test.mjs:1:1
+✖ packages\coding-agent\src\extensions\harness\b21-skills\seed.test.mjs (67.0393ms)
+  'test failed'
+
+ERROR none
+EXIT 1
+PROTECTED_CHANGED 0

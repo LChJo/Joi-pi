@@ -1,0 +1,26 @@
+✔ layout keeps source, data, configuration, cache and worktree separate (0.7272ms)
+✔ environment allowlists OS essentials and replaces user paths and credentials (0.796ms)
+✖ initialization is repeatable; cleanup removes runtime only and preserves source (14.9295ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.4292
+
+✖ failing tests:
+
+test at tools\l3\environment.test.mjs:25:1
+✖ initialization is repeatable; cleanup removes runtime only and preserves source (14.9295ms)
+  Error: ENOENT: no such file or directory, access 'I:\AI\Joi-pi\.artifacts\b04-test-Aqp51F\worktree\.git'
+      at async access (node:internal/fs/promises:1312:10)
+      at async TestContext.<anonymous> (file:///I:/AI/Joi-pi/tools/l3/environment.test.mjs:30:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'access',
+    path: 'I:\\AI\\Joi-pi\\.artifacts\\b04-test-Aqp51F\\worktree\\.git'
+  }

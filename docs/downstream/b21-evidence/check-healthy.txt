@@ -1,0 +1,8 @@
+COMMAND node scripts/downstream/b21-skills-check.mjs --root packages/coding-agent/src/extensions/harness/b21-skills/seed/skills --json
+CWD I:\AI\Joi-pi
+NODE v24.22.3 PLATFORM win32
+{"healthy":true,"resource":{"kind":"verified","files":55},"health":{"root":"I:\\AI\\Joi-pi\\packages\\coding-agent\\src\\extensions\\harness\\b21-skills\\seed\\skills","kind":"present","matched":55,"modified":[],"missing":[],"extra":[],"license":true,"upstream":true},"manifest":{"skillCount":27,"groups":7,"catalogRevision":"d9bcbd9c0d9c2cc74ecf1fa1a04bb0e7cf91f879220b451c082da9419dcd5063","source":{"repository":"https://github.com/LChJo/HarnessL3","commit":"a4bc94fa64b6f4170139a86fd2239cf0a8cb2b23","package":"harnessl3@0.1.10","upstream":{"repository":"https://github.com/mattpocock/skills","version":"1.3.2","commit":"4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"}},"license":"MIT"}}
+
+ERROR none
+EXIT 0
+PROTECTED_CHANGED 0

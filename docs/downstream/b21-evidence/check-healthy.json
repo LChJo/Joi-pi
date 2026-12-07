@@ -1,0 +1,386 @@
+{
+  "command": "node",
+  "args": [
+    "scripts/downstream/b21-skills-check.mjs",
+    "--root",
+    "packages/coding-agent/src/extensions/harness/b21-skills/seed/skills",
+    "--json"
+  ],
+  "cwd": "I:\\AI\\Joi-pi",
+  "node": "v24.22.3",
+  "platform": "win32",
+  "exitCode": 0,
+  "before": {
+    "docs/plan-b-baseline.md": {
+      "bytes": 5093,
+      "sha256": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd"
+    },
+    "docs/plan-b-build-log.md": {
+      "bytes": 8068,
+      "sha256": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91"
+    },
+    "docs/plan-b-gap-register.md": {
+      "bytes": 20632,
+      "sha256": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3"
+    },
+    "docs/plan-b-tickets.md": {
+      "bytes": 77762,
+      "sha256": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f"
+    },
+    "docs/plan-b-tickets-digest.md": {
+      "bytes": 67774,
+      "sha256": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2"
+    },
+    "tools/l3/environment.mjs": {
+      "bytes": 2064,
+      "sha256": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9"
+    },
+    "tools/l3/environment.test.mjs": {
+      "bytes": 1908,
+      "sha256": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e"
+    },
+    "tools/l3/health.test.mjs": {
+      "bytes": 4507,
+      "sha256": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9"
+    },
+    "tools/l3/manage.mjs": {
+      "bytes": 4887,
+      "sha256": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+    },
+    "packages/coding-agent/src/extensions/harness/index.ts": {
+      "bytes": 116,
+      "sha256": "4c2d33b39dd9d921d4f52d6c9f74999305389c616acd0f9285a0fbbdf391a50b"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/index.ts": {
+      "bytes": 7329,
+      "sha256": "4dee137f67eecb67d992c4400ed3cd7f81cc0b54e19d0d05337952cd178ef7c8"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/package.json": {
+      "bytes": 224,
+      "sha256": "0f01977f5db878bcac910d885bd7e188ee46b1114e4a1cad9ad5c5225ea9005a"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/binding.ts": {
+      "bytes": 2928,
+      "sha256": "c73af0c96dd5525c598bf98a2d25a7584c2cef621619ca4cff75d33841323d3f"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/binding.test.mjs": {
+      "bytes": 7466,
+      "sha256": "9ea47e7294b6485bf8394317edfb1994938d46cfd0ec08ddabad0ab2f475d09c"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/ask-user.ts": {
+      "bytes": 3446,
+      "sha256": "6000b455dec2b24786ca0af7578236994183201888582d59489073d4c353aea8"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/index.ts": {
+      "bytes": 5849,
+      "sha256": "c6d9032e7aedb0e784895f953eea0e55a50caef820856a89b37c4f256996fe4d"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/package.json": {
+      "bytes": 204,
+      "sha256": "99313bebf9a12c84b0f3c797180fa701a3506f8f077c65ae8b763df51f329a6d"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/client.test.mjs": {
+      "bytes": 10326,
+      "sha256": "aed71c6189dec5c24cd81a76cf9adddf90ed947a28d06f425595956edd08ce73"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/README.md": {
+      "bytes": 4207,
+      "sha256": "289ebd872077d863e6e34611b20fb59a79d79b59497f6aca074a9706b24196b3"
+    },
+    "packages/coding-agent/test/harness-ask-user.test.ts": {
+      "bytes": 6492,
+      "sha256": "aa801abe16eb6b501c259dda3af744a720560fd0442d5585613dfa8d0f2f8fee"
+    },
+    "packages/coding-agent/test/harness-extension.test.ts": {
+      "bytes": 3426,
+      "sha256": "9bf25a1cbc8fcba8a9d2732c3457f1fb3ed577ef6ce896f37ee61fb48882eec0"
+    },
+    "docs/downstream/patch-ledger.md": {
+      "bytes": 206012,
+      "sha256": "fe1b32743be89b99655a1894d2eb7ca3efe8ac657aa7894d478c8d91f3b0b790"
+    },
+    "docs/downstream/plan-b-status.md": {
+      "bytes": 8485,
+      "sha256": "916508787471b7151b18bf22a9cebc2fb56c8f88bbbdf630d72f8b1ddc74fa6b"
+    },
+    "docs/downstream/gap-register-2026-12-03.md": {
+      "bytes": 13644,
+      "sha256": "2cd27d5d3d4d25c6f15778dd4c2e67dfce6105c3acee442a03ff3853cd74273c"
+    },
+    "docs/downstream/gap-register-2026-12-02.md": {
+      "bytes": 11959,
+      "sha256": "5c91d52bde9a3998fa6947fb05d555a57bf072835b3d6e3c4b3ba5d949dcfa5c"
+    },
+    "docs/downstream/b03-harness-test-exception-v4.md": {
+      "bytes": 1233,
+      "sha256": "21ec055339bd79a105a70cbbaa9fb3a5d44ae0fbae79688b1ec5496005b2679f"
+    },
+    "docs/downstream/b13-implementation-report.md": {
+      "bytes": 16883,
+      "sha256": "d3d44fd431056b901212b2fb8254131940c88705dfc1f722486901c3028b1acb"
+    },
+    "docs/downstream/b13-closure-report.md": {
+      "bytes": 8952,
+      "sha256": "353e8fa368568e4dc3accaabd7471eba15e0b08df12178ad62150ac7ae525d9b"
+    },
+    "docs/downstream/reviews/B-13-review.md": {
+      "bytes": 19640,
+      "sha256": "edb633d035c9323bfedf963f23b52940242e353ba6c820000e67b1cdbb4edcd7"
+    },
+    "docs/downstream/b10-implementation-report.md": {
+      "bytes": 9619,
+      "sha256": "a5f347dafafb553c3c70cb6f075bcaa533f9c1930f863ccd6fec489ba43497a6"
+    },
+    "docs/downstream/b11-implementation-report.md": {
+      "bytes": 10882,
+      "sha256": "04f0cd3899fb030aab027e97051f778d006c9243fa4ec5764c93b07f24ae1eb6"
+    },
+    "docs/downstream/b12-implementation-report.md": {
+      "bytes": 10667,
+      "sha256": "fe2bd8657f1d10efc609ab2005d76a709f64bb43b90e014b38c6dbdc04854034"
+    },
+    "docs/downstream/b04-report.md": {
+      "bytes": 9239,
+      "sha256": "7039c7c3645833b6d76d41c9a543e9d8892a84ec701617b2671f31774252e1ce"
+    },
+    "docs/downstream/l3-baseline.md": {
+      "bytes": 1945,
+      "sha256": "db5ee8e83076eda400ce7af490e4792f24b4cc1622329d97eb51525d8d08150a"
+    },
+    "scripts/downstream/diff-guard.mjs": {
+      "bytes": 115,
+      "sha256": "a6b75df1192bc6fc5f60d5fd26dfef01ae257f3394873cead832cb619267b136"
+    },
+    "scripts/downstream/verify-patch-ledger.mjs": {
+      "bytes": 16334,
+      "sha256": "b5352daf93e2aa931eb2f27108ff17f8a769e1ad32c37a0feb9553b1b188ae98"
+    },
+    "scripts/downstream/verify-patch-ledger.test.mjs": {
+      "bytes": 15885,
+      "sha256": "3eff505413adb2a3c9397277feca6b52314dfcdb5a3803011a2533761f90b4ee"
+    },
+    "scripts/downstream/b10-run.mjs": {
+      "bytes": 2165,
+      "sha256": "498e187a4fc6730c1fbe7fa02efdd15536872ed2bf48289c9f09fc9938d05e61"
+    },
+    "scripts/downstream/b10-config.mjs": {
+      "bytes": 3325,
+      "sha256": "fe37b64f9bda0b591bf369f695e3da6484d6fc7017bf702dc4ffe00dc0348cdc"
+    },
+    "scripts/downstream/build.mjs": {
+      "bytes": 943,
+      "sha256": "4b610e629adbd90d6792f836c553fe292c65e8aa6daec541a581b4245a6de5d7"
+    },
+    "scripts/downstream/hydrate-catalog.mjs": {
+      "bytes": 1344,
+      "sha256": "9c882f8e12dd0cce4a47d2690dbe9dfa31dcc36185a35e7ce0ca4bc1df9d016b"
+    },
+    "scripts/downstream/smoke.mjs": {
+      "bytes": 2549,
+      "sha256": "bf6e199f5bee7d0896101726675545b13dcb519f2f0b6b87a77c6f2829e6d566"
+    },
+    "package.json": {
+      "bytes": 5427,
+      "sha256": "0bc06841cfd3c37a57844d79f6c868d990dacbb5856a5a2528455c91a0dca194"
+    },
+    "packages/coding-agent/src/extensions/index.ts": {
+      "bytes": 938,
+      "sha256": "f25f770cef91c64635beea8eb143de3ff65aaed3887fd22f4ea8ef4c409534d1"
+    },
+    "scripts/build-coding-agent-bundle.mjs": {
+      "bytes": 10227,
+      "sha256": "84892f92b8d7d2663e64f1718b85d70ff7b44e6696b8e0c1a26a12e2badbf713"
+    },
+    ".github/workflows/downstream-ci.yml": {
+      "bytes": 2458,
+      "sha256": "3418a7e9bdd22f23edacb2f46cd18f67a6416ca1e6934fa5b08eeb9809ccf6c1"
+    }
+  },
+  "after": {
+    "docs/plan-b-baseline.md": {
+      "bytes": 5093,
+      "sha256": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd"
+    },
+    "docs/plan-b-build-log.md": {
+      "bytes": 8068,
+      "sha256": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91"
+    },
+    "docs/plan-b-gap-register.md": {
+      "bytes": 20632,
+      "sha256": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3"
+    },
+    "docs/plan-b-tickets.md": {
+      "bytes": 77762,
+      "sha256": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f"
+    },
+    "docs/plan-b-tickets-digest.md": {
+      "bytes": 67774,
+      "sha256": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2"
+    },
+    "tools/l3/environment.mjs": {
+      "bytes": 2064,
+      "sha256": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9"
+    },
+    "tools/l3/environment.test.mjs": {
+      "bytes": 1908,
+      "sha256": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e"
+    },
+    "tools/l3/health.test.mjs": {
+      "bytes": 4507,
+      "sha256": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9"
+    },
+    "tools/l3/manage.mjs": {
+      "bytes": 4887,
+      "sha256": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+    },
+    "packages/coding-agent/src/extensions/harness/index.ts": {
+      "bytes": 116,
+      "sha256": "4c2d33b39dd9d921d4f52d6c9f74999305389c616acd0f9285a0fbbdf391a50b"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/index.ts": {
+      "bytes": 7329,
+      "sha256": "4dee137f67eecb67d992c4400ed3cd7f81cc0b54e19d0d05337952cd178ef7c8"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/package.json": {
+      "bytes": 224,
+      "sha256": "0f01977f5db878bcac910d885bd7e188ee46b1114e4a1cad9ad5c5225ea9005a"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/binding.ts": {
+      "bytes": 2928,
+      "sha256": "c73af0c96dd5525c598bf98a2d25a7584c2cef621619ca4cff75d33841323d3f"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/binding.test.mjs": {
+      "bytes": 7466,
+      "sha256": "9ea47e7294b6485bf8394317edfb1994938d46cfd0ec08ddabad0ab2f475d09c"
+    },
+    "packages/coding-agent/src/extensions/harness/downstream/ask-user.ts": {
+      "bytes": 3446,
+      "sha256": "6000b455dec2b24786ca0af7578236994183201888582d59489073d4c353aea8"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/index.ts": {
+      "bytes": 5849,
+      "sha256": "c6d9032e7aedb0e784895f953eea0e55a50caef820856a89b37c4f256996fe4d"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/package.json": {
+      "bytes": 204,
+      "sha256": "99313bebf9a12c84b0f3c797180fa701a3506f8f077c65ae8b763df51f329a6d"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/client.test.mjs": {
+      "bytes": 10326,
+      "sha256": "aed71c6189dec5c24cd81a76cf9adddf90ed947a28d06f425595956edd08ce73"
+    },
+    "packages/coding-agent/src/extensions/harness/l3-client/README.md": {
+      "bytes": 4207,
+      "sha256": "289ebd872077d863e6e34611b20fb59a79d79b59497f6aca074a9706b24196b3"
+    },
+    "packages/coding-agent/test/harness-ask-user.test.ts": {
+      "bytes": 6492,
+      "sha256": "aa801abe16eb6b501c259dda3af744a720560fd0442d5585613dfa8d0f2f8fee"
+    },
+    "packages/coding-agent/test/harness-extension.test.ts": {
+      "bytes": 3426,
+      "sha256": "9bf25a1cbc8fcba8a9d2732c3457f1fb3ed577ef6ce896f37ee61fb48882eec0"
+    },
+    "docs/downstream/patch-ledger.md": {
+      "bytes": 206012,
+      "sha256": "fe1b32743be89b99655a1894d2eb7ca3efe8ac657aa7894d478c8d91f3b0b790"
+    },
+    "docs/downstream/plan-b-status.md": {
+      "bytes": 8485,
+      "sha256": "916508787471b7151b18bf22a9cebc2fb56c8f88bbbdf630d72f8b1ddc74fa6b"
+    },
+    "docs/downstream/gap-register-2026-12-03.md": {
+      "bytes": 13644,
+      "sha256": "2cd27d5d3d4d25c6f15778dd4c2e67dfce6105c3acee442a03ff3853cd74273c"
+    },
+    "docs/downstream/gap-register-2026-12-02.md": {
+      "bytes": 11959,
+      "sha256": "5c91d52bde9a3998fa6947fb05d555a57bf072835b3d6e3c4b3ba5d949dcfa5c"
+    },
+    "docs/downstream/b03-harness-test-exception-v4.md": {
+      "bytes": 1233,
+      "sha256": "21ec055339bd79a105a70cbbaa9fb3a5d44ae0fbae79688b1ec5496005b2679f"
+    },
+    "docs/downstream/b13-implementation-report.md": {
+      "bytes": 16883,
+      "sha256": "d3d44fd431056b901212b2fb8254131940c88705dfc1f722486901c3028b1acb"
+    },
+    "docs/downstream/b13-closure-report.md": {
+      "bytes": 8952,
+      "sha256": "353e8fa368568e4dc3accaabd7471eba15e0b08df12178ad62150ac7ae525d9b"
+    },
+    "docs/downstream/reviews/B-13-review.md": {
+      "bytes": 19640,
+      "sha256": "edb633d035c9323bfedf963f23b52940242e353ba6c820000e67b1cdbb4edcd7"
+    },
+    "docs/downstream/b10-implementation-report.md": {
+      "bytes": 9619,
+      "sha256": "a5f347dafafb553c3c70cb6f075bcaa533f9c1930f863ccd6fec489ba43497a6"
+    },
+    "docs/downstream/b11-implementation-report.md": {
+      "bytes": 10882,
+      "sha256": "04f0cd3899fb030aab027e97051f778d006c9243fa4ec5764c93b07f24ae1eb6"
+    },
+    "docs/downstream/b12-implementation-report.md": {
+      "bytes": 10667,
+      "sha256": "fe2bd8657f1d10efc609ab2005d76a709f64bb43b90e014b38c6dbdc04854034"
+    },
+    "docs/downstream/b04-report.md": {
+      "bytes": 9239,
+      "sha256": "7039c7c3645833b6d76d41c9a543e9d8892a84ec701617b2671f31774252e1ce"
+    },
+    "docs/downstream/l3-baseline.md": {
+      "bytes": 1945,
+      "sha256": "db5ee8e83076eda400ce7af490e4792f24b4cc1622329d97eb51525d8d08150a"
+    },
+    "scripts/downstream/diff-guard.mjs": {
+      "bytes": 115,
+      "sha256": "a6b75df1192bc6fc5f60d5fd26dfef01ae257f3394873cead832cb619267b136"
+    },
+    "scripts/downstream/verify-patch-ledger.mjs": {
+      "bytes": 16334,
+      "sha256": "b5352daf93e2aa931eb2f27108ff17f8a769e1ad32c37a0feb9553b1b188ae98"
+    },
+    "scripts/downstream/verify-patch-ledger.test.mjs": {
+      "bytes": 15885,
+      "sha256": "3eff505413adb2a3c9397277feca6b52314dfcdb5a3803011a2533761f90b4ee"
+    },
+    "scripts/downstream/b10-run.mjs": {
+      "bytes": 2165,
+      "sha256": "498e187a4fc6730c1fbe7fa02efdd15536872ed2bf48289c9f09fc9938d05e61"
+    },
+    "scripts/downstream/b10-config.mjs": {
+      "bytes": 3325,
+      "sha256": "fe37b64f9bda0b591bf369f695e3da6484d6fc7017bf702dc4ffe00dc0348cdc"
+    },
+    "scripts/downstream/build.mjs": {
+      "bytes": 943,
+      "sha256": "4b610e629adbd90d6792f836c553fe292c65e8aa6daec541a581b4245a6de5d7"
+    },
+    "scripts/downstream/hydrate-catalog.mjs": {
+      "bytes": 1344,
+      "sha256": "9c882f8e12dd0cce4a47d2690dbe9dfa31dcc36185a35e7ce0ca4bc1df9d016b"
+    },
+    "scripts/downstream/smoke.mjs": {
+      "bytes": 2549,
+      "sha256": "bf6e199f5bee7d0896101726675545b13dcb519f2f0b6b87a77c6f2829e6d566"
+    },
+    "package.json": {
+      "bytes": 5427,
+      "sha256": "0bc06841cfd3c37a57844d79f6c868d990dacbb5856a5a2528455c91a0dca194"
+    },
+    "packages/coding-agent/src/extensions/index.ts": {
+      "bytes": 938,
+      "sha256": "f25f770cef91c64635beea8eb143de3ff65aaed3887fd22f4ea8ef4c409534d1"
+    },
+    "scripts/build-coding-agent-bundle.mjs": {
+      "bytes": 10227,
+      "sha256": "84892f92b8d7d2663e64f1718b85d70ff7b44e6696b8e0c1a26a12e2badbf713"
+    },
+    ".github/workflows/downstream-ci.yml": {
+      "bytes": 2458,
+      "sha256": "3418a7e9bdd22f23edacb2f46cd18f67a6416ca1e6934fa5b08eeb9809ccf6c1"
+    }
+  },
+  "changed": []
+}

@@ -1,0 +1,238 @@
+{
+  "catalogCounts": {
+    "anthropic": 18,
+    "openai": 41
+  },
+  "fetchAttempts": 0,
+  "cases": [
+    {
+      "id": "C01",
+      "input": "empty memory store; empty provider environment",
+      "expected": "anthropic/openai absent; configured=false",
+      "actual": {
+        "anthropic": 0,
+        "openai": 0,
+        "status": {
+          "configured": false
+        },
+        "check": null,
+        "oauth": false,
+        "credentials": []
+      },
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "input": "stored fake invalid API key for anthropic only",
+      "expected": "all anthropic chat models included; openai excluded; stored=true",
+      "actual": {
+        "anthropic": 18,
+        "openai": 0,
+        "status": {
+          "configured": true,
+          "source": "stored"
+        },
+        "check": {
+          "source": "stored credential",
+          "type": "api_key"
+        },
+        "oauth": false,
+        "credentials": [
+          {
+            "providerId": "anthropic",
+            "type": "api_key"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "input": "OAuth expires=1; getAvailable only (no request/refresh)",
+      "expected": "included; stored=true; oauth=true despite expiration",
+      "actual": {
+        "anthropic": 18,
+        "openai": 0,
+        "status": {
+          "configured": true,
+          "source": "stored"
+        },
+        "check": {
+          "source": "OAuth",
+          "type": "oauth"
+        },
+        "oauth": true,
+        "credentials": [
+          {
+            "providerId": "anthropic",
+            "type": "oauth"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "input": "unexpired fake OAuth (not server validated)",
+      "expected": "same included/status as expired OAuth",
+      "actual": {
+        "anthropic": 18,
+        "openai": 0,
+        "status": {
+          "configured": true,
+          "source": "stored"
+        },
+        "check": {
+          "source": "OAuth",
+          "type": "oauth"
+        },
+        "oauth": true,
+        "credentials": [
+          {
+            "providerId": "anthropic",
+            "type": "oauth"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "C05",
+      "input": "fake ANTHROPIC_API_KEY only",
+      "expected": "included; environment source; empty listCredentials",
+      "actual": {
+        "anthropic": 18,
+        "openai": 0,
+        "status": {
+          "configured": true,
+          "source": "environment",
+          "label": "ANTHROPIC_API_KEY"
+        },
+        "check": {
+          "source": "ANTHROPIC_API_KEY",
+          "type": "api_key"
+        },
+        "oauth": false,
+        "credentials": []
+      },
+      "passed": true
+    },
+    {
+      "id": "C06",
+      "input": "remove fake env; scoped getAvailable(anthropic)",
+      "expected": "scoped=0; snapshot retains prior models",
+      "actual": {
+        "scoped": 0,
+        "snapshot": 18
+      },
+      "passed": true
+    },
+    {
+      "id": "C07",
+      "input": "injected store read rejection",
+      "expected": "reject; old snapshot retained; getError reports refresh failure",
+      "actual": {
+        "retained": true,
+        "error": "Availability refresh: Credential store read failed"
+      },
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "input": "setRuntimeApiKey fake key",
+      "expected": "included; runtime source",
+      "actual": {
+        "anthropic": 18,
+        "openai": 0,
+        "status": {
+          "configured": true,
+          "source": "runtime"
+        },
+        "check": {
+          "source": "stored credential",
+          "type": "api_key"
+        },
+        "oauth": false,
+        "credentials": [
+          {
+            "providerId": "anthropic",
+            "type": "api_key"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "input": "real provider/catalog + mock filterModels slice(0,1)",
+      "expected": "one available; full catalog unchanged",
+      "actual": {
+        "anthropic": 1,
+        "openai": 0,
+        "status": {
+          "configured": true,
+          "source": "runtime"
+        },
+        "check": {
+          "source": "stored credential",
+          "type": "api_key"
+        },
+        "oauth": false,
+        "credentials": [
+          {
+            "providerId": "anthropic",
+            "type": "api_key"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "input": "mock keyless auth resolver with real filtered catalog",
+      "expected": "included without credentials; upstream source classified environment",
+      "actual": {
+        "anthropic": 1,
+        "openai": 0,
+        "status": {
+          "configured": true,
+          "source": "environment",
+          "label": "mock keyless"
+        },
+        "check": {
+          "source": "mock keyless",
+          "type": "api_key"
+        },
+        "oauth": false,
+        "credentials": []
+      },
+      "passed": true
+    },
+    {
+      "id": "C11",
+      "input": "fresh runtime; stored fake OpenAI key only",
+      "expected": "OpenAI included; Anthropic excluded",
+      "actual": {
+        "openai": 41,
+        "anthropic": 0,
+        "status": {
+          "configured": true,
+          "source": "stored"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "input": "real OpenAI catalog + mock OAuth refresh throws invalid_grant",
+      "expected": "snapshot includes models; getAuth rejects; status remains configured",
+      "actual": {
+        "openai": 41,
+        "configured": true,
+        "requestAuthRejected": true,
+        "mockRefreshCalled": true
+      },
+      "passed": true
+    }
+  ]
+}

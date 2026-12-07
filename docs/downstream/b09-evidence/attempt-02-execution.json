@@ -1,0 +1,44 @@
+{
+  "command": "node poc/b09-model-auth/run.mjs",
+  "node": "v24.22.3",
+  "platform": "win32",
+  "at": "2026-12-02T13:29:17.623Z",
+  "exitCode": 1,
+  "error": null,
+  "catalog": {
+    "package": "@earendil-works/pi-ai@1.7.0",
+    "inputSha256": "85500ddb11453851d2a5ca425944ef3113d4365dad6fe6c58e428e051f3b0a21",
+    "verifiedShards": 43
+  },
+  "environment": "allowlisted OS launch variables only; isolated HOME; PI_OFFLINE=1; no inherited provider credentials",
+  "sandboxRemoved": true,
+  "frozenBefore": {
+    "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+    "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+    "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+    "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+    "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+    "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+    "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+    "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+    "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+  },
+  "frozenAfter": {
+    "docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
+    "docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
+    "docs/plan-b-gap-register.md": "d4c0e2004451e124763ae62f9580a1e04b14466d85c2b26e00366729ab7a3fe3",
+    "docs/plan-b-tickets.md": "6cf1cd0409eb76981bf4a8a2258f7ca312a4a77a64060de51b6fb009ebea0a1f",
+    "docs/plan-b-tickets-digest.md": "feaf1afd4ab45f86e7f5f3940dfb4b2301319cdba65a16c626ce8887cf63eaa2",
+    "tools/l3/environment.mjs": "112a99642bddca75dc865f5f11f93a0a79d8bad075e7110ca2422ce59db727e9",
+    "tools/l3/environment.test.mjs": "d6cc40a781949168452469bb45afd44d08aafb9f9e0b04b270f03ccd96177d9e",
+    "tools/l3/health.test.mjs": "ee71ce97b33a1c4a3d1c3cc0e67485235d78d22a838c054088ea6d6d2ccc05f9",
+    "tools/l3/manage.mjs": "76f65eed129409fa5822af8121b0d3e4245061e24f46bfd2ba068c210770373a"
+  },
+  "sources": {
+    "packages/coding-agent/src/core/model-runtime.ts": "696c1d1a1624b0e2e4f49007c0535f39512970097f48a5c6937b9a2aa7ad7a4b",
+    "packages/ai/src/models.ts": "cc2a3940030d09e201cdc1598b290586779c5e860c162bfc46a68dbf52841a55",
+    "packages/coding-agent/src/core/model-registry.ts": "f4ced2d92df9097647aba7da3ae0bb273fa8089e966be15dba880db51d5dee0b",
+    "poc/b09-model-auth/snapshot.test.ts": "f6fe7d50ff97a06c2116beb0da18b0631dfb5e35bb363d1d273737111dc78c26",
+    "poc/b09-model-auth/run.mjs": "d3893f848f451560a8c00034599652c964acb3e1b104b162b0b8d6ebab674da2"
+  }
+}

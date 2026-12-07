@@ -1,0 +1,43 @@
+✔ downstream package and command names are exact and distinct from the official release (0.9159ms)
+✔ version mapping uses build metadata and a positive downstream revision (1.3526ms)
+✔ a downstream identity is recognized by package name or version suffix (0.2535ms)
+✔ default install roots are separated from the official Pi root (0.5201ms)
+✔ managed-root containment does not accept sibling prefixes (0.4958ms)
+✔ reads the downstream dist-tag through the configured npm command (134.2072ms)
+✔ refuses to query the official package name (0.611ms)
+✔ a non-downstream package name or missing feed disables the read (203.8559ms)
+✔ release version output must be one valid semver string (0.4262ms)
+✔ unknown install methods do not read the channel or run a command (22.3362ms)
+✔ an official installation is left untouched (7.2883ms)
+✔ an unmanaged npm install is disabled before the channel is read (5.0779ms)
+✔ npm installs the exact downstream version from the downstream dist-tag (183.8069ms)
+✔ a failed channel read disables the update without falling back (105.6568ms)
+✔ a malicious feed naming the official package is rejected (4.2203ms)
+✔ a managed install runs the downstream updater instead of npm (160.6186ms)
+✔ a newer installed revision is up to date and does not execute (94.4235ms)
+✔ force runs the update even when the revision is equal (89.7094ms)
+✔ an explicit user command is expanded with downstream placeholders (166.7379ms)
+✔ an explicit command naming the official package is rejected (91.6995ms)
+✔ a failing update command is reported without claiming success (93.2751ms)
+✔ install-lock candidate replaces the official CLI entry and keeps upstream pins (46.0735ms)
+✔ staging rewrites only release identity and keeps pinned upstream dependencies (1991.2352ms)
+✔ the staged CLI --version reports the downstream version (2198.1034ms)
+✔ unknown install methods fail before any release command is built (1.1116ms)
+✔ an official installation is never taken over (0.2964ms)
+✔ compiled Bun binaries, unmanaged installs and missing managed updaters are disabled (0.399ms)
+✔ Windows yarn and bun installs are disabled; npm and pnpm are allowed (0.7432ms)
+✔ npm, pnpm, yarn and bun commands install the exact downstream version (2.2968ms)
+✔ a custom npm command keeps its prefix and still targets only the downstream package (0.2843ms)
+✔ a managed install runs the downstream updater, never npm or the official package (0.395ms)
+✔ a feed naming the official package or a non-downstream version is rejected (0.1845ms)
+✔ explicit commands expand downstream placeholders and reject official references (0.4789ms)
+✔ downstream revisions are compared even though semver ignores build metadata (0.5022ms)
+✔ eligibility reports the managed layout before method detection (0.2277ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4382.4753

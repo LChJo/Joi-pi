@@ -1,0 +1,8 @@
+Captured via git_read after scratch cleanup, 2026-12-02 Asia/Shanghai:
+## plan-b
+?? .github/workflows/downstream-ci.yml
+?? docs/
+?? scripts/downstream/
+
+No .tmp/ entry. git_read diff baseline/v1.7.0: no output.
+Status includes pre-existing untracked B-01/B-02 deliverables; nothing staged or committed.

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "docs/downstream/b10-evidence/review/audit.mjs",
+    "line": 15,
+    "text": "const historic=[];for(const f of before.filter(x=>x.path.startsWith('docs/')||x.path.startsWith('tools/l3/'))){const text=readFileSync(f.path,'utf8');for(const [i,line] of text.split(/\\r?\\n/).entries())if(/PARTIAL|DEFERRED|UNVERIFIED-ENV|NOT-CLOSED|未放行|通过数/.test(line))historic.push({path:f.path,line:i+1,text:line});}put('historical-verdicts.json',historic);"
+  },
+  {
+    "path": "docs/downstream/reviews/B-06-evidence-review.md",
+    "line": 98,
+    "text": "失败保留核验：attempt-01 日志 **3 pass / 2 fail / EXIT 1**；首轮 conpty 与 conpty-final 均 **11/11、CLI 0**，各原始 ANSI **78717 bytes**，仍含 Alt+D 冲突；clean 才为 Alt+J、**12/12**、无冲突。旧组件失败未改判，首次驱动 timeout 未冒充成功。所有历史 PARTIAL/DEFERRED/UNVERIFIED-ENV/NOT-CLOSED 等限制未由本次升格。此前 B-03 复核已指出状态板 B-02/B-07/B-08 的 DONE 与历史“不代表 DONE”有差异；本次不追认这些标签。"
+  },
+  {
+    "path": "docs/plan-b-tickets-digest.md",
+    "line": 85,
+    "text": "- **实施要点**：1) 本地跑 `npm ci --ignore-scripts && npm run build && npm run check`，记录基线耗时与产物。2) CI 三平台矩阵（Windows 含 longpaths）；步骤 install→build→check→上游 scoped tests→bundle 产物校验（`dist/bundle/cli.js` 存在、`validateExternalImports` 无未放行外部导入）。3) 下游冒烟：`node dist/bundle/cli.js --version`、`--list-models`（离线/mock）、`--mode rpc` 启动即关。4) 缓存 npm/构建产物；失败日志归档。"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 53,
+    "text": "| L1 薄 fork | 发行身份、默认装配、自更新接管 | CLI 是 esbuild 单文件 bundle，workspace 包被内联（`scripts/build-coding-agent-bundle.mjs:84/106`，`validateExternalImports` 拒绝未放行外部导入）；自更新 `PI_SELF_UPDATE_COMMAND`/`selfUpdateCommand`（`src/config.ts:338–345`）；lockstep 发布（`scripts/publish.mjs:34`） | 整仓 fork + `upstream` remote；只改注册行/发行脚本；**新增默认内置扩展必须进 fork 构建，不能只发独立 npm 包**（P §1.6） |"
+  },
+  {
+    "path": "docs/plan-b-tickets.md",
+    "line": 354,
+    "text": "  2. CI：三平台矩阵（Windows 含 longpaths）；步骤 = install→build→check→上游 scoped tests→bundle 产物校验（`dist/bundle/cli.js` 存在、`validateExternalImports` 无未放行外部导入）。"
+  }
+]

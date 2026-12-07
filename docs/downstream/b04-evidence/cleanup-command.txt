@@ -1,0 +1,7 @@
+COMMAND C:\Program Files\nodejs\node.exe I:\AI\Joi-pi\.artifacts\b04\dist\source\bin\harnessl3.mjs serve stop --json --quiet-progress
+EXIT_CODE=0
+{"data":{"kind":"command-result","operation":"serve stop","result":{"build":null,"instanceId":null,"lifetime":"until-stopped","protocolVersion":1,"scope":"user-data-root","startedAt":null,"state":"stopped","url":null},"status":"complete"},"ok":true,"replayed":false,"requestId":"c330d342-8061-407e-9e67-8b35d740112e","schemaVersion":1,"target":null}
+
+STDERR
+
+EXIT_CODE=0: runtime removed, source retained

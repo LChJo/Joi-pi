@@ -1,0 +1,115 @@
+Command: node --import ./packages/coding-agent/src/experimental/source-resolver.ts --test poc/b06-tui-widgets/widget.test.ts
+[31m✖ dark/80: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(156.4258ms)[39m[39m
+[32m✔ dark/36: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(409.5708ms)[39m[39m
+[31m✖ light/80: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(136.3192ms)[39m[39m
+[32m✔ light/36: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(396.9633ms)[39m[39m
+[32m✔ fullscreen production renderer scrolls transcript with wheel input [90m(96.7249ms)[39m[39m
+[34mℹ tests 5[39m
+[34mℹ suites 0[39m
+[34mℹ pass 3[39m
+[34mℹ fail 2[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 3585.8261[39m
+
+[31m✖ failing tests:[39m
+
+test at poc\b06-tui-widgets\widget.test.ts:28:3
+[31m✖ dark/80: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(156.4258ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected "actual" not to be strictly deep-equal to:
+  
+  [
+    'B06 fixture header                                                              ',
+    'Transcript: user prompt                                                         ',
+    'Transcript: assistant reply                                                     ',
+    '',
+    'Binding: task-poc / batch-1 (fixture)',
+    'Phase: read | Skill: skill-review',
+    'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，...',
+    'Verify: pending — not verified',
+    'error: read failed; execution blocked',
+    'Harness details offset=0',
+    'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。',
+    'END-OF-REASON',
+    'up/down scroll; enter accept; escape cancel',
+    'task-poc / batch-1 · pending                                                    ',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    ''
+  ]
+  
+      at TestContext.<anonymous> [90m(file:///I:/AI/Joi-pi/[39mpoc/b06-tui-widgets/widget.test.ts:85:12[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1409:7)[39m
+  [90m    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [32m'B06 fixture header                                                              '[39m, [32m'Transcript: user prompt                                                         '[39m, [32m'Transcript: assistant reply                                                     '[39m, [32m''[39m, [32m'Binding: task-poc / batch-1 (fixture)'[39m, [32m'Phase: read | Skill: skill-review'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，...'[39m, [32m'Verify: pending — not verified'[39m, [32m'error: read failed; execution blocked'[39m, [32m'Harness details offset=0'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。'[39m, [32m'END-OF-REASON'[39m, [32m'up/down scroll; enter accept; escape cancel'[39m, [32m'task-poc / batch-1 · pending                                                    '[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m ],
+    expected: [ [32m'B06 fixture header                                                              '[39m, [32m'Transcript: user prompt                                                         '[39m, [32m'Transcript: assistant reply                                                     '[39m, [32m''[39m, [32m'Binding: task-poc / batch-1 (fixture)'[39m, [32m'Phase: read | Skill: skill-review'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，...'[39m, [32m'Verify: pending — not verified'[39m, [32m'error: read failed; execution blocked'[39m, [32m'Harness details offset=0'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。'[39m, [32m'END-OF-REASON'[39m, [32m'up/down scroll; enter accept; escape cancel'[39m, [32m'task-poc / batch-1 · pending                                                    '[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m ],
+    operator: [32m'notDeepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at poc\b06-tui-widgets\widget.test.ts:28:3
+[31m✖ light/80: real UI setters, editor focus, detail scrolling, cancellation and restoration [90m(136.3192ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected "actual" not to be strictly deep-equal to:
+  
+  [
+    'B06 fixture header                                                              ',
+    'Transcript: user prompt                                                         ',
+    'Transcript: assistant reply                                                     ',
+    '',
+    'Binding: task-poc / batch-1 (fixture)',
+    'Phase: read | Skill: skill-review',
+    'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，...',
+    'Verify: pending — not verified',
+    'error: read failed; execution blocked',
+    'Harness details offset=0',
+    'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授',
+    '权执行。',
+    'END-OF-REASON',
+    'up/down scroll; enter accept; escape cancel',
+    'task-poc / batch-1 · pending                                                    ',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    ''
+  ]
+  
+      at TestContext.<anonymous> [90m(file:///I:/AI/Joi-pi/[39mpoc/b06-tui-widgets/widget.test.ts:85:12[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1409:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [32m'B06 fixture header                                                              '[39m, [32m'Transcript: user prompt                                                         '[39m, [32m'Transcript: assistant reply                                                     '[39m, [32m''[39m, [32m'Binding: task-poc / batch-1 (fixture)'[39m, [32m'Phase: read | Skill: skill-review'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，...'[39m, [32m'Verify: pending — not verified'[39m, [32m'error: read failed; execution blocked'[39m, [32m'Harness details offset=0'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。'[39m, [32m'END-OF-REASON'[39m, [32m'up/down scroll; enter accept; escape cancel'[39m, [32m'task-poc / batch-1 · pending                                                    '[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m ],
+    expected: [ [32m'B06 fixture header                                                              '[39m, [32m'Transcript: user prompt                                                         '[39m, [32m'Transcript: assistant reply                                                     '[39m, [32m''[39m, [32m'Binding: task-poc / batch-1 (fixture)'[39m, [32m'Phase: read | Skill: skill-review'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，...'[39m, [32m'Verify: pending — not verified'[39m, [32m'error: read failed; execution blocked'[39m, [32m'Harness details offset=0'[39m, [32m'Reason: 匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。匹配代码审查目标；先读正文，再授权执行。匹配代码审查目标；先读正文，再授'[39m, [32m'权执行。'[39m, [32m'END-OF-REASON'[39m, [32m'up/down scroll; enter accept; escape cancel'[39m, [32m'task-poc / batch-1 · pending                                                    '[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m, [32m''[39m ],
+    operator: [32m'notDeepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+EXIT 1
+
