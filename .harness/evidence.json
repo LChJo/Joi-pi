@@ -4,10 +4,10 @@
     {
       "id": "17878378-ac69-489c-92f3-be30b6f1ce24",
       "kind": "source-code",
-      "claim": "harness_l3 initializes new workspaces or registers configured worktrees without rewriting their model and configuration, retries only successful setup, guides selection and archived file reads using the actual task-owned binding, accepts inline requests with aligned requestId, compacts receipts and exposes static command help.",
+      "claim": "harness_l3 initializes new workspaces or registers configured worktrees without rewriting their model and configuration, retries only successful setup, guides selection and archived file reads using the actual task-owned binding, accepts inline requests with aligned requestId, removes unused shorthand reason flags from empty JSON skill selections without removing substantive selection flags, normalizes a sole task UUID for read-only workspace sync status with a scope notice, compacts receipts and exposes static command help.",
       "location": { "path": "packages/coding-agent/src/joi/harness-workflow.ts" },
-      "hash": "40b33a13753cfdb297c0abbe28f0357f5e08cf8247bf18bb280b7083a0326d05",
-      "observedAt": "2026-12-08T07:49:27.134Z"
+      "hash": "273578fda56f372d53fd27e32545101a02557674018c326b1ca7153b68ed5088",
+      "observedAt": "2026-12-08T08:44:31.687Z"
     },
     {
       "id": "70055c1b-64c8-46d9-aa1a-1cf9760b1e64",
@@ -20,10 +20,10 @@
     {
       "id": "ece7ed17-48c0-41b1-8187-4f875652ce03",
       "kind": "source-code",
-      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, argument recovery guidance and static help, receipt compaction, and the real extension runner's quiet rendering.",
+      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, unused reason normalization for empty JSON selections with substantive conflicts preserved, workspace sync status with redundant UUID arguments and invalid arguments preserved, argument recovery guidance and static help, receipt compaction, and the real extension runner's quiet rendering.",
       "location": { "path": "packages/coding-agent/test/suite/joi-agent.test.ts" },
-      "hash": "625eeb650b8f54736e4f1f31183e223bda49a6abc0a89dbf8ced553bc9d1d230",
-      "observedAt": "2026-12-08T07:49:27.134Z"
+      "hash": "8b41417477fe2494fdc1dc82c188f38c9694c07fe108c21f4935efe3de8111ca",
+      "observedAt": "2026-12-08T08:44:31.687Z"
     },
     {
       "id": "2b359b4a-dba3-4ec8-b717-ace1e884bee6",

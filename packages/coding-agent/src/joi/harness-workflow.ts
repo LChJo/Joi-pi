@@ -42,8 +42,9 @@ const workflow = `
 ## Joi 内置 HarnessL3 工作流（默认启用）
 每轮先判断是新任务、继续任务、查阅历史还是实施。使用 harness_l3 工具调用 Joi 内置 HarnessL3；不调用系统 harnessl3 命令，不加载外部 harnessl3/SKILL.md，不并行启动第二套流程。
 新任务先 task start --title=<实际目标>；继续任务复用原 taskId、模型绑定、已选正文，缺失才 task prompt / task handoff / task read。根据真实返回的 routingPrompt、目录和技能简述选择所需上下文与技能。空选择有效，不需要假造技能。获取必要正文后以实际回执为依据继续，不能把简述、选择或命令成功当作已阅读或已完成。
-首次 task select 的 args 为 ["<完整 taskId>"]，可追加 "--read=<实体UUID>"、"--expand=<目录UUID>"、"--skill=<group/name>" 和 "--reason=<选择理由>"。仅在已有选择后需要追加技能阶段时加裸 "--stage"，它是布尔开关，不是阶段名称；不要用 --stage=investigate 或 --stage true。复杂选择可用 request: {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[{id:"<实际技能ID>",reason:"<理由>"}]}，不要复制 binding，CLI 自动使用该任务原有绑定（包括 snapshot 的 null 字段）。所有任务与实体 UUID 必须使用回执中的完整小写值，不使用名称或界面缩写。
-task read 的 args 为 ["<完整 taskId>","--skill=<group/name>"]，默认读取 SKILL.md，其他归档附件追加 "--path=<相对路径>"；--file 是 JSON 请求文件，不是技能文件路径。task prompt、task handoff、task show、task close、context query 同样以完整 taskId 为位置参数。需要发现命令契约时直接调用对应 operation，args: ["--help"]。
+首次 task select 使用两种互斥模式之一：简写模式只传 args: ["<完整 taskId>"]，可追加 "--read=<实体UUID>"、"--expand=<目录UUID>"、"--skill=<group/name>"；仅有 --skill 时才传 "--reason=<技能选择理由>"。空选择只需 args: ["<完整 taskId>"]，不传 request 或 --reason。复杂选择使用 args: ["<完整 taskId>"] 和 request: {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[{id:"<实际技能ID>",reason:"<理由>"}]}，此时 args 禁止 --read、--expand、--skill、--reason、--file。两种模式均可追加裸 "--compact"；仅在已有选择后需要追加技能阶段时加裸 "--stage"，不是阶段名称。不要复制 binding，CLI 自动使用该任务原有绑定（包括 snapshot 的 null 字段）。所有任务与实体 UUID 必须使用回执中的完整小写值，不使用名称或界面缩写。
+task read 的简写模式为 args: ["<完整 taskId>","--skill=<group/name>"]，默认读取 SKILL.md，其他归档附件追加 "--path=<相对路径>"；如传 request 或 --file JSON 请求文件，则不传 --skill、--path。task prompt、task handoff、task show、task close、context query 同样以完整 taskId 为位置参数；context query 的 request 与 --read、--expand 也互斥。需要发现命令契约时直接调用对应 operation，args: ["--help"]。
+sync status 查询当前工作区的同步状态，不是任务状态：args: []，不传 taskId、--task 或 request。sync verify 同样没有 taskId 位置参数，使用 args: [] 和实际同步证明 request；model validate 使用 args: []。要查询某个任务使用 task show，args: ["<完整 taskId>"]。
 项目未登记时工具自动接入并重试原操作，无需询问用户：已有 .harness/project.json 使用 worktree register 复用配置、模型及身份；新项目才 init。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。接入失败时报告真实原因，不重复初始化或修复旧项目 ID。CLI 不可用时明确说明并继续独立工作，不自动安装。
 JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据、sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
 实际上下文和必要正文返回后调用 web open --no-open --task=<taskId>，原样输出返回的 cardMarkdown 一次。Joi /web 的 HarnessL3 子标签也能查看真实工作台。
@@ -228,9 +229,15 @@ async function onboardingCommand(stdout: string, cwd: string): Promise<string[] 
 
 const taskUsage: Partial<Record<(typeof operations)[number], string>> = {
 	"task select":
-		'Use args ["<full taskId>"] for first selection; add bare "--stage" only for a later skill stage. Use "--read=<entity UUID>", "--expand=<directory UUID>", "--skill=<group/name>", "--reason=<reason>" or request {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[...]}. Omit binding to use task-owned defaults; explicit binding must be complete and exact.',
+		'An empty first selection needs only args ["<full taskId>"], no request or --reason. Choose either shorthand (--read, --expand, --skill with --reason) or request {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[...]}, never both. Put individual reasons in request.skills. Bare --stage (later skill stage) and --compact are allowed in either mode. Omit binding to use task-owned defaults; explicit binding must be complete and exact.',
 	"task read":
-		'Use args ["<full taskId>","--skill=<group/name>"] to read archived SKILL.md; append "--path=<relative path>" for an attachment. For a JSON request, keep the taskId positional and pass request:{schemaVersion:1,files:[{skillId,path}]}. --file is a JSON request file, not a skill path.',
+		'Use args ["<full taskId>","--skill=<group/name>"] to read archived SKILL.md; append "--path=<relative path>" for an attachment. Alternatively, keep the taskId positional and pass request:{schemaVersion:1,files:[{skillId,path}]}, without --skill or --path. --file is a JSON request file, not a skill path.',
+	"context query":
+		"Use either the --read and --expand shorthand flags or a JSON request, not both. Keep the full taskId positional.",
+	"sync status":
+		"Workspace-scoped operation: use args [], without taskId, --task or request. For task-specific state, use task show with the full taskId.",
+	"sync verify":
+		"Workspace-scoped operation: use args [] and a sync-proof request document (or --file), without a taskId or --task.",
 };
 
 const MAX_PENDING_PATHS = 20;
@@ -283,6 +290,7 @@ function compactMetadata(record: Record<string, unknown>): boolean {
 async function compactReceipt(
 	stdout: string,
 	operation: (typeof operations)[number],
+	ignoredTaskArgument = false,
 ): Promise<{ text: string; fullOutputPath?: string }> {
 	const envelope = parseEnvelope(stdout);
 	if (!envelope) return { text: stdout };
@@ -293,6 +301,9 @@ async function compactReceipt(
 		envelope.ok === false && usage && (error?.code === "INVALID_ARGUMENT" || error?.code === "SCHEMA_INVALID");
 	if (addUsage)
 		envelope.joiUsage = `${usage} For the exact CLI contract, call the same operation with args ["--help"].`;
+	if (ignoredTaskArgument && envelope.ok === true)
+		envelope.joiUsage =
+			"sync status is workspace-scoped; the redundant task argument was ignored. This receipt is not scoped to that task.";
 	const entry = envelope.data as { kind?: unknown; catalog?: unknown } | undefined;
 	const compactCatalog = entry?.kind === "task-entry" && Array.isArray(entry.catalog);
 	if (compactCatalog)
@@ -311,7 +322,7 @@ async function compactReceipt(
 				...(Array.isArray(diagnostics) && diagnostics.length > 0 ? { diagnostics } : {}),
 			};
 		});
-	if (!changed) return { text: compactCatalog || addUsage ? JSON.stringify(envelope) : stdout };
+	if (!changed) return { text: compactCatalog || addUsage || ignoredTaskArgument ? JSON.stringify(envelope) : stdout };
 	let fullOutputPath: string | undefined;
 	try {
 		fullOutputPath = await writeOutputFile("joi-harness", ".json", JSON.stringify(JSON.parse(stdout), null, 2));
@@ -387,12 +398,12 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 			args: Type.Array(Type.String(), {
 				maxItems: 40,
 				description:
-					'CLI arguments. For task select/read, first pass full taskId as a positional argument. Value options use "--flag=value"; boolean flags (e.g. --stage, --compact) take no value. For task read use "--skill=group/name" and optional "--path=relative-path".',
+					'CLI arguments. For task select/read, first pass full taskId as a positional argument. For sync status, sync verify and model validate use args [], not a taskId or --task. Value options use "--flag=value"; boolean flags (e.g. --stage, --compact) take no value. If request or --file is provided, never add --read, --expand, --skill, --reason or --path. Empty task select needs only the taskId; --reason is only for --skill.',
 			}),
 			request: Type.Optional(
 				Type.Record(Type.String(), Type.Unknown(), {
 					description:
-						"JSON request document for --file operations; schemaVersion defaults to 1 and requestId is aligned. For task select omit binding to use task-owned defaults. For task read pass the full taskId in args.",
+						"Optional JSON request document, mutually exclusive with --file and shorthand --read, --expand, --skill, --reason, --path. schemaVersion defaults to 1 and requestId is aligned. For task select omit binding to use task-owned defaults and put reasons in skills entries. For task read pass the full taskId in args.",
 				}),
 			),
 		}),
@@ -416,9 +427,22 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 				throw new Error(
 					"Use the current workspace and configured HarnessL3 data root. Value flags use --flag=value; boolean flags use --flag. Standalone --help is allowed.",
 				);
-			const finalArgs = args.flatMap((arg) => {
+			const emptySkillSelection =
+				operation === "task select" &&
+				request !== undefined &&
+				(request.skills === undefined || (Array.isArray(request.skills) && request.skills.length === 0)) &&
+				!args.some((arg) => /^--skill(?:=|$)/.test(arg));
+			// Only a sole valid task UUID is semantically redundant for this read-only workspace operation.
+			const ignoredTaskArgument =
+				operation === "sync status" &&
+				!request &&
+				args.length === 1 &&
+				/^(?:--task=)?[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(args[0]);
+			const finalArgs = (ignoredTaskArgument ? [] : args).flatMap((arg) => {
 				// Only normalize explicit boolean values for the documented selection switches.
 				if (operation !== "task select") return [arg];
+				// A shorthand reason has no recipient when the JSON request selects no skills.
+				if (emptySkillSelection && arg.startsWith("--reason=") && arg.length > "--reason=".length) return [];
 				const match = /^--(stage|compact)=(true|false)$/.exec(arg);
 				return match ? (match[2] === "true" ? [`--${match[1]}`] : []) : [arg];
 			});
@@ -466,7 +490,7 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 							? await invokeHarness(operationArgs, ctx.cwd, getAgentDir(), signal)
 							: initialized;
 				}
-				const receipt = await compactReceipt(result.stdout, operation);
+				const receipt = await compactReceipt(result.stdout, operation, ignoredTaskArgument);
 				return {
 					content: [{ type: "text", text: receipt.text }],
 					details: {

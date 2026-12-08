@@ -249,7 +249,62 @@ console.log(JSON.stringify({ok:true,data:{kind:"selection"},echoArgs:args,fileRe
 		expect(existsSync(filePath!)).toBe(false);
 		expect(harness.getPendingResponseCount()).toBe(0);
 	});
-	it.each(["task select", "task read"] as const)(
+	it.each([
+		{ skills: [], shorthand: [], expected: "complete" },
+		{ skills: undefined, shorthand: [], expected: "complete" },
+		{ skills: [{ id: "quality/tdd", reason: "fixture" }], shorthand: [], expected: "INVALID_ARGUMENT" },
+		{ skills: [], shorthand: ["--skill=quality/tdd"], expected: "INVALID_ARGUMENT" },
+		{ skills: [], shorthand: ["--read=10000000-0000-4000-8000-000000000402"], expected: "INVALID_ARGUMENT" },
+	])(
+		"handles a JSON selection with a shorthand reason ($expected, skills=$skills, shorthand=$shorthand)",
+		async ({ skills, shorthand, expected }) => {
+			harness = await createHarness({ extensionFactories: [joiHarnessWorkflow] });
+			await harness.session.bindExtensions({});
+			const cli = join(harness.tempDir, "fake-harness.mjs");
+			writeFileSync(
+				cli,
+				`import { readFileSync } from "node:fs";
+const args = process.argv.slice(2);
+const fileArg = args.find(arg => arg.startsWith("--file="));
+const doc = JSON.parse(readFileSync(fileArg.slice(7), "utf8"));
+const mixed = args.some(arg => /^--(?:read|expand|skill|reason|path)=/.test(arg));
+console.log(JSON.stringify(mixed ? {ok:false,error:{code:"INVALID_ARGUMENT",message:"Use either --file or the selection/read shorthand flags"},args,doc} : {ok:true,data:{kind:"selection",status:"complete"},args,doc}));
+process.exitCode = mixed ? 2 : 0;`,
+			);
+			vi.spyOn(config, "getJoiHarnessPath").mockReturnValue(cli);
+			vi.stubEnv(config.ENV_AGENT_DIR, harness.tempDir);
+			const context = { expand: [], known: {}, read: [] };
+			harness.setResponses([
+				fauxAssistantMessage(
+					fauxToolCall("harness_l3", {
+						operation: "task select",
+						args: ["10000000-0000-4000-8000-000000000401", "--reason=No method body needed", ...shorthand],
+						request: { context, ...(skills === undefined ? {} : { skills }) },
+					}),
+					{ stopReason: "toolUse" },
+				),
+				(context) => {
+					const result = context.messages.find((message) => message.role === "toolResult");
+					const block = result?.content[0];
+					const receipt = JSON.parse(block?.type === "text" ? block.text : "");
+					expect(receipt.ok).toBe(expected === "complete");
+					if (receipt.ok) {
+						expect(receipt.data.status).toBe(expected);
+						expect(receipt.args).not.toContain("--reason=No method body needed");
+					} else {
+						expect(receipt.error.code).toBe(expected);
+						expect(receipt.args).toEqual(expect.arrayContaining(shorthand));
+					}
+					expect(receipt.doc.skills).toEqual(skills);
+					expect(receipt.doc.context).toEqual({ expand: [], known: {}, read: [] });
+					return fauxAssistantMessage("done");
+				},
+			]);
+			await harness.session.prompt("select context without rewriting the intended selection");
+			expect(harness.getPendingResponseCount()).toBe(0);
+		},
+	);
+	it.each(["task select", "task read", "context query"] as const)(
 		"provides recovery guidance and static help for %s",
 		async (operation) => {
 			harness = await createHarness({ extensionFactories: [joiHarnessWorkflow] });
@@ -275,7 +330,11 @@ console.log(JSON.stringify({ok:true,data:{kind:"selection"},echoArgs:args,fileRe
 					expect(results[0]?.content[0]).toMatchObject({
 						type: "text",
 						text: expect.stringContaining(
-							operation === "task select" ? "Omit binding" : "--file is a JSON request file",
+							operation === "task select"
+								? "Omit binding"
+								: operation === "task read"
+									? "--file is a JSON request file"
+									: "not both",
 						),
 					});
 					expect(results[1]?.content[0]).toMatchObject({
@@ -315,6 +374,45 @@ console.log(JSON.stringify({ok:true,data:{kind:"selection"},echoArgs:args,fileRe
 		expect(text).toContain('"files":["SKILL.md"]');
 		expect(text).not.toContain("contentHash");
 		expect(text).not.toContain("bytes");
+		expect(harness.getPendingResponseCount()).toBe(0);
+	});
+
+	it.each([
+		{ args: [], valid: true, normalized: false },
+		{ args: ["10000000-0000-4000-8000-000000000401"], valid: true, normalized: true },
+		{ args: ["--task=10000000-0000-4000-8000-000000000401"], valid: true, normalized: true },
+		{ args: ["not-a-task-id"], valid: false, normalized: false },
+		{ args: ["--task=invalid"], valid: false, normalized: false },
+		{ args: ["10000000-0000-4000-8000-000000000401", "--unexpected"], valid: false, normalized: false },
+	])("uses workspace-scoped sync status without a task argument ($args)", async ({ args, valid, normalized }) => {
+		harness = await createHarness({ extensionFactories: [joiHarnessWorkflow] });
+		await harness.session.bindExtensions({});
+		const cli = join(harness.tempDir, "fake-harness.mjs");
+		writeFileSync(
+			cli,
+			`const args = process.argv.slice(4).filter(arg => !/^--(?:json|quiet-progress|data-dir=|request-id=)/.test(arg));
+console.log(JSON.stringify(args.length ? {ok:false,error:{code:"INVALID_ARGUMENT",message:"Incorrect number of positional arguments"},args} : {ok:true,data:{kind:"command-result",operation:"sync status",result:{state:"pending"}},args}));
+process.exitCode = args.length ? 2 : 0;`,
+		);
+		vi.spyOn(config, "getJoiHarnessPath").mockReturnValue(cli);
+		vi.stubEnv(config.ENV_AGENT_DIR, harness.tempDir);
+		harness.setResponses([
+			fauxAssistantMessage(fauxToolCall("harness_l3", { operation: "sync status", args }), {
+				stopReason: "toolUse",
+			}),
+			(context) => {
+				const result = context.messages.find((message) => message.role === "toolResult");
+				const block = result?.content[0];
+				const receipt = JSON.parse(block?.type === "text" ? block.text : "");
+				expect(receipt.ok).toBe(valid);
+				expect(receipt.args).toEqual(valid ? [] : args);
+				if (normalized) expect(receipt.joiUsage).toContain("not scoped to that task");
+				else if (!valid) expect(receipt.joiUsage).toContain("Workspace-scoped operation");
+				else expect(receipt.joiUsage).toBeUndefined();
+				return fauxAssistantMessage("done");
+			},
+		]);
+		await harness.session.prompt("inspect workspace synchronization");
 		expect(harness.getPendingResponseCount()).toBe(0);
 	});
 
