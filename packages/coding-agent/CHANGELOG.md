@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Added Joi's built-in task workflow with `/plan` approval, a branch-aware todo tool and `/todos`, and conversation checkpoints accessible from `/tree`.
+
+### Changed
+
+- Joi now automatically compacts above 75% of the selected model's known context window by default, unless an explicit reserve is configured.
+
+### Fixed
+
+- Fixed oversized Joi HarnessL3 sync and validation receipts filling the model context. Large pending-path lists and diagnostics now include bounded samples and a link to the complete receipt.
+- Kept Joi's Harness tool calls and results concise in both collapsed and expanded terminal views, without changing other tool renderers or model-facing receipts.
+
 ## [1.7.0] - 2026-11-27
 
 ### New Features

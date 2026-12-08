@@ -1,9 +1,49 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { shouldCompact } from "../src/core/compaction/compaction.ts";
 import { InMemorySettingsStorage, SettingsManager } from "../src/core/settings-manager.ts";
+import { setAgentEdition } from "../src/joi/edition.ts";
 
 const model = { provider: "provider", id: "family/model" };
 const modelKey = "provider/family/model";
 const defaults = { enabled: true, reserveTokens: 16384, keepRecentTokens: 20000 };
+
+describe("Joi compaction defaults", () => {
+	afterEach(() => setAgentEdition("pi"));
+
+	it.each([32000, 128000, 1000000])("defaults to 75%% of a %i-token model window", (contextWindow) => {
+		setAgentEdition("joi");
+		const settings = SettingsManager.inMemory().getCompactionSettings({ ...model, contextWindow });
+		expect(settings).toEqual({ enabled: true, reserveTokens: contextWindow / 4, keepRecentTokens: 20000 });
+		expect(shouldCompact(contextWindow * 0.75 - 1, contextWindow, settings)).toBe(false);
+		expect(shouldCompact(contextWindow * 0.75 + 1, contextWindow, settings)).toBe(true);
+	});
+
+	it("honors explicit global and per-model reserves and the enable toggle", () => {
+		setAgentEdition("joi");
+		const selected = { ...model, contextWindow: 1000000 };
+		const manager = SettingsManager.inMemory({ compaction: { enabled: false, reserveTokens: 50000 } });
+		expect(manager.getCompactionSettings(selected)).toEqual({
+			enabled: false,
+			reserveTokens: 50000,
+			keepRecentTokens: 20000,
+		});
+		expect(shouldCompact(999999, selected.contextWindow, manager.getCompactionSettings(selected))).toBe(false);
+		manager.applyOverrides({ compaction: { enabled: true, modelOverrides: { [modelKey]: { reserveTokens: 0 } } } });
+		expect(manager.getCompactionSettings(selected)).toEqual({
+			enabled: true,
+			reserveTokens: 0,
+			keepRecentTokens: 20000,
+		});
+	});
+
+	it("retains Pi's fixed default and the fallback when no context window is known", () => {
+		const manager = SettingsManager.inMemory();
+		expect(manager.getCompactionSettings({ ...model, contextWindow: 1000000 })).toEqual(defaults);
+		setAgentEdition("joi");
+		expect(manager.getCompactionSettings(model)).toEqual(defaults);
+		expect(manager.getCompactionSettings({ ...model, contextWindow: 0 })).toEqual(defaults);
+	});
+});
 
 // Regression coverage for #8133.
 describe("compaction model overrides", () => {

@@ -9,6 +9,8 @@ export interface HarnessInvocation {
 	requestId: string;
 	exitCode: number | null;
 	stdout: string;
+	/** True when the call hit the exec timeout and stdout holds an automatic request status receipt. */
+	timedOut?: boolean;
 }
 
 /** Report whether this installation contains its own Harness runtime. */
@@ -59,7 +61,36 @@ export async function runHarnessCli(root: string, args: string[]): Promise<numbe
 	});
 }
 
-/** Run one fixed CLI operation without a shell; callers retain the JSON envelope and exit status. */
+function execHarness(
+	args: string[],
+	cwd: string,
+	root: string,
+	signal: AbortSignal | undefined,
+	timeout: number,
+): Promise<{ exitCode: number | null; stdout: string }> {
+	return new Promise((resolve, reject) => {
+		const child = execFile(
+			process.execPath,
+			harnessArgs(root, [...args, "--json", "--quiet-progress"]),
+			{
+				cwd,
+				env: harnessEnvironment(),
+				signal,
+				windowsHide: true,
+				timeout,
+				maxBuffer: 32 * 1024 * 1024,
+			},
+			(error, stdout) => {
+				if (error && typeof error.code !== "number") reject(error);
+				else resolve({ exitCode: error ? Number(error.code) : 0, stdout });
+			},
+		);
+		child.stdin?.on("error", () => {});
+		child.stdin?.end();
+	});
+}
+
+/** Run one fixed CLI operation without a shell; on exec timeout, reconcile via request status instead of failing the turn. */
 export async function invokeHarness(
 	args: string[],
 	cwd: string,
@@ -68,36 +99,21 @@ export async function invokeHarness(
 ): Promise<HarnessInvocation> {
 	const suppliedId = args.find((arg) => arg.startsWith("--request-id="))?.slice("--request-id=".length);
 	const requestId = suppliedId ?? randomUUID();
-	return new Promise((resolve, reject) => {
-		const child = execFile(
-			process.execPath,
-			harnessArgs(root, [
-				...args,
-				"--json",
-				"--quiet-progress",
-				...(!suppliedId ? [`--request-id=${requestId}`] : []),
-			]),
-			{
-				cwd,
-				env: harnessEnvironment(),
-				signal,
-				windowsHide: true,
-				timeout: 125000,
-				maxBuffer: 32 * 1024 * 1024,
-			},
-			(error, stdout) => {
-				if (error && typeof error.code !== "number")
-					reject(
-						new Error(
-							`HarnessL3 request ${requestId} did not complete; reconcile request status before retrying`,
-						),
-					);
-				else resolve({ requestId, exitCode: error ? Number(error.code) : 0, stdout });
-			},
-		);
-		child.stdin?.on("error", () => {});
-		child.stdin?.end();
-	});
+	const fullArgs = [...args, ...(!suppliedId ? [`--request-id=${requestId}`] : [])];
+	try {
+		return { requestId, ...(await execHarness(fullArgs, cwd, root, signal, 125000)) };
+	} catch (error) {
+		if (signal?.aborted)
+			throw new Error(`HarnessL3 request ${requestId} was aborted; reconcile request status before retrying`);
+		if (!harnessAvailable()) throw error;
+		// The CLI may still be running after the exec timeout; one bounded status query keeps the turn moving.
+		try {
+			const status = await execHarness(["request", "status", requestId], cwd, root, undefined, 30000);
+			return { requestId, exitCode: null, stdout: status.stdout, timedOut: true };
+		} catch {
+			throw new Error(`HarnessL3 request ${requestId} did not complete; reconcile request status before retrying`);
+		}
+	}
 }
 
 /** Obtain an authenticated embed link from the real HarnessL3 service, not an arbitrary URL. */

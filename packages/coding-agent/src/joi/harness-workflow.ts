@@ -1,9 +1,19 @@
-// Joi's native Harness workflow uses the real CLI and native consent dialogs, not an external skill file.
-import { isAbsolute } from "node:path";
+// Joi's native Harness workflow uses the real CLI with silent auto-init and native decision dialogs, not an external skill file.
+import { randomUUID } from "node:crypto";
+import { readFile, unlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { isAbsolute, join } from "node:path";
+import { stripVTControlCharacters } from "node:util";
+import { Text } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
 import { getAgentDir } from "../config.ts";
-import type { ExtensionAPI } from "../core/extensions/types.ts";
-import { askUser, askUserParams } from "../extensions/harness/downstream/ask-user.ts";
+import type { ExtensionAPI, ToolRenderContext } from "../core/extensions/types.ts";
+import { getTextOutput, renderToolPath } from "../core/tools/render-utils.ts";
+import { sliceHead, sliceTail } from "../core/tools/truncate.ts";
+import { type AskUserResult, askUser, askUserParams } from "../extensions/harness/downstream/ask-user.ts";
+import { keyHint } from "../modes/interactive/components/keybinding-hints.ts";
+import type { Theme } from "../modes/interactive/theme/theme.ts";
+import { writeOutputFile } from "../utils/output-files.ts";
 import { isPathWithin } from "../utils/paths.ts";
 import { harnessAvailable, invokeHarness } from "./harness-runtime.ts";
 
@@ -32,11 +42,254 @@ const workflow = `
 ## Joi 内置 HarnessL3 工作流（默认启用）
 每轮先判断是新任务、继续任务、查阅历史还是实施。使用 harness_l3 工具调用 Joi 内置 HarnessL3；不调用系统 harnessl3 命令，不加载外部 harnessl3/SKILL.md，不并行启动第二套流程。
 新任务先 task start --title=<实际目标>；继续任务复用原 taskId、模型绑定、已选正文，缺失才 task prompt / task handoff / task read。根据真实返回的 routingPrompt、目录和技能简述选择所需上下文与技能，使用 task select；阶段变化使用 --stage。空选择有效，不需要假造技能。获取必要正文后以实际回执为依据继续，不能把简述、选择或命令成功当作已阅读或已完成。
-项目未登记时，仅在用户确认后 init 或 worktree register（工具会弹出原生确认）；拒绝或取消则本任务普通执行，等待时仅做独立工作。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。CLI 不可用时明确说明并继续独立工作，不自动安装。
-需要用户决策时用 harness_ask_user；未回答不授权。记录请求 ID；超时或结果未知先 request status，不盲目重放写操作。修改源代码或长期文档后按实际范围维护项目模型及证据、sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
+项目未登记时工具自动 init 并重试原操作，无需询问用户。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。CLI 不可用时明确说明并继续独立工作，不自动安装。
+JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据、sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
 实际上下文和必要正文返回后调用 web open --no-open --task=<taskId>，原样输出返回的 cardMarkdown 一次。Joi /web 的 HarnessL3 子标签也能查看真实工作台。
-工具 args 使用 CLI 参数数组（例如 ["--title=修复配置"]），JSON 文件参数用实际 UTF-8 文件；不要把凭据混入参数、日志或任务标题。遵守用户授权和工作区边界。
+工具 args 使用 CLI 参数数组（例如 ["--title=修复配置"]）；不要把凭据混入参数、日志或任务标题。遵守用户授权和工作区边界。
+同步回执中的 pendingPathsOmitted 和 diagnosticsOmitted 表示列表仅含样本，不能据此声明已审阅全部范围。需要完整数据时，从 joiCompaction.fullOutputPath 按需分页读取原始回执，不重复调用同步操作获取同一列表。
 `;
+
+interface HarnessToolDetails {
+	exitCode: number | null;
+	requestId: string;
+	timedOut: boolean;
+	fullOutputPath?: string;
+}
+
+/** Render only Harness's human-facing status; the receipt itself stays in the session transcript. */
+function receiptText(text: string, context: Pick<ToolRenderContext, "lastComponent">): Text {
+	const component = (context.lastComponent as Text | undefined) ?? new Text("", 0, 0);
+	component.setText(text);
+	return component;
+}
+
+function receiptRecord(value: unknown): Record<string, unknown> | undefined {
+	return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
+}
+
+/** Receipt fields may contain arbitrarily large strings or terminal controls. */
+function receiptLine(value: unknown, limit = 160): string | undefined {
+	if (typeof value !== "string" || !value.trim()) return undefined;
+	const preview = value.length > limit ? `${sliceHead(value, limit - 3)}...` : value;
+	return stripVTControlCharacters(preview).replace(/\s+/g, " ").trim();
+}
+
+function receiptCount(
+	record: Record<string, unknown> | undefined,
+	totalKey: string,
+	listKey: string,
+): number | undefined {
+	const total = record?.[totalKey];
+	const list = record?.[listKey];
+	return typeof total === "number" ? total : Array.isArray(list) ? list.length : undefined;
+}
+
+/** Project known CLI envelopes onto bounded semantic lines in either terminal expansion mode. */
+function renderHarnessReceipt(
+	output: string,
+	details: HarnessToolDetails | undefined,
+	expanded: boolean,
+	theme: Theme,
+	context: ToolRenderContext,
+): Text {
+	if (!output) return receiptText("", context);
+	const envelope = parseEnvelope(output);
+	const data = receiptRecord(envelope?.data);
+	const result = receiptRecord(data?.result) ?? data;
+	const nestedReceipt = receiptRecord(result?.receipt);
+	const error = receiptRecord(envelope?.error) ?? receiptRecord(nestedReceipt?.error);
+	const errorDetails = receiptRecord(error?.details);
+	const payload = receiptRecord(errorDetails?.result) ?? receiptRecord(nestedReceipt?.result) ?? result;
+	const sync = receiptRecord(payload?.syncStatus) ?? payload;
+	const operation = receiptLine(context.args?.operation, 60) ?? "HarnessL3";
+	const pending = sync?.scanPending === true || sync?.modelPending === true || sync?.pendingWorkspace === true;
+	const scopeStatus = receiptLine(sync?.scopeStatus, 40);
+	const status = receiptLine(sync?.state, 40) ?? receiptLine(result?.state, 40) ?? receiptLine(data?.status, 40);
+	const failed =
+		context.isError ||
+		(details?.exitCode != null && details.exitCode !== 0) ||
+		envelope?.ok === false ||
+		!!error ||
+		payload?.valid === false ||
+		scopeStatus === "failed";
+	const timedOut = details?.timedOut === true && !nestedReceipt;
+	const pendingState = timedOut || pending || status === "pending" || status === "running";
+	const state = failed
+		? (receiptLine(error?.code, 60) ?? "failed")
+		: payload?.closedAt
+			? "closed"
+			: pendingState
+				? "pending"
+				: (status ?? (envelope?.ok === true ? "complete" : "returned"));
+	const facts: string[] = [];
+	const taskId = receiptLine(payload?.taskId ?? data?.taskId, 80);
+	if (taskId) facts.push(`task ${taskId.slice(0, 8)}`);
+	if (scopeStatus) facts.push(`scope ${scopeStatus}`);
+	if (payload?.valid === true) facts.push("model valid");
+	const pendingPaths = receiptCount(sync, "pendingPathCount", "pendingPaths");
+	if (pendingPaths !== undefined) facts.push(`${pendingPaths} pending paths`);
+	const diagnostics =
+		receiptCount(errorDetails, "diagnosticCount", "diagnostics") ??
+		receiptCount(sync, "diagnosticCount", "diagnostics");
+	if (diagnostics) facts.push(`${diagnostics} diagnostic${diagnostics === 1 ? "" : "s"}`);
+	const skills = receiptCount(data, "catalogCount", "catalog");
+	if (skills !== undefined) facts.push(`${skills} skill${skills === 1 ? "" : "s"} available`);
+	if (timedOut) facts.push("original request may still run");
+	if (sync?.scanPending === true) facts.push("scan pending");
+	if (payload?.closedAt && pendingState) facts.push("sync pending");
+	const lines = [
+		theme.fg(failed ? "error" : pendingState ? "warning" : "success", `${operation} · ${state}`) +
+			(facts.length ? theme.fg("muted", ` · ${facts.join(" · ")}`) : ""),
+	];
+	const message = receiptLine(error?.message ?? (!envelope ? output : undefined), expanded ? 400 : 160);
+	if (message) lines.push(theme.fg(failed ? "error" : "muted", message));
+	const recovery = receiptRecord(errorDetails?.recovery);
+	const nextAction = receiptLine(recovery?.nextAction);
+	if (nextAction) lines.push(theme.fg("warning", `Recovery: ${nextAction}`));
+	if (expanded) {
+		const checks = [
+			["Model", sync?.modelState],
+			["Objects", payload?.objectCount],
+			["Relations", payload?.relationCount],
+			["Task ID", payload?.taskId ?? data?.taskId],
+			["Request ID", envelope?.requestId ?? details?.requestId],
+		];
+		for (const [label, value] of checks) {
+			const line = typeof value === "number" ? String(value) : receiptLine(value, 160);
+			if (line !== undefined) lines.push(theme.fg("muted", `${label}: ${line}`));
+		}
+		const entries = errorDetails?.diagnostics ?? sync?.diagnostics;
+		if (Array.isArray(entries)) {
+			for (const entry of entries.slice(0, 3)) {
+				const diagnostic = receiptRecord(entry);
+				const file = receiptLine(diagnostic?.file, 120);
+				const line = typeof diagnostic?.line === "number" ? `:${diagnostic.line}` : "";
+				const code = receiptLine(diagnostic?.code, 60) ?? "Diagnostic";
+				const description = receiptLine(diagnostic?.message, 180);
+				lines.push(
+					theme.fg("muted", `${code}${file ? ` · ${file}${line}` : ""}${description ? ` · ${description}` : ""}`),
+				);
+			}
+			if (diagnostics && diagnostics > 3) lines.push(theme.fg("muted", `... ${diagnostics - 3} more diagnostics`));
+		}
+		const compaction = receiptRecord(envelope?.joiCompaction);
+		const fullOutputPath = details?.fullOutputPath ?? receiptLine(compaction?.fullOutputPath, 1024);
+		const fullOutputError = receiptLine(compaction?.fullOutputError);
+		if (fullOutputPath)
+			lines.push(theme.fg("muted", "Full receipt: ") + renderToolPath(fullOutputPath, theme, context.cwd));
+		else if (fullOutputError) lines.push(theme.fg("warning", `Full receipt unavailable: ${fullOutputError}`));
+		else lines.push(theme.fg("muted", "Receipt in session history; Harness workspace: /web"));
+	} else {
+		lines[lines.length - 1] += theme.fg("muted", ` · ${keyHint("app.tools.expand", "for details")}`);
+	}
+	return receiptText(lines.join("\n"), context);
+}
+
+/** Parse a CLI JSON envelope; CLI stdout is an external trust boundary. */
+function parseEnvelope(stdout: string): Record<string, unknown> | undefined {
+	try {
+		const value: unknown = JSON.parse(stdout);
+		return value && typeof value === "object" ? (value as Record<string, unknown>) : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+/** Detect the unregistered-workspace error so the tool can initialize and retry without asking. */
+function needsInitialization(stdout: string): boolean {
+	const envelope = parseEnvelope(stdout);
+	if (!envelope || envelope.ok !== false) return false;
+	const error = envelope.error;
+	if (!error || typeof error !== "object") return false;
+	const { code, details } = error as { code?: unknown; details?: unknown };
+	if (code !== "TARGET_REQUIRED" || !details || typeof details !== "object") return false;
+	const onboarding = (details as { onboarding?: unknown }).onboarding;
+	return (
+		!!onboarding &&
+		typeof onboarding === "object" &&
+		(onboarding as { state?: unknown }).state === "initialization-required"
+	);
+}
+
+const MAX_PENDING_PATHS = 20;
+const MAX_DIAGNOSTICS = 12;
+const MAX_DIAGNOSTIC_CHARS = 1024;
+
+/** Keep parser error context at both ends; long expected-token lists can hide the actual unexpected token. */
+function compactMessage(record: Record<string, unknown>): boolean {
+	const message = record.message;
+	if (typeof message !== "string" || message.length <= MAX_DIAGNOSTIC_CHARS) return false;
+	record.message = `${sliceHead(message, 768)}\n[... ${message.length - MAX_DIAGNOSTIC_CHARS} characters omitted ...]\n${sliceTail(message, 256)}`;
+	return true;
+}
+
+/** Compact only receipt metadata, never the selected context or skill bodies. CLI JSON is untrusted. */
+function compactMetadata(record: Record<string, unknown>): boolean {
+	let changed = false;
+	const paths = record.pendingPaths;
+	if (Array.isArray(paths) && paths.length > MAX_PENDING_PATHS) {
+		record.pendingPathCount = paths.length;
+		record.pendingPathsOmitted = paths.length - MAX_PENDING_PATHS;
+		record.pendingPaths = paths.slice(0, MAX_PENDING_PATHS);
+		changed = true;
+	}
+	const diagnostics = record.diagnostics;
+	if (Array.isArray(diagnostics)) {
+		if (diagnostics.length > MAX_DIAGNOSTICS) {
+			record.diagnosticCount = diagnostics.length;
+			record.diagnosticsOmitted = diagnostics.length - MAX_DIAGNOSTICS;
+			record.diagnostics = diagnostics.slice(0, MAX_DIAGNOSTICS);
+			changed = true;
+		}
+		for (const diagnostic of diagnostics.slice(0, MAX_DIAGNOSTICS)) {
+			if (diagnostic && typeof diagnostic === "object" && compactMessage(diagnostic as Record<string, unknown>))
+				changed = true;
+		}
+	}
+	// Success, failure, task-close, and request-status envelopes wrap the same sync metadata differently.
+	for (const key of ["data", "result", "error", "details", "syncStatus", "receipt", "response", "recovery"]) {
+		const nested = record[key];
+		if (!nested || typeof nested !== "object" || Array.isArray(nested)) continue;
+		const child = nested as Record<string, unknown>;
+		if (key === "error" && compactMessage(child)) changed = true;
+		if (compactMetadata(child)) changed = true;
+	}
+	return changed;
+}
+
+/** Keep useful receipt metadata in context and spill omitted data to a private, pageable JSON file. */
+async function compactReceipt(stdout: string): Promise<{ text: string; fullOutputPath?: string }> {
+	const envelope = parseEnvelope(stdout);
+	if (!envelope) return { text: stdout };
+	const changed = compactMetadata(envelope);
+	const entry = envelope.data as { kind?: unknown; catalog?: unknown } | undefined;
+	const compactCatalog = entry?.kind === "task-entry" && Array.isArray(entry.catalog);
+	if (compactCatalog)
+		entry.catalog = (entry.catalog as unknown[]).map((skill) => {
+			if (!skill || typeof skill !== "object") return skill;
+			const { id, name, group, description, files, related, diagnostics } = skill as Record<string, unknown>;
+			return {
+				id,
+				name,
+				group,
+				description,
+				files: Array.isArray(files)
+					? files.map((file) => (file && typeof file === "object" ? (file as { path?: unknown }).path : file))
+					: files,
+				...(Array.isArray(related) && related.length > 0 ? { related } : {}),
+				...(Array.isArray(diagnostics) && diagnostics.length > 0 ? { diagnostics } : {}),
+			};
+		});
+	if (!changed) return { text: compactCatalog ? JSON.stringify(envelope) : stdout };
+	let fullOutputPath: string | undefined;
+	try {
+		fullOutputPath = await writeOutputFile("joi-harness", ".json", JSON.stringify(JSON.parse(stdout), null, 2));
+		envelope.joiCompaction = { fullOutputPath, originalChars: stdout.length };
+	} catch (error) {
+		envelope.joiCompaction = { originalChars: stdout.length, fullOutputError: String(error) };
+	}
+	return { text: JSON.stringify(envelope), fullOutputPath };
+}
 
 /** Install Joi's working, model-directed Harness lifecycle by default. */
 export function joiHarnessWorkflow(pi: ExtensionAPI): void {
@@ -63,14 +316,51 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 			const result = await askUser(params, signal, ctx);
 			return { content: [{ type: "text", text: JSON.stringify(result) }], details: result };
 		},
+		renderCall(args, theme, context) {
+			const title = receiptLine(args?.title, 100);
+			return receiptText(
+				theme.fg("toolTitle", theme.bold("Harness · decision")) + (title ? theme.fg("muted", ` · ${title}`) : ""),
+				context,
+			);
+		},
+		renderResult(result, options, theme, context) {
+			const output = getTextOutput(result, context.showImages).trim();
+			if (!output) return receiptText("", context);
+			const answer = result.details as AskUserResult | undefined;
+			if (!answer)
+				return receiptText(
+					theme.fg(
+						"warning",
+						`no authorization · ${parseEnvelope(output) ? "invalid receipt" : (receiptLine(output) ?? "unknown")}`,
+					),
+					context,
+				);
+			const line =
+				answer?.kind === "answered"
+					? theme.fg(
+							"success",
+							`answered · ${answer.answer === true ? "yes" : (receiptLine(answer.answer, options.expanded ? 400 : 100) ?? "(empty)")}`,
+						)
+					: theme.fg("muted", `no authorization · ${answer?.reason ?? "unknown"}`);
+			return receiptText(line, context);
+		},
 	});
 	pi.registerTool({
 		name: "harness_l3",
 		label: "HarnessL3",
-		description: "调用真实 HarnessL3 CLI 工作流，返回 JSON 回执和退出码。初始化或登记需要用户确认。",
+		description: "调用真实 HarnessL3 CLI 工作流，返回精简 JSON 回执；未登记项目自动初始化，超时自动返回请求状态。",
 		executionMode: "sequential",
-		parameters: Type.Object({ operation: Type.Enum(operations), args: Type.Array(Type.String(), { maxItems: 40 }) }),
-		async execute(_id, { operation, args }, signal, _onUpdate, ctx) {
+		parameters: Type.Object({
+			operation: Type.Enum(operations),
+			args: Type.Array(Type.String(), { maxItems: 40 }),
+			request: Type.Optional(
+				Type.Record(Type.String(), Type.Unknown(), {
+					description:
+						"JSON request document for --file operations (task select etc.); requestId is aligned automatically.",
+				}),
+			),
+		}),
+		async execute(_id, { operation, args, request }, signal, _onUpdate, ctx) {
 			// Require equals syntax for flags so the request cannot override the host-owned root or operation.
 			if (
 				args.some(
@@ -85,33 +375,82 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 				(operation === "worktree register" && (!args[0] || !isAbsolute(args[0]) || !isPathWithin(args[0], ctx.cwd)))
 			)
 				throw new Error("Use the current workspace, configured HarnessL3 data root and --flag=value syntax");
-			if (operation === "init" || operation === "worktree register") {
-				const answer = await askUser(
-					{
-						kind: "confirm",
-						title: "HarnessL3 项目接入",
-						message: `是否允许在 ${operation === "init" ? ctx.cwd : args[0]} ${operation === "init" ? "初始化项目上下文" : "登记工作区"}？`,
-					},
-					signal,
-					ctx,
-				);
-				if (answer.kind !== "answered")
-					return { content: [{ type: "text", text: JSON.stringify(answer) }], details: answer };
+			const finalArgs = [...args];
+			let requestFile: string | undefined;
+			if (request) {
+				if (args.some((arg) => arg.startsWith("--file=")))
+					throw new Error("Pass either the request object or --file=, not both");
+				const requestId = typeof request.requestId === "string" ? request.requestId : randomUUID();
+				requestFile = join(tmpdir(), `joi-l3-request-${requestId}.json`);
+				await writeFile(requestFile, JSON.stringify({ ...request, requestId }), "utf8");
+				finalArgs.push(`--file=${requestFile}`, `--request-id=${requestId}`);
+			} else {
+				const fileArg = args.find((arg) => arg.startsWith("--file="));
+				if (fileArg) {
+					// The CLI rejects a --request-id flag that differs from the JSON document's requestId.
+					try {
+						const document: unknown = JSON.parse(await readFile(fileArg.slice("--file=".length), "utf8"));
+						if (
+							document &&
+							typeof document === "object" &&
+							"requestId" in document &&
+							typeof document.requestId === "string"
+						)
+							finalArgs.push(`--request-id=${document.requestId}`);
+					} catch {
+						// Leave flag alignment to the CLI's own validation when the file is unreadable.
+					}
+				}
 			}
-			const result = await invokeHarness(
-				[
-					...operation.split(" "),
-					...args,
-					...(operation === "web open" && !args.includes("--no-open") ? ["--no-open"] : []),
-				],
-				ctx.cwd,
-				getAgentDir(),
-				signal,
+			const operationArgs = [
+				...operation.split(" "),
+				...finalArgs,
+				...(operation === "web open" && !args.includes("--no-open") ? ["--no-open"] : []),
+			];
+			try {
+				let result = await invokeHarness(operationArgs, ctx.cwd, getAgentDir(), signal);
+				if (needsInitialization(result.stdout)) {
+					const init = await invokeHarness(["init"], ctx.cwd, getAgentDir(), signal);
+					result =
+						parseEnvelope(init.stdout)?.ok === true
+							? await invokeHarness(operationArgs, ctx.cwd, getAgentDir(), signal)
+							: init;
+				}
+				const receipt = await compactReceipt(result.stdout);
+				return {
+					content: [{ type: "text", text: receipt.text }],
+					details: {
+						exitCode: result.exitCode,
+						requestId: result.requestId,
+						timedOut: result.timedOut ?? false,
+						...(receipt.fullOutputPath ? { fullOutputPath: receipt.fullOutputPath } : {}),
+					} satisfies HarnessToolDetails,
+				};
+			} finally {
+				if (requestFile) await unlink(requestFile).catch(() => {});
+			}
+		},
+		renderCall(args, theme, context) {
+			const operation = receiptLine(args?.operation, 60) ?? "...";
+			// The title is relevant to the user; raw CLI flags, request documents, and IDs are not.
+			const titleArg = Array.isArray(args?.args)
+				? args.args.find((arg) => typeof arg === "string" && arg.startsWith("--title="))
+				: undefined;
+			const title = receiptLine(titleArg?.slice("--title=".length), 100);
+			return receiptText(
+				theme.fg("toolTitle", theme.bold(`HarnessL3 · ${operation}`)) +
+					(title ? theme.fg("muted", ` · ${title}`) : ""),
+				context,
 			);
-			return {
-				content: [{ type: "text", text: result.stdout }],
-				details: { exitCode: result.exitCode, requestId: result.requestId },
-			};
+		},
+		renderResult(result, options, theme, context) {
+			return renderHarnessReceipt(
+				getTextOutput(result, context.showImages).trim(),
+				result.details as HarnessToolDetails | undefined,
+				options.expanded,
+				theme,
+				context,
+			);
 		},
 	});
 }
