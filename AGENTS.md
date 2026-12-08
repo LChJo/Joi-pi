@@ -160,6 +160,12 @@ Attribution:
 
 For release preparation, publishing, verification, or recovery, load and follow [.pi/skills/release.md](.pi/skills/release.md).
 
+## HarnessL3 Boundary
+
+- The HarnessL3 CLI (the `harnessl3` package: bin, build, docs/spec, including installed copies under node_modules) is read-only reference. Never edit, patch, regenerate or vendor-modify any of its code or contracts.
+- All Joi-side Harness behavior (auto-init, request shaping, receipt compaction, rendering) lives in `packages/coding-agent/src/joi/harness-workflow.ts` and `harness-runtime.ts`. Change those, not the CLI.
+- Harness output reduction applies only to the Harness tools (`harness_l3`, `harness_ask_user`). Do not change other tools' rendering or output to achieve it.
+
 ## User Override
 
 If the user's instructions conflict with any rule in this document, ask for explicit confirmation before overriding. Only then execute their instructions.

@@ -1,0 +1,68 @@
+specification {
+  element system
+  element component
+  relationship invokes
+}
+model {
+  app = system "Joi-pi" {
+    metadata {
+      harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
+      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration and Joi transcript presentation in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
+      source "human"
+      status "unknown"
+      evidence "none"
+      version "3"
+    }
+    harnessWorkflow = component "Harness workflow tool" {
+      metadata {
+        harness_id "1216eae3-4bd8-4181-b781-01e7c89cbaa1"
+        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, and compacts and renders Harness receipts."
+        source "fact"
+        status "verified"
+        evidence "17878378-ac69-489c-92f3-be30b6f1ce24"
+        version "4"
+      }
+    }
+    harnessRuntime = component "Harness runtime" {
+      metadata {
+        harness_id "850e8ddd-e402-4432-8eda-5026ab7f8f91"
+        brief "Runs the embedded HarnessL3 CLI with a Joi-owned data root and a filtered environment; retries a pre-dispatch startup identity conflict once with the same request ID, reconciles exec timeouts through request status, and validates loopback embed links."
+        source "fact"
+        status "verified"
+        evidence "70055c1b-64c8-46d9-aa1a-1cf9760b1e64"
+        version "2"
+      }
+    }
+    quietTranscript = component "Joi quiet transcript" {
+      metadata {
+        harness_id "61a9f509-b1bb-4dd0-9a89-fcdbe10c0409"
+        brief "Wraps native tools and registered tools without renderers using Pi's renderer resolver; shows one-line summaries and bounded errors while collapsed, delegates expansion, and preserves custom extension cards, historical renderer fallback and model-facing results."
+        source "fact"
+        status "verified"
+        evidence "f6aa5351-10da-44ab-850a-b0fbc23ca7bc"
+        version "1"
+      }
+    }
+    harnessWorkflow -[invokes]-> harnessRuntime "calls the embedded CLI" {
+      metadata {
+        harness_id "3dcd5161-de0b-4770-a5cf-2e83189fe353"
+        brief "Every harness_l3 operation spawns the embedded CLI through invokeHarness; validated onboarding commands and successful setup retry use the same path."
+        source "fact"
+        status "verified"
+        evidence "17878378-ac69-489c-92f3-be30b6f1ce24"
+        version "2"
+      }
+    }
+  }
+}
+views {
+  view overview { include * }
+  view harnessIntegration of app {
+    include harnessWorkflow
+    include harnessRuntime
+  }
+  view transcriptPresentation of app {
+    include quietTranscript
+    include harnessWorkflow
+  }
+}

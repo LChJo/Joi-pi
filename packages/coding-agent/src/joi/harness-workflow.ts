@@ -1,6 +1,6 @@
 // Joi's native Harness workflow uses the real CLI with silent auto-init and native decision dialogs, not an external skill file.
 import { randomUUID } from "node:crypto";
-import { readFile, unlink, writeFile } from "node:fs/promises";
+import { readFile, realpath, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { stripVTControlCharacters } from "node:util";
@@ -41,11 +41,13 @@ const operations = [
 const workflow = `
 ## Joi 内置 HarnessL3 工作流（默认启用）
 每轮先判断是新任务、继续任务、查阅历史还是实施。使用 harness_l3 工具调用 Joi 内置 HarnessL3；不调用系统 harnessl3 命令，不加载外部 harnessl3/SKILL.md，不并行启动第二套流程。
-新任务先 task start --title=<实际目标>；继续任务复用原 taskId、模型绑定、已选正文，缺失才 task prompt / task handoff / task read。根据真实返回的 routingPrompt、目录和技能简述选择所需上下文与技能，使用 task select；阶段变化使用 --stage。空选择有效，不需要假造技能。获取必要正文后以实际回执为依据继续，不能把简述、选择或命令成功当作已阅读或已完成。
-项目未登记时工具自动 init 并重试原操作，无需询问用户。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。CLI 不可用时明确说明并继续独立工作，不自动安装。
+新任务先 task start --title=<实际目标>；继续任务复用原 taskId、模型绑定、已选正文，缺失才 task prompt / task handoff / task read。根据真实返回的 routingPrompt、目录和技能简述选择所需上下文与技能。空选择有效，不需要假造技能。获取必要正文后以实际回执为依据继续，不能把简述、选择或命令成功当作已阅读或已完成。
+首次 task select 的 args 为 ["<完整 taskId>"]，可追加 "--read=<实体UUID>"、"--expand=<目录UUID>"、"--skill=<group/name>" 和 "--reason=<选择理由>"。仅在已有选择后需要追加技能阶段时加裸 "--stage"，它是布尔开关，不是阶段名称；不要用 --stage=investigate 或 --stage true。复杂选择可用 request: {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[{id:"<实际技能ID>",reason:"<理由>"}]}，不要复制 binding，CLI 自动使用该任务原有绑定（包括 snapshot 的 null 字段）。所有任务与实体 UUID 必须使用回执中的完整小写值，不使用名称或界面缩写。
+task read 的 args 为 ["<完整 taskId>","--skill=<group/name>"]，默认读取 SKILL.md，其他归档附件追加 "--path=<相对路径>"；--file 是 JSON 请求文件，不是技能文件路径。task prompt、task handoff、task show、task close、context query 同样以完整 taskId 为位置参数。需要发现命令契约时直接调用对应 operation，args: ["--help"]。
+项目未登记时工具自动接入并重试原操作，无需询问用户：已有 .harness/project.json 使用 worktree register 复用配置、模型及身份；新项目才 init。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。接入失败时报告真实原因，不重复初始化或修复旧项目 ID。CLI 不可用时明确说明并继续独立工作，不自动安装。
 JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据、sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
 实际上下文和必要正文返回后调用 web open --no-open --task=<taskId>，原样输出返回的 cardMarkdown 一次。Joi /web 的 HarnessL3 子标签也能查看真实工作台。
-工具 args 使用 CLI 参数数组（例如 ["--title=修复配置"]）；不要把凭据混入参数、日志或任务标题。遵守用户授权和工作区边界。
+工具 args 使用 CLI 参数数组：带值选项使用 "--flag=value"，布尔开关只用 "--flag"，位置参数单独传入。不要把凭据混入参数、日志或任务标题。遵守用户授权和工作区边界。
 同步回执中的 pendingPathsOmitted 和 diagnosticsOmitted 表示列表仅含样本，不能据此声明已审阅全部范围。需要完整数据时，从 joiCompaction.fullOutputPath 按需分页读取原始回执，不重复调用同步操作获取同一列表。
 `;
 
@@ -197,21 +199,39 @@ function parseEnvelope(stdout: string): Record<string, unknown> | undefined {
 	}
 }
 
-/** Detect the unregistered-workspace error so the tool can initialize and retry without asking. */
-function needsInitialization(stdout: string): boolean {
+/** Accept only the CLI's exact onboarding commands for the current worktree. */
+async function onboardingCommand(stdout: string, cwd: string): Promise<string[] | undefined> {
 	const envelope = parseEnvelope(stdout);
-	if (!envelope || envelope.ok !== false) return false;
-	const error = envelope.error;
-	if (!error || typeof error !== "object") return false;
-	const { code, details } = error as { code?: unknown; details?: unknown };
-	if (code !== "TARGET_REQUIRED" || !details || typeof details !== "object") return false;
-	const onboarding = (details as { onboarding?: unknown }).onboarding;
-	return (
-		!!onboarding &&
-		typeof onboarding === "object" &&
-		(onboarding as { state?: unknown }).state === "initialization-required"
-	);
+	if (envelope?.ok !== false) return;
+	const error = receiptRecord(envelope.error);
+	if (error?.code !== "TARGET_REQUIRED") return;
+	const onboarding = receiptRecord(receiptRecord(error.details)?.onboarding);
+	if (!onboarding) return;
+	const root = onboarding.worktreeRoot;
+	const command = onboarding.command;
+	if (typeof root !== "string" || !isAbsolute(root) || !Array.isArray(command)) return;
+	try {
+		if (!isPathWithin(await realpath(root), await realpath(cwd))) return;
+	} catch {
+		return;
+	}
+	if (onboarding.state === "initialization-required" && command.length === 1 && command[0] === "init") return ["init"];
+	if (
+		onboarding.state === "registration-required" &&
+		command.length === 3 &&
+		command[0] === "worktree" &&
+		command[1] === "register" &&
+		command[2] === root
+	)
+		return ["worktree", "register", root];
 }
+
+const taskUsage: Partial<Record<(typeof operations)[number], string>> = {
+	"task select":
+		'Use args ["<full taskId>"] for first selection; add bare "--stage" only for a later skill stage. Use "--read=<entity UUID>", "--expand=<directory UUID>", "--skill=<group/name>", "--reason=<reason>" or request {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[...]}. Omit binding to use task-owned defaults; explicit binding must be complete and exact.',
+	"task read":
+		'Use args ["<full taskId>","--skill=<group/name>"] to read archived SKILL.md; append "--path=<relative path>" for an attachment. For a JSON request, keep the taskId positional and pass request:{schemaVersion:1,files:[{skillId,path}]}. --file is a JSON request file, not a skill path.',
+};
 
 const MAX_PENDING_PATHS = 20;
 const MAX_DIAGNOSTICS = 12;
@@ -260,10 +280,19 @@ function compactMetadata(record: Record<string, unknown>): boolean {
 }
 
 /** Keep useful receipt metadata in context and spill omitted data to a private, pageable JSON file. */
-async function compactReceipt(stdout: string): Promise<{ text: string; fullOutputPath?: string }> {
+async function compactReceipt(
+	stdout: string,
+	operation: (typeof operations)[number],
+): Promise<{ text: string; fullOutputPath?: string }> {
 	const envelope = parseEnvelope(stdout);
 	if (!envelope) return { text: stdout };
 	const changed = compactMetadata(envelope);
+	const error = receiptRecord(envelope.error);
+	const usage = taskUsage[operation];
+	const addUsage =
+		envelope.ok === false && usage && (error?.code === "INVALID_ARGUMENT" || error?.code === "SCHEMA_INVALID");
+	if (addUsage)
+		envelope.joiUsage = `${usage} For the exact CLI contract, call the same operation with args ["--help"].`;
 	const entry = envelope.data as { kind?: unknown; catalog?: unknown } | undefined;
 	const compactCatalog = entry?.kind === "task-entry" && Array.isArray(entry.catalog);
 	if (compactCatalog)
@@ -282,7 +311,7 @@ async function compactReceipt(stdout: string): Promise<{ text: string; fullOutpu
 				...(Array.isArray(diagnostics) && diagnostics.length > 0 ? { diagnostics } : {}),
 			};
 		});
-	if (!changed) return { text: compactCatalog ? JSON.stringify(envelope) : stdout };
+	if (!changed) return { text: compactCatalog || addUsage ? JSON.stringify(envelope) : stdout };
 	let fullOutputPath: string | undefined;
 	try {
 		fullOutputPath = await writeOutputFile("joi-harness", ".json", JSON.stringify(JSON.parse(stdout), null, 2));
@@ -350,22 +379,29 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 	pi.registerTool({
 		name: "harness_l3",
 		label: "HarnessL3",
-		description: "调用真实 HarnessL3 CLI 工作流，返回精简 JSON 回执；未登记项目自动初始化，超时自动返回请求状态。",
+		description:
+			'调用真实 HarnessL3 CLI 工作流，返回精简 JSON 回执；已有项目自动登记复用，新项目自动初始化。args 为 ["--help"] 时返回命令契约。',
 		executionMode: "sequential",
 		parameters: Type.Object({
 			operation: Type.Enum(operations),
-			args: Type.Array(Type.String(), { maxItems: 40 }),
+			args: Type.Array(Type.String(), {
+				maxItems: 40,
+				description:
+					'CLI arguments. For task select/read, first pass full taskId as a positional argument. Value options use "--flag=value"; boolean flags (e.g. --stage, --compact) take no value. For task read use "--skill=group/name" and optional "--path=relative-path".',
+			}),
 			request: Type.Optional(
 				Type.Record(Type.String(), Type.Unknown(), {
 					description:
-						"JSON request document for --file operations (task select etc.); requestId is aligned automatically.",
+						"JSON request document for --file operations; schemaVersion defaults to 1 and requestId is aligned. For task select omit binding to use task-owned defaults. For task read pass the full taskId in args.",
 				}),
 			),
 		}),
 		async execute(_id, { operation, args, request }, signal, _onUpdate, ctx) {
+			const help = !request && args.length === 1 && args[0] === "--help";
 			// Require equals syntax for flags so the request cannot override the host-owned root or operation.
 			if (
-				args.some(
+				!help &&
+				(args.some(
 					(arg) =>
 						/^--(?:data-dir|embed-origin|json|quiet-progress|help|version|repair-project-id|expected-config-hash)(?:=|$)/.test(
 							arg,
@@ -374,17 +410,25 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 						arg === "--file=-" ||
 						arg === "--file",
 				) ||
-				(operation === "worktree register" && (!args[0] || !isAbsolute(args[0]) || !isPathWithin(args[0], ctx.cwd)))
+					(operation === "worktree register" &&
+						(!args[0] || !isAbsolute(args[0]) || !isPathWithin(args[0], ctx.cwd))))
 			)
-				throw new Error("Use the current workspace, configured HarnessL3 data root and --flag=value syntax");
-			const finalArgs = [...args];
+				throw new Error(
+					"Use the current workspace and configured HarnessL3 data root. Value flags use --flag=value; boolean flags use --flag. Standalone --help is allowed.",
+				);
+			const finalArgs = args.flatMap((arg) => {
+				// Only normalize explicit boolean values for the documented selection switches.
+				if (operation !== "task select") return [arg];
+				const match = /^--(stage|compact)=(true|false)$/.exec(arg);
+				return match ? (match[2] === "true" ? [`--${match[1]}`] : []) : [arg];
+			});
 			let requestFile: string | undefined;
 			if (request) {
 				if (args.some((arg) => arg.startsWith("--file=")))
 					throw new Error("Pass either the request object or --file=, not both");
 				const requestId = typeof request.requestId === "string" ? request.requestId : randomUUID();
 				requestFile = join(tmpdir(), `joi-l3-request-${requestId}.json`);
-				await writeFile(requestFile, JSON.stringify({ ...request, requestId }), "utf8");
+				await writeFile(requestFile, JSON.stringify({ schemaVersion: 1, ...request, requestId }), "utf8");
 				finalArgs.push(`--file=${requestFile}`, `--request-id=${requestId}`);
 			} else {
 				const fileArg = args.find((arg) => arg.startsWith("--file="));
@@ -411,14 +455,18 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 			];
 			try {
 				let result = await invokeHarness(operationArgs, ctx.cwd, getAgentDir(), signal);
-				if (needsInitialization(result.stdout)) {
-					const init = await invokeHarness(["init"], ctx.cwd, getAgentDir(), signal);
+				const setup =
+					!result.timedOut && !help && operation !== "init" && operation !== "worktree register"
+						? await onboardingCommand(result.stdout, ctx.cwd)
+						: undefined;
+				if (setup) {
+					const initialized = await invokeHarness(setup, ctx.cwd, getAgentDir(), signal);
 					result =
-						parseEnvelope(init.stdout)?.ok === true
+						!initialized.timedOut && initialized.exitCode === 0 && parseEnvelope(initialized.stdout)?.ok === true
 							? await invokeHarness(operationArgs, ctx.cwd, getAgentDir(), signal)
-							: init;
+							: initialized;
 				}
-				const receipt = await compactReceipt(result.stdout);
+				const receipt = await compactReceipt(result.stdout, operation);
 				return {
 					content: [{ type: "text", text: receipt.text }],
 					details: {

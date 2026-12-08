@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "evidence": [
+    {
+      "id": "17878378-ac69-489c-92f3-be30b6f1ce24",
+      "kind": "source-code",
+      "claim": "harness_l3 initializes new workspaces or registers configured worktrees without rewriting their model and configuration, retries only successful setup, guides selection and archived file reads using the actual task-owned binding, accepts inline requests with aligned requestId, compacts receipts and exposes static command help.",
+      "location": { "path": "packages/coding-agent/src/joi/harness-workflow.ts" },
+      "hash": "40b33a13753cfdb297c0abbe28f0357f5e08cf8247bf18bb280b7083a0326d05",
+      "observedAt": "2026-12-08T07:49:27.134Z"
+    },
+    {
+      "id": "70055c1b-64c8-46d9-aa1a-1cf9760b1e64",
+      "kind": "source-code",
+      "claim": "invokeHarness runs the embedded CLI with a Joi-owned data root, retries the pre-dispatch HTTP 409 startup identity conflict once with the same request ID, and on exec timeout returns an automatic request status receipt marked timedOut.",
+      "location": { "path": "packages/coding-agent/src/joi/harness-runtime.ts" },
+      "hash": "970714c99a29d2b6459f8615dc3555db96b94b5a4f9641f42dca5b5a6f671f10",
+      "observedAt": "2026-12-08T06:42:41.507Z"
+    },
+    {
+      "id": "ece7ed17-48c0-41b1-8187-4f875652ce03",
+      "kind": "source-code",
+      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, argument recovery guidance and static help, receipt compaction, and the real extension runner's quiet rendering.",
+      "location": { "path": "packages/coding-agent/test/suite/joi-agent.test.ts" },
+      "hash": "625eeb650b8f54736e4f1f31183e223bda49a6abc0a89dbf8ced553bc9d1d230",
+      "observedAt": "2026-12-08T07:49:27.134Z"
+    },
+    {
+      "id": "2b359b4a-dba3-4ec8-b717-ace1e884bee6",
+      "kind": "document",
+      "claim": "AGENTS.md HarnessL3 Boundary discipline: the harnessl3 CLI is read-only reference; Joi-side Harness behavior lives in src/joi/harness-*.ts; Harness output reduction applies only to Harness tools.",
+      "location": { "path": "AGENTS.md" },
+      "hash": "b3ef5dfd9efdf3896e474039b0835418756403b6277ea08f0eb73ddea89c9080",
+      "observedAt": "2026-12-08T07:11:16.631Z"
+    },
+    {
+      "id": "f7afe0a7-89aa-45cf-889a-93b2662a424b",
+      "kind": "source-code",
+      "claim": "Renderer tests assert harness_l3 collapsed summaries hide the receipt, surface error code/message, expand available JSON or link to spilled full receipts, and harness_ask_user shows answered/waiting lines.",
+      "location": { "path": "packages/coding-agent/test/joi/harness-render.test.ts" },
+      "hash": "44b6b193ba74c94e167d69d01e5d9dbde8d89e021c6afa7ce3a1aaed70f5004a",
+      "observedAt": "2026-12-08T07:11:16.631Z"
+    },
+    {
+      "id": "f6aa5351-10da-44ab-850a-b0fbc23ca7bc",
+      "kind": "source-code",
+      "claim": "Joi's transcript resolver wraps built-in and registered tools without renderers; custom and historical fallback renderers remain intact, collapsed output is one line plus bounded error preview, and expansion delegates to the original renderer without result mutation.",
+      "location": { "path": "packages/coding-agent/src/joi/transcript.ts" },
+      "hash": "c53d13a47089bfb0ff6990679abea53c30677340d2348d326dcd46909de10a4f",
+      "observedAt": "2026-12-08T07:15:54.218Z"
+    },
+    {
+      "id": "4271c13b-1284-476d-829b-296f6f289964",
+      "kind": "source-code",
+      "claim": "Tests cover narrow-width quiet rendering, expanded full output, exit code and error preview, counts, saved edit diff, custom renderers, and Joi-only hidden thinking defaults.",
+      "location": { "path": "packages/coding-agent/test/joi/transcript.test.ts" },
+      "hash": "6808f923d672484d1c508e5dcb55813015a700d35aad9b33a1911eb3c6da04c2",
+      "observedAt": "2026-12-08T07:15:54.218Z"
+    }
+  ]
+}
