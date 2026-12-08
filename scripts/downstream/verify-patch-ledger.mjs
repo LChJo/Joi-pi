@@ -89,6 +89,16 @@ const joiUpgradeAdditions = new Set([
 	"packages/coding-agent/test/joi/transcript.test.ts",
 	"packages/coding-agent/test/joi/harness-runtime.test.ts",
 ]);
+// The owner approved versioning the AGENTS.md HarnessL3 boundary and the .harness project model.
+const joiHarnessModelRecord = "docs/downstream/joi-harness-model.md";
+const joiHarnessModelAdditions = new Set([
+	joiHarnessModelRecord,
+	".harness/project.json",
+	".harness/aliases.json",
+	".harness/evidence.json",
+	".harness/model/main.c4",
+]);
+const joiHarnessModelWiring = new Set(["AGENTS.md"]);
 const protectedHashes = {
 	"docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
 	"docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
@@ -251,6 +261,7 @@ try {
 		if ((joiReleaseAdditions.has(path) || joiReleaseWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-release.md") errors.push(`Missing Joi release authorization reference: ${path}`);
 		if ((joiTaskWorkflowAdditions.has(path) || joiTaskWorkflowWiring.has(path)) && entry?.authorization !== joiTaskWorkflowRecord) errors.push(`Missing Joi task workflow authorization reference: ${path}`);
 		if (joiUpgradeAdditions.has(path) && entry?.authorization !== joiUpgradeRecord) errors.push(`Missing Joi upgrade authorization reference: ${path}`);
+		if ((joiHarnessModelAdditions.has(path) || joiHarnessModelWiring.has(path)) && entry?.authorization !== joiHarnessModelRecord) errors.push(`Missing Joi harness model authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
 		if (Object.hasOwn(ptyFiles, path) && entry?.authorization !== ptyRecord) errors.push(`Missing PTY authorization reference: ${path}`);
@@ -288,6 +299,8 @@ function classify(path, type) {
 	if (type === "M" && joiReleaseWiring.has(path)) return "small";
 	if (type === "A" && joiTaskWorkflowAdditions.has(path)) return "addition";
 	if (type === "A" && joiUpgradeAdditions.has(path)) return "addition";
+	if (type === "A" && joiHarnessModelAdditions.has(path)) return "addition";
+	if (type === "M" && joiHarnessModelWiring.has(path)) return "small";
 	if (type === "M" && joiTaskWorkflowWiring.has(path)) return "small";
 	if (type === "A" && (joiModelNetworkAdditions.has(path) || joiBrandingAdditions.has(path))) return "addition";
 	if (type === "M" && (joiBrandingWiring.has(path) || joiLlmWiring.has(path))) return "small";
