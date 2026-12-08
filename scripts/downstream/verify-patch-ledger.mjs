@@ -86,8 +86,13 @@ const joiUpgradeAdditions = new Set([
 	"docs/downstream/catalog/v1.8.0/lock.json",
 	"docs/downstream/catalog/v1.8.0/models.all.json",
 	"packages/coding-agent/src/joi/transcript.ts",
+	"packages/coding-agent/src/joi/transcript-groups.ts",
 	"packages/coding-agent/test/joi/transcript.test.ts",
 	"packages/coding-agent/test/joi/harness-runtime.test.ts",
+]);
+const joiTranscriptWiring = new Set([
+	"packages/coding-agent/src/modes/interactive/components/assistant-message.ts",
+	"packages/coding-agent/src/modes/interactive/components/tool-execution.ts",
 ]);
 // The owner approved versioning the AGENTS.md HarnessL3 boundary and the .harness project model.
 const joiHarnessModelRecord = "docs/downstream/joi-harness-model.md";
@@ -260,7 +265,7 @@ try {
 		if (joiLlmWiring.has(path) && entry?.authorization !== "docs/downstream/joi-agent-implementation-report.md") errors.push(`Missing Joi llm integration authorization reference: ${path}`);
 		if ((joiReleaseAdditions.has(path) || joiReleaseWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-release.md") errors.push(`Missing Joi release authorization reference: ${path}`);
 		if ((joiTaskWorkflowAdditions.has(path) || joiTaskWorkflowWiring.has(path)) && entry?.authorization !== joiTaskWorkflowRecord) errors.push(`Missing Joi task workflow authorization reference: ${path}`);
-		if (joiUpgradeAdditions.has(path) && entry?.authorization !== joiUpgradeRecord) errors.push(`Missing Joi upgrade authorization reference: ${path}`);
+		if ((joiUpgradeAdditions.has(path) || joiTranscriptWiring.has(path)) && entry?.authorization !== joiUpgradeRecord) errors.push(`Missing Joi upgrade authorization reference: ${path}`);
 		if ((joiHarnessModelAdditions.has(path) || joiHarnessModelWiring.has(path)) && entry?.authorization !== joiHarnessModelRecord) errors.push(`Missing Joi harness model authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
@@ -299,6 +304,7 @@ function classify(path, type) {
 	if (type === "M" && joiReleaseWiring.has(path)) return "small";
 	if (type === "A" && joiTaskWorkflowAdditions.has(path)) return "addition";
 	if (type === "A" && joiUpgradeAdditions.has(path)) return "addition";
+	if (type === "M" && joiTranscriptWiring.has(path)) return "small";
 	if (type === "A" && joiHarnessModelAdditions.has(path)) return "addition";
 	if (type === "M" && joiHarnessModelWiring.has(path)) return "small";
 	if (type === "M" && joiTaskWorkflowWiring.has(path)) return "small";

@@ -213,6 +213,27 @@ export class ToolExecutionComponent extends Container {
 		this.updateDisplay();
 	}
 
+	/** Read live display metadata without running the renderer or changing the stored result. */
+	getTranscriptInfo(): {
+		name: string;
+		args: unknown;
+		renderers: ToolRenderers | undefined;
+		pending: boolean;
+		error: boolean;
+		hasImages: boolean;
+		outputPad: number;
+	} {
+		return {
+			name: this.toolName,
+			args: this.args,
+			renderers: this.toolDefinition,
+			pending: this.isPartial,
+			error: this.result?.isError ?? false,
+			hasImages: this.imageComponents.length > 0,
+			outputPad: this.outputPad,
+		};
+	}
+
 	setOutputPad(outputPad: number): void {
 		this.outputPad = outputPad;
 		this.updateDisplay();

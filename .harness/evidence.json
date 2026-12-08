@@ -44,18 +44,26 @@
     {
       "id": "f6aa5351-10da-44ab-850a-b0fbc23ca7bc",
       "kind": "source-code",
-      "claim": "Joi's transcript resolver wraps built-in and registered tools without renderers; custom and historical fallback renderers remain intact, collapsed output is one line plus bounded error preview, and expansion delegates to the original renderer without result mutation.",
+      "claim": "Joi's transcript resolver wraps built-in and registered tools without renderers; custom and historical fallback renderers remain intact, collapsed output is one line plus bounded error preview, expansion delegates to the original renderer without result mutation, and the quiet renderer identity and call summary are available to the group projection.",
       "location": { "path": "packages/coding-agent/src/joi/transcript.ts" },
-      "hash": "c53d13a47089bfb0ff6990679abea53c30677340d2348d326dcd46909de10a4f",
-      "observedAt": "2026-12-08T07:15:54.218Z"
+      "hash": "dce01813f64fea58dc565962c4015e2b3687f896e2a04882bb41448182776668",
+      "observedAt": "2026-12-08T10:06:31.854Z"
+    },
+    {
+      "id": "a0c6d2ea-625d-40c8-882c-f7612c7cdb53",
+      "kind": "source-code",
+      "claim": "The Joi transcript container groups consecutive quiet tool components and hidden tool-only assistant preludes into collapsed clickable summaries, shows pending and failed counts, delegates per-tool rendering and mouse events, maintains flat logical chat children and preserves custom cards, image output and assistant prose boundaries.",
+      "location": { "path": "packages/coding-agent/src/joi/transcript-groups.ts" },
+      "hash": "12e630b44e0d412c432cf05737ef17309a895d385db2965e1701df86103bc8a4",
+      "observedAt": "2026-12-08T10:06:31.854Z"
     },
     {
       "id": "4271c13b-1284-476d-829b-296f6f289964",
       "kind": "source-code",
-      "claim": "Tests cover narrow-width quiet rendering, expanded full output, exit code and error preview, counts, saved edit diff, custom renderers, and Joi-only hidden thinking defaults.",
+      "claim": "Tests cover narrow-width quiet rendering, expanded full output, exit code and error preview, counts, saved edit diff, custom renderers, Joi-only hidden thinking defaults, group boundaries and streaming append, independent expansion, global expansion and actual fullscreen TUI mouse interaction.",
       "location": { "path": "packages/coding-agent/test/joi/transcript.test.ts" },
-      "hash": "6808f923d672484d1c508e5dcb55813015a700d35aad9b33a1911eb3c6da04c2",
-      "observedAt": "2026-12-08T07:15:54.218Z"
+      "hash": "6a428eaf9c4111a8d48d41277bce294d227de598f85d0e21d5cbba913aa7d6be",
+      "observedAt": "2026-12-08T10:06:31.854Z"
     }
   ]
 }

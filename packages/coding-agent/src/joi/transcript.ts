@@ -13,6 +13,12 @@ import { VisualLinePreview } from "../modes/interactive/components/visual-trunca
 import { agentEdition } from "./edition.ts";
 
 const nativeNames = new Set(["bash", "powershell", "read", "edit", "write", "grep", "find", "ls"]);
+const quietRenderers = new WeakSet<ToolRenderers>();
+
+/** Identify Joi-owned quiet renderers without claiming plugin-specific cards. */
+export function isQuietToolRenderer(renderers: ToolRenderers | undefined): boolean {
+	return renderers !== undefined && quietRenderers.has(renderers);
+}
 
 /** Install a resolver for native and otherwise unrendered tools; custom extension cards keep their contracts. */
 export function joiTranscript(pi: ExtensionAPI): void {
@@ -55,7 +61,7 @@ export function quietToolRenderers(name: string, full?: ToolRenderers): ToolRend
 		box.addChild(component);
 		return box;
 	}
-	return {
+	const renderers: ToolRenderers = {
 		renderShell: "self",
 		renderCall(args, theme, context) {
 			const current = state(context);
@@ -129,6 +135,8 @@ export function quietToolRenderers(name: string, full?: ToolRenderers): ToolRend
 			return box;
 		},
 	};
+	quietRenderers.add(renderers);
+	return renderers;
 }
 
 class QuietLine implements Component {
@@ -161,7 +169,8 @@ function lineText(value: unknown): string {
 	return typeof value === "string" ? stripVTControlCharacters(value).replace(/\s+/g, " ").trim() : "";
 }
 
-function callSummary(name: string, value: unknown): string {
+/** Share the argument summary between individual rows and their group header. */
+export function callSummary(name: string, value: unknown): string {
 	const args = record(value) ?? {};
 	const path = lineText(shortenPath(args.path ?? args.file_path));
 	switch (name) {

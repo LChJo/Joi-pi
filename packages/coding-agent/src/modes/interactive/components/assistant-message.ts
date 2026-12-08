@@ -104,6 +104,20 @@ export class AssistantMessageComponent extends Container {
 		}
 	}
 
+	/** Hidden, tool-only messages can be folded into a quiet tool group without hiding assistant prose. */
+	isHiddenToolPrelude(): boolean {
+		for (const hidden of this.thinkingVisibilityOverrides.values()) {
+			if (!hidden) return false;
+		}
+		return (
+			this.hasToolCalls &&
+			this.hideThinkingBlock &&
+			(this.hiddenThinkingLabel === "Thinking..." || !this.hiddenThinkingLabel.trim()) &&
+			this.lastMessage?.stopReason !== "length" &&
+			!this.lastMessage?.content.some((block) => block.type === "text" && block.text.trim())
+		);
+	}
+
 	override render(width: number): readonly string[] {
 		const lines = super.render(width);
 		if (this.hasToolCalls || lines.length === 0) {

@@ -1,12 +1,17 @@
-import { Text, type TUI, visibleWidth } from "@earendil-works/pi-tui";
+import type { AssistantMessage } from "@earendil-works/pi-ai";
+import { Text, type TUI, type TuiMouseEvent, visibleWidth } from "@earendil-works/pi-tui";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { VirtualTerminal } from "../../../tui/test/virtual-terminal.ts";
 import type { ExtensionAPI, ToolRendererResolver } from "../../src/core/extensions/types.ts";
 import { SettingsManager } from "../../src/core/settings-manager.ts";
 import { withBuiltInRenderers } from "../../src/core/tools/renderers/index.ts";
 import { setAgentEdition } from "../../src/joi/edition.ts";
 import { joiTranscript, quietToolRenderers } from "../../src/joi/transcript.ts";
+import { JoiTranscriptContainer } from "../../src/joi/transcript-groups.ts";
+import { AssistantMessageComponent } from "../../src/modes/interactive/components/assistant-message.ts";
 import { ToolExecutionComponent } from "../../src/modes/interactive/components/tool-execution.ts";
 import { initTheme } from "../../src/modes/interactive/theme/theme.ts";
+import { createInteractiveTui } from "../../src/modes/interactive/tui-renderer.ts";
 import { stripAnsi } from "../../src/utils/ansi.ts";
 
 function createRow(name: string, args: Record<string, unknown>) {
@@ -28,6 +33,61 @@ function visible(row: ToolExecutionComponent, width = 100): string {
 		.map(stripAnsi)
 		.filter((line) => line.trim())
 		.join("\n");
+}
+
+function assistantPrelude(id: string, hidden = true, text?: string): AssistantMessageComponent {
+	const content: AssistantMessage["content"] = [
+		{ type: "thinking", thinking: `reasoning ${id}` },
+		...(text ? [{ type: "text" as const, text }] : []),
+		{ type: "toolCall", id, name: "bash", arguments: { command: id } },
+	];
+	return new AssistantMessageComponent(
+		{
+			role: "assistant",
+			content,
+			api: "openai-responses",
+			provider: "openai",
+			model: "fixture",
+			usage: {
+				input: 0,
+				output: 0,
+				cacheRead: 0,
+				cacheWrite: 0,
+				totalTokens: 0,
+				cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+			},
+			stopReason: "toolUse",
+			timestamp: 0,
+		},
+		hidden,
+	);
+}
+
+function renderChat(chat: JoiTranscriptContainer, width = 100): string[] {
+	return chat
+		.render(width)
+		.map(stripAnsi)
+		.filter((line) => line.trim());
+}
+
+function click(chat: JoiTranscriptContainer, target: string, width = 100): void {
+	const lines = chat.render(width);
+	const y = lines.findIndex((line) => stripAnsi(line).includes(target));
+	expect(y).toBeGreaterThanOrEqual(0);
+	const event: TuiMouseEvent = {
+		type: "click",
+		button: "left",
+		x: 2,
+		y,
+		screenX: 2,
+		screenY: y,
+		width,
+		height: lines.length,
+		shift: false,
+		alt: false,
+		ctrl: false,
+	};
+	expect(chat.handleMouse(event)?.handled).toBe(true);
 }
 
 describe("Joi quiet transcript", () => {
@@ -125,5 +185,119 @@ describe("Joi quiet transcript", () => {
 		expect(visible(row)).toContain("very detailed result");
 		setAgentEdition("pi");
 		expect(resolver?.("unknown", () => undefined)).toBeUndefined();
+	});
+
+	it("groups consecutive quiet calls across hidden tool-only thinking and expands compact member rows independently", () => {
+		const chat = new JoiTranscriptContainer();
+		const first = createRow("bash", { command: "first command" });
+		const second = createRow("bash", { command: "second command" });
+		chat.addChild(assistantPrelude("first"));
+		chat.addChild(first);
+		chat.addChild(assistantPrelude("second"));
+		chat.addChild(second);
+		first.updateResult({ content: [{ type: "text", text: "FIRST_OUTPUT" }], isError: false });
+		expect(renderChat(chat)).toEqual([expect.stringContaining("2 tool calls · bash second command · 1 running")]);
+		second.updateResult({ content: [{ type: "text", text: "SECOND_OUTPUT" }], isError: false });
+		expect(renderChat(chat)).toEqual([expect.stringContaining("▸ 2 tool calls · bash second command · ✓")]);
+		click(chat, "2 tool calls");
+		const expanded = renderChat(chat);
+		expect(expanded).toHaveLength(3);
+		expect(expanded[0]).toContain("▾ 2 tool calls");
+		expect(expanded[1]).toContain("first command");
+		expect(expanded[2]).toContain("second command");
+		expect(expanded.join("\n")).not.toContain("FIRST_OUTPUT");
+		click(chat, "first command");
+		expect(renderChat(chat).join("\n")).toContain("FIRST_OUTPUT");
+		expect(renderChat(chat).join("\n")).not.toContain("SECOND_OUTPUT");
+		click(chat, "2 tool calls");
+		expect(renderChat(chat)).toHaveLength(1);
+		expect(chat.children).toContain(first);
+		expect(chat.children).toContain(second);
+	});
+
+	it("keeps groups stable while appending calls, surfaces errors, and honors global expansion", () => {
+		const chat = new JoiTranscriptContainer();
+		const first = createRow("bash", { command: "first command" });
+		first.updateResult({ content: [{ type: "text", text: "first output" }], isError: false });
+		chat.addChild(first);
+		click(chat, "1 tool call");
+		const second = createRow("bash", { command: "bad command" });
+		chat.addChild(second);
+		second.updateResult({ content: [{ type: "text", text: "failure diagnostic" }], isError: true });
+		expect(renderChat(chat)[0]).toContain("▾ 2 tool calls");
+		expect(renderChat(chat)[0]).toContain("1 failed");
+		chat.setGroupsExpanded(false);
+		expect(renderChat(chat, 34)).toHaveLength(1);
+		expect(renderChat(chat, 34)[0]).toContain("1 failed");
+		expect(visibleWidth(renderChat(chat, 34)[0]!)).toBeLessThanOrEqual(34);
+		for (const row of [first, second]) row.setExpanded(true);
+		chat.setGroupsExpanded(true);
+		expect(renderChat(chat).join("\n")).toContain("failure diagnostic");
+		expect(renderChat(chat).join("\n")).toContain("first output");
+		chat.clear();
+		expect(chat.render(80)).toEqual([]);
+	});
+
+	it("preserves assistant prose, explicitly visible thinking, and custom cards as group boundaries", () => {
+		const chat = new JoiTranscriptContainer();
+		const custom = new ToolExecutionComponent(
+			"harness_l3",
+			"custom",
+			{},
+			{},
+			{
+				renderCall: () => new Text("Harness receipt", 0, 0),
+			},
+			{ requestRender: () => {} } as unknown as TUI,
+			process.cwd(),
+		);
+		chat.addChild(createRow("bash", { command: "one" }));
+		chat.addChild(assistantPrelude("prose", true, "Visible progress update"));
+		chat.addChild(createRow("bash", { command: "two" }));
+		chat.addChild(custom);
+		chat.addChild(assistantPrelude("visible", false));
+		chat.addChild(createRow("bash", { command: "three" }));
+		const rendered = renderChat(chat).join("\n");
+		expect(rendered.match(/1 tool call/g)).toHaveLength(3);
+		expect(rendered).toContain("Visible progress update");
+		expect(rendered).toContain("reasoning visible");
+		expect(rendered).toContain("Harness receipt");
+	});
+
+	it("renders and toggles the grouped transcript through the real fullscreen TUI mouse path", async () => {
+		const terminal = new VirtualTerminal(80, 18);
+		const ui = createInteractiveTui({
+			tuiMode: "fullscreen",
+			showHardwareCursor: false,
+			logDirectory: process.cwd(),
+			terminal,
+		});
+		const chat = new JoiTranscriptContainer();
+		for (const command of ["first command", "second command", "third command"]) {
+			chat.addChild(assistantPrelude(command));
+			const row = createRow("bash", { command });
+			row.updateResult({ content: [{ type: "text", text: "OUTPUT" }], isError: false });
+			chat.addChild(row);
+		}
+		ui.addChild(chat);
+		ui.start();
+		try {
+			ui.renderNow();
+			await terminal.flush();
+			const collapsed = terminal.getViewport();
+			const y = collapsed.findIndex((line) => line.includes("3 tool calls"));
+			expect(y).toBeGreaterThanOrEqual(0);
+			expect(collapsed.join("\n")).not.toContain("first command");
+			terminal.sendInput(`\x1b[<0;3;${y + 1}M`);
+			terminal.sendInput(`\x1b[<0;3;${y + 1}m`);
+			ui.renderNow();
+			await terminal.flush();
+			const expanded = terminal.getViewport().join("\n");
+			expect(expanded).toContain("first command");
+			expect(expanded).toContain("second command");
+			expect(expanded).not.toContain("OUTPUT");
+		} finally {
+			ui.stop();
+		}
 	});
 });

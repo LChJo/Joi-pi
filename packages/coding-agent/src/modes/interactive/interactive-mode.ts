@@ -138,6 +138,7 @@ import { addMcpServerConfig } from "../../extensions/mcp/config.ts";
 import { agentEdition } from "../../joi/edition.ts";
 import { checkForNewAgentVersion, JOI_RELEASE_URL } from "../../joi/release.ts";
 import { canonicalRoot, ensureWeb, webUrl } from "../../joi/service.ts";
+import { JoiTranscriptContainer } from "../../joi/transcript-groups.ts";
 import { getChangelogPath, getNewEntries, normalizeChangelogLinks, parseChangelog } from "../../utils/changelog.ts";
 import { copyToClipboard, readClipboardFilePaths, readClipboardText } from "../../utils/clipboard.ts";
 import { extensionForImageMimeType, readClipboardImage } from "../../utils/clipboard-image.ts";
@@ -783,7 +784,7 @@ export class InteractiveMode {
 		this.ui.setClearOnShrink(this.settingsManager.getClearOnShrink());
 		this.headerContainer = new Container();
 		this.loadedResourcesContainer = new Container();
-		this.chatContainer = new Container();
+		this.chatContainer = agentEdition === "joi" ? new JoiTranscriptContainer() : new Container();
 		this.documentContainer = new Container();
 		this.documentContainer.addChild(this.headerContainer);
 		this.documentContainer.addChild(this.loadedResourcesContainer);
@@ -4905,6 +4906,7 @@ export class InteractiveMode {
 		if (expanded === this.toolOutputExpanded) return;
 
 		this.toolOutputExpanded = expanded;
+		if (this.chatContainer instanceof JoiTranscriptContainer) this.chatContainer.setGroupsExpanded(expanded);
 		const activeHeader = this.customHeader ?? this.builtInHeader;
 		if (isExpandable(activeHeader)) {
 			activeHeader.setExpanded(expanded);
