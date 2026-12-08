@@ -12,7 +12,8 @@ import { getTextOutput, renderToolPath } from "../core/tools/render-utils.ts";
 import { sliceHead, sliceTail } from "../core/tools/truncate.ts";
 import { type AskUserResult, askUser, askUserParams } from "../extensions/harness/downstream/ask-user.ts";
 import { keyHint } from "../modes/interactive/components/keybinding-hints.ts";
-import type { Theme } from "../modes/interactive/theme/theme.ts";
+import { ThemedText } from "../modes/interactive/components/themed-text.ts";
+import { type Theme, theme } from "../modes/interactive/theme/theme.ts";
 import { writeOutputFile } from "../utils/output-files.ts";
 import { isPathWithin } from "../utils/paths.ts";
 import { harnessAvailable, invokeHarness } from "./harness-runtime.ts";
@@ -333,20 +334,25 @@ async function compactReceipt(
 	return { text: JSON.stringify(envelope), fullOutputPath };
 }
 
+/** Show bundled runtime availability in startup resources, never in the persistent footer. */
+export function harnessStartupSection(showListing: boolean): Text | undefined {
+	const available = harnessAvailable();
+	if (available && !showListing) return undefined;
+	return new ThemedText(
+		() =>
+			`${theme.fg(available ? "mdHeading" : "warning", "[HarnessL3]")}\n${theme.fg(
+				available ? "dim" : "warning",
+				available ? "  ready" : "  bundled runtime unavailable",
+			)}`,
+		0,
+		0,
+	);
+}
+
 /** Install Joi's working, model-directed Harness lifecycle by default. */
 export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 	pi.on("before_agent_start", (event) => {
 		event.systemPromptOptions.appendSystemPrompt += `\n${workflow}`;
-	});
-	pi.on("session_start", (_event, ctx) => {
-		if (ctx.mode === "tui")
-			ctx.ui.setStatus(
-				"harness",
-				harnessAvailable() ? "HarnessL3: ready" : "HarnessL3: bundled runtime unavailable",
-			);
-	});
-	pi.on("session_shutdown", (_event, ctx) => {
-		if (ctx.mode === "tui") ctx.ui.setStatus("harness", undefined);
 	});
 	pi.registerTool({
 		name: "harness_ask_user",

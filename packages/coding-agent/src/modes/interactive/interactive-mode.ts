@@ -136,6 +136,7 @@ import { hasTrustRequiringProjectResources, ProjectTrustStore } from "../../core
 import { getUsageCostBreakdown } from "../../core/usage-totals.ts";
 import { addMcpServerConfig } from "../../extensions/mcp/config.ts";
 import { agentEdition } from "../../joi/edition.ts";
+import { harnessStartupSection } from "../../joi/harness-workflow.ts";
 import { checkForNewAgentVersion, JOI_RELEASE_URL } from "../../joi/release.ts";
 import { canonicalRoot, ensureWeb, webUrl } from "../../joi/service.ts";
 import { JoiTranscriptContainer } from "../../joi/transcript-groups.ts";
@@ -2132,6 +2133,14 @@ export class InteractiveMode {
 				const extensionLabels = this.getCompactExtensionLabels(extensions);
 				const extensionCompactList = () => formatCompactList(extensionLabels);
 				addLoadedSection("Extensions", extensionCompactList, extList, "mdHeading");
+			}
+		}
+
+		if (agentEdition === "joi") {
+			const harness = harnessStartupSection(showListing);
+			if (harness) {
+				this.loadedResourcesContainer.addChild(harness);
+				this.loadedResourcesContainer.addChild(new Spacer(1));
 			}
 		}
 

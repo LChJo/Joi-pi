@@ -10,6 +10,7 @@
 
 - Joi now automatically compacts above 75% of the selected model's known context window by default, unless an explicit reserve is configured.
 - Joi groups consecutive quiet tool calls into a collapsed summary, with per-group and per-tool expansion, while preserving custom cards and visible assistant content.
+- Joi shows HarnessL3 availability in startup resources instead of reserving a persistent footer row.
 
 ### Fixed
 

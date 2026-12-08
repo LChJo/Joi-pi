@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { stripVTControlCharacters } from "node:util";
 import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
+import { Container } from "@earendil-works/pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as config from "../../src/config.ts";
 import { getPackageDir } from "../../src/config.ts";
@@ -14,7 +16,9 @@ import { createMcpExtension } from "../../src/extensions/mcp/index.ts";
 import { setAgentEdition } from "../../src/joi/edition.ts";
 import { joiHarnessWorkflow } from "../../src/joi/harness-workflow.ts";
 import { joiTranscript } from "../../src/joi/transcript.ts";
-import { createHarness, getToolResult, type Harness } from "./harness.ts";
+import { InteractiveMode } from "../../src/modes/interactive/interactive-mode.ts";
+import { initTheme } from "../../src/modes/interactive/theme/theme.ts";
+import { createHarness, createTestUiContext, getToolResult, type Harness } from "./harness.ts";
 
 describe("Joi native agent profile", () => {
 	let harness: Harness | undefined;
@@ -24,6 +28,54 @@ describe("Joi native agent profile", () => {
 		harness?.cleanup();
 		vi.unstubAllEnvs();
 	});
+	it.each([
+		{ edition: "joi", quiet: false, available: true, expected: "ready" },
+		{ edition: "joi", quiet: true, available: true, expected: undefined },
+		{ edition: "joi", quiet: false, available: false, expected: "bundled runtime unavailable" },
+		{ edition: "joi", quiet: true, available: false, expected: "bundled runtime unavailable" },
+		{ edition: "pi", quiet: false, available: true, expected: undefined },
+	] as const)(
+		"shows Harness availability only in startup resources ($edition, quiet=$quiet, available=$available)",
+		async ({ edition, quiet, available, expected }) => {
+			setAgentEdition(edition);
+			initTheme("dark");
+			harness = await createHarness({ extensionFactories: [joiHarnessWorkflow] });
+			const cli = join(harness.tempDir, "fake-harness.mjs");
+			if (available) writeFileSync(cli, "");
+			vi.spyOn(config, "getJoiHarnessPath").mockReturnValue(cli);
+			const setStatus = vi.fn<(key: string, text: string | undefined) => void>();
+			await harness.session.bindExtensions({
+				mode: "tui",
+				uiContext: createTestUiContext({ setStatus }),
+			});
+			const startup = {
+				loadedResourcesContainer: new Container(),
+				session: harness.session,
+				shouldShowStartupDetails: () => !quiet,
+				getStartupExpansionState: () => false,
+				buildScopeGroups: () => [],
+				getCompactExtensionLabels: () => ["fixture.ts"],
+				getBuiltInCommandConflictDiagnostics: () => [],
+			};
+			const showLoadedResources = Reflect.get(InteractiveMode.prototype, "showLoadedResources") as (
+				this: typeof startup,
+				options: { extensions: Array<{ path: string }>; showDiagnosticsWhenQuiet: boolean },
+			) => void;
+			const options = { extensions: [{ path: "fixture.ts" }], showDiagnosticsWhenQuiet: true };
+			// Reload uses the same resource renderer; the section must be replaced, not duplicated.
+			for (let i = 0; i < 2; i++) showLoadedResources.call(startup, options);
+			const text = stripVTControlCharacters(startup.loadedResourcesContainer.render(80).join("\n"));
+			if (expected) {
+				expect(text.match(/\[HarnessL3\]/g)).toHaveLength(1);
+				expect(text).toContain(expected);
+				if (!quiet) expect(text.indexOf("[Extensions]")).toBeLessThan(text.indexOf("[HarnessL3]"));
+			} else {
+				expect(text).not.toContain("[HarnessL3]");
+			}
+			await harness.session.extensionRunner.emit({ type: "session_shutdown", reason: "quit" });
+			expect(setStatus.mock.calls.some(([key]) => key === "harness")).toBe(false);
+		},
+	);
 	it("resolves quiet native renderers through the real extension runner", async () => {
 		setAgentEdition("joi");
 		const mcp = createMcpExtension({ loadConfig: () => ({ servers: [], errors: [] }) });
