@@ -985,7 +985,7 @@ export class SettingsManager {
 	}
 
 	getHideThinkingBlock(): boolean {
-		return this.settings.hideThinkingBlock ?? SETTINGS_DEFAULTS.hideThinkingBlock;
+		return this.settings.hideThinkingBlock ?? (agentEdition === "joi" || SETTINGS_DEFAULTS.hideThinkingBlock);
 	}
 
 	getExternalEditorCommand(): string {

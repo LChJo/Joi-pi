@@ -3,6 +3,7 @@ import { execFile, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { getJoiHarnessPath } from "../config.ts";
 
 export interface HarnessInvocation {
@@ -90,7 +91,30 @@ function execHarness(
 	});
 }
 
-/** Run one fixed CLI operation without a shell; on exec timeout, reconcile via request status instead of failing the turn. */
+function serviceStartupConflict(stdout: string, requestId: string): boolean {
+	try {
+		// Only the CLI's pre-dispatch health-probe conflict is safe to replay. RPC errors use a different envelope.
+		const receipt: unknown = JSON.parse(stdout);
+		if (!receipt || typeof receipt !== "object" || !("ok" in receipt) || receipt.ok !== false) return false;
+		if (!("requestId" in receipt) || receipt.requestId !== requestId || !("error" in receipt)) return false;
+		const error = receipt.error;
+		if (!error || typeof error !== "object" || !("code" in error) || error.code !== "SERVICE_CONFLICT") return false;
+		if (!("details" in error) || !error.details || typeof error.details !== "object") return false;
+		const details = error.details;
+		return (
+			"state" in details &&
+			details.state === "conflict" &&
+			"reason" in details &&
+			details.reason === "protocol-or-identity-mismatch" &&
+			"httpStatus" in details &&
+			details.httpStatus === 409
+		);
+	} catch {
+		return false;
+	}
+}
+
+/** Run a fixed CLI operation, retry a startup conflict once, and reconcile exec timeouts via request status. */
 export async function invokeHarness(
 	args: string[],
 	cwd: string,
@@ -101,7 +125,14 @@ export async function invokeHarness(
 	const requestId = suppliedId ?? randomUUID();
 	const fullArgs = [...args, ...(!suppliedId ? [`--request-id=${requestId}`] : [])];
 	try {
-		return { requestId, ...(await execHarness(fullArgs, cwd, root, signal, 125000)) };
+		let result = await execHarness(fullArgs, cwd, root, signal, 125000);
+		if (result.exitCode === 3 && serviceStartupConflict(result.stdout, requestId)) {
+			// A replacement daemon may have bound the previous port before publishing its new descriptor.
+			// Let the CLI reread and authenticate it; preserve the original request ID and never remove service files.
+			await delay(250, undefined, { signal });
+			result = await execHarness(fullArgs, cwd, root, signal, 125000);
+		}
+		return { requestId, ...result };
 	} catch (error) {
 		if (signal?.aborted)
 			throw new Error(`HarnessL3 request ${requestId} was aborted; reconcile request status before retrying`);

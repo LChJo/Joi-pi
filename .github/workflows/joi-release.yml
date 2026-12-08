@@ -98,7 +98,7 @@ jobs:
       - name: Install Joi dependencies
         run: npm ci --ignore-scripts
       - name: Verify the downstream patch ledger
-        run: npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f
+        run: npm run check:patch-ledger
       - name: Build Joi from the pinned catalog
         run: npm run build:offline
       - name: Check Joi sources
@@ -107,7 +107,7 @@ jobs:
           git diff --exit-code
       - name: Run update and edition regression tests
         working-directory: packages/coding-agent
-        run: node ../../node_modules/vitest/dist/cli.js --run test/joi/release.test.ts test/joi/branding-web.test.ts test/version-check.test.ts
+        run: node ../../node_modules/vitest/dist/cli.js --run test/joi/release.test.ts test/joi/branding-web.test.ts test/joi/transcript.test.ts test/joi/harness-runtime.test.ts test/joi/harness-render.test.ts test/version-check.test.ts
       - name: Pack, install and smoke-test the actual release
         run: |
           mkdir -p .artifacts

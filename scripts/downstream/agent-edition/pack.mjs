@@ -53,7 +53,7 @@ for (const path of [...harnessManifest.files, "package.json", "package-lock.json
 const dependencyCache = process.env.JOI_HARNESS_NPM_CACHE;
 npm(["ci", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund", ...(dependencyCache ? ["--cache", dependencyCache] : [])], embedded, { stdio: ["ignore", "ignore", "inherit"] });
 writeFileSync(join(destination, "UPSTREAM.json"), JSON.stringify({
-	upstream: "Pi v1.7.0", head: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
+	upstream: `Pi v${JSON.parse(readFileSync(join(source, "package.json"), "utf8")).version}`, head: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
 	uncommittedProductSlice: Boolean(execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], { cwd: root, encoding: "utf8" }).trim()), cliSha256: hash(join(destination, "dist/bundle/joi-cli.js")),
 	serverSha256: hash(join(destination, "dist/bundle/joi-server.js")),
 	harness: { version: harnessManifest.version, sourceCommit: info.sourceCommit, sourceDirty: info.sourceDirty, patchSha256: patchHash, runtimeHash: info.runtimeHash, lockHash: info.lockHash, webSha256: hash(join(embedded, "build/web/index.html")) },

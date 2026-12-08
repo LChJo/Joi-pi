@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const baseline = "fb0fe823539f6d04850f6e34748c01f01f212e1f";
+const baseline = "867444aa64f64a5dd69efe74a620530fa5fd37ea";
 // Current IMPLEMENT authorization is confined to this product slice; historical bindings stay below.
 const joiAdditions = new Set([
 	"packages/coding-agent/src/joi-cli.ts",
@@ -80,6 +80,15 @@ const joiTaskWorkflowWiring = new Set([
 	"packages/coding-agent/src/core/settings-manager.ts",
 	"packages/coding-agent/test/settings-manager-compaction.test.ts",
 ]);
+const joiUpgradeRecord = "docs/downstream/joi-v1.8.0-upgrade.md";
+const joiUpgradeAdditions = new Set([
+	joiUpgradeRecord,
+	"docs/downstream/catalog/v1.8.0/lock.json",
+	"docs/downstream/catalog/v1.8.0/models.all.json",
+	"packages/coding-agent/src/joi/transcript.ts",
+	"packages/coding-agent/test/joi/transcript.test.ts",
+	"packages/coding-agent/test/joi/harness-runtime.test.ts",
+]);
 const protectedHashes = {
 	"docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
 	"docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
@@ -136,14 +145,14 @@ const revisionsV4 = [
 
 try {
 	const args = process.argv.slice(2);
-	let base = "baseline/v1.7.0";
+	let base = "baseline/v1.8.0";
 	let explain = false;
 	for (let i = 0; i < args.length; i++) {
 		if (args[i] === "--explain") explain = true;
 		else if (args[i] === "--base" && args[i + 1]) base = args[++i];
 		else throw new Error(`Unknown or incomplete argument: ${args[i]}`);
 	}
-	if (git("rev-parse", "--verify", `${base}^{commit}`).trim() !== baseline) throw new Error("Base must resolve to fixed v1.7.0 SHA; fetch baseline history/tags, do not reset the base");
+	if (git("rev-parse", "--verify", `${base}^{commit}`).trim() !== baseline) throw new Error("Base must resolve to fixed v1.8.0 SHA; fetch baseline history/tags, do not reset the base");
 	const errors = [];
 	const bindings = jsonBlock("docs/downstream/b03-exception.md");
 	if (Object.keys(bindings).length !== 9) errors.push("Exception record must contain exactly nine bindings");
@@ -241,6 +250,7 @@ try {
 		if (joiLlmWiring.has(path) && entry?.authorization !== "docs/downstream/joi-agent-implementation-report.md") errors.push(`Missing Joi llm integration authorization reference: ${path}`);
 		if ((joiReleaseAdditions.has(path) || joiReleaseWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-release.md") errors.push(`Missing Joi release authorization reference: ${path}`);
 		if ((joiTaskWorkflowAdditions.has(path) || joiTaskWorkflowWiring.has(path)) && entry?.authorization !== joiTaskWorkflowRecord) errors.push(`Missing Joi task workflow authorization reference: ${path}`);
+		if (joiUpgradeAdditions.has(path) && entry?.authorization !== joiUpgradeRecord) errors.push(`Missing Joi upgrade authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
 		if (Object.hasOwn(ptyFiles, path) && entry?.authorization !== ptyRecord) errors.push(`Missing PTY authorization reference: ${path}`);
@@ -277,6 +287,7 @@ function classify(path, type) {
 	if (type === "A" && joiReleaseAdditions.has(path)) return "addition";
 	if (type === "M" && joiReleaseWiring.has(path)) return "small";
 	if (type === "A" && joiTaskWorkflowAdditions.has(path)) return "addition";
+	if (type === "A" && joiUpgradeAdditions.has(path)) return "addition";
 	if (type === "M" && joiTaskWorkflowWiring.has(path)) return "small";
 	if (type === "A" && (joiModelNetworkAdditions.has(path) || joiBrandingAdditions.has(path))) return "addition";
 	if (type === "M" && (joiBrandingWiring.has(path) || joiLlmWiring.has(path))) return "small";

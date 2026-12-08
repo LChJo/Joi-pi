@@ -130,7 +130,7 @@ describe("Harness tool renderers", () => {
 		expect(text).toContain("requestId flag and JSON requestId differ");
 	});
 
-	it("harness_l3 expanded shows semantic receipt details rather than the raw JSON", () => {
+	it("harness_l3 expanded shows semantic details and the available receipt", () => {
 		const receipt = JSON.stringify({
 			ok: true,
 			data: {
@@ -150,8 +150,8 @@ describe("Harness tool renderers", () => {
 		expect(text).toContain("1 skill available");
 		expect(text).toContain("Request ID: req");
 		expect(text).toContain("/web");
-		expect(text).not.toContain("hidden-body");
-		expect(text).not.toContain(receipt);
+		expect(text).toContain("hidden-body");
+		expect(text).toContain('"kind": "task-entry"');
 	});
 
 	it.each([false, true])("keeps call headers compact, expanded=%s", (expanded) => {

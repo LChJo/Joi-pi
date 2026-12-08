@@ -16,7 +16,7 @@ test("real baseline clone: inventory, policy, protected hashes and recovery", ()
 	try {
 		const clone = join(temp, "repo");
 		git("clone", "--quiet", "--shared", "--no-checkout", root, clone);
-		const baseline = "fb0fe823539f6d04850f6e34748c01f01f212e1f";
+		const baseline = "867444aa64f64a5dd69efe74a620530fa5fd37ea";
 		execFileSync("git", ["read-tree", baseline], { cwd: clone });
 		const archive = execFileSync("git", ["archive", baseline], { cwd: root, maxBuffer: 128 * 1024 * 1024 });
 		execFileSync("tar", ["-xf", "-"], { cwd: clone, input: archive });

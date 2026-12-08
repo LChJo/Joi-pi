@@ -179,6 +179,8 @@ function renderHarnessReceipt(
 			lines.push(theme.fg("muted", "Full receipt: ") + renderToolPath(fullOutputPath, theme, context.cwd));
 		else if (fullOutputError) lines.push(theme.fg("warning", `Full receipt unavailable: ${fullOutputError}`));
 		else lines.push(theme.fg("muted", "Receipt in session history; Harness workspace: /web"));
+		// An expanded, non-spilled receipt is inspectable without leaving the transcript.
+		if (envelope && !fullOutputPath) lines.push(theme.fg("toolOutput", JSON.stringify(envelope, null, 2)));
 	} else {
 		lines[lines.length - 1] += theme.fg("muted", ` · ${keyHint("app.tools.expand", "for details")}`);
 	}

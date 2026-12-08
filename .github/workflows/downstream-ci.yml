@@ -40,7 +40,7 @@ jobs:
           mkdir -p .artifacts/downstream-ci
           set -o pipefail
           # The downstream baseline tag is local until publication; pin the same verified commit in CI.
-          npm run check:patch-ledger -- --base fb0fe823539f6d04850f6e34748c01f01f212e1f --explain 2>&1 | tee .artifacts/downstream-ci/patch-ledger.txt
+          npm run check:patch-ledger -- --explain 2>&1 | tee .artifacts/downstream-ci/patch-ledger.txt
           node --test scripts/downstream/verify-patch-ledger.test.mjs
       - name: Install, build, check, scoped tests and smoke
         run: |

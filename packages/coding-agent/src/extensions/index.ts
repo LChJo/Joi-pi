@@ -1,6 +1,7 @@
 import type { InlineExtension } from "../core/extensions/types.ts";
 import { joiHarnessWorkflow } from "../joi/harness-workflow.ts";
 import { joiTaskWorkflow } from "../joi/task-workflow.ts";
+import { joiTranscript } from "../joi/transcript.ts";
 import codemodeExtension from "./codemode/index.ts";
 import harnessExtension from "./harness/index.ts";
 import llamaExtension from "./llama/index.ts";
@@ -24,5 +25,8 @@ export function useJoiBuiltInExtensions(): void {
 	);
 	if (!builtInExtensions.some((extension) => extension.name === "task-workflow")) {
 		builtInExtensions.push({ name: "task-workflow", factory: joiTaskWorkflow, replaceable: true, builtin: true });
+	}
+	if (!builtInExtensions.some((extension) => extension.name === "quiet-transcript")) {
+		builtInExtensions.push({ name: "quiet-transcript", factory: joiTranscript, builtin: true });
 	}
 }

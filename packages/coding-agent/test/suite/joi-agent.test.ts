@@ -8,9 +8,11 @@ import { createAgentSessionServices } from "../../src/core/agent-session-service
 import { AuthStorage } from "../../src/core/auth-storage.ts";
 import { ModelRuntime } from "../../src/core/model-runtime.ts";
 import { SettingsManager } from "../../src/core/settings-manager.ts";
+import { withBuiltInRenderers } from "../../src/core/tools/renderers/index.ts";
 import { builtInExtensions, useJoiBuiltInExtensions } from "../../src/extensions/index.ts";
 import { setAgentEdition } from "../../src/joi/edition.ts";
 import { joiHarnessWorkflow } from "../../src/joi/harness-workflow.ts";
+import { joiTranscript } from "../../src/joi/transcript.ts";
 import { createHarness, getToolResult, type Harness } from "./harness.ts";
 
 describe("Joi native agent profile", () => {
@@ -20,6 +22,16 @@ describe("Joi native agent profile", () => {
 		setAgentEdition("pi");
 		harness?.cleanup();
 		vi.unstubAllEnvs();
+	});
+	it("resolves quiet native renderers through the real extension runner", async () => {
+		setAgentEdition("joi");
+		harness = await createHarness({ extensionFactories: [joiTranscript] });
+		await harness.session.bindExtensions({});
+		const native = () => withBuiltInRenderers("read", harness?.session.getToolDefinition("read"));
+		expect(harness.session.getAllTools().find((tool) => tool.name === "read")?.sourceInfo.path).toBe("builtin:read");
+		expect(harness.session.extensionRunner.resolveToolRenderers("read", native)?.renderShell).toBe("self");
+		setAgentEdition("pi");
+		expect(harness.session.extensionRunner.resolveToolRenderers("read", native)?.renderShell).toBeUndefined();
 	});
 	it("suppresses a duplicate HarnessL3 skill in Joi without deleting it or hiding other skills", async () => {
 		harness = await createHarness();
@@ -68,6 +80,7 @@ describe("Joi native agent profile", () => {
 			"tool-search",
 			"mcp",
 			"task-workflow",
+			"quiet-transcript",
 		]);
 		const calls: string[] = [];
 		harness = await createHarness({
