@@ -19,11 +19,14 @@ export function joiTranscript(pi: ExtensionAPI): void {
 	pi.registerToolRenderer((name, next) => {
 		const full = next();
 		if (agentEdition !== "joi") return full;
+		// An earlier resolver can supply a renderer for an unregistered historical tool (e.g. MCP).
+		// Leaving an unresolved tool unresolved keeps that fallback available.
+		if (!full) return undefined;
 		if (nativeNames.has(name)) {
 			const source = pi.getAllTools().find((tool) => tool.name === name)?.sourceInfo.path;
 			if (!source || source === `builtin:${name}`) return quietToolRenderers(name, full);
 		}
-		if (full?.renderCall || full?.renderResult || full?.renderShell === "self") return full;
+		if (full.renderCall || full.renderResult || full.renderShell === "self") return full;
 		return quietToolRenderers(name, full);
 	});
 }

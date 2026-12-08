@@ -10,6 +10,7 @@ import { ModelRuntime } from "../../src/core/model-runtime.ts";
 import { SettingsManager } from "../../src/core/settings-manager.ts";
 import { withBuiltInRenderers } from "../../src/core/tools/renderers/index.ts";
 import { builtInExtensions, useJoiBuiltInExtensions } from "../../src/extensions/index.ts";
+import { createMcpExtension } from "../../src/extensions/mcp/index.ts";
 import { setAgentEdition } from "../../src/joi/edition.ts";
 import { joiHarnessWorkflow } from "../../src/joi/harness-workflow.ts";
 import { joiTranscript } from "../../src/joi/transcript.ts";
@@ -25,11 +26,16 @@ describe("Joi native agent profile", () => {
 	});
 	it("resolves quiet native renderers through the real extension runner", async () => {
 		setAgentEdition("joi");
-		harness = await createHarness({ extensionFactories: [joiTranscript] });
+		const mcp = createMcpExtension({ loadConfig: () => ({ servers: [], errors: [] }) });
+		harness = await createHarness({ extensionFactories: [mcp, joiTranscript] });
 		await harness.session.bindExtensions({});
 		const native = () => withBuiltInRenderers("read", harness?.session.getToolDefinition("read"));
 		expect(harness.session.getAllTools().find((tool) => tool.name === "read")?.sourceInfo.path).toBe("builtin:read");
 		expect(harness.session.extensionRunner.resolveToolRenderers("read", native)?.renderShell).toBe("self");
+		// Regression #10285: resumed MCP calls have their own renderer before the server connects.
+		const historical = harness.session.extensionRunner.resolveToolRenderers("mcp__docs__search", () => undefined);
+		expect(historical?.renderCall).toBeDefined();
+		expect(historical?.renderShell).not.toBe("self");
 		setAgentEdition("pi");
 		expect(harness.session.extensionRunner.resolveToolRenderers("read", native)?.renderShell).toBeUndefined();
 	});

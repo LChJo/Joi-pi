@@ -115,7 +115,8 @@ describe("Joi quiet transcript", () => {
 		const custom = { renderCall: () => new Text("custom", 0, 0) };
 		setAgentEdition("joi");
 		expect(resolver?.("custom", () => custom)).toBe(custom);
-		expect(resolver?.("unknown", () => undefined)?.renderShell).toBe("self");
+		expect(resolver?.("unknown", () => ({}))?.renderShell).toBe("self");
+		expect(resolver?.("mcp__docs__search", () => undefined)).toBeUndefined();
 		const row = createRow("unknown", { value: "private parameters" });
 		row.updateResult({ content: [{ type: "text", text: "very detailed result" }], isError: false });
 		expect(visible(row)).not.toContain("very detailed result");
