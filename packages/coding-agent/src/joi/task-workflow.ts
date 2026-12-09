@@ -1,12 +1,24 @@
 // Joi plan approval, branch-local todos, and conversation checkpoints using Pi's extension API.
+import {
+	Container,
+	MouseRegion,
+	ScrollView,
+	TruncatedText,
+	type TUI,
+	truncateToWidth,
+	VStack,
+	visibleWidth,
+} from "@earendil-works/pi-tui";
 import { type Static, Type } from "typebox";
 import { Compile } from "typebox/compile";
 import type { ExtensionAPI, ExtensionContext } from "../core/extensions/types.ts";
-import { sliceHead } from "../core/tools/truncate.ts";
+import type { Theme } from "../modes/interactive/theme/theme.ts";
 
 const STATE_ENTRY = "joi-task-workflow";
 const CHECKPOINT_ENTRY = "joi-task-checkpoint";
 const MAX_TODOS = 20;
+const VISIBLE_TODOS = 4;
+const TODO_SPINNER = ["◐", "◓", "◑", "◒"];
 const READ_TOOLS = new Set(["read", "grep", "find", "ls", "todo", "harness_ask_user"]);
 const Text = Type.String({ minLength: 1, maxLength: 300 });
 const Status = Type.Enum(["pending", "in_progress", "completed", "blocked"]);
@@ -28,12 +40,97 @@ const TodoParams = Type.Object({
 	status: Type.Optional(Status),
 });
 
+class TodoWidget extends VStack {
+	private readonly rows = new Container();
+	private readonly scroll: ScrollView;
+	private readonly ui: TUI;
+	private readonly theme: Theme;
+	private completed = 0;
+	private total = 0;
+	private collapsed = false;
+	private spinnerFrame = 0;
+	private animation: NodeJS.Timeout | undefined;
+
+	constructor(ui: TUI, theme: Theme) {
+		super();
+		this.ui = ui;
+		this.theme = theme;
+		this.scroll = new ScrollView(this.rows, {
+			overscroll: "contain",
+			scrollbarTrackStyle: (text) => theme.fg("scrollbarTrack", text),
+			scrollbarThumbStyle: (text) => theme.fg("scrollbarThumb", text),
+		});
+		this.addChild(
+			new MouseRegion({ render: (width) => [this.renderTitle(width)], invalidate: () => {} }, (event) => {
+				if (this.completed !== this.total || event.type !== "click" || event.button !== "left") return;
+				const start = visibleWidth(this.titlePrefix());
+				if (event.x < start || event.x >= start + visibleWidth(this.toggleLabel())) return;
+				this.collapsed = !this.collapsed;
+				return { handled: true };
+			}),
+			{ maxSize: 1 },
+		);
+		this.addChild(this.scroll, { maxSize: VISIBLE_TODOS, visible: () => !this.collapsed });
+	}
+
+	update(todos: State["todos"]): void {
+		this.completed = todos.filter((todo) => todo.status === "completed").length;
+		this.total = todos.length;
+		if (this.completed === this.total) this.dispose();
+		else {
+			this.collapsed = false;
+			if (!this.animation) {
+				this.animation = setInterval(() => {
+					this.spinnerFrame = (this.spinnerFrame + 1) % TODO_SPINNER.length;
+					this.ui.requestRender();
+				}, 120);
+				this.animation.unref();
+			}
+		}
+		this.rows.clear();
+		for (const todo of todos) {
+			const mark = {
+				pending: " ",
+				in_progress: this.theme.fg("warning", "-"),
+				completed: this.theme.fg("success", "✓"),
+				blocked: this.theme.fg("error", "!"),
+			}[todo.status];
+			this.rows.addChild(new TruncatedText(` #${todo.id} [${mark}] ${todo.text.replace(/\s+/g, " ").trim()}`));
+		}
+		this.scroll.setScrollbar(todos.length > VISIBLE_TODOS ? "always" : "hidden");
+	}
+
+	private titlePrefix(): string {
+		return ` Todos ${this.completed}/${this.total}  `;
+	}
+
+	private toggleLabel(): string {
+		return this.collapsed ? "▸ Show" : "▾ Hide";
+	}
+
+	private renderTitle(width: number): string {
+		const status =
+			this.completed === this.total
+				? this.theme.fg("accent", this.toggleLabel())
+				: this.theme.fg("warning", `${TODO_SPINNER[this.spinnerFrame]} In progress`);
+		const hint = this.total > VISIBLE_TODOS ? this.theme.fg("muted", " · /todos") : "";
+		return truncateToWidth(this.titlePrefix() + status + hint, width);
+	}
+
+	dispose(): void {
+		if (!this.animation) return;
+		clearInterval(this.animation);
+		this.animation = undefined;
+	}
+}
+
 /** Register one shared plan/todo state store instead of competing /todos commands. */
 export function joiTaskWorkflow(pi: ExtensionAPI): void {
 	let state: State = { mode: "normal", todos: [], nextId: 1 };
 	let draftChanged = false;
 	let restricted = false;
 	let pendingCheckpoints: string[] = [];
+	let widget: TodoWidget | undefined;
 
 	function list(): string {
 		return state.todos.length
@@ -43,19 +140,17 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 
 	function refresh(ctx: ExtensionContext): void {
 		if (ctx.mode !== "tui") return;
-		const completed = state.todos.filter((todo) => todo.status === "completed").length;
 		ctx.ui.setStatus("joi-plan", state.mode === "planning" ? "Plan: read-only" : undefined);
-		const lines = list().split("\n");
-		ctx.ui.setWidget(
-			"joi-todos",
-			state.todos.length
-				? [
-						`Todos ${completed}/${state.todos.length}`,
-						...lines.slice(0, 8).map((line) => (line.length > 100 ? `${sliceHead(line, 97)}...` : line)),
-						...(lines.length > 8 ? [`... ${lines.length - 8} more (/todos)`] : []),
-					]
-				: undefined,
-		);
+		if (state.todos.length === 0) {
+			widget = undefined;
+			ctx.ui.setWidget("joi-todos", undefined);
+			return;
+		}
+		ctx.ui.setWidget("joi-todos", (tui, theme) => {
+			widget ??= new TodoWidget(tui, theme);
+			widget.update(state.todos);
+			return widget;
+		});
 	}
 
 	function persist(ctx: ExtensionContext): void {
@@ -99,6 +194,7 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 		}
 		draftChanged = false;
 		pendingCheckpoints = [];
+		widget = undefined;
 		applyRestrictions();
 		refresh(ctx);
 		return restored;
@@ -207,6 +303,7 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 						return fail("Nonempty items required.");
 					if (state.mode === "executing")
 						return fail("Keep the approved plan; add or update individual items instead.");
+					widget = undefined;
 					state = {
 						...state,
 						todos: params.items.map((text, i) => ({ id: i + 1, text, status: "pending" })),

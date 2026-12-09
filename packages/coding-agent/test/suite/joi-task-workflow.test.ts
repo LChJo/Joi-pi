@@ -1,8 +1,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
+import { type Component, Container, Spacer, Text, VStack } from "@earendil-works/pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { VirtualTerminal } from "../../../tui/test/virtual-terminal.ts";
 import { joiTaskWorkflow } from "../../src/joi/task-workflow.ts";
+import { createChatViewport } from "../../src/modes/interactive/chat-viewport.ts";
+import { initTheme, theme } from "../../src/modes/interactive/theme/theme.ts";
+import { createInteractiveTui } from "../../src/modes/interactive/tui-renderer.ts";
 import { createTestExtensionsResult, createTestResourceLoader } from "../utilities.ts";
 import { createHarness, createTestUiContext, getToolResult, type Harness } from "./harness.ts";
 
@@ -20,6 +25,178 @@ async function createWorkflowHarness(): Promise<Harness> {
 describe("Joi task workflow", () => {
 	let harness: Harness | undefined;
 	afterEach(() => harness?.cleanup());
+
+	it("caps the todo widget at four single-line items and scrolls it independently in fullscreen", async () => {
+		initTheme("dark");
+		harness = await createWorkflowHarness();
+		const terminal = new VirtualTerminal(48, 20);
+		const ui = createInteractiveTui({
+			tuiMode: "fullscreen",
+			showHardwareCursor: false,
+			logDirectory: harness.tempDir,
+			terminal,
+			fullscreenWheelScrollLines: 1,
+		});
+		const widgetsAbove = new VStack([new Spacer(1)]);
+		let mountedWidget: (Component & { dispose?(): void }) | undefined;
+		const viewport = createChatViewport({
+			document: new Text(Array.from({ length: 40 }, (_, i) => `Transcript ${i + 1}`).join("\n"), 0, 0),
+			pendingMessages: new Container(),
+			status: new Container(),
+			editor: new Text("Editor", 0, 1),
+			footer: new Container(),
+			widgetsAbove,
+		});
+		await harness.session.bindExtensions({
+			mode: "tui",
+			uiContext: createTestUiContext({
+				setWidget: (key, content) => {
+					if (key !== "joi-todos") return;
+					mountedWidget?.dispose?.();
+					widgetsAbove.clear();
+					widgetsAbove.addChild(new Spacer(1));
+					mountedWidget = typeof content === "function" ? content(ui, theme) : undefined;
+					if (mountedWidget) widgetsAbove.addChild(mountedWidget);
+					ui.requestRender();
+				},
+			}),
+		});
+		harness.setResponses([
+			fauxAssistantMessage(
+				fauxToolCall("todo", {
+					action: "set",
+					items: ["第一项".repeat(40), "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"],
+				}),
+				{ stopReason: "toolUse" },
+			),
+			fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 1, status: "completed" }), {
+				stopReason: "toolUse",
+			}),
+			fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 2, status: "in_progress" }), {
+				stopReason: "toolUse",
+			}),
+			fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 3, status: "blocked" }), {
+				stopReason: "toolUse",
+			}),
+			fauxAssistantMessage("Checklist ready"),
+		]);
+		await harness.session.prompt("create the checklist");
+		ui.setLayoutRoot(viewport.root);
+		ui.start();
+		async function clickHeader(label: string): Promise<void> {
+			const lines = terminal.getViewport();
+			const y = lines.findIndex((line) => line.includes("Todos ") && line.includes(label));
+			expect(y).toBeGreaterThanOrEqual(0);
+			const x = lines[y]!.indexOf(label) + 1;
+			terminal.sendInput(`\x1b[<0;${x};${y + 1}M`);
+			terminal.sendInput(`\x1b[<0;${x};${y + 1}m`);
+			ui.renderNow();
+			await terminal.flush();
+		}
+		try {
+			ui.renderNow();
+			await terminal.flush();
+			const initial = terminal.getViewport();
+			const header = initial.findIndex((line) => line.includes("Todos 1/7"));
+			expect(header).toBeGreaterThanOrEqual(0);
+			expect(initial[header]).toContain("In progress");
+			await vi.waitFor(async () => {
+				await terminal.flush();
+				expect(terminal.getViewport()[header]).not.toBe(initial[header]);
+			});
+			await clickHeader("In progress");
+			expect(initial.slice(header + 1, header + 5)).toEqual([
+				expect.stringContaining("#1 [✓]"),
+				expect.stringContaining("#2 [-] Second"),
+				expect.stringContaining("#3 [!] Third"),
+				expect.stringContaining("#4 [ ] Fourth"),
+			]);
+			expect(initial.join("\n")).not.toContain("#5");
+			expect(widgetsAbove.render(30)).toHaveLength(6); // spacer, title, four tasks
+			viewport.transcript.scrollTo(5);
+			ui.renderNow();
+			await terminal.flush();
+			const transcriptTop = viewport.transcript.scrollTop;
+			terminal.sendInput(`\x1b[<65;3;${header + 2}M`);
+			ui.renderNow();
+			await terminal.flush();
+			const scrolled = terminal.getViewport().join("\n");
+			expect(scrolled).not.toContain("#1 [✓]");
+			expect(scrolled).toContain("#5 [ ] Fifth");
+			expect(viewport.transcript.scrollTop).toBe(transcriptTop);
+
+			harness.setResponses([
+				fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 5, status: "completed" }), {
+					stopReason: "toolUse",
+				}),
+				fauxAssistantMessage("Updated"),
+			]);
+			await harness.session.prompt("update the checklist");
+			ui.renderNow();
+			await terminal.flush();
+			expect(terminal.getViewport().join("\n")).toContain("#5 [✓] Fifth");
+			expect(terminal.getViewport().join("\n")).not.toContain("#1 [✓]");
+			// The scrollbar is separately draggable, not part of the transcript.
+			terminal.sendInput(`\x1b[<0;48;${header + 2}M`);
+			terminal.sendInput(`\x1b[<32;48;${header + 5}M`);
+			terminal.sendInput(`\x1b[<0;48;${header + 5}m`);
+			ui.renderNow();
+			await terminal.flush();
+			expect(terminal.getViewport().join("\n")).toContain("#7 [ ] Seventh");
+			expect(viewport.transcript.scrollTop).toBe(transcriptTop);
+
+			harness.setResponses([
+				...[2, 3, 4, 6, 7].map((id) =>
+					fauxAssistantMessage(fauxToolCall("todo", { action: "update", id, status: "completed" }), {
+						stopReason: "toolUse",
+					}),
+				),
+				fauxAssistantMessage("All complete"),
+			]);
+			await harness.session.prompt("finish remaining tasks");
+			ui.renderNow();
+			await terminal.flush();
+			expect(terminal.getViewport().join("\n")).toContain("Todos 7/7  ▾ Hide");
+			await clickHeader("Hide");
+			expect(terminal.getViewport().join("\n")).toContain("Todos 7/7  ▸ Show");
+			expect(terminal.getViewport().join("\n")).not.toContain("#7 [✓]");
+			expect(widgetsAbove.render(30)).toHaveLength(2);
+			await clickHeader("Show");
+			expect(terminal.getViewport().join("\n")).toContain("#7 [✓] Seventh");
+			await clickHeader("Hide");
+			harness.setResponses([
+				fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 7, status: "pending" }), {
+					stopReason: "toolUse",
+				}),
+				fauxAssistantMessage("Reopened"),
+			]);
+			await harness.session.prompt("reopen a task");
+			ui.renderNow();
+			await terminal.flush();
+			expect(terminal.getViewport().join("\n")).toContain("Todos 6/7");
+			expect(terminal.getViewport().join("\n")).toContain("In progress");
+			expect(terminal.getViewport().join("\n")).toContain("#7 [ ] Seventh");
+			expect(widgetsAbove.render(30)).toHaveLength(6);
+
+			harness.setResponses([
+				fauxAssistantMessage(fauxToolCall("todo", { action: "set", items: ["New task"] }), {
+					stopReason: "toolUse",
+				}),
+				fauxAssistantMessage("Replaced"),
+			]);
+			await harness.session.prompt("replace the checklist");
+			ui.renderNow();
+			await terminal.flush();
+			const replaced = terminal.getViewport();
+			const newHeader = replaced.findIndex((line) => line.includes("Todos 0/1"));
+			expect(newHeader).toBeGreaterThanOrEqual(0);
+			expect(replaced[newHeader + 1]?.trim()).toBe("#1 [ ] New task");
+			expect(widgetsAbove.render(30)).toHaveLength(3);
+		} finally {
+			mountedWidget?.dispose?.();
+			ui.stop();
+		}
+	});
 
 	it("blocks workspace-changing tools in plan mode and restores the original tools on cancellation", async () => {
 		harness = await createWorkflowHarness();

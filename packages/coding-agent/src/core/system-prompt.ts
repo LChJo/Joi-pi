@@ -4,6 +4,7 @@
 
 import { getSystemMessageText } from "@earendil-works/pi-ai";
 import { getDocsPath, getExamplesPath, getReadmePath } from "../config.ts";
+import { agentEdition } from "../joi/edition.ts";
 import { formatSkillsForPrompt, type Skill } from "./skills.ts";
 
 export interface BuildSystemPromptOptions {
@@ -120,6 +121,14 @@ function buildRules(
 	}
 	for (const rule of promptGuidelines) addRule(rule);
 	addRule("Be concise in your responses");
+	if (agentEdition === "joi") {
+		addRule(
+			"For nontrivial tasks, briefly tell the user what you will investigate or do before the first tool call. Skip this for simple requests.",
+		);
+		addRule(
+			"During longer tasks, give factual progress updates in normal assistant text, not hidden thinking or tool output. Aim for an update every 1–3 meaningful steps and avoid more than 6 steps or 10 tool calls without one. Keep updates to 1–2 sentences about findings, blockers, or the next step; do not narrate every call. Send updates alongside the next tool calls so work continues until the task is complete.",
+		);
+	}
 	addRule("Show file paths clearly when working with files");
 	return rules.map((rule) => `- ${rule}`).join("\n");
 }

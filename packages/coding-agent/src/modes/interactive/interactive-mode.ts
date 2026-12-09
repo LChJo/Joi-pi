@@ -792,7 +792,8 @@ export class InteractiveMode {
 		this.documentContainer.addChild(this.chatContainer);
 		this.pendingMessagesContainer = new Container();
 		this.statusContainer = new Container();
-		this.widgetContainerAbove = new Container();
+		// Joi's todo viewport needs the fullscreen layout to discover its nested ScrollView.
+		this.widgetContainerAbove = agentEdition === "joi" ? new TuiLayouts.VStack() : new Container();
 		this.widgetContainerBelow = new Container();
 		this.keybindings = KeybindingsManager.create();
 		setKeybindings(this.keybindings);

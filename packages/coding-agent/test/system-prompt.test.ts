@@ -1,7 +1,8 @@
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 import type { Skill } from "../src/core/skills.ts";
 import { createSyntheticSourceInfo } from "../src/core/source-info.ts";
 import { buildSystemPrompt } from "../src/core/system-prompt.ts";
+import { setAgentEdition } from "../src/joi/edition.ts";
 
 const testSkill: Skill = {
 	name: "test-skill",
@@ -155,6 +156,25 @@ describe("buildSystemPrompt", () => {
 	});
 
 	describe("prompt guidelines", () => {
+		afterEach(() => setAgentEdition("pi"));
+
+		test("adds concise progress updates only to the Joi default prompt", () => {
+			const options = { cwd: "/tmp" };
+			setAgentEdition("pi");
+			const piPrompt = buildSystemPrompt(options);
+			setAgentEdition("joi");
+			const joiPrompt = buildSystemPrompt(options);
+
+			expect(piPrompt).not.toContain("progress updates");
+			expect(joiPrompt).toContain("before the first tool call. Skip this for simple requests.");
+			expect(joiPrompt).toContain("normal assistant text, not hidden thinking or tool output");
+			expect(joiPrompt).toContain("6 steps or 10 tool calls");
+			expect(joiPrompt).toContain("do not narrate every call");
+			expect(joiPrompt).toContain("alongside the next tool calls");
+			expect(buildSystemPrompt({ ...options, customPrompt: "Custom" })).not.toContain("progress updates");
+			expect(buildSystemPrompt({ ...options, forceSystemPrompt: "Exact" })).toBe("Exact");
+		});
+
 		test("appends promptGuidelines to default guidelines", () => {
 			const prompt = buildSystemPrompt({
 				selectedTools: ["read", "dynamic_tool"],
