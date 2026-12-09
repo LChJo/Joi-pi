@@ -36,6 +36,51 @@ test("normal confirm/select/input return structured explicit answers", async () 
 	);
 });
 
+test("select always ends with a free-input entry that returns the typed text", async () => {
+	const offered: string[][] = [];
+	const answered = await askUser(
+		{ kind: "select", title: "Choose", options: ["A", "B"], placeholder: "Type your own" },
+		undefined,
+		context({
+			select: async (_title, options) => {
+				offered.push(options);
+				return options[options.length - 1];
+			},
+			input: async (_title, placeholder) => (placeholder === "Type your own" ? "C" : undefined),
+		}),
+	);
+	assert.deepEqual(offered, [["A", "B", "其他（自由输入）"]]);
+	assert.deepEqual(answered, { kind: "answered", state: "answered", answer: "C" });
+});
+
+test("cancelling the free-input dialog never authorizes", async () => {
+	const result = await askUser(
+		{ kind: "select", title: "Choose", options: ["A"] },
+		undefined,
+		context({ select: async (_title, options) => options[options.length - 1] }),
+	);
+	assert.equal(result.kind, "waiting");
+	if (result.kind === "waiting") assert.equal(result.reason, "cancelled_or_declined");
+});
+
+test("an unanswered question waits an hour by default", async (t) => {
+	t.mock.timers.enable({ apis: ["setTimeout"] });
+	let settled = false;
+	const pending = askUser(question, undefined, context({ confirm: () => new Promise<boolean>(() => {}) })).then(
+		(result) => {
+			settled = true;
+			return result;
+		},
+	);
+	t.mock.timers.tick(3_600_000 - 1);
+	await Promise.resolve();
+	assert.equal(settled, false);
+	t.mock.timers.tick(1);
+	const result = await pending;
+	assert.equal(result.kind, "waiting");
+	if (result.kind === "waiting") assert.equal(result.reason, "timeout");
+});
+
 test("cancelled or declined dialogs never contain an answer", async () => {
 	for (const params of [
 		question,

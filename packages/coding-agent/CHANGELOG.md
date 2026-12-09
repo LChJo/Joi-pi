@@ -16,6 +16,7 @@
 - Joi keeps native edit diff cards visible in the transcript even when ordinary tool calls are collapsed.
 - Joi's model network editor fills new models' thinking and image capability defaults from advertised server metadata or the built-in model catalog, and preserves manual and saved choices.
 - Joi automatically detects protocol support for new custom model networks, prefers OpenAI Responses, falls back to it when detection is inconclusive, and retains manual protocol selection.
+- Joi's Harness decision dialogs now wait up to an hour for an answer instead of one minute, and every `select` question ends with a free-input entry that returns the typed text.
 
 ### Fixed
 
