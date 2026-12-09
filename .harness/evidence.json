@@ -64,6 +64,38 @@
       "location": { "path": "packages/coding-agent/test/joi/transcript.test.ts" },
       "hash": "53430ea606f82c135c54b2955b69412864469be217b89da6ff94eb49a79807d8",
       "observedAt": "2026-12-09T00:44:23.811Z"
+    },
+    {
+      "id": "5fd535e2-91fa-4b66-bcdb-d1e985a6177e",
+      "kind": "source-code",
+      "claim": "The model editor matches exact model IDs against the built-in catalog, queries server metadata for automatic defaults, applies explicit flags per capability, preserves manual/saved choices and prevents stale replies from changing a new ID. Unknown values are visibly marked and can be overridden; explicit rediscovery retains existing values absent evidence.",
+      "location": { "path": "packages/coding-agent/src/joi/web/app.js" },
+      "hash": "c39b4470fcfffe8b4fe42aca95606b739af99c77c09f4823d589a49ba68125cf",
+      "observedAt": "2026-12-09T03:49:00.000Z"
+    },
+    {
+      "id": "59be3b2c-7ada-4fbd-b175-89f16344fb60",
+      "kind": "source-code",
+      "claim": "Capability discovery queries a bounded model-list GET, checks explicit advertised flags for the selected model, refuses redirects and never sends retained credentials to a changed route; no generation or persistent mutation occurs.",
+      "location": { "path": "packages/coding-agent/src/joi/model-network-capabilities.ts" },
+      "hash": "a890576dd6551d613ee99463e66a26166bff6292fa9a6abde4fb4eec3cec29ed",
+      "observedAt": "2026-12-09T03:49:00.000Z"
+    },
+    {
+      "id": "31e5c0a5-653b-47c4-b0cf-1f8e57527760",
+      "kind": "source-code",
+      "claim": "The authenticated same-origin Joi web server exposes a POST capability metadata route with a bounded JSON request.",
+      "location": { "path": "packages/coding-agent/src/joi/server.ts" },
+      "hash": "29e8291d0e0026fe8d0eae7d6c7fed5284b4d1a01e775111783f43c2fb3bf1de",
+      "observedAt": "2026-12-09T03:49:00.000Z"
+    },
+    {
+      "id": "25bea99d-4373-46b8-b8f6-8b965c5a2d1c",
+      "kind": "source-code",
+      "claim": "The same connection schema and endpoint/authentication constraints validate draft metadata requests and persistent model network configuration.",
+      "location": { "path": "packages/coding-agent/src/joi/model-networks.ts" },
+      "hash": "be5ae2807d64fedceb3517ed17f94fa970075435a1a99c415a938337ef2008a8",
+      "observedAt": "2026-12-09T03:49:00.000Z"
     }
   ]
 }

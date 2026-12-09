@@ -152,7 +152,7 @@ function editNetwork(network) {
 	field("delete").disabled = !network;
 	field("models").replaceChildren();
 	modelEditors = [];
-	for (const model of network?.models ?? [{}]) addModel(model);
+	for (const model of network?.models ?? [{}]) addModel(model, !network);
 	updateAuthFields();
 	updateCatalog();
 }
@@ -191,7 +191,35 @@ function updateCatalog() {
 	field("add-catalog").disabled = !preset?.models.length;
 }
 
-function addModel(model) {
+function catalogCapability(id, capability) {
+	const matches = networkPresets.presets.flatMap((preset) => preset.models
+		.filter((model) => model.id === id).map((model) => ({ preset, model })));
+	const provider = field("provider").value.trim();
+	const api = field("api").value;
+	const exact = matches.filter((entry) => entry.preset.provider === provider && entry.preset.api === api);
+	const sameProvider = matches.filter((entry) => entry.preset.provider === provider);
+	const candidates = exact.length ? exact : sameProvider.length ? sameProvider : matches;
+	const values = new Set(candidates.map(({ model }) => capability === "image" ? model.input.includes("image") : model.reasoning));
+	return values.size === 1 ? values.values().next().value : undefined;
+}
+
+function draftConnection() {
+	let kind = field("auth").value;
+	const previous = networkSettings.networks.find(({ id }) => id === editingId);
+	const baseUrl = field("url").value.trim();
+	const api = field("api").value;
+	if (kind === "api-key" && !field("secret").value && previous?.auth.kind !== "api-key") {
+		const url = new URL(baseUrl);
+		if (api.startsWith("openai-") && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) kind = "none";
+	}
+	const auth = { kind };
+	if (kind === "env") auth.variable = field("variable").value.trim();
+	if (kind === "header") auth.name = field("header").value.trim();
+	if (["api-key", "header"].includes(kind) && field("secret").value) auth.secret = field("secret").value;
+	return { id: editingId, baseUrl, api, auth };
+}
+
+function addModel(model, auto = false) {
 	const container = document.createElement("div");
 	container.className = "model";
 	const head = document.createElement("div");
@@ -230,16 +258,70 @@ function addModel(model) {
 	remove.type = "button";
 	remove.textContent = "移除此模型";
 	remove.className = "danger";
+	const detectButton = document.createElement("button");
+	detectButton.type = "button";
+	detectButton.textContent = "识别模型能力";
+	const capabilityNote = document.createElement("p");
+	capabilityNote.className = "note full-row";
+	const capabilities = ["reasoning", "image"];
+	const manual = new Set();
+	const sources = {};
+	let generation = 0;
+	let lastId = model.id ?? "";
+	let pending = Promise.resolve();
+	function showCapabilities() {
+		capabilityNote.textContent = capabilities.map((key) => `${key === "reasoning" ? "思考" : "图片"}：${manual.has(key) ? "手动设置" : sources[key] ?? "已保存配置"}`).join(" · ");
+	}
+	function applyCapability(key, value, source, retainUnknown = false) {
+		if (manual.has(key)) return;
+		if (value !== undefined || !retainUnknown) inputs[key].checked = value ?? false;
+		inputs[key].indeterminate = value === undefined;
+		sources[key] = value === undefined ? "未知，请手动确认" : source;
+	}
+	function detect(retainUnknown = false) {
+		const current = ++generation;
+		const id = inputs.id.value.trim();
+		lastId = id;
+		for (const key of capabilities) applyCapability(key, catalogCapability(id, key), "内置模型目录", retainUnknown);
+		showCapabilities();
+		if (!id || capabilities.every((key) => manual.has(key))) { pending = Promise.resolve(); return; }
+		capabilityNote.textContent += " · 正在查询服务端…";
+		pending = (async () => {
+			try {
+				const metadata = await request("/api/model-network-capabilities", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ revision: networkSettings.revision, connection: draftConnection(), modelId: id }) });
+				if (current !== generation || inputs.id.value.trim() !== id) return;
+				for (const key of capabilities) if (typeof metadata[key] === "boolean") applyCapability(key, metadata[key], "服务端元数据");
+			} catch { /* The local catalog remains the fallback for unsupported or unreachable metadata APIs. */ }
+			if (current === generation) showCapabilities();
+		})();
+	}
+	for (const key of capabilities) inputs[key].addEventListener("change", () => {
+		manual.add(key);
+		inputs[key].indeterminate = false;
+		showCapabilities();
+	});
+	inputs.id.addEventListener("input", () => { generation++; lastId = undefined; });
+	inputs.id.addEventListener("change", () => { auto = true; detect(); });
+	detectButton.addEventListener("click", () => { manual.clear(); detect(true); });
 	inputs.name.addEventListener("input", () => { title.textContent = inputs.name.value.trim() || "自定义模型"; });
-	const editor = { container, read: () => ({
+	const editor = { container, detectDefaults: () => { if (auto) detect(); }, settled: () => {
+		if (lastId !== inputs.id.value.trim()) detect();
+		return pending;
+	}, read: () => ({
 		...model, id: inputs.id.value.trim(), name: inputs.name.value.trim(),
 		contextWindow: inputs.contextWindow.read(), maxTokens: inputs.maxTokens.read(),
 		reasoning: inputs.reasoning.checked, input: inputs.image.checked ? ["text", "image"] : ["text"],
 	}) };
-	remove.addEventListener("click", () => { container.remove(); modelEditors = modelEditors.filter((entry) => entry !== editor); });
-	head.append(remove);
+	remove.addEventListener("click", () => { generation++; container.remove(); modelEditors = modelEditors.filter((entry) => entry !== editor); });
+	const actions = document.createElement("div");
+	actions.className = "model-actions";
+	actions.append(detectButton, remove);
+	head.append(actions);
+	container.append(capabilityNote);
 	field("models").append(container);
 	modelEditors.push(editor);
+	showCapabilities();
+	if (auto) detect();
 }
 
 function writableNetwork(network) {
@@ -269,12 +351,15 @@ async function saveNetworks(networks, selected) {
 }
 
 field("auth").addEventListener("change", () => { field("secret").value = ""; updateAuthFields(); });
+for (const id of ["auth", "provider", "api", "url", "secret", "variable", "header"]) {
+	field(id).addEventListener("change", () => { for (const editor of modelEditors) editor.detectDefaults(); });
+}
 field("api").addEventListener("change", updateCatalog);
 field("provider").addEventListener("input", updateCatalog);
 field("list").addEventListener("change", () => editNetwork(networkSettings.networks.find(({ id }) => id === field("list").value)));
 field("new").addEventListener("click", () => { editNetwork(); field("result").textContent = "新网络尚未保存。"; });
 field("reload").addEventListener("click", () => loadNetworks().then(() => { field("result").textContent = "已重新载入。"; }).catch((error) => { field("result").textContent = error.message; }));
-field("add-model").addEventListener("click", () => addModel({}));
+field("add-model").addEventListener("click", () => addModel({}, true));
 field("add-catalog").addEventListener("click", () => {
 	const preset = networkPresets.presets.find((entry) => entry.provider === field("provider").value && entry.api === field("api").value);
 	const model = preset?.models.find(({ id }) => id === field("catalog").value);
@@ -283,7 +368,7 @@ field("add-catalog").addEventListener("click", () => {
 			modelEditors[0].container.remove();
 			modelEditors = [];
 		}
-		addModel(model);
+		addModel(model, true);
 	}
 });
 field("preset").addEventListener("change", () => {
@@ -294,20 +379,14 @@ field("preset").addEventListener("change", () => {
 	field("api").value = preset.api;
 	if (!field("name").value) field("name").value = preset.name;
 	updateCatalog();
+	for (const editor of modelEditors) editor.detectDefaults();
 });
-field("editor").addEventListener("submit", (event) => {
+field("editor").addEventListener("submit", async (event) => {
 	event.preventDefault();
-	let kind = field("auth").value;
-	const previous = networkSettings.networks.find(({ id }) => id === editingId);
-	if (kind === "api-key" && !field("secret").value && previous?.auth.kind !== "api-key") {
-		const url = new URL(field("url").value);
-		if (field("api").value.startsWith("openai-") && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) kind = "none";
-	}
-	const auth = { kind };
-	if (kind === "env") auth.variable = field("variable").value.trim();
-	if (kind === "header") auth.name = field("header").value.trim();
-	if (["api-key", "header"].includes(kind) && field("secret").value) auth.secret = field("secret").value;
-	const network = { id: editingId, name: field("name").value.trim(), provider: field("provider").value.trim(), baseUrl: field("url").value.trim(), api: field("api").value, auth, models: modelEditors.map((editor) => editor.read()) };
+	field("fields").disabled = true;
+	for (const id of ["list", "new", "reload"]) field(id).disabled = true;
+	await Promise.all(modelEditors.map((editor) => editor.settled()));
+	const network = { ...draftConnection(), name: field("name").value.trim(), provider: field("provider").value.trim(), models: modelEditors.map((editor) => editor.read()) };
 	const networks = networkSettings.networks.filter(({ id }) => id !== editingId).map(writableNetwork);
 	networks.push(network);
 	void saveNetworks(networks, editingId);

@@ -7,11 +7,11 @@ model {
   app = system "Joi-pi" {
     metadata {
       harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
-      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration and Joi transcript presentation in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
+      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript presentation and model capability defaults in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
       source "human"
       status "unknown"
       evidence "none"
-      version "3"
+      version "4"
     }
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
@@ -53,6 +53,36 @@ model {
         version "2"
       }
     }
+    modelNetworkEditor = component "Joi model network editor" {
+      metadata {
+        harness_id "264abbc7-3edc-429d-8e33-12411c65c166"
+        brief "Fills thinking and image capability defaults on new or changed model IDs from exact catalog matches and server metadata, shows source or unknown state, and preserves saved and manually edited choices. Explicit rediscovery can update existing rows; stale responses are ignored."
+        source "fact"
+        status "verified"
+        evidence "5fd535e2-91fa-4b66-bcdb-d1e985a6177e"
+        version "1"
+      }
+    }
+    modelCapabilityDiscovery = component "Model capability discovery" {
+      metadata {
+        harness_id "554eb390-0e05-4549-8ff8-9164e3feb8b6"
+        brief "Accepts authenticated local metadata requests, validates draft connection and storage revision, queries the chosen model-list endpoint with bounded timeout and response size, and exposes explicit reasoning and image capability values only. Retained credentials are restricted to the unchanged connection; no inference or storage mutation occurs."
+        source "fact"
+        status "verified"
+        evidence "59be3b2c-7ada-4fbd-b175-89f16344fb60 31e5c0a5-653b-47c4-b0cf-1f8e57527760 25bea99d-4373-46b8-b8f6-8b965c5a2d1c"
+        version "1"
+      }
+    }
+    modelNetworkEditor -[invokes]-> modelCapabilityDiscovery "queries advertised capabilities" {
+      metadata {
+        harness_id "a1b27d3f-60f0-411b-b89e-aa4851223e88"
+        brief "POST to the local authenticated capability route returns optional explicit flags from the draft network's metadata, which take precedence over catalog defaults without changing saved configuration."
+        source "fact"
+        status "verified"
+        evidence "5fd535e2-91fa-4b66-bcdb-d1e985a6177e 31e5c0a5-653b-47c4-b0cf-1f8e57527760"
+        version "1"
+      }
+    }
     harnessWorkflow -[invokes]-> harnessRuntime "calls the embedded CLI" {
       metadata {
         harness_id "3dcd5161-de0b-4770-a5cf-2e83189fe353"
@@ -85,5 +115,9 @@ views {
     include quietTranscript
     include transcriptGroups
     include harnessWorkflow
+  }
+  view modelCapabilityDefaults of app {
+    include modelNetworkEditor
+    include modelCapabilityDiscovery
   }
 }

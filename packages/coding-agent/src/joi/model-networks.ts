@@ -45,15 +45,21 @@ const ModelSchema = Type.Object(
 	},
 	{ additionalProperties: false },
 );
-const NetworkSchema = Type.Object(
+const ConnectionSchema = Type.Object(
 	{
 		id: Type.String({ pattern: "^[a-z0-9][a-z0-9-]{0,63}$" }),
-		name: text,
-		// Provider is descriptive; protocol and endpoint decide execution, including custom providers.
-		provider: text,
 		baseUrl: Type.String({ minLength: 1, maxLength: 2048 }),
 		api: Type.Enum(NETWORK_PROTOCOLS),
 		auth: AuthSchema,
+	},
+	{ additionalProperties: false },
+);
+const NetworkSchema = Type.Object(
+	{
+		...ConnectionSchema.properties,
+		name: text,
+		// Provider is descriptive; protocol and endpoint decide execution, including custom providers.
+		provider: text,
 		models: Type.Array(ModelSchema, { minItems: 1, maxItems: 128 }),
 	},
 	{ additionalProperties: false },
@@ -75,9 +81,11 @@ const UpdateSchema = Type.Object(
 );
 const documentValidator = Compile(DocumentSchema);
 const updateValidator = Compile(UpdateSchema);
+const connectionValidator = Compile(ConnectionSchema);
 
 export type NetworkModel = Static<typeof ModelSchema>;
 export type ModelNetwork = Static<typeof NetworkSchema>;
+export type ModelNetworkConnection = Static<typeof ConnectionSchema>;
 export type ModelNetworkDocument = Static<typeof DocumentSchema>;
 export type PublicNetworkAuth =
 	| { kind: "api-key"; secretConfigured: boolean }
@@ -177,36 +185,7 @@ function validateNetworks(networks: ModelNetwork[]): void {
 	for (const network of networks) {
 		if (ids.has(network.id)) throw new WebError(400, "Network identifiers must be unique");
 		ids.add(network.id);
-		let url: URL;
-		try {
-			url = new URL(network.baseUrl);
-		} catch {
-			throw new WebError(400, "Expected an absolute HTTP or HTTPS endpoint");
-		}
-		if (
-			!["http:", "https:"].includes(url.protocol) ||
-			url.username ||
-			url.password ||
-			url.search ||
-			url.hash ||
-			/[\s\u0000-\u001f]/.test(network.baseUrl)
-		)
-			throw new WebError(400, "Endpoint must use HTTP or HTTPS without credentials, query or fragment");
-		if (
-			network.auth.kind === "header" &&
-			(!/^[A-Za-z0-9-]+$/.test(network.auth.name) ||
-				["host", "cookie", "content-length", "connection", "transfer-encoding"].includes(
-					network.auth.name.toLowerCase(),
-				))
-		)
-			throw new WebError(400, "Invalid authentication header name");
-		if (
-			network.auth.kind === "none" &&
-			(!["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) || !network.api.startsWith("openai-"))
-		)
-			throw new WebError(400, "Keyless authentication requires a loopback OpenAI-compatible endpoint");
-		if (network.auth.kind === "header" && network.api === "google-generative-ai")
-			throw new WebError(400, "Google protocol requires API key or environment authentication");
+		validateNetworkConnection(network);
 		const models = new Set<string>();
 		for (const model of network.models) {
 			if (models.has(model.id) || model.id !== model.id.trim() || model.maxTokens > model.contextWindow)
@@ -214,6 +193,46 @@ function validateNetworks(networks: ModelNetwork[]): void {
 			models.add(model.id);
 		}
 	}
+}
+
+/** Validate a draft connection before using it for a metadata-only request. */
+export function parseModelNetworkConnection(input: unknown): ModelNetworkConnection {
+	if (!connectionValidator.Check(input)) throw new WebError(400, "Expected a model network connection");
+	validateNetworkConnection(input);
+	return input;
+}
+
+function validateNetworkConnection(network: ModelNetworkConnection): void {
+	let url: URL;
+	try {
+		url = new URL(network.baseUrl);
+	} catch {
+		throw new WebError(400, "Expected an absolute HTTP or HTTPS endpoint");
+	}
+	if (
+		!["http:", "https:"].includes(url.protocol) ||
+		url.username ||
+		url.password ||
+		url.search ||
+		url.hash ||
+		/[\s\u0000-\u001f]/.test(network.baseUrl)
+	)
+		throw new WebError(400, "Endpoint must use HTTP or HTTPS without credentials, query or fragment");
+	if (
+		network.auth.kind === "header" &&
+		(!/^[A-Za-z0-9-]+$/.test(network.auth.name) ||
+			["host", "cookie", "content-length", "connection", "transfer-encoding"].includes(
+				network.auth.name.toLowerCase(),
+			))
+	)
+		throw new WebError(400, "Invalid authentication header name");
+	if (
+		network.auth.kind === "none" &&
+		(!["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) || !network.api.startsWith("openai-"))
+	)
+		throw new WebError(400, "Keyless authentication requires a loopback OpenAI-compatible endpoint");
+	if (network.auth.kind === "header" && network.api === "google-generative-ai")
+		throw new WebError(400, "Google protocol requires API key or environment authentication");
 }
 
 /** Project a private snapshot into its credential-blind public view without re-reading a newer revision. */

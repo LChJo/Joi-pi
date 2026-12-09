@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import type { Server } from "node:http";
+import { createServer, type Server } from "node:http";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as config from "../../src/config.ts";
@@ -162,5 +162,81 @@ describe("Joi model network HTTP API", () => {
 			expect(html).toContain(`id="${id}"`);
 		const script = await (await fetch(`${url}/app.js`)).text();
 		expect(script).not.toMatch(/localStorage|sessionStorage/);
+	});
+	it("discovers explicit model capabilities without inference and never forwards retained keys to a changed endpoint", async () => {
+		const { root, url, headers } = await service();
+		const observed: { method?: string; path?: string; auth?: string }[] = [];
+		const gateway = createServer((request, response) => {
+			observed.push({ method: request.method, path: request.url, auth: request.headers.authorization });
+			response.setHeader("Content-Type", "application/json");
+			response.end(
+				JSON.stringify({
+					data: [
+						{ id: "vision", architecture: { input_modalities: ["text", "image"] }, reasoning: false },
+						{ id: "thinking", modalities: { input: ["text"] }, capabilities: { reasoning: { supported: true } } },
+						{ id: "unknown" },
+					],
+				}),
+			);
+		});
+		servers.push(gateway);
+		await new Promise<void>((done) => gateway.listen(0, "127.0.0.1", done));
+		const address = gateway.address();
+		if (!address || typeof address === "string") throw new Error("No fixture port");
+		const connection = {
+			id: "capabilities",
+			api: "openai-responses",
+			baseUrl: `http://127.0.0.1:${address.port}/v1`,
+			auth: { kind: "api-key", secret: "fixture-key" },
+		};
+		const current = (await (await fetch(`${url}/api/model-networks`, { headers })).json()) as ModelNetworkView;
+		const discover = async (modelId: string, draft: object, revision = current.revision) =>
+			fetch(`${url}/api/model-network-capabilities`, {
+				method: "POST",
+				headers,
+				body: JSON.stringify({ connection: draft, modelId, revision }),
+			});
+		expect((await fetch(`${url}/api/model-network-capabilities`, { method: "POST" })).status).toBe(401);
+		expect(await (await discover("vision", connection)).json()).toEqual({ reasoning: false, image: true });
+		expect(await (await discover("thinking", connection)).json()).toEqual({ reasoning: true, image: false });
+		expect(await (await discover("unknown", connection)).json()).toEqual({});
+		expect(await (await discover("missing", connection)).json()).toEqual({});
+		expect(observed).toEqual(
+			Array.from({ length: 4 }, () => ({ method: "GET", path: "/v1/models", auth: "Bearer fixture-key" })),
+		);
+		const saved = await fetch(`${url}/api/model-networks`, {
+			method: "PUT",
+			headers,
+			body: JSON.stringify({
+				...current,
+				networks: [
+					{
+						...connection,
+						provider: "custom",
+						name: "Network",
+						models: [
+							{
+								id: "vision",
+								name: "Vision",
+								input: ["text"],
+								reasoning: true,
+								contextWindow: 8192,
+								maxTokens: 1024,
+							},
+						],
+					},
+				],
+			}),
+		});
+		expect(saved.status).toBe(200);
+		const revision = ((await saved.json()) as ModelNetworkView).revision;
+		const retained = { ...connection, auth: { kind: "api-key" } };
+		expect(await (await discover("vision", retained, revision)).json()).toEqual({ reasoning: false, image: true });
+		expect(
+			await (await discover("vision", { ...retained, baseUrl: `${connection.baseUrl}/edited` }, revision)).json(),
+		).toEqual({});
+		expect((await discover("vision", retained)).status).toBe(409);
+		expect(observed).toHaveLength(5);
+		expect(loadModelNetworks(root).networks[0].models[0]).toMatchObject({ input: ["text"], reasoning: true });
 	});
 });
