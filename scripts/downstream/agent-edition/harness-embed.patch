@@ -1,8 +1,8 @@
 diff --git a/cli/args.ts b/cli/args.ts
-index ff3dcbf0a9a687e336f98249094615bd0f7e2910..d8c99448ae415393ab877df569c18f3cd3e4c19e 100644
+index 05a550aeca2a2865a47093ef44a1bc4d293d218c..285894c2dbe51f6b97c50584412503594ab2c181 100644
 --- a/cli/args.ts
 +++ b/cli/args.ts
-@@ -21,7 +21,7 @@ export const commands: Record<string, CommandDefinition> = {
+@@ -22,7 +22,7 @@ export const commands: Record<string, CommandDefinition> = {
    'agent unbind': { count: 1 }, 'agent status': { count: 0, flags: ['binding'] },
    'sync status': { count: 0 }, 'sync verify': { count: 0, flags: ['file'], required: ['file'] },
    'serve start': { count: 0, flags: ['port', 'foreground'] }, 'serve status': { count: 0 }, 'serve stop': { count: 0 },
@@ -11,7 +11,7 @@ index ff3dcbf0a9a687e336f98249094615bd0f7e2910..d8c99448ae415393ab877df569c18f3c
    'model maintain': { count: 0, flags: ['mode'] },
    gc: { count: 0, flags: ['dry-run', 'apply'] }, 'migrate prototype': { count: 0, flags: ['from', 'dry-run', 'apply'], required: ['from', 'worktree'] },
  }
-@@ -75,6 +75,10 @@ export function parseArgs(args: string[], cwd = process.cwd()): CommandRequest {
+@@ -82,6 +82,10 @@ export function parseArgs(args: string[], cwd = process.cwd()): CommandRequest {
    if (operation === 'history list' && flags.from && flags.to && String(flags.from) > String(flags.to)) throw new HarnessError('INVALID_ARGUMENT', 'from must not be after to')
    if (flags['dry-run'] && flags.apply) throw new HarnessError('INVALID_ARGUMENT', '--dry-run and --apply are mutually exclusive')
    if (flags['data-dir'] && !path.isAbsolute(String(flags['data-dir']))) throw new HarnessError('INVALID_ARGUMENT', '--data-dir must be absolute')
@@ -22,7 +22,7 @@ index ff3dcbf0a9a687e336f98249094615bd0f7e2910..d8c99448ae415393ab877df569c18f3c
    if (flags['log-file'] && !path.isAbsolute(String(flags['log-file']))) throw new HarnessError('INVALID_ARGUMENT', '--log-file must be absolute')
    if (flags.agent && !['codex', 'claude-code'].includes(String(flags.agent))) throw new HarnessError('INVALID_ARGUMENT', 'Unsupported agent')
    if (flags.mode) {
-@@ -87,6 +91,15 @@ export function parseArgs(args: string[], cwd = process.cwd()): CommandRequest {
+@@ -94,6 +98,15 @@ export function parseArgs(args: string[], cwd = process.cwd()): CommandRequest {
    return { operation, positionals, flags, requestId: String(flags['request-id'] ?? randomUUID()), cwd: path.resolve(cwd) }
  }
  
@@ -39,10 +39,10 @@ index ff3dcbf0a9a687e336f98249094615bd0f7e2910..d8c99448ae415393ab877df569c18f3c
    if (!value || typeof value !== 'object') throw new HarnessError('INVALID_ARGUMENT', 'Invalid command request')
    const object = value as Record<string, unknown>
 diff --git a/cli/help.ts b/cli/help.ts
-index 0d0aae80405c6169cb768d3bec1d992b6abbf05e..7a7983ffffc648e0cc7a30726b107b50d14811d8 100644
+index 7f9a255620f7bd45d638f64bd649e1d3ac2b07fc..049dd3754cae1d037b148792fe606b1803f2d12f 100644
 --- a/cli/help.ts
 +++ b/cli/help.ts
-@@ -38,7 +38,7 @@ const descriptions: Record<string, string> = {
+@@ -39,7 +39,7 @@ const descriptions: Record<string, string> = {
    'serve start': 'Start/reuse the correct loopback-only service; foreground mode stays attached.',
    'serve status': 'Inspect this data root service without selecting a worktree.',
    'serve stop': 'Stop this data root service; retain committed work.',
@@ -52,10 +52,10 @@ index 0d0aae80405c6169cb768d3bec1d992b6abbf05e..7a7983ffffc648e0cc7a30726b107b50
    'model maintain': 'Prepare current-agent guidance to supplement, revise or rebuild the model and views; inspect model/view coverage without scanning source or editing project files. Default mode: supplement.',
    gc: 'Preview rebuildable derived-data cleanup by default; never purge history or user skills.',
 diff --git a/cli/main.ts b/cli/main.ts
-index d4beec9f79c4096f21cb1423c441775032a9721e..e981b9a8cf5f94bd86cab8de88b7dd8511bae6b4 100644
+index 21aed0e62a50c9bb9aa01288f6d6a2c9646db755..3dd4a562ef52b59257e7ab829dd4b780055c32d3 100644
 --- a/cli/main.ts
 +++ b/cli/main.ts
-@@ -160,10 +160,11 @@ export async function runCli(args: string[]): Promise<void> {
+@@ -181,10 +181,11 @@ export async function runCli(args: string[]): Promise<void> {
        if (request.operation === 'web open' && response.ok) {
          const target = { worktree: response.target?.worktreeId, task: flag(request, 'task') }
          const session = await fetch(record.url + '/browser-session', { method: 'POST',
@@ -69,7 +69,7 @@ index d4beec9f79c4096f21cb1423c441775032a9721e..e981b9a8cf5f94bd86cab8de88b7dd85
          if (oneTime !== false || typeof code !== 'string' || typeof expiresAt !== 'string' || typeof browserSessionTtlMs !== 'number') {
            throw new HarnessError('SERVICE_CONFLICT', 'Restart the local service to create a 24-hour Web access link')
          }
-@@ -175,7 +176,9 @@ export async function runCli(args: string[]): Promise<void> {
+@@ -196,7 +197,9 @@ export async function runCli(args: string[]): Promise<void> {
            if (target.worktree) parameters.set('worktree', target.worktree)
            if (target.task) parameters.set('task', target.task)
          }

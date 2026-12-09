@@ -18,7 +18,8 @@ const STATE_ENTRY = "joi-task-workflow";
 const CHECKPOINT_ENTRY = "joi-task-checkpoint";
 const MAX_TODOS = 20;
 const VISIBLE_TODOS = 4;
-const TODO_SPINNER = ["◐", "◓", "◑", "◒"];
+const TODO_ACTIVITY_FRAMES = ["·", "•"];
+const TODO_ACTIVITY_INTERVAL_MS = 900;
 const READ_TOOLS = new Set(["read", "grep", "find", "ls", "todo", "harness_ask_user"]);
 const Text = Type.String({ minLength: 1, maxLength: 300 });
 const Status = Type.Enum(["pending", "in_progress", "completed", "blocked"]);
@@ -30,6 +31,7 @@ const StateSchema = Type.Object({
 	toolsBeforePlan: Type.Optional(Type.Array(Type.String())),
 });
 type State = Static<typeof StateSchema>;
+type TodoActivity = "running" | "waiting";
 const validateState = Compile(StateSchema);
 
 const TodoParams = Type.Object({
@@ -48,6 +50,7 @@ class TodoWidget extends VStack {
 	private completed = 0;
 	private total = 0;
 	private collapsed = false;
+	private activity: TodoActivity = "waiting";
 	private spinnerFrame = 0;
 	private animation: NodeJS.Timeout | undefined;
 
@@ -73,17 +76,18 @@ class TodoWidget extends VStack {
 		this.addChild(this.scroll, { maxSize: VISIBLE_TODOS, visible: () => !this.collapsed });
 	}
 
-	update(todos: State["todos"]): void {
+	update(todos: State["todos"], activity: TodoActivity): void {
 		this.completed = todos.filter((todo) => todo.status === "completed").length;
 		this.total = todos.length;
-		if (this.completed === this.total) this.dispose();
+		this.activity = activity;
+		if (this.completed !== this.total) this.collapsed = false;
+		if (this.completed === this.total || activity === "waiting") this.dispose();
 		else {
-			this.collapsed = false;
 			if (!this.animation) {
 				this.animation = setInterval(() => {
-					this.spinnerFrame = (this.spinnerFrame + 1) % TODO_SPINNER.length;
+					this.spinnerFrame = (this.spinnerFrame + 1) % TODO_ACTIVITY_FRAMES.length;
 					this.ui.requestRender();
-				}, 120);
+				}, TODO_ACTIVITY_INTERVAL_MS);
 				this.animation.unref();
 			}
 		}
@@ -112,21 +116,27 @@ class TodoWidget extends VStack {
 		const status =
 			this.completed === this.total
 				? this.theme.fg("accent", this.toggleLabel())
-				: this.theme.fg("warning", `${TODO_SPINNER[this.spinnerFrame]} In progress`);
+				: this.activity === "running"
+					? this.theme.fg("muted", `${TODO_ACTIVITY_FRAMES[this.spinnerFrame]} In progress`)
+					: this.theme.fg("muted", "Waiting");
 		const hint = this.total > VISIBLE_TODOS ? this.theme.fg("muted", " · /todos") : "";
 		return truncateToWidth(this.titlePrefix() + status + hint, width);
 	}
 
 	dispose(): void {
-		if (!this.animation) return;
-		clearInterval(this.animation);
-		this.animation = undefined;
+		if (this.animation) {
+			clearInterval(this.animation);
+			this.animation = undefined;
+		}
+		this.spinnerFrame = 0;
 	}
 }
 
 /** Register one shared plan/todo state store instead of competing /todos commands. */
 export function joiTaskWorkflow(pi: ExtensionAPI): void {
 	let state: State = { mode: "normal", todos: [], nextId: 1 };
+	// Runtime activity is not part of the persisted checklist or branch history.
+	let activity: TodoActivity = "waiting";
 	let draftChanged = false;
 	let restricted = false;
 	let pendingCheckpoints: string[] = [];
@@ -148,7 +158,7 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 		}
 		ctx.ui.setWidget("joi-todos", (tui, theme) => {
 			widget ??= new TodoWidget(tui, theme);
-			widget.update(state.todos);
+			widget.update(state.todos, activity);
 			return widget;
 		});
 	}
@@ -193,6 +203,7 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 			restricted = false;
 		}
 		draftChanged = false;
+		activity = "waiting";
 		pendingCheckpoints = [];
 		widget = undefined;
 		applyRestrictions();
@@ -389,7 +400,13 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 		else if (state.todos.some((item) => item.status !== "completed"))
 			event.systemPromptOptions.appendSystemPrompt += `\nCurrent task checklist (${state.mode}):\n${list()}\nUpdate real progress with todo; checkpoint verified milestones. Do not assume an incomplete task is done.`;
 	});
+	pi.on("agent_start", (_event, ctx) => {
+		activity = "running";
+		if (state.todos.length) refresh(ctx);
+	});
 	pi.on("agent_end", async (_event, ctx) => {
+		activity = "waiting";
+		if (state.todos.length) refresh(ctx);
 		if (state.mode !== "planning" || !draftChanged || !state.todos.length || !ctx.hasUI || ctx.hasPendingMessages())
 			return;
 		draftChanged = false;
@@ -403,9 +420,11 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 		restore(ctx);
 	});
 	pi.on("session_shutdown", (_event, ctx) => {
+		activity = "waiting";
 		if (ctx.mode === "tui") {
 			ctx.ui.setStatus("joi-plan", undefined);
 			ctx.ui.setWidget("joi-todos", undefined);
 		}
+		widget = undefined;
 	});
 }

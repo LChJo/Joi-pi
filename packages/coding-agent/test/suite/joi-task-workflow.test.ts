@@ -61,6 +61,10 @@ describe("Joi task workflow", () => {
 				},
 			}),
 		});
+		let finishRun!: () => void;
+		const unfinishedRun = new Promise<void>((resolve) => {
+			finishRun = resolve;
+		});
 		harness.setResponses([
 			fauxAssistantMessage(
 				fauxToolCall("todo", {
@@ -78,11 +82,14 @@ describe("Joi task workflow", () => {
 			fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 3, status: "blocked" }), {
 				stopReason: "toolUse",
 			}),
-			fauxAssistantMessage("Checklist ready"),
+			async () => {
+				await unfinishedRun;
+				return fauxAssistantMessage("Checklist ready");
+			},
 		]);
-		await harness.session.prompt("create the checklist");
 		ui.setLayoutRoot(viewport.root);
 		ui.start();
+		const prompt = harness.session.prompt("create the checklist");
 		async function clickHeader(label: string): Promise<void> {
 			const lines = terminal.getViewport();
 			const y = lines.findIndex((line) => line.includes("Todos ") && line.includes(label));
@@ -94,17 +101,31 @@ describe("Joi task workflow", () => {
 			await terminal.flush();
 		}
 		try {
+			await vi.waitFor(async () => {
+				ui.renderNow();
+				await terminal.flush();
+				expect(terminal.getViewport().join("\n")).toMatch(/Todos 1\/7 +[·•] In progress/);
+			});
+			const runningHeader = terminal.getViewport().find((line) => line.includes("Todos 1/7"));
+			await vi.waitFor(
+				async () => {
+					await terminal.flush();
+					expect(terminal.getViewport().find((line) => line.includes("Todos 1/7"))).not.toBe(runningHeader);
+				},
+				{ timeout: 2500 },
+			);
+			finishRun();
+			await prompt;
 			ui.renderNow();
 			await terminal.flush();
 			const initial = terminal.getViewport();
 			const header = initial.findIndex((line) => line.includes("Todos 1/7"));
 			expect(header).toBeGreaterThanOrEqual(0);
-			expect(initial[header]).toContain("In progress");
-			await vi.waitFor(async () => {
-				await terminal.flush();
-				expect(terminal.getViewport()[header]).not.toBe(initial[header]);
-			});
-			await clickHeader("In progress");
+			expect(initial[header]).toContain("Waiting");
+			await new Promise<void>((resolve) => setTimeout(resolve, 1100));
+			await terminal.flush();
+			expect(terminal.getViewport()[header]).toBe(initial[header]);
+			await clickHeader("Waiting");
 			expect(initial.slice(header + 1, header + 5)).toEqual([
 				expect.stringContaining("#1 [✓]"),
 				expect.stringContaining("#2 [-] Second"),
@@ -174,7 +195,7 @@ describe("Joi task workflow", () => {
 			ui.renderNow();
 			await terminal.flush();
 			expect(terminal.getViewport().join("\n")).toContain("Todos 6/7");
-			expect(terminal.getViewport().join("\n")).toContain("In progress");
+			expect(terminal.getViewport().join("\n")).toContain("Waiting");
 			expect(terminal.getViewport().join("\n")).toContain("#7 [ ] Seventh");
 			expect(widgetsAbove.render(30)).toHaveLength(6);
 
@@ -190,9 +211,12 @@ describe("Joi task workflow", () => {
 			const replaced = terminal.getViewport();
 			const newHeader = replaced.findIndex((line) => line.includes("Todos 0/1"));
 			expect(newHeader).toBeGreaterThanOrEqual(0);
+			expect(replaced[newHeader]).toContain("Waiting");
 			expect(replaced[newHeader + 1]?.trim()).toBe("#1 [ ] New task");
 			expect(widgetsAbove.render(30)).toHaveLength(3);
 		} finally {
+			finishRun();
+			await prompt.catch(() => {});
 			mountedWidget?.dispose?.();
 			ui.stop();
 		}

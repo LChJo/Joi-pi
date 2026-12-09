@@ -4,10 +4,10 @@
     {
       "id": "17878378-ac69-489c-92f3-be30b6f1ce24",
       "kind": "source-code",
-      "claim": "harness_l3 initializes new workspaces or registers configured worktrees without rewriting their model and configuration, retries only successful setup, guides selection and archived file reads using the actual task-owned binding, accepts inline requests with aligned requestId, removes unused shorthand reason flags from empty JSON skill selections without removing substantive selection flags, normalizes a sole task UUID for read-only workspace sync status with a scope notice, compacts receipts and exposes static command help; runtime availability is shown in startup resources, not a persistent footer status.",
+      "claim": "harness_l3 initializes new workspaces or registers configured worktrees without rewriting their model and configuration, retries only successful setup, guides selection and archived file reads using the actual task-owned binding, accepts inline requests with aligned requestId, removes unused shorthand reason flags from empty JSON skill selections without removing substantive selection flags, normalizes a sole task UUID for read-only workspace sync status with a scope notice, converts inline schemaVersion string 1 and canonical safe integer sourceEpoch strings without changing proof bindings, guides schema failures, compacts receipts and exposes static command help; runtime availability is shown in startup resources, not a persistent footer status.",
       "location": { "path": "packages/coding-agent/src/joi/harness-workflow.ts" },
-      "hash": "2ddf22d6d3e1921f4919ed6c671c00f2e315aea91e2350d7bbce6300c9c6cc03",
-      "observedAt": "2026-12-08T14:29:56.592Z"
+      "hash": "76d690c560149ecab69799195198de9031c184fa8a5928ce182ff538c2d2453d",
+      "observedAt": "2026-12-09T05:57:34.529Z"
     },
     {
       "id": "70055c1b-64c8-46d9-aa1a-1cf9760b1e64",
@@ -20,10 +20,10 @@
     {
       "id": "ece7ed17-48c0-41b1-8187-4f875652ce03",
       "kind": "source-code",
-      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, unused reason normalization for empty JSON selections with substantive conflicts preserved, workspace sync status with redundant UUID arguments and invalid arguments preserved, argument recovery guidance and static help, receipt compaction, the real extension runner's quiet rendering, and startup-only availability with no persistent footer status.",
+      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, unused reason normalization for empty JSON selections with substantive conflicts preserved, workspace sync status with redundant UUID arguments and invalid arguments preserved, lossless inline sync proof number normalization with unchanged source/model/target binding and strict invalid values plus recovery guidance, argument recovery guidance and static help, receipt compaction, the real extension runner's quiet rendering, and startup-only availability with no persistent footer status.",
       "location": { "path": "packages/coding-agent/test/suite/joi-agent.test.ts" },
-      "hash": "0c8ea079ff5d8ef1995eebbfa6699ade8081a7ea690331924f89a003fb89d027",
-      "observedAt": "2026-12-08T14:29:56.592Z"
+      "hash": "1773054cf9aa0c30f38c696b1447f3ac3d414467a4eda7df1c6ae00ba4c78eb1",
+      "observedAt": "2026-12-09T05:57:34.529Z"
     },
     {
       "id": "2b359b4a-dba3-4ec8-b717-ace1e884bee6",
@@ -96,6 +96,22 @@
       "location": { "path": "packages/coding-agent/src/joi/model-networks.ts" },
       "hash": "be5ae2807d64fedceb3517ed17f94fa970075435a1a99c415a938337ef2008a8",
       "observedAt": "2026-12-09T03:49:00.000Z"
+    },
+    {
+      "id": "158d1c7d-baa6-4c6f-91fc-1c38dcb82eb3",
+      "kind": "source-code",
+      "claim": "The task workflow separates persisted todo item statuses from ephemeral agent activity. The widget uses a muted two-frame 900ms indicator only while the agent runs with unfinished items, a static Waiting state otherwise, and retains the completed-list toggle, independent scrolling and branch history.",
+      "location": { "path": "packages/coding-agent/src/joi/task-workflow.ts" },
+      "hash": "256b5c4c5249d06ad093fc3f726b5dc8f9e87ea68c4d3cde007d9f5288d8b80c",
+      "observedAt": "2026-12-09T06:24:38.481Z"
+    },
+    {
+      "id": "5b0ded2f-f932-4ff3-8294-a5ad61c7b4f6",
+      "kind": "source-code",
+      "claim": "The fullscreen virtual-terminal regression drives a real faux-provider agent run, sees the muted activity pulse, checks that the idle unfinished header remains unchanged and says Waiting, and verifies scrolling, reopening and completed-list collapse. Existing plan approval and branch persistence tests remain.",
+      "location": { "path": "packages/coding-agent/test/suite/joi-task-workflow.test.ts" },
+      "hash": "a314b4e82ac7149aa31e714a3eabb08bed5a2b8a1820ac4792f5550151f35336",
+      "observedAt": "2026-12-09T06:24:38.481Z"
     }
   ]
 }

@@ -7,20 +7,20 @@ model {
   app = system "Joi-pi" {
     metadata {
       harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
-      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript presentation and model network protocol and capability defaults in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
+      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript and task progress presentation, and model network protocol and capability defaults in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
       source "human"
       status "unknown"
       evidence "none"
-      version "5"
+      version "6"
     }
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
         harness_id "1216eae3-4bd8-4181-b781-01e7c89cbaa1"
-        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, compacts and renders Harness receipts, and shows runtime availability in startup resources rather than the footer."
+        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, converts lossless inline v1 schema and sourceEpoch numeric strings without replacing reviewed proof bindings, guides invalid proof recovery, compacts and renders Harness receipts, and shows runtime availability in startup resources rather than the footer."
         source "fact"
         status "verified"
         evidence "17878378-ac69-489c-92f3-be30b6f1ce24"
-        version "7"
+        version "8"
       }
     }
     harnessRuntime = component "Harness runtime" {
@@ -51,6 +51,16 @@ model {
         status "verified"
         evidence "a0c6d2ea-625d-40c8-882c-f7612c7cdb53 f6aa5351-10da-44ab-850a-b0fbc23ca7bc"
         version "2"
+      }
+    }
+    taskWorkflow = component "Joi task workflow" {
+      metadata {
+        harness_id "524ea74e-532b-4ea7-8dd8-30752c875d1b"
+        brief "Persists branch-local plan, todo and checkpoint state. The four-row todo widget distinguishes live agent activity from an unfinished idle checklist, shows a muted slow pulse only during active runs, and stops animating on agent end or completion without changing item statuses."
+        source "fact"
+        status "verified"
+        evidence "158d1c7d-baa6-4c6f-91fc-1c38dcb82eb3 5b0ded2f-f932-4ff3-8294-a5ad61c7b4f6"
+        version "1"
       }
     }
     modelNetworkEditor = component "Joi model network editor" {
@@ -115,6 +125,9 @@ views {
     include quietTranscript
     include transcriptGroups
     include harnessWorkflow
+  }
+  view taskProgress of app {
+    include taskWorkflow
   }
   view modelCapabilityDefaults of app {
     include modelNetworkEditor

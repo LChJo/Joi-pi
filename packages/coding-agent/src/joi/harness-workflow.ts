@@ -46,6 +46,7 @@ const workflow = `
 首次 task select 使用两种互斥模式之一：简写模式只传 args: ["<完整 taskId>"]，可追加 "--read=<实体UUID>"、"--expand=<目录UUID>"、"--skill=<group/name>"；仅有 --skill 时才传 "--reason=<技能选择理由>"。空选择只需 args: ["<完整 taskId>"]，不传 request 或 --reason。复杂选择使用 args: ["<完整 taskId>"] 和 request: {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[{id:"<实际技能ID>",reason:"<理由>"}]}，此时 args 禁止 --read、--expand、--skill、--reason、--file。两种模式均可追加裸 "--compact"；仅在已有选择后需要追加技能阶段时加裸 "--stage"，不是阶段名称。不要复制 binding，CLI 自动使用该任务原有绑定（包括 snapshot 的 null 字段）。所有任务与实体 UUID 必须使用回执中的完整小写值，不使用名称或界面缩写。
 task read 的简写模式为 args: ["<完整 taskId>","--skill=<group/name>"]，默认读取 SKILL.md，其他归档附件追加 "--path=<相对路径>"；如传 request 或 --file JSON 请求文件，则不传 --skill、--path。task prompt、task handoff、task show、task close、context query 同样以完整 taskId 为位置参数；context query 的 request 与 --read、--expand 也互斥。需要发现命令契约时直接调用对应 operation，args: ["--help"]。
 sync status 查询当前工作区的同步状态，不是任务状态：args: []，不传 taskId、--task 或 request。sync verify 同样没有 taskId 位置参数，使用 args: [] 和实际同步证明 request；model validate 使用 args: []。要查询某个任务使用 task show，args: ["<完整 taskId>"]。
+sync verify 的 request 使用 schemaVersion: 1（数字，可省略）、phaseId（本次阶段 UUID）、target、sourceEpoch、expectedSourceVersion、expectedModelRevision、scope:{paths,entities}、disposition、reason、checks。target、sourceEpoch（非负整数）、expectedSourceVersion、expectedModelRevision 分别取已核对的 sync status 回执 data.result.target、sourceEpoch、sourceVersion、modelRevision。不要用任务绑定、字符串占位值或当前时间替代；缺失或 scanPending 为 true 时先重新核对状态与范围。SYNC_RACE 后须重新审核，再提交新 requestId 的声明，不能只替换 epoch。
 项目未登记时工具自动接入并重试原操作，无需询问用户：已有 .harness/project.json 使用 worktree register 复用配置、模型及身份；新项目才 init。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。接入失败时报告真实原因，不重复初始化或修复旧项目 ID。CLI 不可用时明确说明并继续独立工作，不自动安装。
 JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据、sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
 实际上下文和必要正文返回后调用 web open --no-open --task=<taskId>，原样输出返回的 cardMarkdown 一次。Joi /web 的 HarnessL3 子标签也能查看真实工作台。
@@ -238,7 +239,7 @@ const taskUsage: Partial<Record<(typeof operations)[number], string>> = {
 	"sync status":
 		"Workspace-scoped operation: use args [], without taskId, --task or request. For task-specific state, use task show with the full taskId.",
 	"sync verify":
-		"Workspace-scoped operation: use args [] and a sync-proof request document (or --file), without a taskId or --task.",
+		"Workspace-scoped operation: use args [] and a sync-proof request (or --file), without taskId or --task. Use numeric schemaVersion: 1 (inline optional) and a non-negative integer sourceEpoch. Copy target, sourceEpoch, expectedSourceVersion, expectedModelRevision from the reviewed sync status data.result.target, sourceEpoch, sourceVersion, modelRevision. Supply phaseId, scope, disposition, reason and checks. Missing or stale bindings require a new status and review, not an invented epoch.",
 };
 
 const MAX_PENDING_PATHS = 20;
@@ -299,7 +300,9 @@ async function compactReceipt(
 	const error = receiptRecord(envelope.error);
 	const usage = taskUsage[operation];
 	const addUsage =
-		envelope.ok === false && usage && (error?.code === "INVALID_ARGUMENT" || error?.code === "SCHEMA_INVALID");
+		envelope.ok === false &&
+		usage &&
+		(error?.code === "INVALID_ARGUMENT" || error?.code === "SCHEMA_INVALID" || error?.code === "UNSUPPORTED_SCHEMA");
 	if (addUsage)
 		envelope.joiUsage = `${usage} For the exact CLI contract, call the same operation with args ["--help"].`;
 	if (ignoredTaskArgument && envelope.ok === true)
@@ -409,7 +412,7 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 			request: Type.Optional(
 				Type.Record(Type.String(), Type.Unknown(), {
 					description:
-						"Optional JSON request document, mutually exclusive with --file and shorthand --read, --expand, --skill, --reason, --path. schemaVersion defaults to 1 and requestId is aligned. For task select omit binding to use task-owned defaults and put reasons in skills entries. For task read pass the full taskId in args.",
+						"Optional JSON request document, mutually exclusive with --file and shorthand --read, --expand, --skill, --reason, --path. Numeric schemaVersion defaults to 1 and requestId is aligned. For sync verify use the reviewed sync status target, integer sourceEpoch, sourceVersion as expectedSourceVersion, and modelRevision as expectedModelRevision; supply phaseId, scope, disposition, reason and checks. For task select omit binding to use task-owned defaults and put reasons in skills entries. For task read pass the full taskId in args.",
 				}),
 			),
 		}),
@@ -458,7 +461,19 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 					throw new Error("Pass either the request object or --file=, not both");
 				const requestId = typeof request.requestId === "string" ? request.requestId : randomUUID();
 				requestFile = join(tmpdir(), `joi-l3-request-${requestId}.json`);
-				await writeFile(requestFile, JSON.stringify({ schemaVersion: 1, ...request, requestId }), "utf8");
+				const document: Record<string, unknown> = { schemaVersion: 1, ...request, requestId };
+				// Only fix lossless model-tool JSON type mistakes. The CLI still validates unsupported
+				// versions and every invalid proof; never refresh or replace the reviewed source binding.
+				if (document.schemaVersion === "1") document.schemaVersion = 1;
+				if (
+					operation === "sync verify" &&
+					typeof document.sourceEpoch === "string" &&
+					/^(0|[1-9]\d*)$/.test(document.sourceEpoch)
+				) {
+					const epoch = Number(document.sourceEpoch);
+					if (Number.isSafeInteger(epoch)) document.sourceEpoch = epoch;
+				}
+				await writeFile(requestFile, JSON.stringify(document), "utf8");
 				finalArgs.push(`--file=${requestFile}`, `--request-id=${requestId}`);
 			} else {
 				const fileArg = args.find((arg) => arg.startsWith("--file="));

@@ -302,6 +302,86 @@ console.log(JSON.stringify({ok:true,data:{kind:"selection"},echoArgs:args,fileRe
 		expect(harness.getPendingResponseCount()).toBe(0);
 	});
 	it.each([
+		{ schemaVersion: "1", sourceEpoch: "157751", expectedVersion: 1, expectedEpoch: 157751, error: undefined },
+		{ schemaVersion: undefined, sourceEpoch: "0", expectedVersion: 1, expectedEpoch: 0, error: undefined },
+		{ schemaVersion: 1, sourceEpoch: 157751, expectedVersion: 1, expectedEpoch: 157751, error: undefined },
+		{ schemaVersion: "2", sourceEpoch: 7, expectedVersion: "2", expectedEpoch: 7, error: "UNSUPPORTED_SCHEMA" },
+		{ schemaVersion: null, sourceEpoch: 7, expectedVersion: null, expectedEpoch: 7, error: "UNSUPPORTED_SCHEMA" },
+		{ schemaVersion: 1, sourceEpoch: "1.5", expectedVersion: 1, expectedEpoch: "1.5", error: "SCHEMA_INVALID" },
+		{
+			schemaVersion: 1,
+			sourceEpoch: "9007199254740992",
+			expectedVersion: 1,
+			expectedEpoch: "9007199254740992",
+			error: "SCHEMA_INVALID",
+		},
+		{
+			schemaVersion: 1,
+			sourceEpoch: undefined,
+			expectedVersion: 1,
+			expectedEpoch: undefined,
+			error: "SCHEMA_INVALID",
+		},
+	])(
+		"normalizes only lossless inline sync proof numbers ($schemaVersion, $sourceEpoch)",
+		async ({ schemaVersion, sourceEpoch, expectedVersion, expectedEpoch, error }) => {
+			harness = await createHarness({ extensionFactories: [joiHarnessWorkflow] });
+			await harness.session.bindExtensions({});
+			const cli = join(harness.tempDir, "fake-harness.mjs");
+			writeFileSync(
+				cli,
+				`import { readFileSync } from "node:fs";
+const file = process.argv.find(arg => arg.startsWith("--file="));
+const doc = JSON.parse(readFileSync(file.slice(7), "utf8"));
+const code = doc.schemaVersion !== 1 ? "UNSUPPORTED_SCHEMA" : !Number.isInteger(doc.sourceEpoch) || doc.sourceEpoch < 0 ? "SCHEMA_INVALID" : undefined;
+console.log(JSON.stringify({ok:!code, ...(code ? {error:{code,message:"Invalid proof input"}} : {data:{kind:"command-result"}}), doc}));
+process.exitCode = code ? 2 : 0;`,
+			);
+			vi.spyOn(config, "getJoiHarnessPath").mockReturnValue(cli);
+			vi.stubEnv(config.ENV_AGENT_DIR, harness.tempDir);
+			const binding = {
+				target: {
+					projectId: "10000000-0000-4000-8000-000000000200",
+					worktreeId: "10000000-0000-4000-8000-000000000300",
+				},
+				phaseId: "10000000-0000-4000-8000-000000000800",
+				expectedSourceVersion: { head: "a".repeat(40), treeHash: "b".repeat(64), status: "clean" },
+				expectedModelRevision: "c".repeat(64),
+				scope: { paths: ["src/reviewed.ts"], entities: [] },
+				disposition: "no-semantic-change",
+				reason: "Reviewed this exact source snapshot",
+				checks: [{ name: "fixture", status: "passed", evidence: ["src/reviewed.ts"] }],
+			};
+			harness.setResponses([
+				fauxAssistantMessage(
+					fauxToolCall("harness_l3", {
+						operation: "sync verify",
+						args: [],
+						request: {
+							...binding,
+							...(schemaVersion === undefined ? {} : { schemaVersion }),
+							...(sourceEpoch === undefined ? {} : { sourceEpoch }),
+						},
+					}),
+					{ stopReason: "toolUse" },
+				),
+				fauxAssistantMessage("done"),
+			]);
+			await harness.session.prompt("verify the reviewed source without changing its binding");
+			const block = getToolResult(harness, "harness_l3").content[0];
+			const receipt = JSON.parse(block.type === "text" ? block.text : "");
+			expect(receipt.ok).toBe(error === undefined);
+			expect(receipt.doc).toMatchObject({ ...binding, schemaVersion: expectedVersion });
+			expect(receipt.doc.sourceEpoch).toBe(expectedEpoch);
+			if (error) {
+				expect(receipt.error.code).toBe(error);
+				expect(receipt.joiUsage).toContain("sourceEpoch");
+				expect(receipt.joiUsage).toContain("schemaVersion: 1");
+			}
+			expect(harness.getPendingResponseCount()).toBe(0);
+		},
+	);
+	it.each([
 		{ skills: [], shorthand: [], expected: "complete" },
 		{ skills: undefined, shorthand: [], expected: "complete" },
 		{ skills: [{ id: "quality/tdd", reason: "fixture" }], shorthand: [], expected: "INVALID_ARGUMENT" },
