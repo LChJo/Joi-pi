@@ -14,6 +14,8 @@
 | `packages/coding-agent/test/joi/model-networks.test.ts` | 持久化、保密、并发、无效输入、替换失败及读回冲突 |
 | `packages/coding-agent/test/joi/model-network-runtime.test.ts` | 多协议/供应商、原生注册、faux、请求头、热加载及所有权 |
 | `packages/coding-agent/test/joi/model-network-api.test.ts` | HTTP 认证、同源限制、脱敏、磁盘读回和默认思考级别回归 |
+| `packages/coding-agent/src/joi/model-network-capabilities.ts` | 协议支持探测与模型能力标记发现，不发送有效推理请求 |
+| `packages/coding-agent/test/joi/model-network-editor.test.ts` | 驱动已发布网页脚本的协议检测与能力默认值事件 |
 | `docs/downstream/joi-model-network-contract.md` | 本交接契约 |
 
 无新增依赖。只读参考了 `I:/AI/Joi` 的模型源领域、供应商预设、原生 provider 构造和网页设置组件；没有读取密钥文件、凭据或缓存。

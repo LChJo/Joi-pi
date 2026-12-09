@@ -31,10 +31,12 @@ const joiModelNetworkAdditions = new Set([
 	"packages/coding-agent/src/joi/model-network-runtime.ts",
 	"packages/coding-agent/src/joi/model-network-http.ts",
 	"packages/coding-agent/src/joi/model-network-selector.ts",
+	"packages/coding-agent/src/joi/model-network-capabilities.ts",
 	"packages/coding-agent/test/joi/model-networks.test.ts",
 	"packages/coding-agent/test/joi/model-network-runtime.test.ts",
 	"packages/coding-agent/test/joi/model-network-api.test.ts",
 	"packages/coding-agent/test/joi/model-network-selector.test.ts",
+	"packages/coding-agent/test/joi/model-network-editor.test.ts",
 ]);
 const joiBrandingAdditions = new Set([
 	"packages/coding-agent/src/joi/edition.ts",
@@ -65,7 +67,7 @@ const joiReleaseWiring = new Set([
 	".github/workflows/publish-model-catalog.yml",
 	"packages/coding-agent/src/package-manager-cli.ts",
 ]);
-// The owner approved the Joi task workflow, 75% compaction default, and Harness-only renderers for this release.
+// The owner approved the Joi task workflow, 75% compaction default, Harness-only renderers and the Joi progress update prompt rules for this release.
 const joiTaskWorkflowRecord = "docs/downstream/joi-task-workflow-release.md";
 const joiTaskWorkflowAdditions = new Set([
 	joiTaskWorkflowRecord,
@@ -78,7 +80,9 @@ const joiTaskWorkflowWiring = new Set([
 	"packages/coding-agent/docs/compaction.md",
 	"packages/coding-agent/docs/settings.md",
 	"packages/coding-agent/src/core/settings-manager.ts",
+	"packages/coding-agent/src/core/system-prompt.ts",
 	"packages/coding-agent/test/settings-manager-compaction.test.ts",
+	"packages/coding-agent/test/system-prompt.test.ts",
 ]);
 const joiUpgradeRecord = "docs/downstream/joi-v1.8.0-upgrade.md";
 const joiUpgradeAdditions = new Set([
