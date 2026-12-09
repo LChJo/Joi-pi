@@ -16,11 +16,11 @@ model {
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
         harness_id "1216eae3-4bd8-4181-b781-01e7c89cbaa1"
-        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, converts lossless inline v1 schema and sourceEpoch numeric strings without replacing reviewed proof bindings, guides invalid proof recovery, compacts and renders Harness receipts, and shows runtime availability in startup resources rather than the footer."
+        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, converts lossless inline v1 schema and sourceEpoch numeric strings without replacing reviewed proof bindings, restores v1 request array and object fields that model tool JSON flattens to an empty or bare string, guides invalid proof recovery, compacts and renders Harness receipts, and shows runtime availability in startup resources rather than the footer."
         source "fact"
         status "verified"
         evidence "17878378-ac69-489c-92f3-be30b6f1ce24"
-        version "8"
+        version "9"
       }
     }
     harnessRuntime = component "Harness runtime" {

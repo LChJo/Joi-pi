@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { stripVTControlCharacters } from "node:util";
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
+import { fauxAssistantMessage, fauxToolCall, type JsonObject } from "@earendil-works/pi-ai";
 import { Container } from "@earendil-works/pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as config from "../../src/config.ts";
@@ -301,6 +301,68 @@ console.log(JSON.stringify({ok:true,data:{kind:"selection"},echoArgs:args,fileRe
 		expect(existsSync(filePath!)).toBe(false);
 		expect(harness.getPendingResponseCount()).toBe(0);
 	});
+	it.each<{ operation: string; request: JsonObject; expected: JsonObject }>([
+		{
+			operation: "task select",
+			request: {
+				schemaVersion: "1",
+				context: { read: "10000000-0000-4000-8000-000000000402", expand: "", known: "" },
+				skills: "",
+			},
+			expected: {
+				schemaVersion: 1,
+				context: { read: ["10000000-0000-4000-8000-000000000402"], expand: [], known: {} },
+				skills: [],
+			},
+		},
+		{
+			operation: "context query",
+			request: { expand: "", read: "10000000-0000-4000-8000-000000000402", known: "" },
+			expected: { schemaVersion: 1, expand: [], read: ["10000000-0000-4000-8000-000000000402"], known: {} },
+		},
+		{ operation: "task read", request: { files: "" }, expected: { schemaVersion: 1, files: [] } },
+		{
+			operation: "sync verify",
+			request: {
+				sourceEpoch: "7",
+				scope: "",
+				checks: [{ name: "fixture", status: "passed", evidence: "" }],
+			},
+			expected: {
+				schemaVersion: 1,
+				sourceEpoch: 7,
+				scope: {},
+				checks: [{ name: "fixture", status: "passed", evidence: [] }],
+			},
+		},
+	])(
+		"restores request container shapes that model tool JSON flattened ($operation)",
+		async ({ operation, request, expected }) => {
+			harness = await createHarness({ extensionFactories: [joiHarnessWorkflow] });
+			await harness.session.bindExtensions({});
+			const cli = join(harness.tempDir, "fake-harness.mjs");
+			writeFileSync(
+				cli,
+				`import { readFileSync } from "node:fs";
+const file = process.argv.find(arg => arg.startsWith("--file="));
+console.log(JSON.stringify({ok:true,data:{kind:"command-result"},doc:JSON.parse(readFileSync(file.slice(7),"utf8"))}));`,
+			);
+			vi.spyOn(config, "getJoiHarnessPath").mockReturnValue(cli);
+			vi.stubEnv(config.ENV_AGENT_DIR, harness.tempDir);
+			harness.setResponses([
+				fauxAssistantMessage(fauxToolCall("harness_l3", { operation, args: [], request }), {
+					stopReason: "toolUse",
+				}),
+				fauxAssistantMessage("done"),
+			]);
+			await harness.session.prompt("select context with flattened containers");
+			const block = getToolResult(harness, "harness_l3").content[0];
+			const receipt = JSON.parse(block.type === "text" ? block.text : "");
+			expect(receipt.ok).toBe(true);
+			expect(receipt.doc).toMatchObject(expected);
+			expect(harness.getPendingResponseCount()).toBe(0);
+		},
+	);
 	it.each([
 		{ schemaVersion: "1", sourceEpoch: "157751", expectedVersion: 1, expectedEpoch: 157751, error: undefined },
 		{ schemaVersion: undefined, sourceEpoch: "0", expectedVersion: 1, expectedEpoch: 0, error: undefined },

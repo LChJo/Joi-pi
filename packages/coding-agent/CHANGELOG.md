@@ -24,6 +24,7 @@
 - Fixed transient Joi HarnessL3 startup identity conflicts by retrying the original request once after the replacement service has time to publish its descriptor.
 - Joi now defaults to collapsed thinking and one-line native tool summaries, preserves plugin renderers, and exposes the available result on expansion without changing model-facing results.
 - Fixed Joi HarnessL3 synchronization failures from lossless numeric-string request fields and Windows Git fetch directory notifications. Invalid or stale proofs still require review before verification.
+- Fixed Joi HarnessL3 `task select`, `context query`, `task read` and `sync verify` requests failing with `SCHEMA_INVALID` when model tool JSON sends `""` for an empty array or object, or a bare string for a one-item array. The tool restores those container shapes; the CLI still validates every value.
 
 ## [1.8.0] - 2026-12-03
 

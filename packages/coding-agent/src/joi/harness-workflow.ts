@@ -242,6 +242,36 @@ const taskUsage: Partial<Record<(typeof operations)[number], string>> = {
 		"Workspace-scoped operation: use args [] and a sync-proof request (or --file), without taskId or --task. Use numeric schemaVersion: 1 (inline optional) and a non-negative integer sourceEpoch. Copy target, sourceEpoch, expectedSourceVersion, expectedModelRevision from the reviewed sync status data.result.target, sourceEpoch, sourceVersion, modelRevision. Supply phaseId, scope, disposition, reason and checks. Missing or stale bindings require a new status and review, not an invented epoch.",
 };
 
+/**
+ * v1 request fields the contracts type as arrays or objects. Model tool JSON sends "" for an empty array or object
+ * and a bare string for a one-item array, which the CLI rejects as SCHEMA_INVALID before it reads any value.
+ */
+const requestContainers: Partial<Record<(typeof operations)[number], { arrays: string[]; objects: string[] }>> = {
+	"task select": { arrays: ["context.read", "context.expand", "skills"], objects: ["context.known"] },
+	"context query": { arrays: ["read", "expand"], objects: ["known"] },
+	"task read": { arrays: ["files"], objects: [] },
+	"sync verify": {
+		arrays: ["scope.paths", "scope.entities", "checks", "checks.evidence"],
+		objects: ["target", "expectedSourceVersion", "scope"],
+	},
+};
+
+/** Rewrite a dotted field path in place; an array on the way applies the remaining path to each of its items. */
+function rewriteRequestField(root: Record<string, unknown>, path: string, rewrite: (value: unknown) => unknown): void {
+	const segments = path.split(".");
+	const walk = (node: unknown, index: number): void => {
+		if (Array.isArray(node)) {
+			for (const item of node) walk(item, index);
+			return;
+		}
+		const record = receiptRecord(node);
+		if (!record) return;
+		if (index === segments.length - 1) record[segments[index]] = rewrite(record[segments[index]]);
+		else walk(record[segments[index]], index + 1);
+	};
+	walk(root, 0);
+}
+
 const MAX_PENDING_PATHS = 20;
 const MAX_DIAGNOSTICS = 12;
 const MAX_DIAGNOSTIC_CHARS = 1024;
@@ -472,6 +502,17 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 				) {
 					const epoch = Number(document.sourceEpoch);
 					if (Number.isSafeInteger(epoch)) document.sourceEpoch = epoch;
+				}
+				// An empty array or object arrives as "" and a one-item array as its bare string; a bare string is
+				// never a valid item of an object array, so wrapping it only changes which CLI diagnostic follows.
+				const containers = requestContainers[operation];
+				if (containers) {
+					for (const path of containers.arrays)
+						rewriteRequestField(document, path, (value) =>
+							typeof value === "string" ? (value === "" ? [] : [value]) : value,
+						);
+					for (const path of containers.objects)
+						rewriteRequestField(document, path, (value) => (value === "" ? {} : value));
 				}
 				await writeFile(requestFile, JSON.stringify(document), "utf8");
 				finalArgs.push(`--file=${requestFile}`, `--request-id=${requestId}`);
