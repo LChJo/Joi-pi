@@ -44,10 +44,10 @@
     {
       "id": "f6aa5351-10da-44ab-850a-b0fbc23ca7bc",
       "kind": "source-code",
-      "claim": "Joi's transcript resolver wraps built-in and registered tools without renderers; custom and historical fallback renderers remain intact, collapsed output is one line plus bounded error preview, expansion delegates to the original renderer without result mutation, and the quiet renderer identity and call summary are available to the group projection.",
+      "claim": "Joi's transcript resolver wraps ordinary built-in and registered tools without renderers; native edit retains its renderer so recorded diff cards remain visible and outside collapsed groups. Custom and historical fallback renderers remain intact, quiet collapsed output is one line plus bounded error preview, expansion delegates to the original renderer without result mutation, and quiet renderer identity and call summary are available to the group projection.",
       "location": { "path": "packages/coding-agent/src/joi/transcript.ts" },
-      "hash": "dce01813f64fea58dc565962c4015e2b3687f896e2a04882bb41448182776668",
-      "observedAt": "2026-12-08T10:06:31.854Z"
+      "hash": "497de318e776be2eca35a3f2c5bd324aebec8eb4e64e3d29f59b8a855217ff68",
+      "observedAt": "2026-12-09T00:44:23.811Z"
     },
     {
       "id": "a0c6d2ea-625d-40c8-882c-f7612c7cdb53",
@@ -60,10 +60,10 @@
     {
       "id": "4271c13b-1284-476d-829b-296f6f289964",
       "kind": "source-code",
-      "claim": "Tests cover narrow-width quiet rendering, expanded full output, exit code and error preview, counts, saved edit diff, custom renderers, Joi-only hidden thinking defaults, group boundaries and streaming append, independent expansion, global expansion and actual fullscreen TUI mouse interaction.",
+      "claim": "Tests cover narrow-width quiet rendering, expanded full output, exit code and error preview, counts, native recorded edit diffs visible between collapsed groups with no duplicate on expansion, custom renderers, Joi-only hidden thinking defaults, group boundaries and streaming append, independent expansion, global expansion and actual fullscreen TUI mouse interaction.",
       "location": { "path": "packages/coding-agent/test/joi/transcript.test.ts" },
-      "hash": "6a428eaf9c4111a8d48d41277bce294d227de598f85d0e21d5cbba913aa7d6be",
-      "observedAt": "2026-12-08T10:06:31.854Z"
+      "hash": "53430ea606f82c135c54b2955b69412864469be217b89da6ff94eb49a79807d8",
+      "observedAt": "2026-12-09T00:44:23.811Z"
     }
   ]
 }

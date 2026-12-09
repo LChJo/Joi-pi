@@ -13,6 +13,7 @@
 - Joi shows HarnessL3 availability in startup resources instead of reserving a persistent footer row.
 - Joi's default system prompt encourages brief, meaningful progress updates during longer tool-driven tasks without narrating every tool call.
 - Joi's todo widget uses compact status checkboxes and at most four visible tasks, with an independent scrollbar in fullscreen mode. It animates while unfinished and can collapse to one line after completion.
+- Joi keeps native edit diff cards visible in the transcript even when ordinary tool calls are collapsed.
 
 ### Fixed
 

@@ -149,19 +149,59 @@ describe("Joi quiet transcript", () => {
 		expect(visible(row).split("\n")).toHaveLength(1);
 	});
 
-	it("displays edit statistics and expands the stored diff rather than rereading the current file", () => {
-		const row = createRow("edit", { path: "not-existing-fixture.txt", oldText: "before", newText: "after" });
-		row.setArgsComplete();
+	it("keeps recorded edit diffs visible between collapsed tool groups without duplicating them on expansion", () => {
+		let resolver: ToolRendererResolver | undefined;
+		joiTranscript({
+			registerToolRenderer: (value: ToolRendererResolver) => {
+				resolver = value;
+			},
+			getAllTools: () => [],
+		} as unknown as ExtensionAPI);
+		setAgentEdition("joi");
+		const native = withBuiltInRenderers("edit", undefined);
+		const renderers = resolver?.("edit", () => native);
+		expect(renderers).toBe(native);
+		const row = new ToolExecutionComponent(
+			"edit",
+			"edit-fixture",
+			{ path: "not-existing-fixture.txt", oldText: "before", newText: "after" },
+			{},
+			renderers,
+			{ requestRender: () => {} } as unknown as TUI,
+			process.cwd(),
+		);
+		// History replay uses the actual stored diff, even when today's file does not exist.
 		row.updateResult({
 			content: [{ type: "text", text: "Edited" }],
 			details: { diff: "-1 before\n+1 after", firstChangedLine: 1 },
 			isError: false,
 		});
-		expect(visible(row)).toContain("+1/-1");
-		expect(visible(row)).not.toContain("before");
-		row.setExpanded(true);
-		expect(visible(row)).toContain("before");
-		expect(visible(row)).toContain("after");
+		const chat = new JoiTranscriptContainer();
+		const read = createRow("read", { path: "input.txt" });
+		read.updateResult({ content: [{ type: "text", text: "hidden read output" }], isError: false });
+		const bash = createRow("bash", { command: "verify" });
+		bash.updateResult({ content: [{ type: "text", text: "hidden bash output" }], isError: false });
+		chat.addChild(read);
+		chat.addChild(row);
+		chat.addChild(bash);
+		const collapsed = renderChat(chat).join("\n");
+		expect(collapsed.match(/1 tool call/g)).toHaveLength(2);
+		expect(collapsed).toContain("not-existing-fixture.txt");
+		expect(collapsed).toContain("before");
+		expect(collapsed).toContain("after");
+		expect(collapsed).not.toContain("hidden read output");
+		expect(collapsed).not.toContain("hidden bash output");
+		expect(collapsed).not.toContain("Edited");
+		const diffCard = visible(row);
+		for (const tool of [read, row, bash]) tool.setExpanded(true);
+		chat.setGroupsExpanded(true);
+		const expanded = renderChat(chat).join("\n");
+		expect(expanded).toContain("hidden read output");
+		expect(expanded).toContain("hidden bash output");
+		expect(visible(row)).toBe(diffCard);
+		for (const tool of [read, row, bash]) tool.setExpanded(false);
+		chat.setGroupsExpanded(false);
+		expect(renderChat(chat).join("\n")).toBe(collapsed);
 	});
 
 	it("folds an unrendered tool but keeps plugin-defined renderers intact", () => {

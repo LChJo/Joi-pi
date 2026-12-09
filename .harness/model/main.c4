@@ -36,21 +36,21 @@ model {
     quietTranscript = component "Joi quiet transcript" {
       metadata {
         harness_id "61a9f509-b1bb-4dd0-9a89-fcdbe10c0409"
-        brief "Wraps native tools and registered tools without renderers using Pi's renderer resolver; shows one-line summaries and bounded errors while collapsed, delegates expansion, identifies Joi-owned quiet renderers for grouping, and preserves custom extension cards, historical renderer fallback and model-facing results."
+        brief "Wraps ordinary native tools and registered tools without renderers using Pi's renderer resolver; shows one-line summaries and bounded errors while collapsed, delegates expansion, identifies Joi-owned quiet renderers for grouping, and preserves standalone native edit diff cards, custom extension cards, historical renderer fallback and model-facing results."
         source "fact"
         status "verified"
         evidence "f6aa5351-10da-44ab-850a-b0fbc23ca7bc"
-        version "2"
+        version "3"
       }
     }
     transcriptGroups = component "Joi tool call groups" {
       metadata {
         harness_id "ce9dee54-b7ff-4573-b5e5-ff3b67558b64"
-        brief "Projects consecutive quiet tool calls onto collapsed summaries with running and failed counts, folds only hidden tool-only reasoning preludes, and expands individual rows or full results while keeping logical chat children flat for live updates and history replay."
+        brief "Projects consecutive quiet tool calls onto collapsed summaries with running and failed counts, leaves standalone native edit diff cards outside groups, folds only hidden tool-only reasoning preludes, and expands individual rows or full results while keeping logical chat children flat for live updates and history replay."
         source "fact"
         status "verified"
-        evidence "a0c6d2ea-625d-40c8-882c-f7612c7cdb53"
-        version "1"
+        evidence "a0c6d2ea-625d-40c8-882c-f7612c7cdb53 f6aa5351-10da-44ab-850a-b0fbc23ca7bc"
+        version "2"
       }
     }
     harnessWorkflow -[invokes]-> harnessRuntime "calls the embedded CLI" {
@@ -66,11 +66,11 @@ model {
     transcriptGroups -[invokes]-> quietTranscript "uses quiet renderer identity and call summaries" {
       metadata {
         harness_id "7242e5c2-d46e-47d8-a7eb-2a74353dc51d"
-        brief "Groups only tool components with Joi-owned quiet renderers, preserving custom renderer and image boundaries; uses the same call summary formatter."
+        brief "Groups only tool components with Joi-owned quiet renderers, preserving native edit diff cards, custom renderer and image boundaries; uses the same call summary formatter."
         source "fact"
         status "verified"
-        evidence "a0c6d2ea-625d-40c8-882c-f7612c7cdb53"
-        version "1"
+        evidence "a0c6d2ea-625d-40c8-882c-f7612c7cdb53 f6aa5351-10da-44ab-850a-b0fbc23ca7bc"
+        version "2"
       }
     }
   }

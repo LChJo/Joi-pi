@@ -12,7 +12,8 @@ import {
 import { VisualLinePreview } from "../modes/interactive/components/visual-truncate.ts";
 import { agentEdition } from "./edition.ts";
 
-const nativeNames = new Set(["bash", "powershell", "read", "edit", "write", "grep", "find", "ls"]);
+// The native edit renderer already presents the diff as a standalone card.
+const quietNativeNames = new Set(["bash", "powershell", "read", "write", "grep", "find", "ls"]);
 const quietRenderers = new WeakSet<ToolRenderers>();
 
 /** Identify Joi-owned quiet renderers without claiming plugin-specific cards. */
@@ -28,7 +29,7 @@ export function joiTranscript(pi: ExtensionAPI): void {
 		// An earlier resolver can supply a renderer for an unregistered historical tool (e.g. MCP).
 		// Leaving an unresolved tool unresolved keeps that fallback available.
 		if (!full) return undefined;
-		if (nativeNames.has(name)) {
+		if (quietNativeNames.has(name)) {
 			const source = pi.getAllTools().find((tool) => tool.name === name)?.sourceInfo.path;
 			if (!source || source === `builtin:${name}`) return quietToolRenderers(name, full);
 		}
