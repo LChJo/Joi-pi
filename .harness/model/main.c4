@@ -7,11 +7,11 @@ model {
   app = system "Joi-pi" {
     metadata {
       harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
-      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript presentation and model capability defaults in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
+      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript presentation and model network protocol and capability defaults in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
       source "human"
       status "unknown"
       evidence "none"
-      version "4"
+      version "5"
     }
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
@@ -56,31 +56,31 @@ model {
     modelNetworkEditor = component "Joi model network editor" {
       metadata {
         harness_id "264abbc7-3edc-429d-8e33-12411c65c166"
-        brief "Fills thinking and image capability defaults on new or changed model IDs from exact catalog matches and server metadata, shows source or unknown state, and preserves saved and manually edited choices. Explicit rediscovery can update existing rows; stale responses are ignored."
+        brief "Automatically detects protocol support for new custom networks on connection changes and before saving, displays detected or fallback state, defaults to OpenAI Responses and preserves manual, preset and saved protocol choices. Fills thinking and image capability defaults from exact catalog matches and server metadata, preserves manual and saved capabilities, allows explicit rediscovery and ignores stale responses."
         source "fact"
         status "verified"
         evidence "5fd535e2-91fa-4b66-bcdb-d1e985a6177e"
-        version "1"
+        version "2"
       }
     }
-    modelCapabilityDiscovery = component "Model capability discovery" {
+    modelCapabilityDiscovery = component "Model protocol and capability discovery" {
       metadata {
         harness_id "554eb390-0e05-4549-8ff8-9164e3feb8b6"
-        brief "Accepts authenticated local metadata requests, validates draft connection and storage revision, queries the chosen model-list endpoint with bounded timeout and response size, and exposes explicit reasoning and image capability values only. Retained credentials are restricted to the unchanged connection; no inference or storage mutation occurs."
+        brief "Accepts authenticated local discovery requests, validates draft connection and storage revision, and queries model-list metadata for explicit capabilities. Probes supported protocol routes with missing model and input or Google generation metadata, using bounded timeout and response size; prefers OpenAI Responses and distinguishes fallback from detection. Retained credentials are restricted to the unchanged draft connection; no valid inference request or storage mutation occurs."
         source "fact"
         status "verified"
         evidence "59be3b2c-7ada-4fbd-b175-89f16344fb60 31e5c0a5-653b-47c4-b0cf-1f8e57527760 25bea99d-4373-46b8-b8f6-8b965c5a2d1c"
-        version "1"
+        version "2"
       }
     }
-    modelNetworkEditor -[invokes]-> modelCapabilityDiscovery "queries advertised capabilities" {
+    modelNetworkEditor -[invokes]-> modelCapabilityDiscovery "detects protocol and capabilities" {
       metadata {
         harness_id "a1b27d3f-60f0-411b-b89e-aa4851223e88"
-        brief "POST to the local authenticated capability route returns optional explicit flags from the draft network's metadata, which take precedence over catalog defaults without changing saved configuration."
+        brief "POST to local authenticated discovery routes returns a detected protocol or Responses fallback, and optional explicit model capability flags that take precedence over catalog defaults; neither request changes saved configuration."
         source "fact"
         status "verified"
         evidence "5fd535e2-91fa-4b66-bcdb-d1e985a6177e 31e5c0a5-653b-47c4-b0cf-1f8e57527760"
-        version "1"
+        version "2"
       }
     }
     harnessWorkflow -[invokes]-> harnessRuntime "calls the embedded CLI" {

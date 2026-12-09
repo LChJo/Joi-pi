@@ -6,7 +6,7 @@ import { join } from "node:path";
 import lockfile from "proper-lockfile";
 import { getJoiWebDir, PACKAGE_NAME, VERSION } from "../config.ts";
 import { harnessEmbedUrl } from "./harness-runtime.ts";
-import { discoverModelCapabilities } from "./model-network-capabilities.ts";
+import { discoverModelCapabilities, discoverModelProtocol } from "./model-network-capabilities.ts";
 import { modelNetworkPresets } from "./model-network-runtime.ts";
 import { readModelNetworks, saveModelNetworks } from "./model-networks.ts";
 import { publishDescriptor, serviceDirectory, type WebDescriptor } from "./service.ts";
@@ -154,6 +154,8 @@ export async function startWebServer(root: string, instanceId: string): Promise<
 			response.end(JSON.stringify(modelNetworkPresets()));
 		} else if (path === "/api/model-network-capabilities" && request.method === "POST") {
 			response.end(JSON.stringify(await discoverModelCapabilities(root, await readJson(request, 65536))));
+		} else if (path === "/api/model-network-protocol" && request.method === "POST") {
+			response.end(JSON.stringify(await discoverModelProtocol(root, await readJson(request, 65536))));
 		} else if (path === "/api/model-networks" && request.method === "GET") {
 			response.end(JSON.stringify(readModelNetworks(root)));
 		} else if (path === "/api/model-networks" && request.method === "PUT") {

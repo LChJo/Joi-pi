@@ -68,26 +68,26 @@
     {
       "id": "5fd535e2-91fa-4b66-bcdb-d1e985a6177e",
       "kind": "source-code",
-      "claim": "The model editor matches exact model IDs against the built-in catalog, queries server metadata for automatic defaults, applies explicit flags per capability, preserves manual/saved choices and prevents stale replies from changing a new ID. Unknown values are visibly marked and can be overridden; explicit rediscovery retains existing values absent evidence.",
+      "claim": "The model network editor starts new custom networks in automatic protocol mode, detects on connection changes and waits before saving, prefers Responses fallback, shows detection state and preserves manual, preset and saved choices. Model capability defaults use catalog matches and server metadata; stale responses and manual choices are protected.",
       "location": { "path": "packages/coding-agent/src/joi/web/app.js" },
-      "hash": "c39b4470fcfffe8b4fe42aca95606b739af99c77c09f4823d589a49ba68125cf",
-      "observedAt": "2026-12-09T03:49:00.000Z"
+      "hash": "cfcabc995b421da40461e17f09ff8c109a9a60b39fe193b8dfd96dbebde9b446",
+      "observedAt": "2026-12-09T04:52:14.149Z"
     },
     {
       "id": "59be3b2c-7ada-4fbd-b175-89f16344fb60",
       "kind": "source-code",
-      "claim": "Capability discovery queries a bounded model-list GET, checks explicit advertised flags for the selected model, refuses redirects and never sends retained credentials to a changed route; no generation or persistent mutation occurs.",
+      "claim": "Discovery uses bounded model-list GET for advertised capability flags and concurrent protocol-route validation requests with no model or input or Google generation metadata. Responses is preferred, inconclusive results are marked fallback, redirects are refused, and retained credentials are restricted to the unchanged draft connection. No valid inference request or persistent mutation occurs.",
       "location": { "path": "packages/coding-agent/src/joi/model-network-capabilities.ts" },
-      "hash": "a890576dd6551d613ee99463e66a26166bff6292fa9a6abde4fb4eec3cec29ed",
-      "observedAt": "2026-12-09T03:49:00.000Z"
+      "hash": "add7ef2e1b41f0e6d765a7a4c36b1991e63212c0fa6d50d2cc081b6a770b6d06",
+      "observedAt": "2026-12-09T04:52:14.149Z"
     },
     {
       "id": "31e5c0a5-653b-47c4-b0cf-1f8e57527760",
       "kind": "source-code",
-      "claim": "The authenticated same-origin Joi web server exposes a POST capability metadata route with a bounded JSON request.",
+      "claim": "The authenticated same-origin Joi web server exposes POST capability and protocol discovery routes with bounded JSON requests.",
       "location": { "path": "packages/coding-agent/src/joi/server.ts" },
-      "hash": "29e8291d0e0026fe8d0eae7d6c7fed5284b4d1a01e775111783f43c2fb3bf1de",
-      "observedAt": "2026-12-09T03:49:00.000Z"
+      "hash": "254f00ca326252d8cd14bff60d43b1e52646cf746f746e56113adc913b4c08da",
+      "observedAt": "2026-12-09T04:52:14.149Z"
     },
     {
       "id": "25bea99d-4373-46b8-b8f6-8b965c5a2d1c",

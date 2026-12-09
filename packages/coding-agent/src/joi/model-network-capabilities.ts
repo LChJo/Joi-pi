@@ -1,4 +1,4 @@
-// Discover explicitly advertised model capabilities without sending inference requests.
+// Discover model capabilities and protocol support without sending valid inference requests.
 import { modelNetworkHttpFetch } from "./model-network-http.ts";
 import { loadModelNetworks, type ModelNetworkConnection, parseModelNetworkConnection } from "./model-networks.ts";
 import { WebError } from "./settings.ts";
@@ -6,6 +6,107 @@ import { WebError } from "./settings.ts";
 export interface ModelCapabilities {
 	reasoning?: boolean;
 	image?: boolean;
+}
+
+type Protocol = ModelNetworkConnection["api"];
+
+/** Prefer Responses when several protocols are detected; distinguish fallback from positive evidence. */
+export async function discoverModelProtocol(
+	root: string,
+	input: unknown,
+): Promise<{ api: Protocol; detected: boolean }> {
+	const request = record(input);
+	const connection = parseModelNetworkConnection(request?.connection);
+	const document = loadModelNetworks(root);
+	if (request?.revision !== document.revision) throw new WebError(409, "Model networks changed; reload first");
+	const saved = document.networks.find(
+		(network) =>
+			network.id === connection.id && network.baseUrl === connection.baseUrl && network.api === connection.api,
+	);
+	const protocols: Protocol[] = [
+		"openai-responses",
+		"openai-completions",
+		"anthropic-messages",
+		"google-generative-ai",
+	];
+	const signal = AbortSignal.timeout(4000);
+	const results = await Promise.all(
+		protocols.map(async (api) => {
+			if (connection.auth.kind === "none" && !api.startsWith("openai-")) return false;
+			if (connection.auth.kind === "header" && api === "google-generative-ai") return false;
+			try {
+				const headers = authenticationHeaders({ ...connection, api }, saved);
+				if (!headers) return false;
+				if (api === "anthropic-messages") headers.set("anthropic-version", "2023-06-01");
+				const base = connection.baseUrl.replace(/\/+$/, "");
+				const path =
+					api === "openai-responses"
+						? "/responses"
+						: api === "openai-completions"
+							? "/chat/completions"
+							: api === "anthropic-messages"
+								? "/v1/messages"
+								: "/models";
+				const probe = modelNetworkHttpFetch(connection.baseUrl) ?? fetch;
+				const options: RequestInit = { headers, redirect: "error", signal };
+				if (api !== "google-generative-ai") {
+					headers.set("Content-Type", "application/json");
+					options.method = "POST";
+					// Omit both the model and input; a validation error can identify the route without generating tokens.
+					options.body = "{}";
+				}
+				let response = await probe(base + path, options);
+				const key = headers.get("x-api-key");
+				if (response.status === 401 && api === "anthropic-messages" && connection.auth.kind !== "header" && key) {
+					await response.body?.cancel();
+					headers.delete("x-api-key");
+					headers.set("Authorization", `Bearer ${key}`);
+					response = await probe(base + path, options);
+				}
+				if (api === "google-generative-ai" && response.ok) {
+					const models = record(await readMetadata(response))?.models;
+					return (
+						Array.isArray(models) &&
+						models.some((model) => {
+							const methods = record(model)?.supportedGenerationMethods;
+							return Array.isArray(methods) && methods.includes("generateContent");
+						})
+					);
+				}
+				if (api !== "google-generative-ai" && [400, 422].includes(response.status)) {
+					return isProtocolValidationError(await readMetadata(response), api);
+				}
+				await response.body?.cancel();
+				return false;
+			} catch {
+				return false;
+			}
+		}),
+	);
+	const api = protocols.find((_, index) => results[index]);
+	return { api: api ?? "openai-responses", detected: api !== undefined };
+}
+
+function isProtocolValidationError(value: unknown, api: Protocol): boolean {
+	const document = record(value);
+	const fields = api === "openai-responses" ? /\b(model|input)\b/ : /\b(model|messages|max_tokens)\b/;
+	// Some compatible servers use FastAPI's structured missing-field response instead of an SDK error.
+	if (Array.isArray(document?.detail)) {
+		return document.detail.some((entry) => {
+			const detail = record(entry);
+			return (
+				(detail?.type === "missing" || detail?.type === "value_error.missing") &&
+				Array.isArray(detail.loc) &&
+				detail.loc.some((part) => typeof part === "string" && fields.test(part))
+			);
+		});
+	}
+	const error = record(document?.error);
+	if (!error || typeof error.message !== "string") return false;
+	// Do not mistake a generic gateway 400, an authentication error or an unsupported route for support.
+	const message = error.message.toLowerCase();
+	if (!/\b(required|missing|must (?:be|provide|specify)|not provided)\b/.test(message)) return false;
+	return fields.test(message) || (typeof error.param === "string" && fields.test(error.param));
 }
 
 /** Query only the draft's model-list endpoint; missing metadata is unknown, not false. */

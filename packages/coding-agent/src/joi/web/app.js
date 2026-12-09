@@ -102,6 +102,9 @@ let networkSettings;
 let networkPresets;
 let editingId;
 let modelEditors = [];
+let autoProtocol = true;
+let protocolGeneration = 0;
+let protocolPending;
 
 // Match Joi's decimal context-window and binary output-token presets.
 const contextTiers = [[3000000, "3M"], [2000000, "2M"], [1000000, "1M"], [500000, "500K"], [200000, "200K"], [128000, "128K"], [100000, "100K"], [64000, "64K"], [32000, "32K"]];
@@ -135,12 +138,16 @@ function refreshNetworkList(selected) {
 }
 
 function editNetwork(network) {
+	protocolGeneration++;
+	protocolPending = undefined;
+	autoProtocol = !network;
 	editingId = network?.id ?? crypto.randomUUID();
 	field("id").textContent = editingId;
 	field("name").value = network?.name ?? "";
 	field("provider").value = network?.provider ?? "custom";
 	field("url").value = network?.baseUrl ?? "";
-	field("api").value = network?.api ?? "openai-completions";
+	field("api").value = network?.api ?? "openai-responses";
+	field("protocol-status").textContent = network ? "已保存协议" : "填写连接信息后自动侦测，未知时使用 openai-responses。";
 	field("preset").value = "";
 	field("auth").value = network?.auth.kind === "none" ? "api-key" : network?.auth.kind ?? "api-key";
 	field("auth-details").open = ["env", "header"].includes(field("auth").value);
@@ -217,6 +224,35 @@ function draftConnection() {
 	if (kind === "header") auth.name = field("header").value.trim();
 	if (["api-key", "header"].includes(kind) && field("secret").value) auth.secret = field("secret").value;
 	return { id: editingId, baseUrl, api, auth };
+}
+
+function invalidateProtocol() {
+	protocolGeneration++;
+	protocolPending = undefined;
+	if (autoProtocol) field("protocol-status").textContent = "连接信息已变更，等待侦测…";
+}
+
+function detectProtocol() {
+	if (!autoProtocol) return;
+	if (protocolPending) return protocolPending;
+	if (!field("url").value.trim()) return;
+	const generation = protocolGeneration;
+	field("protocol-status").textContent = "正在侦测协议…";
+	protocolPending = (async () => {
+		let api = "openai-responses";
+		let detected = false;
+		try {
+			const reply = await request("/api/model-network-protocol", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ revision: networkSettings.revision, connection: draftConnection() }) });
+			api = reply.api;
+			detected = reply.detected;
+		} catch { /* No confirmed protocol: use the requested default. */ }
+		if (generation !== protocolGeneration) return;
+		field("api").value = api;
+		field("protocol-status").textContent = detected ? `已侦测：${api}` : "未能确认协议，默认使用 openai-responses。";
+		updateCatalog();
+		for (const editor of modelEditors) editor.detectDefaults();
+	})();
+	return protocolPending;
 }
 
 function addModel(model, auto = false) {
@@ -351,6 +387,16 @@ async function saveNetworks(networks, selected) {
 }
 
 field("auth").addEventListener("change", () => { field("secret").value = ""; updateAuthFields(); });
+for (const id of ["url", "secret", "variable", "header", "auth"]) {
+	field(id).addEventListener("input", invalidateProtocol);
+	field(id).addEventListener("change", () => { invalidateProtocol(); void detectProtocol(); });
+}
+field("detect-protocol").addEventListener("click", () => { autoProtocol = true; invalidateProtocol(); void detectProtocol(); });
+field("api").addEventListener("change", () => {
+	autoProtocol = false;
+	invalidateProtocol();
+	field("protocol-status").textContent = "手动选择协议";
+});
 for (const id of ["auth", "provider", "api", "url", "secret", "variable", "header"]) {
 	field(id).addEventListener("change", () => { for (const editor of modelEditors) editor.detectDefaults(); });
 }
@@ -373,7 +419,10 @@ field("add-catalog").addEventListener("click", () => {
 });
 field("preset").addEventListener("change", () => {
 	const preset = networkPresets.presets[Number(field("preset").value)];
-	if (field("preset").value === "" || !preset) return;
+	if (field("preset").value === "" || !preset) { autoProtocol = true; invalidateProtocol(); void detectProtocol(); return; }
+	autoProtocol = false;
+	invalidateProtocol();
+	field("protocol-status").textContent = "供应商预设协议";
 	field("provider").value = preset.provider;
 	field("url").value = preset.baseUrl;
 	field("api").value = preset.api;
@@ -385,6 +434,7 @@ field("editor").addEventListener("submit", async (event) => {
 	event.preventDefault();
 	field("fields").disabled = true;
 	for (const id of ["list", "new", "reload"]) field(id).disabled = true;
+	await detectProtocol();
 	await Promise.all(modelEditors.map((editor) => editor.settled()));
 	const network = { ...draftConnection(), name: field("name").value.trim(), provider: field("provider").value.trim(), models: modelEditors.map((editor) => editor.read()) };
 	const networks = networkSettings.networks.filter(({ id }) => id !== editingId).map(writableNetwork);

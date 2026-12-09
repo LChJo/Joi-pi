@@ -158,10 +158,115 @@ describe("Joi model network HTTP API", () => {
 		>;
 		expect(catalog.presets.length).toBeGreaterThan(5);
 		const html = await (await fetch(url)).text();
-		for (const id of ["network-editor", "network-list", "network-secret", "network-models", "thinking"])
+		for (const id of [
+			"network-editor",
+			"network-list",
+			"network-secret",
+			"network-models",
+			"network-detect-protocol",
+			"thinking",
+		])
 			expect(html).toContain(`id="${id}"`);
 		const script = await (await fetch(`${url}/app.js`)).text();
 		expect(script).not.toMatch(/localStorage|sessionStorage/);
+	});
+	it("detects each supported protocol from validation or metadata, prioritizes Responses, and falls back on inconclusive results", async () => {
+		const { root, url, headers } = await service();
+		const supported = new Set<string>();
+		const observed: { path: string; auth?: string; body: string }[] = [];
+		const gateway = createServer(async (request, response) => {
+			const path = request.url ?? "";
+			let body = "";
+			for await (const chunk of request) body += chunk;
+			observed.push({ path, auth: request.headers.authorization, body });
+			response.setHeader("Content-Type", "application/json");
+			if (path === "/v1/messages" && supported.has(path) && request.headers["x-api-key"]) {
+				response.writeHead(401).end();
+			} else if (path === "/models" && supported.has(path)) {
+				expect(request.headers["x-goog-api-key"]).toBe("fixture-key");
+				response.end(JSON.stringify({ models: [{ supportedGenerationMethods: ["generateContent"] }] }));
+			} else if (path === "/chat/completions" && supported.has(path)) {
+				response.writeHead(422).end(JSON.stringify({ detail: [{ type: "missing", loc: ["body", "messages"] }] }));
+			} else if (supported.has(path)) {
+				response.writeHead(400).end(JSON.stringify({ error: { message: "model is required" } }));
+			} else {
+				response.writeHead(400).end(JSON.stringify({ error: { message: "Bad request" } }));
+			}
+		});
+		servers.push(gateway);
+		await new Promise<void>((done) => gateway.listen(0, "127.0.0.1", done));
+		const address = gateway.address();
+		if (!address || typeof address === "string") throw new Error("No fixture port");
+		const connection = {
+			id: "protocol",
+			baseUrl: `http://127.0.0.1:${address.port}`,
+			api: "openai-responses",
+			auth: { kind: "api-key", secret: "fixture-key" },
+		};
+		const detect = (draft: object = connection, revision = "initial") =>
+			fetch(`${url}/api/model-network-protocol`, {
+				method: "POST",
+				headers,
+				body: JSON.stringify({ connection: draft, revision }),
+			});
+		expect((await fetch(`${url}/api/model-network-protocol`, { method: "POST" })).status).toBe(401);
+		expect((await detect(connection, "outdated")).status).toBe(409);
+		for (const [paths, api, detected] of [
+			[[], "openai-responses", false],
+			[["/chat/completions"], "openai-completions", true],
+			[["/v1/messages"], "anthropic-messages", true],
+			[["/models"], "google-generative-ai", true],
+			[["/responses", "/chat/completions", "/v1/messages"], "openai-responses", true],
+		] as const) {
+			supported.clear();
+			for (const path of paths) supported.add(path);
+			expect(await (await detect()).json()).toEqual({ api, detected });
+		}
+		expect(observed.every(({ path, body }) => body === (path === "/models" ? "" : "{}"))).toBe(true);
+		expect(observed.some(({ path, auth }) => path === "/v1/messages" && auth === "Bearer fixture-key")).toBe(true);
+		const count = observed.length;
+		expect(await (await detect({ ...connection, auth: { kind: "api-key" } })).json()).toEqual({
+			api: "openai-responses",
+			detected: false,
+		});
+		expect(observed).toHaveLength(count);
+		expect(loadModelNetworks(root).networks).toEqual([]);
+		const current = (await (await fetch(`${url}/api/model-networks`, { headers })).json()) as ModelNetworkView;
+		const saved = await fetch(`${url}/api/model-networks`, {
+			method: "PUT",
+			headers,
+			body: JSON.stringify({
+				...current,
+				networks: [
+					{
+						...connection,
+						name: "Protocol",
+						provider: "custom",
+						models: [
+							{
+								id: "fixture",
+								name: "Fixture",
+								reasoning: false,
+								input: ["text"],
+								contextWindow: 8192,
+								maxTokens: 1024,
+							},
+						],
+					},
+				],
+			}),
+		});
+		expect(saved.status).toBe(200);
+		const revision = ((await saved.json()) as ModelNetworkView).revision;
+		const retained = { ...connection, auth: { kind: "api-key" } };
+		expect(await (await detect(retained, revision)).json()).toEqual({ api: "openai-responses", detected: true });
+		const retainedCount = observed.length;
+		expect(await (await detect({ ...retained, baseUrl: `${connection.baseUrl}/edited` }, revision)).json()).toEqual({
+			api: "openai-responses",
+			detected: false,
+		});
+		expect(observed).toHaveLength(retainedCount);
+		expect(loadModelNetworks(root).revision).toBe(revision);
 	});
 	it("discovers explicit model capabilities without inference and never forwards retained keys to a changed endpoint", async () => {
 		const { root, url, headers } = await service();

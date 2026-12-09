@@ -46,9 +46,10 @@
                 <label class="full-row" for="network-preset">供应商预设（可修改所有连接参数）<select id="network-preset"><option value="">通用自定义</option></select></label>
                 <label>网络名称<input id="network-name" required maxlength="240"></label><label>供应商标识<input id="network-provider" required maxlength="240"></label>
                 <label class="full-row">服务地址<input id="network-url" type="url" required placeholder="https://api.example.com/v1"></label>
-                <label>协议<select id="network-api"></select></label>
+                <label>协议<select id="network-api" aria-describedby="network-protocol-status"></select></label>
                 <label id="network-secret-label">API Key<input id="network-secret" type="password" autocomplete="new-password"></label>
               </div>
+              <div class="model-actions" style="justify-content:flex-start;align-items:center"><button id="network-detect-protocol" type="button">自动侦测协议</button><span id="network-protocol-status" class="note" role="status" aria-live="polite"></span></div>
               <p id="network-secret-state" class="note auth-note"></p>
               <details id="network-auth-details" class="auth-details"><summary>高级认证设置（可选）</summary><div class="field-grid"><label>认证方式<select id="network-auth"><option value="api-key">自动适配 API Key</option><option value="env">环境变量中的 API Key</option><option value="header">自定义认证头</option><option value="none">无认证（仅本机 OpenAI 兼容服务）</option></select></label><label id="network-variable-label" hidden>环境变量名称<input id="network-variable" autocomplete="off"></label><label id="network-header-label" hidden>认证头名称<input id="network-header" autocomplete="off" placeholder="Authorization"></label></div></details>
             </section>
@@ -57,7 +58,7 @@
             </section>
             <div class="form-footer"><div class="actions"><button id="network-save" class="primary" type="submit">保存网络</button><button id="network-delete" type="button" class="danger">删除此网络</button></div><p id="network-result" class="status" role="status" aria-live="polite"></p></div>
           </fieldset></form>
-          <p class="footnote">保存后在运行中的 agent 输入 <code>/llm</code> 刷新并选择网络及模型，无需重启。选择立即作用于当前会话并记录历史，不修改新会话默认模型。保存不会调用远端模型，也不证明远端可用。</p>
+          <p class="footnote">保存后在运行中的 agent 输入 <code>/llm</code> 刷新并选择网络及模型，无需重启。选择立即作用于当前会话并记录历史，不修改新会话默认模型。自动侦测仅检查接口与元数据，不发送有效推理请求，也不证明远端模型可用。</p>
         </div>
       </section>
     </div>

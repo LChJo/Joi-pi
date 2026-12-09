@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createContext, runInContext } from "node:vm";
@@ -12,9 +13,12 @@ class Element {
 	indeterminate = false;
 	textContent = "";
 	children: Element[] = [];
-	private listeners = new Map<string, (() => void)[]>();
+	get firstChild() {
+		return this.children[0] ?? this;
+	}
+	private listeners = new Map<string, ((event: { preventDefault(): void }) => unknown)[]>();
 
-	addEventListener(event: string, listener: () => void) {
+	addEventListener(event: string, listener: (event: { preventDefault(): void }) => unknown) {
 		const listeners = this.listeners.get(event) ?? [];
 		listeners.push(listener);
 		this.listeners.set(event, listeners);
@@ -26,7 +30,7 @@ class Element {
 		this.children = children;
 	}
 	emit(event: string) {
-		for (const listener of this.listeners.get(event) ?? []) listener();
+		return Promise.all((this.listeners.get(event) ?? []).map((listener) => listener({ preventDefault() {} })));
 	}
 	find(text: string): Element {
 		if (this.textContent === text) return this;
@@ -50,6 +54,8 @@ interface Editor {
 function fixture() {
 	const elements = new Map<string, Element>();
 	const replies: ((response: Response) => void)[] = [];
+	const protocolReplies: ((response: Response) => void)[] = [];
+	const saves: { networks: { api: string }[] }[] = [];
 	const get = (id: string) => {
 		let element = elements.get(id);
 		if (!element) {
@@ -64,9 +70,16 @@ function fixture() {
 		history: { replaceState() {} },
 		setInterval() {},
 		URL,
-		fetch: (path: string) =>
+		crypto: { randomUUID },
+		fetch: (path: string, options: RequestInit) =>
 			new Promise<Response>((resolve) => {
 				if (path === "/api/model-network-capabilities") replies.push(resolve);
+				if (path === "/api/model-network-protocol") protocolReplies.push(resolve);
+				if (path === "/api/model-networks" && options.method === "PUT") {
+					const saved = JSON.parse(String(options.body));
+					saves.push(saved);
+					resolve(Response.json(saved));
+				}
 			}),
 	});
 	runInContext(readFileSync(join(getJoiWebDir(), "app.js"), "utf8"), context);
@@ -85,6 +98,16 @@ function fixture() {
 		context,
 	);
 	return {
+		get: (id: string) => get(`network-${id}`),
+		newNetwork: () => runInContext("editNetwork()", context),
+		settleProtocol: () => runInContext("protocolPending", context) as Promise<void> | undefined,
+		protocolReplies,
+		saves,
+		protocolReply(api: string, detected: boolean) {
+			const reply = protocolReplies.shift();
+			if (!reply) throw new Error("No pending protocol request");
+			reply(Response.json({ api, detected }));
+		},
 		add(model: Partial<NetworkModel> = {}) {
 			context.fixtureModel = model;
 			return runInContext("addModel(fixtureModel); modelEditors.at(-1)", context) as Editor;
@@ -144,5 +167,51 @@ describe("Joi model capability defaults", () => {
 		page.reply({});
 		await editor.settled();
 		expect(editor.read()).toMatchObject({ reasoning: true, input: ["text", "image"] });
+	});
+});
+
+describe("Joi network protocol defaults", () => {
+	it("waits for automatic discovery before saving the selected protocol", async () => {
+		const page = fixture();
+		page.add({ id: "fixture", name: "Fixture", reasoning: false, input: ["text"] });
+		page.get("url").emit("change");
+		const saving = page.get("editor").emit("submit");
+		expect(page.saves).toHaveLength(0);
+		page.protocolReply("openai-completions", true);
+		await saving;
+		expect(page.saves[0].networks[0].api).toBe("openai-completions");
+	});
+	it("defaults new networks to Responses, auto detects on connection changes and falls back when unknown", async () => {
+		const page = fixture();
+		page.newNetwork();
+		expect(page.get("api").value).toBe("openai-responses");
+		page.get("url").value = "http://127.0.0.1:12345/v1";
+		page.get("url").emit("change");
+		page.protocolReply("openai-completions", true);
+		await page.settleProtocol();
+		expect(page.get("api").value).toBe("openai-completions");
+		expect(page.get("protocol-status").textContent).toContain("已侦测");
+		page.get("url").value += "/changed";
+		page.get("url").emit("change");
+		page.protocolReply("openai-responses", false);
+		await page.settleProtocol();
+		expect(page.get("api").value).toBe("openai-responses");
+		expect(page.get("protocol-status").textContent).toContain("未能确认");
+	});
+	it("ignores stale protocol replies after a manual selection and allows explicit redetection", async () => {
+		const page = fixture();
+		page.get("url").emit("change");
+		const pending = page.settleProtocol();
+		page.get("api").value = "anthropic-messages";
+		page.get("api").emit("change");
+		page.protocolReply("openai-completions", true);
+		await pending;
+		expect(page.get("api").value).toBe("anthropic-messages");
+		page.get("secret").emit("change");
+		expect(page.protocolReplies).toHaveLength(0);
+		page.get("detect-protocol").emit("click");
+		page.protocolReply("google-generative-ai", true);
+		await page.settleProtocol();
+		expect(page.get("api").value).toBe("google-generative-ai");
 	});
 });
