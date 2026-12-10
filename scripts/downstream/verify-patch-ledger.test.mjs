@@ -74,9 +74,16 @@ test("real baseline clone: inventory, policy, protected hashes and recovery", ()
 		run("poc missing", 1, /ENOENT/);
 		writeFileSync(join(clone, pocPath), poc);
 		const original = readFileSync(join(clone, "README.md"));
-		appendFileSync(join(clone, "README.md"), "\nB03 negative fixture\n");
-		run("unregistered tracked change", 1, /Unregistered change: README.md/);
-		writeFileSync(join(clone, "README.md"), original);
+		const unregistered = join(clone, "CONTRIBUTING.md");
+		const unregisteredBytes = readFileSync(unregistered);
+		appendFileSync(unregistered, "\nB03 negative fixture\n");
+		run("unregistered tracked change", 1, /Unregistered change: CONTRIBUTING.md/);
+		writeFileSync(unregistered, unregisteredBytes);
+		// The registered README keeps its own authorization reference; a ledger edit cannot replace it.
+		const forgedReadme = entries.map(entry => entry.path === "README.md" ? { ...entry, authorization: ledgerPath } : entry);
+		writeFileSync(join(clone, ledgerPath), ledger.replace(/```json\r?\n([\s\S]*?)\r?\n```/, `\`\`\`json\n${JSON.stringify(forgedReadme)}\n\`\`\``));
+		run("README ledger self authorization", 1, /Missing Joi README authorization reference/);
+		writeFileSync(join(clone, ledgerPath), ledger);
 		const protectedPath = join(clone, "docs/plan-b-gap-register.md");
 		const protectedBytes = readFileSync(protectedPath);
 		appendFileSync(protectedPath, "\n");
