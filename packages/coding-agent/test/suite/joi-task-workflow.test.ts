@@ -1,6 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
+import {
+	contentText,
+	type FauxResponseFactory,
+	fauxAssistantMessage,
+	fauxToolCall,
+	type JsonObject,
+} from "@earendil-works/pi-ai";
 import { type Component, Container, Spacer, Text, VStack } from "@earendil-works/pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { VirtualTerminal } from "../../../tui/test/virtual-terminal.ts";
@@ -220,6 +226,77 @@ describe("Joi task workflow", () => {
 			mountedWidget?.dispose?.();
 			ui.stop();
 		}
+	});
+
+	it("keeps verified statuses when the checklist is re-listed with unchanged items", async () => {
+		harness = await createWorkflowHarness();
+		await harness.session.bindExtensions({});
+		harness.setResponses([
+			fauxAssistantMessage(fauxToolCall("todo", { action: "set", items: ["协议层", "核心层", "移动端 FFI"] }), {
+				stopReason: "toolUse",
+			}),
+			fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 1, status: "completed" }), {
+				stopReason: "toolUse",
+			}),
+			fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 2, status: "in_progress" }), {
+				stopReason: "toolUse",
+			}),
+			fauxAssistantMessage(fauxToolCall("todo", { action: "update", id: 3, status: "completed" }), {
+				stopReason: "toolUse",
+			}),
+			fauxAssistantMessage(
+				fauxToolCall("todo", {
+					action: "set",
+					items: ["协议层", "核心层 ", "移动端 FFI v2", "同步核验"],
+				}),
+				{ stopReason: "toolUse" },
+			),
+			fauxAssistantMessage("Relisted"),
+		]);
+		await harness.session.prompt("relist the checklist after a long run");
+		expect(getToolResult(harness, "todo").details).toMatchObject({
+			todos: [
+				{ id: 1, text: "协议层", status: "completed" },
+				{ id: 2, text: "核心层 ", status: "in_progress" },
+				{ id: 3, text: "移动端 FFI v2", status: "pending" },
+				{ id: 4, text: "同步核验", status: "pending" },
+			],
+		});
+	});
+
+	it("reminds the agent in the request context after turns without a todo update", async () => {
+		harness = await createWorkflowHarness();
+		await harness.session.bindExtensions({});
+		const reminded: boolean[] = [];
+		const turn = (name: string, args: JsonObject) =>
+			fauxAssistantMessage(fauxToolCall(name, args), { stopReason: "toolUse" });
+		// The provider sees LLM messages, where the request-only custom reminder is a user message.
+		const record = (context: Parameters<FauxResponseFactory>[0]): void => {
+			const last = context.messages.at(-1);
+			reminded.push(last?.role === "user" && contentText(last.content).startsWith("Checklist reminder"));
+		};
+		harness.setResponses([
+			turn("todo", { action: "set", items: ["Inspect", "Verify"] }),
+			...Array.from({ length: 8 }, () => turn("read", { path: "missing.txt" })),
+			(context) => {
+				record(context);
+				return turn("read", { path: "missing.txt" });
+			},
+			turn("todo", { action: "update", id: 1, status: "in_progress" }),
+			turn("read", { path: "missing.txt" }),
+			(context) => {
+				record(context);
+				return fauxAssistantMessage("done");
+			},
+		]);
+		await harness.session.prompt("work through the checklist");
+		expect(reminded).toEqual([true, false]);
+		// The reminder exists only in the request context, never in the persisted conversation.
+		expect(
+			harness.session.messages.some(
+				(message) => message.role === "custom" && message.customType === "joi-todo-reminder",
+			),
+		).toBe(false);
 	});
 
 	it("blocks workspace-changing tools in plan mode and restores the original tools on cancellation", async () => {

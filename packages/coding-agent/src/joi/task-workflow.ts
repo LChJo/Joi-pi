@@ -20,6 +20,7 @@ const MAX_TODOS = 20;
 const VISIBLE_TODOS = 4;
 const TODO_ACTIVITY_FRAMES = ["·", "•"];
 const TODO_ACTIVITY_INTERVAL_MS = 900;
+const TODO_REMINDER_TURNS = 8;
 const READ_TOOLS = new Set(["read", "grep", "find", "ls", "todo", "harness_ask_user"]);
 const Text = Type.String({ minLength: 1, maxLength: 300 });
 const Status = Type.Enum(["pending", "in_progress", "completed", "blocked"]);
@@ -32,7 +33,13 @@ const StateSchema = Type.Object({
 });
 type State = Static<typeof StateSchema>;
 type TodoActivity = "running" | "waiting";
+type TodoStatus = Static<typeof Status>;
 const validateState = Compile(StateSchema);
+
+/** Collapse whitespace so an item re-listed with different spacing is recognized as unchanged. */
+function singleLine(text: string): string {
+	return text.replace(/\s+/g, " ").trim();
+}
 
 const TodoParams = Type.Object({
 	action: Type.Enum(["list", "set", "add", "update", "clear"]),
@@ -99,7 +106,7 @@ class TodoWidget extends VStack {
 				completed: this.theme.fg("success", "✓"),
 				blocked: this.theme.fg("error", "!"),
 			}[todo.status];
-			this.rows.addChild(new TruncatedText(` #${todo.id} [${mark}] ${todo.text.replace(/\s+/g, " ").trim()}`));
+			this.rows.addChild(new TruncatedText(` #${todo.id} [${mark}] ${singleLine(todo.text)}`));
 		}
 		this.scroll.setScrollbar(todos.length > VISIBLE_TODOS ? "always" : "hidden");
 	}
@@ -141,6 +148,8 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 	let restricted = false;
 	let pendingCheckpoints: string[] = [];
 	let widget: TodoWidget | undefined;
+	// Agent turns since the todo tool last ran while items were open.
+	let turnsSinceTodo = 0;
 
 	function list(): string {
 		return state.todos.length
@@ -206,6 +215,7 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 		activity = "waiting";
 		pendingCheckpoints = [];
 		widget = undefined;
+		turnsSinceTodo = 0;
 		applyRestrictions();
 		refresh(ctx);
 		return restored;
@@ -298,29 +308,41 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 		name: "todo",
 		label: "Todo",
 		description:
-			"Track a shared task checklist. set replaces the draft with items; add appends text; update sets a status by id; list reads; clear empties the list. In plan mode only draft edits are allowed until user approval.",
+			"Track a shared task checklist. set replaces the list with items, and an item whose text is unchanged keeps its status; add appends text; update sets a status by id; list reads; clear empties the list. In plan mode only draft edits are allowed until user approval.",
 		parameters: TodoParams,
 		executionMode: "sequential",
 		promptGuidelines: [
-			"For new multi-step tasks, create a concise todo list. Update status only when progress is real. For continuing tasks, list existing todos after context compaction or resume rather than recreating them.",
+			"For new multi-step tasks, create a concise todo list. Mark an item in_progress when you start it and completed as soon as it is verified; do not leave status updates for the end of the task.",
+			"For continuing tasks, list existing todos after context compaction or resume rather than recreating them. Use list to re-read the checklist; set is for a new list.",
 		],
 		async execute(_id, params, _signal, _update, ctx) {
 			const fail = (text: string) => ({ content: [{ type: "text" as const, text }], details: state, isError: true });
 			switch (params.action) {
 				case "list":
 					break;
-				case "set":
+				case "set": {
 					if (!params.items?.length || params.items.some((item) => !item.trim()))
 						return fail("Nonempty items required.");
 					if (state.mode === "executing")
 						return fail("Keep the approved plan; add or update individual items instead.");
 					widget = undefined;
+					// Re-listing a checklist after a long run must not erase verified progress.
+					const statuses = new Map<string, TodoStatus>();
+					for (const todo of state.todos) {
+						const key = singleLine(todo.text);
+						if (!statuses.has(key)) statuses.set(key, todo.status);
+					}
 					state = {
 						...state,
-						todos: params.items.map((text, i) => ({ id: i + 1, text, status: "pending" })),
+						todos: params.items.map((text, i) => ({
+							id: i + 1,
+							text,
+							status: statuses.get(singleLine(text)) ?? "pending",
+						})),
 						nextId: params.items.length + 1,
 					};
 					break;
+				}
 				case "add":
 					if (!params.text?.trim() || state.todos.length >= MAX_TODOS)
 						return fail("Provide text and keep at most 20 todos.");
@@ -381,9 +403,28 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 			};
 		},
 	});
-	pi.on("turn_end", (_event, ctx) => {
+	pi.on("turn_end", (event, ctx) => {
 		for (const label of pendingCheckpoints) saveCheckpoint(label, ctx);
 		pendingCheckpoints = [];
+		const open = state.todos.some((todo) => todo.status !== "completed");
+		turnsSinceTodo = open && !event.toolResults.some((result) => result.toolName === "todo") ? turnsSinceTodo + 1 : 0;
+	});
+	// A long tool-driven run easily forgets the checklist. The reminder rides on the request context only,
+	// after the tool results, so it never enters the persisted conversation or breaks the prompt cache prefix.
+	pi.on("context", (event) => {
+		if (state.mode === "planning" || turnsSinceTodo < TODO_REMINDER_TURNS) return;
+		return {
+			messages: [
+				...event.messages,
+				{
+					role: "custom",
+					customType: "joi-todo-reminder",
+					content: `Checklist reminder (no todo update in the last ${TODO_REMINDER_TURNS} turns):\n${list()}\nIf an item started or was verified since the last update, call todo update now.`,
+					display: false,
+					timestamp: Date.now(),
+				},
+			],
+		};
 	});
 	pi.on("tool_call", (event) => {
 		if (state.mode === "planning" && !READ_TOOLS.has(event.toolName))
@@ -398,7 +439,7 @@ export function joiTaskWorkflow(pi: ExtensionAPI): void {
 			event.systemPromptOptions.appendSystemPrompt +=
 				"\nJoi PLAN MODE: read-only. This takes precedence over ordinary workflow instructions. Do not invoke HarnessL3, shell, codemode, subagents, or write tools. Investigate with read/grep/find/ls and use todo set to submit a concise proposed plan. Wait for user approval; never execute a draft.";
 		else if (state.todos.some((item) => item.status !== "completed"))
-			event.systemPromptOptions.appendSystemPrompt += `\nCurrent task checklist (${state.mode}):\n${list()}\nUpdate real progress with todo; checkpoint verified milestones. Do not assume an incomplete task is done.`;
+			event.systemPromptOptions.appendSystemPrompt += `\nCurrent task checklist (${state.mode}):\n${list()}\nStart an item with todo update in_progress and mark it completed as soon as it is verified; do not batch status updates at the end. Checkpoint verified milestones. Do not assume an incomplete task is done.`;
 	});
 	pi.on("agent_start", (_event, ctx) => {
 		activity = "running";

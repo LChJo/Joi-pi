@@ -379,6 +379,29 @@ describe("Harness tool renderers", () => {
 		expect(reconciled).not.toContain("original request may still run");
 	});
 
+	it("shows static help as help with its usage line, not as a returned receipt", () => {
+		const help = [
+			"HarnessL3 0.1.10",
+			"Build source: 0eb2209c (modified source)",
+			"Usage: harnessl3 model maintain [--mode <supplement|revise|rebuild>] [global options]",
+			"",
+			"Prepare current-agent guidance to supplement, revise or rebuild the model and views.",
+		].join("\n");
+		const result = {
+			content: [{ type: "text", text: help }],
+			details: { exitCode: 0, requestId: "req", timedOut: false },
+		};
+		const args = { operation: "model maintain", args: ["--help"] };
+		const collapsed = render("harness_l3", result, args);
+		expect(collapsed).toContain("model maintain · help");
+		expect(collapsed).toContain("Usage: harnessl3 model maintain [--mode <supplement|revise|rebuild>]");
+		expect(collapsed).not.toContain("modified source");
+		const expanded = render("harness_l3", result, args, true);
+		expect(expanded).toContain("model maintain · help");
+		expect(expanded).toContain("Prepare current-agent guidance");
+		expect(expanded).not.toContain("Harness workspace: /web");
+	});
+
 	it("harness_ask_user collapsed shows the answer or the non-authorizing reason", () => {
 		const answered = render(
 			"harness_ask_user",

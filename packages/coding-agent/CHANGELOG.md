@@ -17,6 +17,7 @@
 - Joi shows HarnessL3 availability in startup resources instead of reserving a persistent footer row.
 - Joi's default system prompt encourages brief, meaningful progress updates during longer tool-driven tasks without narrating every tool call.
 - Joi's todo widget uses compact status checkboxes and at most four visible tasks, with an independent scrollbar in fullscreen mode. It shows a subtle slow activity pulse during active runs, `Waiting` for an unfinished idle checklist, and can collapse to one line after completion.
+- Joi's todo tool now reminds the agent in the request context when eight turns pass with open items and no todo update. The reminder is not stored in the conversation.
 - Joi keeps native edit diff cards visible in the transcript even when ordinary tool calls are collapsed.
 - Joi's model network editor fills new models' thinking and image capability defaults from advertised server metadata or the built-in model catalog, and preserves manual and saved choices.
 - Joi automatically detects protocol support for new custom model networks, prefers OpenAI Responses, falls back to it when detection is inconclusive, and retains manual protocol selection.
@@ -34,6 +35,8 @@
 - Joi now defaults to collapsed thinking and one-line native tool summaries, preserves plugin renderers, and exposes the available result on expansion without changing model-facing results.
 - Fixed Joi HarnessL3 synchronization failures from lossless numeric-string request fields and Windows Git fetch directory notifications. Invalid or stale proofs still require review before verification.
 - Fixed Joi HarnessL3 `task select`, `context query`, `task read` and `sync verify` requests failing with `SCHEMA_INVALID` when model tool JSON sends `""` for an empty array or object, or a bare string for a one-item array. The tool restores those container shapes; the CLI still validates every value.
+- Fixed Joi's todo `set` erasing verified progress when the agent re-lists its checklist: an item whose text is unchanged keeps its status. The todo guidance now asks for in-progress and completed updates as work happens instead of at the end.
+- Fixed Joi HarnessL3 help calls reading like failures: `args ["--help"]` renders as help with its usage line. The workflow prompt also states the `model maintain` contract and requires repairing evidence that lags its files (`EVIDENCE_CHANGED`) before `sync verify`, instead of retrying a `SYNC_UNRESOLVED` declaration.
 
 ## [1.8.0] - 2026-12-03
 

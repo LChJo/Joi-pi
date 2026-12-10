@@ -16,11 +16,11 @@ model {
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
         harness_id "1216eae3-4bd8-4181-b781-01e7c89cbaa1"
-        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, converts lossless inline v1 schema and sourceEpoch numeric strings without replacing reviewed proof bindings, restores v1 request array and object fields that model tool JSON flattens to an empty or bare string, guides invalid proof recovery and low-frequency synchronization (finish writes before status, one cycle per phase over the changed scope, postpone on races or changing files, pass --timeout-ms for long scans, use --full for projected receipts), compacts and renders Harness receipts with pending counts, model state, unattested gaps and scope results, treats a CLI wait-budget timeout as a running request, starts an idle background source capture retrieved by request status, and shows runtime availability in startup resources rather than the footer."
+        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, converts lossless inline v1 schema and sourceEpoch numeric strings without replacing reviewed proof bindings, restores v1 request array and object fields that model tool JSON flattens to an empty or bare string, guides invalid proof recovery and low-frequency synchronization (finish writes before status, one cycle per phase over the changed scope, postpone on races or changing files, pass --timeout-ms for long scans, use --full for projected receipts), compacts and renders Harness receipts with pending counts, model state, unattested gaps and scope results, treats a CLI wait-budget timeout as a running request, starts an idle background source capture retrieved by request status, shows runtime availability in startup resources rather than the footer, renders a static --help call as help with its usage line, and guides model maintain modes and stale-evidence repair before sync verify."
         source "fact"
         status "verified"
         evidence "17878378-ac69-489c-92f3-be30b6f1ce24"
-        version "10"
+        version "11"
       }
     }
     harnessRuntime = component "Harness runtime" {
@@ -56,11 +56,11 @@ model {
     taskWorkflow = component "Joi task workflow" {
       metadata {
         harness_id "524ea74e-532b-4ea7-8dd8-30752c875d1b"
-        brief "Persists branch-local plan, todo and checkpoint state. The four-row todo widget distinguishes live agent activity from an unfinished idle checklist, shows a muted slow pulse only during active runs, and stops animating on agent end or completion without changing item statuses."
+        brief "Persists branch-local plan, todo and checkpoint state. The four-row todo widget distinguishes live agent activity from an unfinished idle checklist, shows a muted slow pulse only during active runs, stops animating on agent end or completion without changing item statuses, and keeps the status of an item re-listed with unchanged text, and reminds the agent in the request context after eight turns with open items and no todo update."
         source "fact"
         status "verified"
         evidence "158d1c7d-baa6-4c6f-91fc-1c38dcb82eb3 5b0ded2f-f932-4ff3-8294-a5ad61c7b4f6"
-        version "1"
+        version "3"
       }
     }
     modelNetworkEditor = component "Joi model network editor" {

@@ -44,10 +44,10 @@ const workflow = `
 每轮先判断是新任务、继续任务、查阅历史还是实施。使用 harness_l3 工具调用 Joi 内置 HarnessL3；不调用系统 harnessl3 命令，不加载外部 harnessl3/SKILL.md，不并行启动第二套流程。
 新任务先 task start --title=<实际目标>；继续任务复用原 taskId、模型绑定、已选正文，缺失才 task prompt / task handoff / task read。根据真实返回的 routingPrompt、目录和技能简述选择所需上下文与技能。空选择有效，不需要假造技能。获取必要正文后以实际回执为依据继续，不能把简述、选择或命令成功当作已阅读或已完成。
 首次 task select 使用两种互斥模式之一：简写模式只传 args: ["<完整 taskId>"]，可追加 "--read=<实体UUID>"、"--expand=<目录UUID>"、"--skill=<group/name>"；仅有 --skill 时才传 "--reason=<技能选择理由>"。空选择只需 args: ["<完整 taskId>"]，不传 request 或 --reason。复杂选择使用 args: ["<完整 taskId>"] 和 request: {schemaVersion:1,context:{read:[],expand:[],known:{}},skills:[{id:"<实际技能ID>",reason:"<理由>"}]}，此时 args 禁止 --read、--expand、--skill、--reason、--file。两种模式均可追加裸 "--compact"；仅在已有选择后需要追加技能阶段时加裸 "--stage"，不是阶段名称。不要复制 binding，CLI 自动使用该任务原有绑定（包括 snapshot 的 null 字段）。所有任务与实体 UUID 必须使用回执中的完整小写值，不使用名称或界面缩写。
-task read 的简写模式为 args: ["<完整 taskId>","--skill=<group/name>"]，默认读取 SKILL.md，其他归档附件追加 "--path=<相对路径>"；如传 request 或 --file JSON 请求文件，则不传 --skill、--path。task prompt、task handoff、task show、task close、context query 同样以完整 taskId 为位置参数；context query 的 request 与 --read、--expand 也互斥。需要发现命令契约时直接调用对应 operation，args: ["--help"]。
+task read 的简写模式为 args: ["<完整 taskId>","--skill=<group/name>"]，默认读取 SKILL.md，其他归档附件追加 "--path=<相对路径>"；如传 request 或 --file JSON 请求文件，则不传 --skill、--path。task prompt、task handoff、task show、task close、context query 同样以完整 taskId 为位置参数；context query 的 request 与 --read、--expand 也互斥。需要发现命令契约时直接调用对应 operation，args: ["--help"]。model maintain 用 args ["--mode=supplement|revise|rebuild"]（默认 supplement）取当前 agent 的建模指引与视图覆盖提示；它不扫描源码也不改项目文件，模型文件由当前 agent 用文件工具修改。
 sync status 查询当前工作区的同步状态，不是任务状态：args: []，不传 taskId、--task 或 request。sync verify 同样没有 taskId 位置参数，使用 args: [] 和实际同步证明 request；model validate 使用 args: []。要查询某个任务使用 task show，args: ["<完整 taskId>"]。
 sync verify 的 request 使用 schemaVersion: 1（数字，可省略）、phaseId（本次阶段 UUID）、target、sourceEpoch、expectedSourceVersion、expectedModelRevision、scope:{paths,entities}、disposition、reason、checks。target、sourceEpoch（非负整数）、expectedSourceVersion、expectedModelRevision 分别取已核对的 sync status 回执 data.result.target、sourceEpoch、sourceVersion、modelRevision。不要用任务绑定、字符串占位值或当前时间替代；缺失或 scanPending 为 true 时先重新核对状态与范围。SYNC_RACE 后须重新审核，再提交新 requestId 的声明，不能只替换 epoch。
-同步核验是低频操作，每个任务阶段最多一次循环。写完所有文件（源码、.harness/model、.harness/evidence.json、aliases）之后再取 sync status；status 与 verify 之间不再写任何文件。声明范围是本次实际改动路径与 pendingPaths 的交集，不声明整个工作区。SYNC_RACE、scanPending:true 或 SOURCE_CHANGING 是推迟信号：先做其他工作或等待写入结束，不立即重试。scopeStatus=passed 后工作区仍可 pending，这是设计结果；报告“scope passed，另有 N 条 pending”，不把 pending 当失败。unattested:true 表示覆盖缺口，需要一次新的声明才能 verified。完整采集可能超过 CLI 默认 120 秒预算，大仓库给 sync status / sync verify 传 --timeout-ms=<毫秒>。不为了显示同步状态而调用 sync status；折叠行显示最近一次回执。
+同步核验是低频操作，每个任务阶段最多一次循环。写完所有文件（源码、.harness/model、.harness/evidence.json、aliases）之后再取 sync status；status 与 verify 之间不再写任何文件。声明范围是本次实际改动路径与 pendingPaths 的交集，不声明整个工作区。声明实体引用的证据必须与当前文件字节一致：sync status / model validate 的 EVIDENCE_CHANGED 诊断表示证据字节落后于文件，verify 会以 SYNC_UNRESOLVED（Referenced evidence ... changed, missing or unreadable）拒绝。verify 前先看 status 的诊断；本阶段改动过其文件的证据，确认 claim 仍成立后，在 .harness/evidence.json 重观测（更新 hash 与 observedAt）或移除失效引用，再重新 sync status 并用新的 requestId 提交声明。只换 epoch 或原样重试不会通过。SYNC_RACE、scanPending:true 或 SOURCE_CHANGING 是推迟信号：先做其他工作或等待写入结束，不立即重试。scopeStatus=passed 后工作区仍可 pending，这是设计结果；报告“scope passed，另有 N 条 pending”，不把 pending 当失败。unattested:true 表示覆盖缺口，需要一次新的声明才能 verified。完整采集可能超过 CLI 默认 120 秒预算，大仓库给 sync status / sync verify 传 --timeout-ms=<毫秒>。不为了显示同步状态而调用 sync status；折叠行显示最近一次回执。
 项目未登记时工具自动接入并重试原操作，无需询问用户：已有 .harness/project.json 使用 worktree register 复用配置、模型及身份；新项目才 init。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。接入失败时报告真实原因，不重复初始化或修复旧项目 ID。CLI 不可用时明确说明并继续独立工作，不自动安装。
 JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据；阶段结束时执行一次 sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
 实际上下文和必要正文返回后调用 web open --no-open --task=<taskId>，原样输出返回的 cardMarkdown 一次。Joi /web 的 HarnessL3 子标签也能查看真实工作台。
@@ -111,6 +111,9 @@ function renderHarnessReceipt(
 	const payload = receiptRecord(errorDetails?.result) ?? receiptRecord(nestedReceipt?.result) ?? result;
 	const sync = receiptRecord(payload?.syncStatus) ?? payload;
 	const operation = receiptLine(context.args?.operation, 60) ?? "HarnessL3";
+	// Static help is text, not a receipt; its first lines read like a usage error when shown as a result.
+	const help =
+		Array.isArray(context.args?.args) && context.args.args.length === 1 && context.args.args[0] === "--help";
 	const pending = sync?.scanPending === true || sync?.modelPending === true || sync?.pendingWorkspace === true;
 	const scopeStatus = receiptLine(sync?.scopeStatus, 40);
 	const status = receiptLine(sync?.state, 40) ?? receiptLine(result?.state, 40) ?? receiptLine(data?.status, 40);
@@ -128,15 +131,18 @@ function renderHarnessReceipt(
 			scopeStatus === "failed");
 	const timedOut = details?.timedOut === true && !nestedReceipt;
 	const pendingState = timedOut || awaitingRequest || pending || status === "pending" || status === "running";
-	const state = failed
-		? (receiptLine(error?.code, 60) ?? "failed")
-		: payload?.closedAt
-			? "closed"
-			: awaitingRequest
-				? "running"
-				: pendingState
-					? "pending"
-					: (status ?? (envelope?.ok === true ? "complete" : "returned"));
+	const state =
+		help && !failed
+			? "help"
+			: failed
+				? (receiptLine(error?.code, 60) ?? "failed")
+				: payload?.closedAt
+					? "closed"
+					: awaitingRequest
+						? "running"
+						: pendingState
+							? "pending"
+							: (status ?? (envelope?.ok === true ? "complete" : "returned"));
 	// Workspace-wide pending is the normal state of a scoped workflow, so only a failed or
 	// unresolved declaration is emphasized; a passing declaration stays successful while the rest pends.
 	const tone = failed
@@ -173,7 +179,8 @@ function renderHarnessReceipt(
 	const lines = [
 		theme.fg(tone, `${operation} · ${state}`) + (facts.length ? theme.fg("muted", ` · ${facts.join(" · ")}`) : ""),
 	];
-	const message = receiptLine(error?.message ?? (!envelope ? output : undefined), expanded ? 400 : 160);
+	const usage = help ? output.split("\n").find((line) => line.startsWith("Usage:")) : undefined;
+	const message = receiptLine(usage ?? error?.message ?? (!envelope ? output : undefined), expanded ? 400 : 160);
 	if (message) lines.push(theme.fg(failed ? "error" : awaitingRequest ? "warning" : "muted", message));
 	const recovery = receiptRecord(errorDetails?.recovery);
 	const nextAction = receiptLine(recovery?.nextAction ?? errorDetails?.nextAction);
@@ -209,7 +216,8 @@ function renderHarnessReceipt(
 		const compaction = receiptRecord(envelope?.joiCompaction);
 		const fullOutputPath = details?.fullOutputPath ?? receiptLine(compaction?.fullOutputPath, 1024);
 		const fullOutputError = receiptLine(compaction?.fullOutputError);
-		if (fullOutputPath)
+		if (help) lines.push(theme.fg("toolOutput", output.trimEnd()));
+		else if (fullOutputPath)
 			lines.push(theme.fg("muted", "Full receipt: ") + renderToolPath(fullOutputPath, theme, context.cwd));
 		else if (fullOutputError) lines.push(theme.fg("warning", `Full receipt unavailable: ${fullOutputError}`));
 		else lines.push(theme.fg("muted", "Receipt in session history; Harness workspace: /web"));
