@@ -36,11 +36,11 @@ model {
     quietTranscript = component "Joi quiet transcript" {
       metadata {
         harness_id "61a9f509-b1bb-4dd0-9a89-fcdbe10c0409"
-        brief "Wraps ordinary native tools and registered tools without renderers using Pi's renderer resolver; shows one-line summaries and bounded errors while collapsed, delegates expansion, identifies Joi-owned quiet renderers for grouping, and preserves standalone native edit diff cards, custom extension cards, historical renderer fallback and model-facing results."
+        brief "Wraps ordinary native tools, the built-in codemode tool and registered tools without renderers using Pi's renderer resolver; shows one-line summaries and bounded errors while collapsed, delegates expansion, identifies Joi-owned quiet renderers for grouping, and preserves standalone native edit diff cards, custom extension cards (including a codemode tool registered by another extension), historical renderer fallback and model-facing results. A folded codemode row names the tools its script calls and counts nested calls and failures; a failed script previews its reason."
         source "fact"
         status "verified"
         evidence "f6aa5351-10da-44ab-850a-b0fbc23ca7bc"
-        version "3"
+        version "4"
       }
     }
     transcriptGroups = component "Joi tool call groups" {

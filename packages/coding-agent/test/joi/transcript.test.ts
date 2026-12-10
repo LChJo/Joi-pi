@@ -2,11 +2,12 @@ import type { AssistantMessage } from "@earendil-works/pi-ai";
 import { Text, type TUI, type TuiMouseEvent, visibleWidth } from "@earendil-works/pi-tui";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { VirtualTerminal } from "../../../tui/test/virtual-terminal.ts";
-import type { ExtensionAPI, ToolRendererResolver } from "../../src/core/extensions/types.ts";
+import type { ExtensionAPI, ToolRendererResolver, ToolRenderers } from "../../src/core/extensions/types.ts";
 import { SettingsManager } from "../../src/core/settings-manager.ts";
 import { withBuiltInRenderers } from "../../src/core/tools/renderers/index.ts";
+import { codemodeRenderers } from "../../src/extensions/codemode/renderer.ts";
 import { setAgentEdition } from "../../src/joi/edition.ts";
-import { joiTranscript, quietToolRenderers } from "../../src/joi/transcript.ts";
+import { isQuietToolRenderer, joiTranscript, quietToolRenderers } from "../../src/joi/transcript.ts";
 import { JoiTranscriptContainer } from "../../src/joi/transcript-groups.ts";
 import { AssistantMessageComponent } from "../../src/modes/interactive/components/assistant-message.ts";
 import { ToolExecutionComponent } from "../../src/modes/interactive/components/tool-execution.ts";
@@ -25,6 +26,11 @@ function createRow(name: string, args: Record<string, unknown>) {
 		tui,
 		process.cwd(),
 	);
+}
+
+function createCodemodeRow(code: string, renderers: ToolRenderers | undefined) {
+	const tui = { requestRender: () => {} } as unknown as TUI;
+	return new ToolExecutionComponent("codemode", "codemode-fixture", { code }, {}, renderers, tui, process.cwd());
 }
 
 function visible(row: ToolExecutionComponent, width = 100): string {
@@ -225,6 +231,97 @@ describe("Joi quiet transcript", () => {
 		expect(visible(row)).toContain("very detailed result");
 		setAgentEdition("pi");
 		expect(resolver?.("unknown", () => undefined)).toBeUndefined();
+	});
+
+	it("folds built-in codemode calls into one line, groups them, and expands into the codemode renderers", () => {
+		let resolver: ToolRendererResolver | undefined;
+		joiTranscript({
+			registerToolRenderer: (value: ToolRendererResolver) => {
+				resolver = value;
+			},
+			getAllTools: () => [{ name: "codemode", sourceInfo: { path: "builtin:codemode" } }],
+		} as unknown as ExtensionAPI);
+		setAgentEdition("joi");
+		const renderers = resolver?.("codemode", () => codemodeRenderers);
+		expect(isQuietToolRenderer(renderers)).toBe(true);
+		const code = [
+			"const first = await tools.read({ path: 'a.txt' });",
+			"const second = await tools.bash({ command: 'ls' });",
+			"return first + second;",
+		].join("\n");
+		const row = createCodemodeRow(code, renderers);
+		row.updateResult({
+			content: [
+				{ type: "text", text: "Script completed\nWall time 0.2 seconds\nOutput:\n" },
+				{ type: "text", text: "SCRIPT_OUTPUT" },
+			],
+			details: {
+				calls: [
+					{ id: "codemode-fixture/1", name: "read", args: "{}", status: "ok", durationMs: 5 },
+					{ id: "codemode-fixture/2", name: "bash", args: "{}", status: "error", error: "boom" },
+				],
+			},
+			isError: false,
+			durationMs: 200,
+		});
+		const collapsed = visible(row);
+		expect(collapsed.split("\n")).toHaveLength(1);
+		expect(collapsed).toContain("codemode read, bash");
+		expect(collapsed).toContain("2 calls · 1 failed");
+		expect(collapsed).not.toContain("tools.read");
+		expect(collapsed).not.toContain("SCRIPT_OUTPUT");
+		const chat = new JoiTranscriptContainer();
+		const shell = createRow("bash", { command: "verify" });
+		shell.updateResult({ content: [{ type: "text", text: "shell output" }], isError: false });
+		chat.addChild(shell);
+		chat.addChild(row);
+		expect(renderChat(chat)).toEqual([expect.stringContaining("2 tool calls · codemode read, bash · ✓")]);
+		row.setExpanded(true);
+		const expanded = visible(row, 200);
+		expect(expanded).toContain("tools.read");
+		expect(expanded).toContain("SCRIPT_OUTPUT");
+		expect(expanded).toContain("boom");
+		row.setExpanded(false);
+		expect(visible(row)).toBe(collapsed);
+	});
+
+	it("previews a failed codemode script's reason instead of its header", () => {
+		const row = createCodemodeRow(
+			"await tools.read({ path: 'a.txt' })",
+			quietToolRenderers("codemode", codemodeRenderers),
+		);
+		row.updateResult({
+			content: [
+				{ type: "text", text: "Script failed\nWall time 0.1 seconds\nOutput:\n" },
+				{
+					type: "text",
+					text: "partial output\nScript error:\nTypeError: x is not a function\n\nTool calls made before the failure (they are not undone): read (ok)",
+				},
+			],
+			details: { calls: [{ id: "codemode-fixture/1", name: "read", args: "{}", status: "ok" }] },
+			isError: true,
+			durationMs: 100,
+		});
+		const collapsed = visible(row);
+		expect(collapsed).toContain("failed");
+		expect(collapsed).toContain("TypeError: x is not a function");
+		expect(collapsed).not.toContain("Script failed");
+		expect(collapsed).not.toContain("partial output");
+		row.setExpanded(true);
+		expect(visible(row, 200)).toContain("partial output");
+	});
+
+	it("leaves a codemode tool registered by another extension with its own renderers", () => {
+		let resolver: ToolRendererResolver | undefined;
+		joiTranscript({
+			registerToolRenderer: (value: ToolRendererResolver) => {
+				resolver = value;
+			},
+			getAllTools: () => [{ name: "codemode", sourceInfo: { path: "/extensions/custom-codemode.ts" } }],
+		} as unknown as ExtensionAPI);
+		setAgentEdition("joi");
+		const custom = { renderCall: () => new Text("custom codemode", 0, 0) };
+		expect(resolver?.("codemode", () => custom)).toBe(custom);
 	});
 
 	it("groups consecutive quiet calls across hidden tool-only thinking and expands compact member rows independently", () => {

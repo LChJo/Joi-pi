@@ -9,11 +9,13 @@ import {
 	getTextOutput,
 	shortenPath,
 } from "../core/tools/render-utils.ts";
+import { CODEMODE_TOOL_NAME } from "../extensions/codemode/tool.ts";
 import { VisualLinePreview } from "../modes/interactive/components/visual-truncate.ts";
 import { agentEdition } from "./edition.ts";
 
-// The native edit renderer already presents the diff as a standalone card.
-const quietNativeNames = new Set(["bash", "powershell", "read", "write", "grep", "find", "ls"]);
+// Built-in tools Joi folds although they bring their own renderers. The native edit renderer already
+// presents the diff as a standalone card; codemode's shows the script, its nested calls and its output.
+const quietBuiltinNames = new Set(["bash", "powershell", "read", "write", "grep", "find", "ls", CODEMODE_TOOL_NAME]);
 const quietRenderers = new WeakSet<ToolRenderers>();
 
 /** Identify Joi-owned quiet renderers without claiming plugin-specific cards. */
@@ -21,7 +23,7 @@ export function isQuietToolRenderer(renderers: ToolRenderers | undefined): boole
 	return renderers !== undefined && quietRenderers.has(renderers);
 }
 
-/** Install a resolver for native and otherwise unrendered tools; custom extension cards keep their contracts. */
+/** Install a resolver for native tools, codemode and otherwise unrendered tools; custom extension cards keep their contracts. */
 export function joiTranscript(pi: ExtensionAPI): void {
 	pi.registerToolRenderer((name, next) => {
 		const full = next();
@@ -29,7 +31,7 @@ export function joiTranscript(pi: ExtensionAPI): void {
 		// An earlier resolver can supply a renderer for an unregistered historical tool (e.g. MCP).
 		// Leaving an unresolved tool unresolved keeps that fallback available.
 		if (!full) return undefined;
-		if (quietNativeNames.has(name)) {
+		if (quietBuiltinNames.has(name)) {
 			const source = pi.getAllTools().find((tool) => tool.name === name)?.sourceInfo.path;
 			if (!source || source === `builtin:${name}`) return quietToolRenderers(name, full);
 		}
@@ -122,7 +124,7 @@ export function quietToolRenderers(name: string, full?: ToolRenderers): ToolRend
 				typeof detail?.imageUnsupportedByModel === "string"
 					? `Model ${lineText(detail.imageUnsupportedByModel)} cannot read the image`
 					: undefined;
-			const message = context.isError ? errorPreview(output, exit) : warning;
+			const message = context.isError ? errorPreview(name, output, exit) : warning;
 			if (!message) return new Container();
 			const box = new Box(context.outputPad, 0);
 			box.addChild(
@@ -188,9 +190,20 @@ export function callSummary(name: string, value: unknown): string {
 		case "grep":
 		case "find":
 			return `${lineText(args.pattern)}${path ? ` in ${path}` : ""}`;
+		case CODEMODE_TOOL_NAME:
+			return scriptTools(args.code);
 		default:
 			return path;
 	}
+}
+
+// The tools a script calls by name, `tools.read(...)`, in order of first use. Display only: a dynamic
+// call such as `tools[name]` names no tool here, and expansion shows the whole script.
+function scriptTools(code: unknown): string {
+	if (typeof code !== "string") return "";
+	const names = new Set<string>();
+	for (const match of code.matchAll(/\btools\.([A-Za-z_$][\w$]*)\s*\(/g)) names.add(match[1]!);
+	return [...names].join(", ");
 }
 
 function lineCount(text: string): number {
@@ -221,6 +234,9 @@ function resultSummary(name: string, args: unknown, output: string, details?: Re
 			output === "No files found matching pattern" ||
 			output === "(empty directory)";
 		summary = empty ? "0 results" : `${count} ${name === "read" ? "lines" : "result lines"}`;
+	} else if (name === CODEMODE_TOOL_NAME) {
+		const { total, failed } = nestedCalls(details);
+		summary = `${total} ${total === 1 ? "call" : "calls"}${failed ? ` · ${failed} failed` : ""}`;
 	}
 	if (limited) summary += `${summary ? " · " : ""}truncated`;
 	if (details?.fullOutputPath) summary += `${summary ? " · " : ""}output saved`;
@@ -228,8 +244,23 @@ function resultSummary(name: string, args: unknown, output: string, details?: Re
 	return summary;
 }
 
-function errorPreview(output: string, exit: string | undefined): string {
+// The nested calls a script made, with how many failed. Persisted result details are untrusted JSON.
+function nestedCalls(details: Record<string, unknown> | undefined): { total: number; failed: number } {
+	const calls = details?.calls;
+	if (!Array.isArray(calls)) return { total: 0, failed: 0 };
+	let failed = 0;
+	for (const call of calls) if (record(call)?.status === "error") failed++;
+	return { total: calls.length, failed };
+}
+
+function errorPreview(name: string, output: string, exit: string | undefined): string {
 	const text = stripVTControlCharacters(output).trim();
+	if (name === CODEMODE_TOOL_NAME) {
+		// A failed script's output starts with its header and its partial output; the reason follows the "Script error:" line.
+		const lines = text.split("\n");
+		const marker = lines.indexOf("Script error:");
+		return lines.slice(marker + 1).find((line) => line.trim()) ?? "";
+	}
 	if (!exit) return text.split("\n").find((line) => line.trim()) ?? "";
 	// Shell stderr may be suppressed by the command. Do not fabricate a diagnostic from stdout.
 	const preceding = text.replace(/Command exited with code -?\d+\s*$/, "").trim();
