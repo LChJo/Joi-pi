@@ -5,7 +5,9 @@
   "source": {
     "excludePatterns": [],
     "includePatterns": [
-      "packages/coding-agent/src/joi"
+      "packages/coding-agent/src/joi",
+      "packages/coding-agent/src/extensions/subagent",
+      "packages/coding-agent/src/extensions/index.ts"
     ]
   }
 }

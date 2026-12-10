@@ -4,6 +4,7 @@
 
 ### Added
 
+- Added Joi's built-in `subagent` tool. It delegates work to the built-in `scout`, `planner`, `reviewer` and `worker` agents, each running in a separate process with its own context, in single, parallel or chain mode. The `/implement`, `/scout-and-plan` and `/implement-and-review` commands run the matching chains. Built-in agents inherit the session's model and thinking level, and a user or project agent with the same name overrides one. Disable the tool with `-builtin:subagent` in the `extensions` setting.
 - Added Joi's built-in task workflow with `/plan` approval, a branch-aware todo tool and `/todos`, and conversation checkpoints accessible from `/tree`.
 - Added `/clear` to the Joi edition. It starts a new session, the same as `/new`; the Pi edition is unchanged.
 - Added a startup default model to the `/web` model network editor. One model can be marked as the default for new sessions, and Joi starts with it while no default model has been saved in settings. A model chosen with `/llm` stays authoritative.

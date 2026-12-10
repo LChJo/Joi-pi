@@ -2,20 +2,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
 import { describe, expect, it, vi } from "vitest";
-import subagentExtension from "../../../examples/extensions/subagent/index.ts";
 import type { ExtensionUIContext } from "../../../src/core/extensions/index.ts";
+import subagentExtension from "../../../src/extensions/subagent/index.ts";
 import { createHarness, getMessageText } from "../harness.ts";
-
-vi.mock("@earendil-works/pi-coding-agent", () => ({
-	CONFIG_DIR_NAME: ".pi",
-	getAgentDir: () => "/missing-user-agent-dir",
-	getMarkdownTheme: () => ({}),
-	parseFrontmatter: (content: string) => ({
-		frontmatter: { name: "project-agent", description: "Project test agent" },
-		body: content,
-	}),
-	withFileMutationQueue: async (_path: string, fn: () => Promise<unknown>) => fn(),
-}));
 
 interface RunOptions {
 	trusted: boolean;
@@ -24,6 +13,8 @@ interface RunOptions {
 
 async function runProjectAgent(options: RunOptions): Promise<{ confirmCalls: number; toolResult: string }> {
 	const harness = await createHarness({ extensionFactories: [subagentExtension] });
+	// Keep discovery away from the real user agent directory.
+	vi.stubEnv("PI_CODING_AGENT_DIR", join(harness.tempDir, "agent"));
 	const confirm = vi.fn(async () => options.confirmResult ?? false);
 
 	try {
@@ -61,6 +52,7 @@ async function runProjectAgent(options: RunOptions): Promise<{ confirmCalls: num
 			toolResult: getMessageText(toolResult),
 		};
 	} finally {
+		vi.unstubAllEnvs();
 		harness.cleanup();
 	}
 }

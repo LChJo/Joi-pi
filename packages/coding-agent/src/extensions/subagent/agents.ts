@@ -1,22 +1,33 @@
-/**
- * Agent discovery and configuration
- */
+// Agent discovery: built-in definitions, then user and project agent files, where a later source overrides an earlier one by name.
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { CONFIG_DIR_NAME, getAgentDir, parseFrontmatter } from "@earendil-works/pi-coding-agent";
+import { CONFIG_DIR_NAME, getAgentDir } from "../../config.ts";
+import { parseFrontmatter } from "../../utils/frontmatter.ts";
+import { builtInAgents } from "./default-agents.ts";
 
 export type AgentScope = "user" | "project" | "both";
 
-export interface AgentConfig {
+interface AgentDefinition {
 	name: string;
 	description: string;
 	tools?: string[];
 	model?: string;
 	systemPrompt: string;
+}
+
+/** A built-in definition has no file. */
+export interface BuiltInAgent extends AgentDefinition {
+	source: "builtin";
+}
+
+/** A user or project agent is read from `filePath`. */
+export interface FileAgent extends AgentDefinition {
 	source: "user" | "project";
 	filePath: string;
 }
+
+export type AgentConfig = BuiltInAgent | FileAgent;
 
 export interface AgentDiscoveryResult {
 	agents: AgentConfig[];
@@ -59,8 +70,8 @@ function parseToolList(value: unknown): string[] | undefined {
 	return tools.length > 0 ? tools : undefined;
 }
 
-function loadAgentsFromDir(dir: string, source: "user" | "project"): AgentConfig[] {
-	const agents: AgentConfig[] = [];
+function loadAgentsFromDir(dir: string, source: FileAgent["source"]): FileAgent[] {
+	const agents: FileAgent[] = [];
 
 	if (!fs.existsSync(dir)) {
 		return agents;
@@ -125,33 +136,19 @@ function findNearestProjectAgentsDir(cwd: string): string | null {
 	}
 }
 
+/**
+ * List the agents a task can use. Built-in agents are always present; `scope` selects which agent
+ * directories are read on top of them, and a project agent overrides a user agent of the same name.
+ */
 export function discoverAgents(cwd: string, scope: AgentScope): AgentDiscoveryResult {
 	const userDir = path.join(getAgentDir(), "agents");
 	const projectAgentsDir = findNearestProjectAgentsDir(cwd);
 
-	const userAgents = scope === "project" ? [] : loadAgentsFromDir(userDir, "user");
-	const projectAgents = scope === "user" || !projectAgentsDir ? [] : loadAgentsFromDir(projectAgentsDir, "project");
-
 	const agentMap = new Map<string, AgentConfig>();
-
-	if (scope === "both") {
-		for (const agent of userAgents) agentMap.set(agent.name, agent);
-		for (const agent of projectAgents) agentMap.set(agent.name, agent);
-	} else if (scope === "user") {
-		for (const agent of userAgents) agentMap.set(agent.name, agent);
-	} else {
-		for (const agent of projectAgents) agentMap.set(agent.name, agent);
-	}
+	for (const agent of builtInAgents) agentMap.set(agent.name, agent);
+	if (scope !== "project") for (const agent of loadAgentsFromDir(userDir, "user")) agentMap.set(agent.name, agent);
+	if (scope !== "user" && projectAgentsDir)
+		for (const agent of loadAgentsFromDir(projectAgentsDir, "project")) agentMap.set(agent.name, agent);
 
 	return { agents: Array.from(agentMap.values()), projectAgentsDir };
-}
-
-export function formatAgentList(agents: AgentConfig[], maxItems: number): { text: string; remaining: number } {
-	if (agents.length === 0) return { text: "none", remaining: 0 };
-	const listed = agents.slice(0, maxItems);
-	const remaining = agents.length - listed.length;
-	return {
-		text: listed.map((a) => `${a.name} (${a.source}): ${a.description}`).join("; "),
-		remaining,
-	};
 }

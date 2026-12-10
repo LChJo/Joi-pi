@@ -18,22 +18,20 @@ import * as os from "node:os";
 import * as path from "node:path";
 import type { AgentToolResult, ThinkingLevel } from "@earendil-works/pi-agent-core";
 import type { Message } from "@earendil-works/pi-ai";
-import { StringEnum } from "@earendil-works/pi-ai";
-import {
-	CONFIG_DIR_NAME,
-	DEFAULT_MAX_BYTES,
-	DEFAULT_MAX_LINES,
-	type ExtensionAPI,
-	formatReadLineRange,
-	getAgentDir,
-	getMarkdownTheme,
-	type JsonAgentSessionEvent,
-	truncateHead,
-	withFileMutationQueue,
-} from "@earendil-works/pi-coding-agent";
 import { Container, Markdown, Spacer, Text } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
-import { type AgentConfig, type AgentScope, discoverAgents } from "./agents.ts";
+import { CONFIG_DIR_NAME, getAgentDir } from "../../config.ts";
+import { StringEnum } from "../../core/extensions/pi-ai-extension-view.ts";
+import type { ExtensionAPI } from "../../core/extensions/types.ts";
+import { parseCommandArgs, substituteArgs } from "../../core/prompt-templates.ts";
+import { withFileMutationQueue } from "../../core/tools/file-mutation-queue.ts";
+import { formatReadLineRange } from "../../core/tools/render-utils.ts";
+import { DEFAULT_MAX_BYTES, DEFAULT_MAX_LINES, truncateHead } from "../../core/tools/truncate.ts";
+import { getMarkdownTheme, type Theme } from "../../modes/interactive/theme/theme.ts";
+import type { JsonAgentSessionEvent } from "../../modes/json-event.ts";
+import { type AgentConfig, type AgentScope, discoverAgents, type FileAgent } from "./agents.ts";
+import { resolvePiInvocation } from "./pi-invocation.ts";
+import { subagentWorkflows } from "./workflows.ts";
 
 const MAX_PARALLEL_TASKS = 8;
 const MAX_CONCURRENCY = 4;
@@ -74,11 +72,7 @@ function formatUsageStats(
 	return parts.join(" ");
 }
 
-function formatToolCall(
-	toolName: string,
-	args: Record<string, unknown>,
-	themeFg: (color: any, text: string) => string,
-): string {
+function formatToolCall(toolName: string, args: Record<string, unknown>, themeFg: Theme["fg"]): string {
 	const shortenPath = (p: string) => {
 		const home = os.homedir();
 		return p.startsWith(home) ? `~${p.slice(home.length)}` : p;
@@ -153,7 +147,7 @@ type ChildStatus = "pending" | "running" | "completed" | "failed" | "aborted";
 
 interface SingleResult {
 	agent: string;
-	agentSource: "user" | "project" | "unknown";
+	agentSource: AgentConfig["source"] | "unknown";
 	task: string;
 	status: ChildStatus;
 	exitCode: number | null;
@@ -244,7 +238,7 @@ function truncateModelOutput(output: string): string {
 	return body.content ? `${body.content}\n\n${notice}` : notice;
 }
 
-type DisplayItem = { type: "text"; text: string } | { type: "toolCall"; name: string; args: Record<string, any> };
+type DisplayItem = { type: "text"; text: string } | { type: "toolCall"; name: string; args: Record<string, unknown> };
 
 function getDisplayItems(messages: Message[]): DisplayItem[] {
 	const items: DisplayItem[] = [];
@@ -287,26 +281,6 @@ async function writePromptToTempFile(agentName: string, prompt: string): Promise
 		await fs.promises.writeFile(filePath, prompt, { encoding: "utf-8", mode: 0o600 });
 	});
 	return { dir: tmpDir, filePath };
-}
-
-function getPiInvocation(args: string[]): { command: string; args: string[] } {
-	const currentScript = process.argv[1];
-	// Bun-compiled binaries report their embedded entry as argv[1]: "/$bunfs/root/..." on
-	// POSIX and "B:/~BUN/root/..." on Windows. fs.existsSync() resolves these inside Bun.
-	const isBunVirtualScript =
-		currentScript !== undefined &&
-		(currentScript.startsWith("/$bunfs/root/") || /^[A-Za-z]:[\\/]~BUN[\\/]root[\\/]/.test(currentScript));
-	if (currentScript && !isBunVirtualScript && fs.existsSync(currentScript)) {
-		return { command: process.execPath, args: [currentScript, ...args] };
-	}
-
-	const execName = path.basename(process.execPath).toLowerCase();
-	const isGenericRuntime = /^(node|bun)(\.exe)?$/.test(execName);
-	if (!isGenericRuntime) {
-		return { command: process.execPath, args };
-	}
-
-	return { command: "pi", args };
 }
 
 type OnUpdateCallback = (partial: AgentToolResult<SubagentDetails>) => void;
@@ -435,7 +409,12 @@ async function runSingleAgent(
 		emitUpdate();
 		let wasAborted = false;
 		const outcome = await new Promise<ProcessOutcome>((resolve) => {
-			const invocation = getPiInvocation(args);
+			const currentScript = process.argv[1];
+			const invocation = resolvePiInvocation(args, {
+				script: currentScript,
+				scriptExists: currentScript !== undefined && fs.existsSync(currentScript),
+				executable: process.execPath,
+			});
 			let settled = false;
 			let exited = false;
 			let closed = false;
@@ -614,12 +593,30 @@ export default function (pi: ExtensionAPI) {
 		if (details?.isError) return { isError: true };
 	});
 
+	for (const workflow of subagentWorkflows) {
+		pi.registerCommand(workflow.name, {
+			description: workflow.description,
+			handler: async (args, ctx) => {
+				if (!args.trim()) {
+					ctx.ui.notify(`Usage: /${workflow.name} <query>`, "warning");
+					return;
+				}
+				if (!ctx.isIdle()) {
+					ctx.ui.notify("Agent is busy. Run this workflow once the current turn has finished.", "warning");
+					return;
+				}
+				pi.sendUserMessage(substituteArgs(workflow.template, parseCommandArgs(args)));
+			},
+		});
+	}
+
 	pi.registerTool({
 		name: "subagent",
 		label: "Subagent",
 		description: [
 			"Delegate tasks to specialized subagents with isolated context.",
 			"Modes: single (agent + task), parallel (tasks array), chain (sequential with {previous} placeholder).",
+			"The built-in agents scout, planner, reviewer and worker are always available; a user or project agent with the same name overrides one.",
 			`Default agent scope is "user" (from ${path.join(getAgentDir(), "agents")}).`,
 			`To enable project-local agents in ${CONFIG_DIR_NAME}/agents, set agentScope: "both" (or "project").`,
 		].join(" "),
@@ -674,7 +671,7 @@ export default function (pi: ExtensionAPI) {
 				if (hasChain) selectedAgents = resolvedChain;
 				else if (hasTasks) selectedAgents = resolvedTasks;
 				else if (resolvedSingle) selectedAgents = [resolvedSingle];
-				const projectAgentsByPath = new Map<string, AgentConfig>();
+				const projectAgentsByPath = new Map<string, FileAgent>();
 				for (const resolved of selectedAgents) {
 					if (resolved.agent?.source === "project") {
 						projectAgentsByPath.set(resolved.agent.filePath, resolved.agent);

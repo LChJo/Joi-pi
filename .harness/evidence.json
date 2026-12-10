@@ -20,10 +20,10 @@
     {
       "id": "ece7ed17-48c0-41b1-8187-4f875652ce03",
       "kind": "source-code",
-      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, unused reason normalization for empty JSON selections with substantive conflicts preserved, workspace sync status with redundant UUID arguments and invalid arguments preserved, lossless inline sync proof number normalization with unchanged source/model/target binding and strict invalid values plus recovery guidance, restoration of flattened request container shapes for task select, context query, task read and sync verify, argument recovery guidance and static help, receipt compaction, the real extension runner's quiet rendering, and startup-only availability with no persistent footer status.",
+      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, unused reason normalization for empty JSON selections with substantive conflicts preserved, workspace sync status with redundant UUID arguments and invalid arguments preserved, lossless inline sync proof number normalization with unchanged source/model/target binding and strict invalid values plus recovery guidance, restoration of flattened request container shapes for task select, context query, task read and sync verify, argument recovery guidance and static help, receipt compaction, the real extension runner's quiet rendering, and startup-only availability with no persistent footer status. The suite also pins the Joi built-in extension list, which now ends with subagent.",
       "location": { "path": "packages/coding-agent/test/suite/joi-agent.test.ts" },
-      "hash": "f919c413a6500b37e4758def25984970a6e16002fb3d71e215a6a54f2f2f4341",
-      "observedAt": "2026-12-09T09:37:40.000Z"
+      "hash": "1f81bedc763647db6bc7eaf1121b78e9790a4a63780f0dacfd0bcbc87c7a60bd",
+      "observedAt": "2026-12-10T17:36:14.000Z"
     },
     {
       "id": "2b359b4a-dba3-4ec8-b717-ace1e884bee6",
@@ -112,6 +112,62 @@
       "location": { "path": "packages/coding-agent/test/suite/joi-task-workflow.test.ts" },
       "hash": "332e19ec4b31730362d6f35129103ad94f04902b1cdd0d4b8cb2fa47b813e9cb",
       "observedAt": "2026-12-10T16:33:53.597Z"
+    },
+    {
+      "id": "dd683265-813d-4566-a4d6-ee9c96703e4f",
+      "kind": "source-code",
+      "claim": "The subagent extension registers the subagent tool and the three workflow commands, marks failed invocations as error tool results, and runs each agent as a `pi --mode json -p --no-session` child with the agent's tools, an appended system prompt from a temporary file, and the dispatching model and thinking level when the agent pins none. It streams message_end events into per-task details, caps single and chain output at 50 KB / 2,000 lines and each parallel task at 50 KB, runs 4 of at most 8 parallel tasks, stops a chain at the first failed step, confirms project-local agents unless the session project is trusted and the agent comes from its .pi/agents, and preserves spawn errors, stderr, assistant output and the termination cause as failure evidence.",
+      "location": { "path": "packages/coding-agent/src/extensions/subagent/index.ts" },
+      "hash": "3356c204102f64d1ee0df869480c9d065ceead8c825284d872974a02c0a1b054",
+      "observedAt": "2026-12-10T23:40:48.000Z"
+    },
+    {
+      "id": "f41b7d9e-6833-424a-81dc-407c7f7c6994",
+      "kind": "source-code",
+      "claim": "Agent discovery always includes the built-in agents, then reads the agent directory (unless the scope is project) and the nearest .pi/agents (unless the scope is user), where a later source overrides an earlier one by name. An agent file needs a name and description in its frontmatter; tools accept a comma-separated string or a list.",
+      "location": { "path": "packages/coding-agent/src/extensions/subagent/agents.ts" },
+      "hash": "cc7fab8edd35dd85d3833267693a3ed3dac6d07c6dbdc947e6d84f46bca8d36d",
+      "observedAt": "2026-12-10T23:40:48.000Z"
+    },
+    {
+      "id": "c143f2bd-3206-4776-8ba6-92213804dc67",
+      "kind": "source-code",
+      "claim": "Defines the built-in scout, planner, reviewer and worker agents with their tool lists and system prompts. None pins a model, so a child inherits the dispatching session's model and thinking level.",
+      "location": { "path": "packages/coding-agent/src/extensions/subagent/default-agents.ts" },
+      "hash": "1a41e7b917392a6dd3eca64df5439803b3c3e6a2235df6db58bf1c1e88a0da90",
+      "observedAt": "2026-12-10T23:40:48.000Z"
+    },
+    {
+      "id": "085cfb26-98b3-43e9-b33e-27b53be0d5a6",
+      "kind": "source-code",
+      "claim": "Defines the /implement, /scout-and-plan and /implement-and-review command templates that drive the subagent tool through a chain of agents, with $@ replaced by the command arguments.",
+      "location": { "path": "packages/coding-agent/src/extensions/subagent/workflows.ts" },
+      "hash": "953d8786933194139ed2eceb24397439ce32908edf1b0bd2ef68b65e716856f1",
+      "observedAt": "2026-12-10T23:40:48.000Z"
+    },
+    {
+      "id": "7ef9a884-4a17-41f0-973b-10542fb12f57",
+      "kind": "source-code",
+      "claim": "resolvePiInvocation starts a child from the running entry script when it is a real file, from the executable itself for a compiled binary, and from pi on PATH under a generic runtime; a Bun virtual entry path is never re-executed even when it reports as present.",
+      "location": { "path": "packages/coding-agent/src/extensions/subagent/pi-invocation.ts" },
+      "hash": "c8cd18dacad260ff2d7edad652621c60164f8b12bd0a4c0bb2818146b226cdf5",
+      "observedAt": "2026-12-10T23:40:48.000Z"
+    },
+    {
+      "id": "c6f13f9b-08af-4d71-bc3e-92305caf978e",
+      "kind": "source-code",
+      "claim": "useJoiBuiltInExtensions() replaces the harness extension with Joi's workflow and adds task-workflow, quiet-transcript and the replaceable builtin:subagent extension, so the Joi edition loads the subagent tool by default while the Pi edition does not.",
+      "location": { "path": "packages/coding-agent/src/extensions/index.ts" },
+      "hash": "9f137ebed6dfcefc19e3e01cf7c91edf660c8bc32ffc8283a4aedd864f1513a9",
+      "observedAt": "2026-12-10T23:40:48.000Z"
+    },
+    {
+      "id": "581b35d8-c922-4692-ae9e-86bab0e19153",
+      "kind": "source-code",
+      "claim": "Tests cover child lifecycle, abort and SIGKILL escalation, parallel concurrency, project-agent confirmation and trust, task cwd discovery, output limits, failure evidence, built-in agent availability and override precedence, workflow commands, and entry resolution including Bun virtual entries. The assertions hold on every platform: no test branches on the platform.",
+      "location": { "path": "packages/coding-agent/test/subagent-extension.test.ts" },
+      "hash": "6dad6d1ad6df1596d0d9f2c7a0592ff850ded238f5370198d518d4082df9747b",
+      "observedAt": "2026-12-10T23:40:48.000Z"
     }
   ]
 }

@@ -2,7 +2,6 @@
 // "@earendil-works/pi-ai" is the extension view, which adds TypeBox's Type, Static and TSchema to the compat entry (the
 // view imports "@earendil-works/pi-ai/compat", so that path stays the package's own).
 // The other paths repeat the root tsconfig.json; keep them in sync.
-// Also the test that imports the subagent example: it type-checks only against the extension view.
 {
 	"extends": "../../../tsconfig.json",
 	"compilerOptions": {
@@ -197,9 +196,7 @@
 	},
 	"include": [
 		"./extensions/**/*",
-		"../../*/src/**/*.d.ts",
-		"../test/suite/regressions/8261-subagent-project-trust.test.ts",
-		"../test/subagent-extension.test.ts"
+		"../../*/src/**/*.d.ts"
 	],
 	"exclude": [
 		"**/node_modules/**",

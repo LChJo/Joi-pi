@@ -6,6 +6,7 @@ import codemodeExtension from "./codemode/index.ts";
 import harnessExtension from "./harness/index.ts";
 import llamaExtension from "./llama/index.ts";
 import mcpExtension from "./mcp/index.ts";
+import subagentExtension from "./subagent/index.ts";
 import toolSearchExtension from "./tool-search/index.ts";
 
 export let builtInExtensions: InlineExtension[] = [
@@ -28,5 +29,9 @@ export function useJoiBuiltInExtensions(): void {
 	}
 	if (!builtInExtensions.some((extension) => extension.name === "quiet-transcript")) {
 		builtInExtensions.push({ name: "quiet-transcript", factory: joiTranscript, builtin: true });
+	}
+	// Replaceable: an extension that registers the `subagent` tool takes over instead of running alongside it.
+	if (!builtInExtensions.some((extension) => extension.name === "subagent")) {
+		builtInExtensions.push({ name: "subagent", factory: subagentExtension, replaceable: true, builtin: true });
 	}
 }

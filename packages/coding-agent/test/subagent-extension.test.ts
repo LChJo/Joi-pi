@@ -5,10 +5,16 @@ import { fileURLToPath } from "node:url";
 import type { AgentToolResult } from "@earendil-works/pi-agent-core";
 import { fauxAssistantMessage, fauxToolCall, type Message } from "@earendil-works/pi-ai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import subagentExtension from "../examples/extensions/subagent/index.ts";
 import { CONFIG_DIR_NAME } from "../src/config.ts";
-import type { ExtensionAPI, ExtensionToolContext, ToolDefinition } from "../src/core/extensions/index.ts";
+import type {
+	ExtensionAPI,
+	ExtensionCommandContext,
+	ExtensionToolContext,
+	ToolDefinition,
+} from "../src/core/extensions/index.ts";
 import { DEFAULT_MAX_BYTES, DEFAULT_MAX_LINES } from "../src/core/tools/truncate.ts";
+import subagentExtension from "../src/extensions/subagent/index.ts";
+import { resolvePiInvocation } from "../src/extensions/subagent/pi-invocation.ts";
 import { createHarness, type Harness } from "./suite/harness.ts";
 
 const SUBAGENT_FIXTURE_PATH = fileURLToPath(new URL("./fixtures/subagent-child.mjs", import.meta.url));
@@ -30,6 +36,8 @@ type ChildStatus = "pending" | "running" | "completed" | "failed" | "aborted";
 
 interface TestSingleResult {
 	status: ChildStatus;
+	agentSource?: string;
+	exitCode?: number | null;
 	messages: Message[];
 	stderr: string;
 	model?: string;
@@ -41,12 +49,11 @@ interface TestSubagentDetails {
 	results: TestSingleResult[];
 }
 
-function createProjectAgent(
-	cwd: string,
-	name = "worker",
+function writeAgentFile(
+	dir: string,
+	name: string,
 	options: { model?: string; body?: string; raw?: string } = {},
 ): void {
-	const dir = join(cwd, CONFIG_DIR_NAME, "agents");
 	mkdirSync(dir, { recursive: true });
 	const content =
 		options.raw ??
@@ -59,6 +66,14 @@ function createProjectAgent(
 			options.body ?? "",
 		].join("\n");
 	writeFileSync(join(dir, `${name}.md`), content);
+}
+
+function createProjectAgent(
+	cwd: string,
+	name = "worker",
+	options: { model?: string; body?: string; raw?: string } = {},
+): void {
+	writeAgentFile(join(cwd, CONFIG_DIR_NAME, "agents"), name, options);
 }
 
 function readStartedPids(path: string): string[] {
@@ -102,6 +117,7 @@ function createTool(): ToolDefinition {
 	let registered: ToolDefinition | undefined;
 	const api = {
 		on: vi.fn(),
+		registerCommand: vi.fn(),
 		registerTool(tool: ToolDefinition) {
 			registered = tool;
 		},
@@ -109,6 +125,30 @@ function createTool(): ToolDefinition {
 	subagentExtension(api);
 	if (!registered) throw new Error("subagent extension did not register its tool");
 	return registered;
+}
+
+type TestCommand = {
+	description?: string;
+	handler: (args: string, ctx: ExtensionCommandContext) => Promise<void>;
+};
+
+function createCommands(): { commands: Map<string, TestCommand>; sendUserMessage: ReturnType<typeof vi.fn> } {
+	const commands = new Map<string, TestCommand>();
+	const sendUserMessage = vi.fn();
+	const api = {
+		on: vi.fn(),
+		registerTool: vi.fn(),
+		registerCommand(name: string, options: TestCommand) {
+			commands.set(name, options);
+		},
+		sendUserMessage,
+	} as unknown as ExtensionAPI;
+	subagentExtension(api);
+	return { commands, sendUserMessage };
+}
+
+function commandContext(notify = vi.fn(), idle = true): ExtensionCommandContext {
+	return { ui: { notify }, isIdle: () => idle } as unknown as ExtensionCommandContext;
 }
 
 function createContext(cwd: string): ExtensionToolContext {
@@ -140,7 +180,7 @@ function singleTask(task: string, overrides: Record<string, unknown> = {}): Reco
 }
 
 async function withFixtureInvocation<T>(run: () => Promise<T>): Promise<T> {
-	// The example re-executes process.argv[1] as Pi. Point that invocation at
+	// The extension re-executes process.argv[1] as Pi. Point that invocation at
 	// the deterministic fixture while retaining the real child_process.spawn.
 	const originalScript = process.argv[1];
 	process.argv[1] = SUBAGENT_FIXTURE_PATH;
@@ -212,7 +252,7 @@ function renderText(tool: ToolDefinition, result: AgentToolResult<unknown>, expa
 	return component.render(160).join("\n");
 }
 
-describe("subagent example extension", () => {
+describe("subagent built-in extension", () => {
 	let tempDir: string;
 	let tool: ToolDefinition;
 	let ctx: ExtensionToolContext;
@@ -233,6 +273,8 @@ describe("subagent example extension", () => {
 
 	beforeEach(() => {
 		tempDir = mkdtempSync(join(tmpdir(), "pi-subagent-test-"));
+		// Keep discovery away from the real user agent directory.
+		vi.stubEnv("PI_CODING_AGENT_DIR", join(tempDir, "agent"));
 		createProjectAgent(tempDir);
 		tool = createTool();
 		ctx = createContext(tempDir);
@@ -293,13 +335,16 @@ describe("subagent example extension", () => {
 			expect(statuses.filter((status) => status === "pending")).toHaveLength(1);
 		});
 
-		it("treats signal termination as a failed child with a diagnostic", async () => {
+		it("treats a child that kills itself as failed with a diagnostic naming the cause", async () => {
 			const result = await executeSubagent(singleTask(fixtureScenario.signal));
 
 			const child = detailsOf(result).results[0];
-			expect(child.status).toBe("failed");
-			expect(child.terminationSignal).toBe("SIGTERM");
-			expect(resultText(result)).toContain("SIGTERM");
+			expect.soft(child.status).toBe("failed");
+			// A platform that delivers signals reports one; elsewhere the child ends with a non-zero exit code.
+			if (child.terminationSignal) expect(child.terminationSignal).toBe("SIGTERM");
+			const cause = child.terminationSignal ? `signal ${child.terminationSignal}` : `code ${child.exitCode}`;
+			expect.soft(child.errorMessage).toContain(cause);
+			expect(resultText(result)).toContain(cause);
 		});
 
 		it("preserves spawn errors for a nonexistent working directory", async () => {
@@ -454,39 +499,48 @@ describe("subagent example extension", () => {
 	});
 
 	describe("pi invocation", () => {
-		it("does not pass a Windows Bun virtual entry path to the child", async () => {
-			// Inside a Windows Bun-compiled binary, argv[1] is "B:/~BUN/root/pi.exe" and
-			// fs.existsSync() reports it as present. Recreate that relative path under the
-			// cwd so existsSync() also succeeds here.
-			const virtualScript = "B:/~BUN/root/pi.exe";
-			mkdirSync(join(tempDir, "B:", "~BUN", "root"), { recursive: true });
-			writeFileSync(join(tempDir, virtualScript), readFileSync(SUBAGENT_FIXTURE_PATH));
-			// The test runs under node, so the fallback spawns "pi" from PATH.
+		const args = ["--mode", "json", "-p", "--no-session", "Task: virtual-entry"];
+
+		it("re-executes a real entry script with the running executable", () => {
+			expect(
+				resolvePiInvocation(args, { script: "/opt/pi/pi.js", scriptExists: true, executable: "/usr/bin/node" }),
+			).toEqual({ command: "/usr/bin/node", args: ["/opt/pi/pi.js", ...args] });
+		});
+
+		it.each(["/$bunfs/root/pi.exe", "B:/~BUN/root/pi.exe", "B:\\~BUN\\root\\pi.exe"])(
+			"never re-executes the Bun virtual entry %s that reports as present",
+			(script) => {
+				expect
+					.soft(resolvePiInvocation(args, { script, scriptExists: true, executable: "/usr/bin/node" }))
+					.toEqual({ command: "pi", args });
+				expect(resolvePiInvocation(args, { script, scriptExists: true, executable: "/opt/pi/pi" })).toEqual({
+					command: "/opt/pi/pi",
+					args,
+				});
+			},
+		);
+
+		it("falls back to pi from PATH when the running entry is not a real script", async () => {
+			// The test runs under a generic runtime, so the fallback spawns "pi" from PATH. An empty PATH
+			// directory keeps that from reaching an installed pi and makes the spawn fail with ENOENT.
 			const binDir = join(tempDir, "bin");
 			mkdirSync(binDir);
-			writeFileSync(
-				join(binDir, "pi"),
-				`#!/bin/sh\nexec ${JSON.stringify(process.execPath)} ${JSON.stringify(SUBAGENT_FIXTURE_PATH)} "$@"\n`,
-				{ mode: 0o755 },
-			);
-			const argvFile = join(tempDir, "virtual-entry-argv.json");
-			const originalCwd = process.cwd();
 			const originalScript = process.argv[1];
 			const originalPath = process.env.PATH;
+			let result: AgentToolResult<unknown>;
 			try {
-				process.chdir(tempDir);
-				process.argv[1] = virtualScript;
-				process.env.PATH = `${binDir}:${originalPath ?? ""}`;
-				await tool.execute("test", singleTask(fixtureScenario.recordArgv(argvFile)), undefined, undefined, ctx);
+				process.argv[1] = "B:/~BUN/root/pi.exe";
+				process.env.PATH = binDir;
+				result = await tool.execute("test", singleTask("virtual-entry"), undefined, undefined, ctx);
 			} finally {
-				process.chdir(originalCwd);
 				process.argv[1] = originalScript;
-				process.env.PATH = originalPath;
+				if (originalPath === undefined) delete process.env.PATH;
+				else process.env.PATH = originalPath;
 			}
 
-			const childArgv = JSON.parse(readFileSync(argvFile, "utf8")) as string[];
-			expect(childArgv.slice(1)).not.toContain(virtualScript);
-			expect(childArgv[1]).toBe(SUBAGENT_FIXTURE_PATH);
+			const child = detailsOf(result).results[0];
+			expect.soft(child.status).toBe("failed");
+			expect(child.errorMessage).toBe("Failed to spawn subagent: spawn pi ENOENT");
 		});
 	});
 
@@ -633,7 +687,9 @@ describe("subagent example extension", () => {
 				confirmProjectAgents: false,
 			});
 
-			expect(renderText(tool, result)).toContain("SIGTERM");
+			const child = detailsOf(result).results[0];
+			expect(child.errorMessage).toBeTruthy();
+			expect(renderText(tool, result)).toContain(child.errorMessage);
 		});
 
 		function runFailedChain(task: string = fixtureScenario.error): Promise<AgentToolResult<unknown>> {
@@ -659,6 +715,93 @@ describe("subagent example extension", () => {
 
 		it("renders zero-exit model errors as failed chain steps", async () => {
 			expect(renderText(tool, await runFailedChain(fixtureScenario.modelError))).toContain("0/1 steps");
+		});
+	});
+
+	describe("built-in agents and workflows", () => {
+		it("runs a built-in agent with the dispatching model when no agent file provides one", async () => {
+			const argvFile = join(tempDir, "builtin-argv.json");
+			const result = await executeSubagent(
+				singleTask(fixtureScenario.recordArgv(argvFile), { agent: "scout", agentScope: "user" }),
+			);
+
+			const child = detailsOf(result).results[0];
+			expect.soft(child.status).toBe("completed");
+			expect.soft(child.agentSource).toBe("builtin");
+			// Built-in agents pin no model, so the child inherits the dispatching session's model and thinking level.
+			const argv = JSON.parse(readFileSync(argvFile, "utf8")) as string[];
+			expect.soft(selectedModel(argvFile)).toBe("test/dispatch-alias");
+			expect.soft(argv[argv.indexOf("--thinking") + 1]).toBe("high");
+			expect(argv[argv.indexOf("--tools") + 1]).toBe("read,grep,find,ls,bash");
+		});
+
+		it("lets a user agent override a built-in agent", async () => {
+			writeAgentFile(join(tempDir, "agent", "agents"), "scout", { model: "user-model" });
+			const argvFile = join(tempDir, "user-argv.json");
+			const result = await executeSubagent(
+				singleTask(fixtureScenario.recordArgv(argvFile), { agent: "scout", agentScope: "user" }),
+			);
+
+			expect.soft(detailsOf(result).results[0].agentSource).toBe("user");
+			expect(selectedModel(argvFile)).toBe("user-model");
+		});
+
+		it("lets a project agent override a built-in agent", async () => {
+			createProjectAgent(tempDir, "scout", { model: "project-model" });
+			const argvFile = join(tempDir, "project-argv.json");
+			const result = await executeSubagent(singleTask(fixtureScenario.recordArgv(argvFile), { agent: "scout" }));
+
+			expect.soft(detailsOf(result).results[0].agentSource).toBe("project");
+			expect(selectedModel(argvFile)).toBe("project-model");
+		});
+
+		it("runs a built-in agent without the project-agent confirmation", async () => {
+			const confirm = vi.fn(async (_title: string, _message: string) => true);
+			const result = await executeSubagent(
+				singleTask(fixtureScenario.toolThenFinal, {
+					agent: "planner",
+					agentScope: "both",
+					confirmProjectAgents: true,
+				}),
+				{ context: createInteractiveContext(ctx, confirm) },
+			);
+
+			expect(detailsOf(result).results[0].agentSource).toBe("builtin");
+			expect(confirm).not.toHaveBeenCalled();
+		});
+
+		it("names the built-in agents when the requested agent is unknown", async () => {
+			const result = await executeSubagent(singleTask("ignored", { agent: "missing", agentScope: "user" }));
+
+			expect.soft(resultText(result)).toContain('Unknown agent: "missing"');
+			expect(resultText(result)).toContain('"scout", "planner", "reviewer", "worker"');
+		});
+
+		it("registers the workflow commands and sends the template with the query", async () => {
+			const { commands, sendUserMessage } = createCommands();
+			const implement = commands.get("implement");
+			if (!implement) throw new Error("the implement command was not registered");
+
+			await implement.handler('add "input validation"', commandContext());
+
+			expect.soft(commands.get("scout-and-plan")).toBeDefined();
+			expect.soft(commands.get("implement-and-review")).toBeDefined();
+			const sent = sendUserMessage.mock.calls[0][0] as string;
+			expect.soft(sent).toContain("add input validation");
+			expect(sent).toContain('use the "scout" agent');
+		});
+
+		it("refuses to start a workflow without a query or while the agent is busy", async () => {
+			const { commands, sendUserMessage } = createCommands();
+			const implement = commands.get("implement");
+			if (!implement) throw new Error("the implement command was not registered");
+			const notify = vi.fn();
+
+			await implement.handler("   ", commandContext(notify));
+			await implement.handler("add tests", commandContext(notify, false));
+
+			expect(notify).toHaveBeenCalledTimes(2);
+			expect(sendUserMessage).not.toHaveBeenCalled();
 		});
 	});
 });

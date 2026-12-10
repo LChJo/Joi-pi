@@ -7,11 +7,11 @@ model {
   app = system "Joi-pi" {
     metadata {
       harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
-      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript and task progress presentation, and model network protocol and capability defaults in packages/coding-agent/src/joi; the rest of the repo is not yet modeled."
+      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript and task progress presentation, and model network protocol and capability defaults in packages/coding-agent/src/joi, plus the built-in subagent extension in packages/coding-agent/src/extensions/subagent with its registration in packages/coding-agent/src/extensions/index.ts; the rest of the repo is not yet modeled."
       source "human"
       status "unknown"
       evidence "none"
-      version "6"
+      version "7"
     }
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
@@ -61,6 +61,16 @@ model {
         status "verified"
         evidence "158d1c7d-baa6-4c6f-91fc-1c38dcb82eb3 5b0ded2f-f932-4ff3-8294-a5ad61c7b4f6"
         version "3"
+      }
+    }
+    subagentDelegation = component "Joi subagent delegation" {
+      metadata {
+        harness_id "940b3433-dc3f-4cb4-987b-3df8cdb2f5ff"
+        brief "Registers the subagent tool by default in the Joi edition as the replaceable built-in extension builtin:subagent. Each invocation spawns a separate pi process with an isolated context in single, parallel (up to 8 tasks, 4 running) or chain mode, streams its messages into the tool details, and keeps spawn errors, stderr, assistant output and the termination cause as failure evidence. The built-in agents scout, planner, reviewer and worker are always available and pin no model, so a child inherits the session's model and thinking level; a user agent from the agent directory or a project agent from .pi/agents with the same name overrides one, and project agents are confirmed unless the session project is trusted. The /implement, /scout-and-plan and /implement-and-review commands send the matching chain prompt. A child starts from the running entry script, a compiled binary, or pi from PATH, never from a Bun virtual entry path."
+        source "fact"
+        status "verified"
+        evidence "dd683265-813d-4566-a4d6-ee9c96703e4f f41b7d9e-6833-424a-81dc-407c7f7c6994 c143f2bd-3206-4776-8ba6-92213804dc67 085cfb26-98b3-43e9-b33e-27b53be0d5a6 7ef9a884-4a17-41f0-973b-10542fb12f57 c6f13f9b-08af-4d71-bc3e-92305caf978e 581b35d8-c922-4692-ae9e-86bab0e19153"
+        version "1"
       }
     }
     modelNetworkEditor = component "Joi model network editor" {
@@ -132,5 +142,8 @@ views {
   view modelCapabilityDefaults of app {
     include modelNetworkEditor
     include modelCapabilityDiscovery
+  }
+  view subagentDelegation of app {
+    include subagentDelegation
   }
 }

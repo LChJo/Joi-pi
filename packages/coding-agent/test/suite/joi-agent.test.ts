@@ -139,6 +139,7 @@ describe("Joi native agent profile", () => {
 			"mcp",
 			"task-workflow",
 			"quiet-transcript",
+			"subagent",
 		]);
 		const calls: string[] = [];
 		harness = await createHarness({
