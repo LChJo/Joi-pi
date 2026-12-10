@@ -108,6 +108,9 @@ const joiHarnessModelAdditions = new Set([
 	".harness/model/main.c4",
 ]);
 const joiHarnessModelWiring = new Set(["AGENTS.md"]);
+// The owner approved registering the rewritten root README on 2026-12-10; upstream Pi text stays below the Joi section.
+const joiReadmeRecord = "docs/downstream/joi-readme.md";
+const joiReadmeWiring = new Set(["README.md"]);
 const protectedHashes = {
 	"docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
 	"docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
@@ -152,8 +155,9 @@ const harnessFiles = {
 const harnessRecord = "docs/downstream/b03-harness-test-exception-v3.md";
 
 // Owner's 2026-12-03 B-13 exact decision package fixes current bytes independently of records.
+// The owner re-bound the ask-user test on 2026-12-10 after the timeout, free-input and inline-input changes.
 const v4Files = {
-	"packages/coding-agent/test/harness-ask-user.test.ts": ["aa801abe16eb6b501c259dda3af744a720560fd0442d5585613dfa8d0f2f8fee", 6492],
+	"packages/coding-agent/test/harness-ask-user.test.ts": ["4d42b7b4f57f840707fc65e0d1c774a29fedb112856282d740bfa099c86e1fa0", 10502],
 	"packages/coding-agent/test/harness-extension.test.ts": ["9bf25a1cbc8fcba8a9d2732c3457f1fb3ed577ef6ce896f37ee61fb48882eec0", 3426],
 };
 const v4Record = "docs/downstream/b03-harness-test-exception-v4.md";
@@ -271,6 +275,7 @@ try {
 		if ((joiTaskWorkflowAdditions.has(path) || joiTaskWorkflowWiring.has(path)) && entry?.authorization !== joiTaskWorkflowRecord) errors.push(`Missing Joi task workflow authorization reference: ${path}`);
 		if ((joiUpgradeAdditions.has(path) || joiTranscriptWiring.has(path)) && entry?.authorization !== joiUpgradeRecord) errors.push(`Missing Joi upgrade authorization reference: ${path}`);
 		if ((joiHarnessModelAdditions.has(path) || joiHarnessModelWiring.has(path)) && entry?.authorization !== joiHarnessModelRecord) errors.push(`Missing Joi harness model authorization reference: ${path}`);
+		if (joiReadmeWiring.has(path) && entry?.authorization !== joiReadmeRecord) errors.push(`Missing Joi README authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
 		if (Object.hasOwn(ptyFiles, path) && entry?.authorization !== ptyRecord) errors.push(`Missing PTY authorization reference: ${path}`);
@@ -311,6 +316,7 @@ function classify(path, type) {
 	if (type === "M" && joiTranscriptWiring.has(path)) return "small";
 	if (type === "A" && joiHarnessModelAdditions.has(path)) return "addition";
 	if (type === "M" && joiHarnessModelWiring.has(path)) return "small";
+	if (type === "M" && joiReadmeWiring.has(path)) return "small";
 	if (type === "M" && joiTaskWorkflowWiring.has(path)) return "small";
 	if (type === "A" && (joiModelNetworkAdditions.has(path) || joiBrandingAdditions.has(path))) return "addition";
 	if (type === "M" && (joiBrandingWiring.has(path) || joiLlmWiring.has(path))) return "small";

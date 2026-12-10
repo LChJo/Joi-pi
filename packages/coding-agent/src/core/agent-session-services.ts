@@ -3,7 +3,7 @@ import type { ThinkingLevel } from "@earendil-works/pi-agent-core";
 import type { Model } from "@earendil-works/pi-ai";
 import { getAgentDir } from "../config.ts";
 import { agentEdition } from "../joi/edition.ts";
-import { ModelNetworkRuntime } from "../joi/model-network-runtime.ts";
+import { ModelNetworkRuntime, networkProviderId } from "../joi/model-network-runtime.ts";
 import { modelNetworkSelector } from "../joi/model-network-selector.ts";
 import { resolvePath } from "../utils/paths.ts";
 import type { SessionStartEvent, ToolDefinition } from "./extensions/index.ts";
@@ -216,7 +216,14 @@ export async function createAgentSessionServices(
 	if (networks) {
 		try {
 			// Register before initial model resolution so CLI references and restored sessions use native routing.
-			await networks.refresh();
+			const view = await networks.refresh();
+			// The web default only fills sessions that never saved a default; a /llm selection stays authoritative.
+			if (view.default) {
+				settingsManager.setUnsavedDefaultModel({
+					provider: networkProviderId(view.default.networkId),
+					modelId: view.default.modelId,
+				});
+			}
 		} catch {
 			diagnostics.push({
 				type: "warning",

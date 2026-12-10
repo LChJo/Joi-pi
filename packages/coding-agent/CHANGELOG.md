@@ -5,6 +5,9 @@
 ### Added
 
 - Added Joi's built-in task workflow with `/plan` approval, a branch-aware todo tool and `/todos`, and conversation checkpoints accessible from `/tree`.
+- Added `/clear` to the Joi edition. It starts a new session, the same as `/new`; the Pi edition is unchanged.
+- Added a startup default model to the `/web` model network editor. One model can be marked as the default for new sessions, and Joi starts with it while no default model has been saved in settings. A model chosen with `/llm` stays authoritative.
+- The Harness `select` dialog now types free input in place. Its last `其他（自由输入）` entry is an inline input, so choosing it no longer opens a second dialog.
 
 ### Changed
 

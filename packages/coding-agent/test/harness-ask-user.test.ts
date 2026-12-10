@@ -4,9 +4,14 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai/compat";
+import { setKeybindings } from "@earendil-works/pi-tui";
 import type { ExtensionContext, ExtensionUIContext } from "../src/core/extensions/types.ts";
-import { askUser } from "../src/extensions/harness/downstream/ask-user.ts";
+import { KeybindingsManager } from "../src/core/keybindings.ts";
+import { askUser, FREE_INPUT_OPTION } from "../src/extensions/harness/downstream/ask-user.ts";
+import { FreeInputSelectorComponent } from "../src/extensions/harness/downstream/free-input-selector.ts";
 import { installHarness } from "../src/extensions/harness/downstream/index.ts";
+import { InteractiveMode } from "../src/modes/interactive/interactive-mode.ts";
+import { initTheme } from "../src/modes/interactive/theme/theme.ts";
 import { createHarness, createTestUiContext, getToolResult } from "./suite/harness.ts";
 
 const question = { kind: "confirm" as const, title: "Harness consent", message: "Enable Harness?" };
@@ -36,31 +41,94 @@ test("normal confirm/select/input return structured explicit answers", async () 
 	);
 });
 
-test("select always ends with a free-input entry that returns the typed text", async () => {
+test("select always ends with an inline free-input entry and returns what the dialog submits", async () => {
 	const offered: string[][] = [];
 	const answered = await askUser(
-		{ kind: "select", title: "Choose", options: ["A", "B"], placeholder: "Type your own" },
+		{ kind: "select", title: "Choose", options: ["A", "B"] },
 		undefined,
 		context({
 			select: async (_title, options) => {
 				offered.push(options);
-				return options[options.length - 1];
+				return "C";
 			},
-			input: async (_title, placeholder) => (placeholder === "Type your own" ? "C" : undefined),
+			input: async () => {
+				assert.fail("select must not open a second dialog");
+			},
 		}),
 	);
-	assert.deepEqual(offered, [["A", "B", "其他（自由输入）"]]);
+	assert.deepEqual(offered, [["A", "B", FREE_INPUT_OPTION]]);
 	assert.deepEqual(answered, { kind: "answered", state: "answered", answer: "C" });
 });
 
-test("cancelling the free-input dialog never authorizes", async () => {
+test("cancelling the select dialog never authorizes", async () => {
 	const result = await askUser(
 		{ kind: "select", title: "Choose", options: ["A"] },
 		undefined,
-		context({ select: async (_title, options) => options[options.length - 1] }),
+		context({ select: async () => undefined }),
 	);
 	assert.equal(result.kind, "waiting");
 	if (result.kind === "waiting") assert.equal(result.reason, "cancelled_or_declined");
+});
+
+test("the inline entry types in place, ignores blank submits and keeps arrow navigation", () => {
+	initTheme("dark");
+	setKeybindings(new KeybindingsManager());
+	const chosen: string[] = [];
+	let cancelled = false;
+	const dialog = new FreeInputSelectorComponent(
+		"Choose",
+		["A", "B", FREE_INPUT_OPTION],
+		(value) => chosen.push(value),
+		() => {
+			cancelled = true;
+		},
+	);
+	// The placeholder's first character sits under the input cursor, so match the text after it.
+	const placeholder = "入后回车提交";
+	dialog.focused = true;
+	assert.equal(dialog.render(60).join("\n").includes(placeholder), false);
+	dialog.handleInput("\r");
+	assert.deepEqual(chosen, ["A"]);
+	dialog.handleInput("\x1b[B");
+	dialog.handleInput("\x1b[B");
+	assert.equal(dialog.render(60).join("\n").includes(placeholder), true);
+	dialog.handleInput("\r");
+	assert.deepEqual(chosen, ["A"]);
+	// Single-letter navigation keys are text on the input row.
+	dialog.handleInput("jk");
+	assert.deepEqual(chosen, ["A"]);
+	dialog.handleInput("\x1b[A");
+	dialog.handleInput("\r");
+	assert.deepEqual(chosen, ["A", "B"]);
+	dialog.handleInput("\x1b[B");
+	dialog.handleInput("\r");
+	assert.deepEqual(chosen, ["A", "B", "jk"]);
+	dialog.handleInput("\x1b");
+	assert.equal(cancelled, true);
+	dialog.dispose();
+});
+
+test("the TUI host routes a free-input select to the inline dialog and returns its typed text", async () => {
+	const pushed: unknown[] = [];
+	const mode = {
+		ui: {},
+		pushExtensionDialog: (component: unknown) => pushed.push(component),
+		removeExtensionDialog: () => {},
+		toggleToolOutputExpansion: () => {},
+	};
+	const pending = Reflect.apply(Reflect.get(InteractiveMode.prototype, "showExtensionSelector"), mode, [
+		"Choose",
+		["A", FREE_INPUT_OPTION],
+		undefined,
+	]) as Promise<string | undefined>;
+	assert.equal(pushed.length, 1);
+	assert.ok(pushed[0] instanceof FreeInputSelectorComponent);
+	const dialog = pushed[0] as FreeInputSelectorComponent;
+	dialog.handleInput("\x1b[B");
+	dialog.handleInput("typed");
+	dialog.handleInput("\r");
+	assert.equal(await pending, "typed");
+	dialog.dispose();
 });
 
 test("an unanswered question waits an hour by default", async (t) => {

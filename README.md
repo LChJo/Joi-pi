@@ -1,3 +1,162 @@
+# Joi
+
+Joi 是基于 [Pi](https://github.com/earendil-works/pi) 的 coding agent 发行版。它沿用 Pi 的 CLI、扩展、skills 和 SDK，并增加常驻本机配置网页与内置 HarnessL3 工作流。Joi 用自己的 GitHub Release 渠道发行，命令名是 `joi`，npm 包名是 `@joi-pi/joi`。
+
+发行页：<https://github.com/LChJo/Joi-pi/releases>
+
+本文前半部分面向要安装和使用 Joi 的人与 agent。后半部分是上游 Pi 的 README 原文。
+
+## 安装
+
+Joi 只从 GitHub Release 发行，每个平台一个 `.tgz`，用 npm 安装。
+
+### 前置条件
+
+| 条件 | 要求 | 核对命令 |
+| --- | --- | --- |
+| Node.js | 24.12 至 24.x | `node -v` |
+| npm | 随 Node 提供 | `npm -v` |
+| 平台 | win32、linux、darwin，架构 x64 或 arm64 | `node -p "process.platform + '-' + process.arch"` |
+| 网络 | 能访问 github.com 和 registry.npmjs.org | |
+
+安装时 npm 会从 registry 拉取 3 个依赖：`jiti`、`@silvia-odwyer/photon-node`、`quickjs-wasi`。HarnessL3 已内置在 `.tgz` 里，不需要另装。
+
+### 第 1 步：取最新已发布版本号
+
+```bash
+node -e "fetch('https://github.com/LChJo/Joi-pi/releases/latest',{redirect:'follow'}).then(r=>console.log(r.url))"
+```
+
+输出形如 `https://github.com/LChJo/Joi-pi/releases/tag/joi-v1.8.0-agent.1`，末尾的 `joi-v1.8.0-agent.1` 就是标签。去掉 `joi-v` 前缀就是版本号，下文记作 `<version>`。
+
+有 `gh` 时可以用 `gh release view --repo LChJo/Joi-pi --json tagName --jq .tagName`。`api.github.com` 未认证时每小时限 60 次，这里不用它。
+
+完成标准：得到以 `joi-v` 开头的标签。
+
+### 第 2 步：下载并校验
+
+资产名是 `joi-<version>-<platform>-<arch>.tgz`，同一个 Release 里还有 `SHA256SUMS`。单个资产约 53 MB 至 67 MB。
+
+Linux 和 macOS：
+
+```bash
+version=<version>
+platform=$(node -p "process.platform + '-' + process.arch")
+base="https://github.com/LChJo/Joi-pi/releases/download/joi-v$version"
+name="joi-$version-$platform.tgz"
+curl -fLO "$base/$name"
+curl -fLO "$base/SHA256SUMS"
+grep " $name\$" SHA256SUMS | sha256sum -c -
+```
+
+macOS 没有 `sha256sum`，最后一行换成 `shasum -a 256 -c -`。
+
+Windows PowerShell：
+
+```powershell
+$version = '<version>'
+$platform = node -p "process.platform + '-' + process.arch"
+$base = "https://github.com/LChJo/Joi-pi/releases/download/joi-v$version"
+$name = "joi-$version-$platform.tgz"
+Invoke-WebRequest "$base/$name" -OutFile $name
+Invoke-WebRequest "$base/SHA256SUMS" -OutFile SHA256SUMS
+$expected = (Select-String -Path SHA256SUMS -Pattern ([regex]::Escape($name) + '$')).Line.Split(' ')[0]
+if ((Get-FileHash -Algorithm SHA256 $name).Hash.ToLower() -ne $expected) { throw 'SHA-256 不一致，停止安装' }
+```
+
+完成标准：POSIX 输出 `OK`，PowerShell 没有抛错。校验不过就换一份重新下载，不要继续安装。
+
+### 第 3 步：安装
+
+全局安装。后续 `joi update` 要求这种安装：
+
+```bash
+npm install -g --ignore-scripts "./joi-$version-$platform.tgz"
+```
+
+隔离安装，不改全局环境：
+
+```bash
+npm install --prefix "$HOME/.joi" --ignore-scripts "./joi-$version-$platform.tgz"
+"$HOME/.joi/node_modules/.bin/joi" --version
+```
+
+`--ignore-scripts` 必须保留。Joi 的运行不依赖任何依赖的生命周期脚本，实包验证也是禁用脚本安装的。
+
+也可以把 Release 资产的 URL 直接交给 npm，跳过第 2 步的下载。这样装之前无法核对 SHA-256。
+
+完成标准：`joi --version` 输出的版本等于 `<version>`。
+
+2026-12-10 在 Windows x64、Node 24.22.3 上实测过隔离安装，`joi --version` 输出 `1.8.0-agent.1`。全局安装没有实测。
+
+### 不支持的安装方式
+
+- `npm install -g @joi-pi/joi`：npm registry 上没有这个包，2026-12-10 查询返回 404。
+- `npm install github:LChJo/Joi-pi`：仓库根包是 private monorepo，没有 `joi` 命令。`@joi-pi/joi` 的配方在 `scripts/downstream/agent-edition/`，不在 workspaces 里，要先构建才能打包。
+- `npm install -g @earendil-works/pi-coding-agent`：这是上游 Pi，命令是 `pi`，没有 Joi 的网页和内置 HarnessL3。
+
+### 更新
+
+`joi update` 从 Joi 仓库的最新 Release 取当前平台的包，核对大小和 SHA-256 后用 npm 安装。它要求当前 Joi 是全局 npm 安装的 `@joi-pi/joi`。
+
+`joi update --extensions` 和 `joi update --models` 的用途不变。`PI_SKIP_VERSION_CHECK=1` 关闭启动时的版本提示，`PI_OFFLINE=1` 禁止更新联网。没有更新器的旧版按上面的步骤重装。
+
+### 版本现状
+
+2026-12-10 核对：最新已发布版本是 `1.8.0-agent.1`。仓库 `main` 的配方版本是 `1.8.0-agent.5`，还没有发布。按上面的步骤装到的是已发布版本，不是 `main`。
+
+## 使用
+
+配置根默认是 `~/.joi/agent`，与 Pi 的 `~/.pi` 相互独立。用 `--agent-dir <目录>` 或环境变量 `PI_CODING_AGENT_DIR`、`JOI_CODING_AGENT_DIR` 覆盖。
+
+```bash
+cd /path/to/project
+joi
+```
+
+进入交互模式后用 `/login` 连接订阅或 API key，然后给任务。
+
+除 `joi web` 和 `joi harness` 外，`joi` 的任何命令都会先在配置根启动常驻网页服务，并把地址打到 stderr。地址的 fragment 里带 token，不要贴进日志。
+
+| 命令 | 作用 |
+| --- | --- |
+| `joi web status` | 输出网页服务的 JSON 状态，可用时含地址 |
+| `joi web start` | 启动网页服务并输出地址 |
+| `joi web stop` | 停止该配置根的网页服务 |
+| `joi harness --help` | 内置 HarnessL3 CLI |
+| `joi update` | 更新 Joi 本身 |
+
+网页服务只监听 `127.0.0.1`，CLI 退出后仍在后台运行。要停掉它，运行 `joi web stop --agent-dir <目录>`。
+
+## 从源码构建
+
+发行包不在仓库里，也不能从仓库直接安装。构建步骤：
+
+1. 把 HarnessL3 源码检出到 Joi-pi 工作区之外的目录。提交号取 `scripts/downstream/agent-edition/package.json` 的 `joiHarnessCommit`，应用同目录的 `harness-embed.patch`，然后运行 `npm ci --ignore-scripts` 和 `npm run build`。
+2. 在本仓库运行 `npm ci --ignore-scripts` 和 `npm run build:offline`。
+3. 把 `JOI_HARNESS_SOURCE` 指向第 1 步的目录，运行 `node scripts/downstream/agent-edition/pack.mjs <新的 .artifacts 子目录>`。
+
+发行流程和实包验证见 [docs/downstream/joi-release.md](docs/downstream/joi-release.md)。
+
+## 文档
+
+Joi 的文档在 `docs/downstream/`：
+
+- [joi-release.md](docs/downstream/joi-release.md)：发行与更新
+- [joi-agent-contract.md](docs/downstream/joi-agent-contract.md)：agent 版产品合同
+- [joi-task-workflow-release.md](docs/downstream/joi-task-workflow-release.md)：任务工作流的发行记录
+- [joi-model-network-contract.md](docs/downstream/joi-model-network-contract.md)：模型网络配置
+- [joi-harness-model.md](docs/downstream/joi-harness-model.md)：内置 HarnessL3 与 AGENTS 边界
+- [joi-cli-branding-web.md](docs/downstream/joi-cli-branding-web.md)：启动标识与 `/web`
+
+[joi-user-guide.zh-CN.md](docs/downstream/joi-user-guide.zh-CN.md) 是旧 local edition（`1.7.0-local.2`）的说明书，不适用于当前的 agent 版。
+
+Pi 的文档在 `packages/coding-agent/docs/`，CLI、扩展、skills、prompt 模板、主题和 SDK 都适用。
+
+---
+
+以下为上游 Pi 的 README 原文。
+
 <p align="center">
   <a href="https://pi.dev">
     <img alt="pi logo" src="https://pi.dev/logo-auto.svg" width="128">

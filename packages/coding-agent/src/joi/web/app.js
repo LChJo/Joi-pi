@@ -100,6 +100,7 @@ document.getElementById("settings").addEventListener("submit", async (event) => 
 const field = (id) => document.getElementById(`network-${id}`);
 let networkSettings;
 let networkPresets;
+let defaultSelection;
 let editingId;
 let modelEditors = [];
 let autoProtocol = true;
@@ -123,6 +124,7 @@ async function loadNetworks() {
 	const [configuration, catalog] = await Promise.all([request("/api/model-networks"), request("/api/model-network-presets")]);
 	networkSettings = configuration;
 	networkPresets = catalog;
+	defaultSelection = configuration.default;
 	fillOptions(field("preset"), [["", "通用自定义"], ...catalog.presets.map((preset, index) => [String(index), `${preset.name} · ${preset.api}`])]);
 	fillOptions(field("api"), catalog.protocols.map((api) => [api, api]));
 	refreshNetworkList();
@@ -162,6 +164,17 @@ function editNetwork(network) {
 	for (const model of network?.models ?? [{}]) addModel(model, !network);
 	updateAuthFields();
 	updateCatalog();
+	renderDefaultStatus();
+}
+
+function renderDefaultStatus() {
+	const status = field("default-status");
+	if (!defaultSelection) {
+		status.textContent = "未设置默认模型：未用 /llm 选择过模型时，启动后使用 Pi 的默认模型。";
+		return;
+	}
+	const network = networkSettings?.networks.find(({ id }) => id === defaultSelection.networkId);
+	status.textContent = `新会话默认模型：${network?.name ?? defaultSelection.networkId} / ${defaultSelection.modelId}。仅在未用 /llm 选择过模型时生效，随“保存网络”一并提交。`;
 }
 
 function updateAuthFields() {
@@ -290,6 +303,15 @@ function addModel(model, auto = false) {
 		container.append(wrapper);
 		inputs[key] = input;
 	}
+	const defaultBox = document.createElement("input");
+	defaultBox.type = "checkbox";
+	defaultBox.name = "network-default";
+	defaultBox.checked = Boolean(
+		defaultSelection && defaultSelection.networkId === editingId && defaultSelection.modelId === model.id,
+	);
+	const defaultLabel = document.createElement("label");
+	defaultLabel.className = "checkbox-field";
+	defaultLabel.append(defaultBox, "设为新会话默认模型");
 	const remove = document.createElement("button");
 	remove.type = "button";
 	remove.textContent = "移除此模型";
@@ -336,22 +358,42 @@ function addModel(model, auto = false) {
 		inputs[key].indeterminate = false;
 		showCapabilities();
 	});
-	inputs.id.addEventListener("input", () => { generation++; lastId = undefined; });
+	inputs.id.addEventListener("input", () => {
+		generation++; lastId = undefined;
+		if (!defaultBox.checked) return;
+		const id = inputs.id.value.trim();
+		defaultSelection = id ? { networkId: editingId, modelId: id } : undefined;
+		if (!id) defaultBox.checked = false;
+		renderDefaultStatus();
+	});
+	defaultBox.addEventListener("change", () => {
+		const id = inputs.id.value.trim();
+		if (defaultBox.checked) {
+			defaultSelection = { networkId: editingId, modelId: id };
+			for (const entry of modelEditors) if (entry !== editor) entry.clearDefault();
+		} else if (defaultSelection?.networkId === editingId && defaultSelection.modelId === id) {
+			defaultSelection = undefined;
+		}
+		renderDefaultStatus();
+	});
 	inputs.id.addEventListener("change", () => { auto = true; detect(); });
 	detectButton.addEventListener("click", () => { manual.clear(); detect(true); });
 	inputs.name.addEventListener("input", () => { title.textContent = inputs.name.value.trim() || "自定义模型"; });
 	const editor = { container, detectDefaults: () => { if (auto) detect(); }, settled: () => {
 		if (lastId !== inputs.id.value.trim()) detect();
 		return pending;
-	}, read: () => ({
+	}, isDefault: () => defaultBox.checked, clearDefault: () => { defaultBox.checked = false; }, read: () => ({
 		...model, id: inputs.id.value.trim(), name: inputs.name.value.trim(),
 		contextWindow: inputs.contextWindow.read(), maxTokens: inputs.maxTokens.read(),
 		reasoning: inputs.reasoning.checked, input: inputs.image.checked ? ["text", "image"] : ["text"],
 	}) };
-	remove.addEventListener("click", () => { generation++; container.remove(); modelEditors = modelEditors.filter((entry) => entry !== editor); });
+	remove.addEventListener("click", () => {
+		generation++; container.remove(); modelEditors = modelEditors.filter((entry) => entry !== editor);
+		if (defaultBox.checked) { defaultSelection = undefined; renderDefaultStatus(); }
+	});
 	const actions = document.createElement("div");
 	actions.className = "model-actions";
-	actions.append(detectButton, remove);
+	actions.append(defaultLabel, detectButton, remove);
 	head.append(actions);
 	container.append(capabilityNote);
 	field("models").append(container);
@@ -369,13 +411,20 @@ async function saveNetworks(networks, selected) {
 	field("fields").disabled = true;
 	for (const id of ["list", "new", "reload"]) field(id).disabled = true;
 	field("result").textContent = "正在保存并读回确认…";
+	const chosen = modelEditors.find((editor) => editor.isDefault());
+	const selection = chosen ? { networkId: editingId, modelId: chosen.read().id } : defaultSelection;
+	// A selection whose network or model left the submitted list is dropped here; the server refuses a dangling one.
+	const kept = selection && networks.some((network) => network.id === selection.networkId && network.models.some((model) => model.id === selection.modelId)) ? selection : undefined;
 	try {
 		networkSettings = await request("/api/model-networks", {
 			method: "PUT", headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ version: networkSettings.version, rootId: networkSettings.rootId, revision: networkSettings.revision, networks }),
+			body: JSON.stringify({ version: networkSettings.version, rootId: networkSettings.rootId, revision: networkSettings.revision, networks, ...(kept ? { default: kept } : {}) }),
 		});
+		defaultSelection = networkSettings.default;
 		refreshNetworkList(selected);
-		field("result").textContent = "已保存并从文件读回确认。远端模型调用尚未验证。";
+		field("result").textContent = selection && !kept
+			? "已保存并从文件读回确认；原默认模型已不在列表中，默认模型已清除。远端模型调用尚未验证。"
+			: "已保存并从文件读回确认。远端模型调用尚未验证。";
 	} catch (error) {
 		field("result").textContent = `${error.message}。本次未确认保存；重新载入后可核查当前配置。`;
 	} finally {

@@ -101,6 +101,46 @@ describe("Joi model network storage", () => {
 		expect(loadModelNetworks(path).networks).toEqual([]);
 		expect(saved.networks).toEqual([]);
 	});
+	it("keeps a validated startup default in the same transaction and refuses dangling selections", async () => {
+		const path = root();
+		const networks = [network(), network("network-b")];
+		let saved = await saveModelNetworks(path, {
+			...readModelNetworks(path),
+			networks,
+			default: { networkId: "network-b", modelId: "vendor/model" },
+		});
+		expect(saved.default).toEqual({ networkId: "network-b", modelId: "vendor/model" });
+		expect(readModelNetworks(path)).toEqual(saved);
+		expect(loadModelNetworks(path).default).toEqual({ networkId: "network-b", modelId: "vendor/model" });
+		expect(JSON.stringify(saved)).not.toContain("fake-network-secret");
+		for (const selection of [
+			{ networkId: "network-b", modelId: "absent/model" },
+			{ networkId: "absent", modelId: "vendor/model" },
+		]) {
+			const error = await saveModelNetworks(path, { ...saved, networks, default: selection }).catch(
+				(error: unknown) => error,
+			);
+			expect(error).toMatchObject({ status: 400 });
+		}
+		saved = await saveModelNetworks(path, {
+			version: saved.version,
+			rootId: saved.rootId,
+			revision: saved.revision,
+			networks,
+		});
+		expect(saved.default).toBeUndefined();
+		expect(JSON.parse(readFileSync(modelNetworksPath(path), "utf8")).default).toBeUndefined();
+		writeFileSync(
+			modelNetworksPath(path),
+			JSON.stringify({
+				version: 1,
+				revision: "00000000-0000-0000-0000-000000000000",
+				networks,
+				default: { networkId: "absent", modelId: "vendor/model" },
+			}),
+		);
+		expect(() => readModelNetworks(path)).toThrow("storage is invalid or unreadable");
+	});
 	it("serializes competing saves and refuses stale revisions without lost updates", async () => {
 		const path = root();
 		const current = readModelNetworks(path);

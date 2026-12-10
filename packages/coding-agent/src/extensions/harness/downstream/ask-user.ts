@@ -4,8 +4,11 @@ import type { ExtensionContext } from "../../../core/extensions/types.ts";
 
 /** An hour: a person may leave the terminal and come back, and a short wait turns an answerable question into a dead end. */
 const ANSWER_TIMEOUT_MS = 3_600_000;
-/** Always offered as the last select entry, so the user is never forced into one of the model's options. */
-const FREE_INPUT_OPTION = "其他（自由输入）";
+/**
+ * Always offered as the last select entry, so the user is never forced into one of the model's options.
+ * The TUI host renders that entry as an inline input and returns the typed text from the same dialog.
+ */
+export const FREE_INPUT_OPTION = "其他（自由输入）";
 
 export const askUserParams = Type.Object({
 	kind: Type.Union([Type.Literal("confirm"), Type.Literal("select"), Type.Literal("input")]),
@@ -15,10 +18,12 @@ export const askUserParams = Type.Object({
 		Type.Array(Type.String({ minLength: 1 }), {
 			minItems: 1,
 			uniqueItems: true,
-			description: `Choices for select; a "${FREE_INPUT_OPTION}" entry that asks for free text is always the last choice.`,
+			description: `Choices for select; a "${FREE_INPUT_OPTION}" entry that takes free text inline is always the last choice.`,
 		}),
 	),
-	placeholder: Type.Optional(Type.String()),
+	placeholder: Type.Optional(
+		Type.String({ description: "Hint text for input; select has no separate input dialog." }),
+	),
 	timeoutMs: Type.Optional(
 		Type.Integer({ minimum: 1, maximum: ANSWER_TIMEOUT_MS, description: `Defaults to ${ANSWER_TIMEOUT_MS} ms.` }),
 	),
@@ -76,13 +81,11 @@ export async function askUser(
 					const options = params.options ?? [];
 					// Options are model-supplied tool arguments and may already carry the label; one entry is enough.
 					const choices = options.includes(FREE_INPUT_OPTION) ? options : [...options, FREE_INPUT_OPTION];
+					// The dialog returns a listed option or the text typed into the free-input entry.
 					const answer = await ctx.ui.select(params.title, choices, opts);
-					if (answer === undefined) return waiting("cancelled_or_declined");
-					if (answer !== FREE_INPUT_OPTION) return { kind: "answered", state: "answered", answer };
-					const typed = await ctx.ui.input(params.title, params.placeholder, opts);
-					return typed === undefined
+					return answer === undefined
 						? waiting("cancelled_or_declined")
-						: { kind: "answered", state: "answered", answer: typed };
+						: { kind: "answered", state: "answered", answer };
 				}
 				case "input": {
 					const answer = await ctx.ui.input(params.title, params.placeholder, opts);

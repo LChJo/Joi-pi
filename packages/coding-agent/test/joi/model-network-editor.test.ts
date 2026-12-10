@@ -9,7 +9,9 @@ import type { NetworkModel } from "../../src/joi/model-networks.ts";
 // Drive the shipped browser script's actual editor events without a paid model or desktop session.
 class Element {
 	value = "";
+	name = "";
 	checked = false;
+	removed = false;
 	indeterminate = false;
 	textContent = "";
 	children: Element[] = [];
@@ -25,6 +27,9 @@ class Element {
 	}
 	append(...children: Element[]) {
 		this.children.push(...children);
+	}
+	remove() {
+		this.removed = true;
 	}
 	replaceChildren(...children: Element[]) {
 		this.children = children;
@@ -43,6 +48,18 @@ class Element {
 		}
 		throw new Error(`Element not found: ${text}`);
 	}
+	findBy(matches: (element: Element) => boolean): Element {
+		if (matches(this)) return this;
+		for (const child of this.children) {
+			if (typeof child !== "object") continue;
+			try {
+				return child.findBy(matches);
+			} catch {
+				/* Continue searching sibling elements. */
+			}
+		}
+		throw new Error("Element not found by predicate");
+	}
 }
 
 interface Editor {
@@ -51,11 +68,13 @@ interface Editor {
 	read(): NetworkModel;
 }
 
+const defaultBox = (editor: Editor) => editor.container.findBy((element) => element.name === "network-default");
+
 function fixture() {
 	const elements = new Map<string, Element>();
 	const replies: ((response: Response) => void)[] = [];
 	const protocolReplies: ((response: Response) => void)[] = [];
-	const saves: { networks: { api: string }[] }[] = [];
+	const saves: { networks: { api: string }[]; default?: { networkId: string; modelId: string } }[] = [];
 	const get = (id: string) => {
 		let element = elements.get(id);
 		if (!element) {
@@ -112,6 +131,7 @@ function fixture() {
 			context.fixtureModel = model;
 			return runInContext("addModel(fixtureModel); modelEditors.at(-1)", context) as Editor;
 		},
+		lastEditor: () => runInContext("modelEditors.at(-1)", context) as Editor,
 		reply(metadata: object) {
 			const reply = replies.shift();
 			if (!reply) throw new Error("No pending metadata request");
@@ -167,6 +187,28 @@ describe("Joi model capability defaults", () => {
 		page.reply({});
 		await editor.settled();
 		expect(editor.read()).toMatchObject({ reasoning: true, input: ["text", "image"] });
+	});
+});
+
+describe("Joi network default model", () => {
+	it("submits the checked model as the startup default and clears it when that model leaves the list", async () => {
+		const page = fixture();
+		const editor = page.add({ id: "fixture", name: "Fixture", reasoning: false, input: ["text"] });
+		const box = defaultBox(editor);
+		expect(box.checked).toBe(false);
+		box.checked = true;
+		await box.emit("change");
+		expect(page.get("default-status").textContent).toContain("editor-fixture / fixture");
+		const saving = page.get("editor").emit("submit");
+		page.protocolReply("openai-responses", true);
+		await saving;
+		expect(page.saves[0].default).toEqual({ networkId: "editor-fixture", modelId: "fixture" });
+		const saved = page.lastEditor();
+		expect(defaultBox(saved).checked).toBe(true);
+		saved.container.find("移除此模型").emit("click");
+		expect(page.get("default-status").textContent).toContain("未设置默认模型");
+		await page.get("editor").emit("submit");
+		expect(page.saves[1].default).toBeUndefined();
 	});
 });
 

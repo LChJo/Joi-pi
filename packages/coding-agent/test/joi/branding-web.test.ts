@@ -162,9 +162,35 @@ describe("Joi startup and /web", () => {
 		const original = BUILTIN_SLASH_COMMANDS.map((command) => command.name);
 		expect(await suggestions("/")).toEqual(original);
 		setAgentEdition("joi");
-		expect(await suggestions("/")).toEqual(["web", ...original]);
+		expect(await suggestions("/")).toEqual(["web", "clear", ...original]);
 		expect((await suggestions("/mod"))?.[0]).toBe("model");
 		expect((await suggestions("/we"))?.[0]).toBe("web");
+		expect((await suggestions("/cl"))?.[0]).toBe("clear");
+	});
+	it("runs /clear as a new session in the Joi edition and leaves Pi's editor path untouched", async () => {
+		const path = root();
+		const newSession = vi.fn(async () => ({ cancelled: false }));
+		const pending: string[] = [];
+		const mode = submission(path);
+		Object.assign(mode, {
+			clearStatusIndicator: vi.fn(),
+			runtimeHost: { services: { agentDir: path }, newSession },
+			chatContainer: { addChild: vi.fn() },
+			ui: { requestRender: vi.fn() },
+			session: { isCompacting: false, isStreaming: false },
+			flushPendingBashComponents: vi.fn(),
+			pendingUserInputs: pending,
+			handleClearCommand: Reflect.get(InteractiveMode.prototype, "handleClearCommand"),
+		});
+		Object.assign(mode.editor, { addToHistory: vi.fn() });
+		await mode.defaultEditor.onSubmit("/clear");
+		expect(newSession).not.toHaveBeenCalled();
+		expect(pending).toEqual(["/clear"]);
+		setAgentEdition("joi");
+		await mode.defaultEditor.onSubmit("/clear");
+		expect(newSession).toHaveBeenCalledOnce();
+		expect(mode.editor.setText).toHaveBeenCalledWith("");
+		expect(pending).toEqual(["/clear"]);
 	});
 	it("submits /web to the verified service for the runtime root, not the environment root", async () => {
 		setAgentEdition("joi");

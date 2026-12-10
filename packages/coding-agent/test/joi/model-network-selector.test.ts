@@ -76,12 +76,12 @@ describe("Joi /llm web-to-session selection", () => {
 				],
 			};
 		}
-		async function save(networks: ModelNetwork[]) {
+		async function save(networks: ModelNetwork[], selection?: { networkId: string; modelId: string }) {
 			const current: ModelNetworkView = await (await fetch(`${url}/api/model-networks`, { headers })).json();
 			const response = await fetch(`${url}/api/model-networks`, {
 				method: "PUT",
 				headers,
-				body: JSON.stringify({ ...current, networks }),
+				body: JSON.stringify({ ...current, networks, ...(selection ? { default: selection } : {}) }),
 			});
 			expect(response.status).toBe(200);
 			const saved: { revision: string } = await response.json();
@@ -201,6 +201,23 @@ describe("Joi /llm web-to-session selection", () => {
 		});
 		await resumed.session.prompt("Restored local route");
 		expect(f.observed[2].path).toBe("/generic/v1/chat/completions");
+	});
+	it("starts with the web default until /llm saves a selection, and never persists the web default", async () => {
+		const f = await fixture();
+		await f.save([f.network("first"), f.network("second")], { networkId: "second", modelId: "same/model" });
+		const started = await f.agent({}, SessionManager.inMemory(f.root), false);
+		expect(started.session.model).toMatchObject({ provider: "joi-network:second", id: "same/model" });
+		expect(started.services.settingsManager.getDefaultProvider()).toBe("joi-network:second");
+		expect(started.services.settingsManager.getGlobalSettings().defaultProvider).toBeUndefined();
+		const select = vi.fn<ExtensionUIContext["select"]>(async (_title, options) =>
+			options.find((option) => option.includes("; first]")),
+		);
+		const chosen = await f.agent({ select }, SessionManager.inMemory(f.root), false);
+		await chosen.session.prompt("/llm");
+		expect(chosen.session.model?.provider).toBe("joi-network:first");
+		await f.save([f.network("first"), f.network("second")], { networkId: "second", modelId: "same/model" });
+		const restarted = await f.agent({}, SessionManager.inMemory(f.root), false);
+		expect(restarted.session.model).toMatchObject({ provider: "joi-network:first", id: "same/model" });
 	});
 	it("registers networks before startup resolution, keeps /model and native tools, and isolates the Pi edition", async () => {
 		const f = await fixture();

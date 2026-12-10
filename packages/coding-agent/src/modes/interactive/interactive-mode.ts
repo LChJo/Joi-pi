@@ -134,6 +134,8 @@ import { withBuiltInRenderers } from "../../core/tools/renderers/index.ts";
 import type { TruncationResult } from "../../core/tools/truncate.ts";
 import { hasTrustRequiringProjectResources, ProjectTrustStore } from "../../core/trust-manager.ts";
 import { getUsageCostBreakdown } from "../../core/usage-totals.ts";
+import { FREE_INPUT_OPTION } from "../../extensions/harness/downstream/ask-user.ts";
+import { FreeInputSelectorComponent } from "../../extensions/harness/downstream/free-input-selector.ts";
 import { addMcpServerConfig } from "../../extensions/mcp/config.ts";
 import { agentEdition } from "../../joi/edition.ts";
 import { harnessStartupSection } from "../../joi/harness-workflow.ts";
@@ -3005,13 +3007,28 @@ export class InteractiveMode {
 			const onAbort = () => finish(undefined);
 			opts?.signal?.addEventListener("abort", onAbort, { once: true });
 
-			const selector = new ExtensionSelectorComponent(
-				title,
-				options,
-				(option) => finish(option),
-				() => finish(undefined),
-				{ tui: this.ui, timeout: opts?.timeout, onToggleToolsExpanded: () => this.toggleToolOutputExpansion() },
-			);
+			const dialogOptions = {
+				tui: this.ui,
+				timeout: opts?.timeout,
+				onToggleToolsExpanded: () => this.toggleToolOutputExpansion(),
+			};
+			// The Harness free-input entry types in place; every other selector stays a plain option list.
+			const selector =
+				options.at(-1) === FREE_INPUT_OPTION
+					? new FreeInputSelectorComponent(
+							title,
+							options,
+							(option) => finish(option),
+							() => finish(undefined),
+							dialogOptions,
+						)
+					: new ExtensionSelectorComponent(
+							title,
+							options,
+							(option) => finish(option),
+							() => finish(undefined),
+							dialogOptions,
+						);
 			this.pushExtensionDialog(selector, dialogBlockedStatus(opts?.blockedKind ?? "question", title));
 		});
 	}
@@ -3571,7 +3588,7 @@ export class InteractiveMode {
 				this.editor.setText("");
 				return;
 			}
-			if (text === "/new") {
+			if (text === "/new" || (agentEdition === "joi" && text === "/clear")) {
 				this.editor.setText("");
 				await this.handleClearCommand();
 				return;

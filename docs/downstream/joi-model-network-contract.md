@@ -133,3 +133,17 @@ node ../../node_modules/vitest/dist/cli.js --configLoader native --pool threads 
 局域网 IP 网关可能拒绝标准 fetch 规范化后的请求头。按 Joi 桌面端的传输实现保留 `Authorization`、`Content-Type`、`Content-Length` 的拼写，使用显式连接关闭及响应流；禁止跨源重定向。原生公开端点的 fetch 行为不变。Anthropic 自动 API Key 仍先尝试 `x-api-key`，收到 401 后使用同一密钥的 Bearer 认证。
 
 `/llm` 成功选择后通过原生 SettingsManager 保存全局默认 provider 和 model ID，重新启动时恢复选择。恢复已有会话、显式 CLI 模型和项目级配置仍按 Pi 原有优先级处理。取消或失败的选择不修改默认值。
+
+## 2026-12-10 网页默认模型与 `/clear`
+
+私有文件新增可选字段 `default: { networkId, modelId }`。它与网络列表在同一事务内校验和写入：指向不存在的网络或模型时，保存返回 400；读取到悬空值按存储无效处理，不覆盖文件。遮蔽 view 增加同名字段，不含凭据。没有该字段的旧文件照常读取。
+
+网页的模型卡片提供“设为新会话默认模型”，随“保存网络”一并提交。目标网络或模型离开本次提交的列表时，网页清除默认并在结果中说明；服务器仍然拒绝悬空值。
+
+启动时 `createAgentSessionServices` 在网络注册之后读取 `default`，经 `SettingsManager.setUnsavedDefaultModel` 提供只读回退。全局或项目设置已保存 `defaultProvider`、`defaultModel` 时回退不生效，回退值也不写入 `settings.json`。`/llm` 成功后保存的默认优先；显式 CLI 模型、恢复的会话和受信任的项目设置仍按 Pi 原有优先级处理。回退模型的认证不可用时，按既有的保存默认同样处理，落到 Pi 的可用模型。
+
+兼容性：已发布版本不识别 `default` 字段，读取含该字段的文件会按存储无效拒绝。此时 `/llm` 和网页网络不可用，agent 本身继续运行。回退到旧版本前需要删除该字段或升级。
+
+`/clear` 在 Joi 版中与 `/new` 同义，调用同一个新会话入口；Pi 版不增加该命令。
+
+验证：`test/joi/model-networks.test.ts`（默认的保存、清除、悬空拒绝和读取）、`test/joi/model-network-selector.test.ts`（未保存默认时启动使用网页默认、`/llm` 保存后以 `/llm` 为准、不写入设置）、`test/joi/model-network-editor.test.ts`（网页勾选提交与移除后清除）、`test/joi/branding-web.test.ts`（`/clear` 的补全与提交）。

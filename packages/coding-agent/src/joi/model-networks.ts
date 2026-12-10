@@ -64,11 +64,19 @@ const NetworkSchema = Type.Object(
 	},
 	{ additionalProperties: false },
 );
+const DefaultSchema = Type.Object(
+	{
+		networkId: Type.String({ pattern: "^[a-z0-9][a-z0-9-]{0,63}$" }),
+		modelId: text,
+	},
+	{ additionalProperties: false },
+);
 const DocumentSchema = Type.Object(
 	{
 		version: Type.Literal(1),
 		revision: Type.String({ pattern: "^(initial|[a-f0-9-]{36})$" }),
 		networks: Type.Array(NetworkSchema, { maxItems: 64 }),
+		default: Type.Optional(DefaultSchema),
 	},
 	{ additionalProperties: false },
 );
@@ -87,6 +95,7 @@ export type NetworkModel = Static<typeof ModelSchema>;
 export type ModelNetwork = Static<typeof NetworkSchema>;
 export type ModelNetworkConnection = Static<typeof ConnectionSchema>;
 export type ModelNetworkDocument = Static<typeof DocumentSchema>;
+export type ModelNetworkDefault = Static<typeof DefaultSchema>;
 export type PublicNetworkAuth =
 	| { kind: "api-key"; secretConfigured: boolean }
 	| { kind: "header"; name: string; secretConfigured: boolean }
@@ -97,6 +106,7 @@ export interface ModelNetworkView {
 	rootId: string;
 	revision: string;
 	networks: (Omit<ModelNetwork, "auth"> & { auth: PublicNetworkAuth })[];
+	default?: ModelNetworkDefault;
 }
 
 /** Return the private file path within the active agent root. */
@@ -118,6 +128,7 @@ export function loadModelNetworks(root: string): ModelNetworkDocument {
 		const value: unknown = JSON.parse(bytes);
 		if (!documentValidator.Check(value)) throw new Error("Invalid document");
 		validateNetworks(value.networks);
+		validateDefault(value.networks, value.default);
 		for (const { auth } of value.networks) {
 			if ((auth.kind === "api-key" || auth.kind === "header") && !auth.secret) throw new Error("Missing secret");
 		}
@@ -138,6 +149,7 @@ export async function saveModelNetworks(root: string, input: unknown): Promise<M
 	if (!updateValidator.Check(input) || input.rootId !== rootIdentity(root))
 		throw new WebError(400, "Expected model networks, version, root identity and revision");
 	validateNetworks(input.networks);
+	validateDefault(input.networks, input.default);
 	const path = modelNetworksPath(root);
 	let release: (() => Promise<void>) | undefined;
 	let temporary: string | undefined;
@@ -157,7 +169,12 @@ export async function saveModelNetworks(root: string, input: unknown): Promise<M
 			if (!value) throw new WebError(400, "A new credential is required for this authentication method");
 			return { ...network, auth: { ...auth, secret: value } };
 		});
-		const next: ModelNetworkDocument = { version: 1, revision: randomUUID(), networks };
+		const next: ModelNetworkDocument = {
+			version: 1,
+			revision: randomUUID(),
+			networks,
+			...(input.default ? { default: input.default } : {}),
+		};
 		const bytes = `${JSON.stringify(next, null, 2)}\n`;
 		temporary = join(root, `.joi-model-networks-${randomUUID()}.tmp`);
 		const fd = openSync(temporary, "wx", 0o600);
@@ -193,6 +210,15 @@ function validateNetworks(networks: ModelNetwork[]): void {
 			models.add(model.id);
 		}
 	}
+}
+
+/** Keep the saved startup default inside the same transaction as the list it must point into. */
+function validateDefault(networks: ModelNetwork[], selection: ModelNetworkDefault | undefined): void {
+	if (!selection) return;
+	const resolved = networks.some(
+		(network) => network.id === selection.networkId && network.models.some((model) => model.id === selection.modelId),
+	);
+	if (!resolved) throw new WebError(400, "The default model must name a saved network and model");
 }
 
 /** Validate a draft connection before using it for a metadata-only request. */
@@ -241,6 +267,7 @@ export function modelNetworksView(root: string, document: ModelNetworkDocument):
 		version: 1,
 		rootId: rootIdentity(root),
 		revision: document.revision,
+		...(document.default ? { default: document.default } : {}),
 		networks: document.networks.map(({ auth, ...network }) => {
 			let masked: PublicNetworkAuth;
 			switch (auth.kind) {

@@ -54,11 +54,12 @@
               <details id="network-auth-details" class="auth-details"><summary>高级认证设置（可选）</summary><div class="field-grid"><label>认证方式<select id="network-auth"><option value="api-key">自动适配 API Key</option><option value="env">环境变量中的 API Key</option><option value="header">自定义认证头</option><option value="none">无认证（仅本机 OpenAI 兼容服务）</option></select></label><label id="network-variable-label" hidden>环境变量名称<input id="network-variable" autocomplete="off"></label><label id="network-header-label" hidden>认证头名称<input id="network-header" autocomplete="off" placeholder="Authorization"></label></div></details>
             </section>
             <section class="form-section"><div class="section-title"><h3>模型配置</h3><span class="note">填写服务接受的模型 ID 与 token 上限。</span></div>
+              <p id="network-default-status" class="note" role="status" aria-live="polite"></p>
               <div class="model-controls"><label>目录模型（可选）<select id="network-catalog"></select></label><button id="network-add-catalog" type="button">从目录添加</button><button id="network-add-model" type="button">添加自定义模型</button></div><div id="network-models" class="models"></div><p class="note">新模型自动识别思考和图片能力：以服务端元数据为准，目录为参考，不发起推理。未识别的能力请手动确认。已保存的选择不会自动覆盖。计费信息未配置时按 0 估算。</p>
             </section>
             <div class="form-footer"><div class="actions"><button id="network-save" class="primary" type="submit">保存网络</button><button id="network-delete" type="button" class="danger">删除此网络</button></div><p id="network-result" class="status" role="status" aria-live="polite"></p></div>
           </fieldset></form>
-          <p class="footnote">保存后在运行中的 agent 输入 <code>/llm</code> 刷新并选择网络及模型，无需重启。选择立即作用于当前会话并记录历史，不修改新会话默认模型。自动侦测仅检查接口与元数据，不发送有效推理请求，也不证明远端模型可用。</p>
+          <p class="footnote">保存后在运行中的 agent 输入 <code>/llm</code> 刷新并选择网络及模型，无需重启。选择立即作用于当前会话，并保存为新会话的默认模型。勾选某个模型的“设为新会话默认模型”并保存后，未曾用 <code>/llm</code> 选择过模型时，新启动的 agent 使用该模型；用 <code>/llm</code> 选过之后以那次选择为准。自动侦测仅检查接口与元数据，不发送有效推理请求，也不证明远端模型可用。</p>
         </div>
       </section>
     </div>

@@ -287,6 +287,7 @@ export class SettingsManager {
 	private globalSettingsLoadError: Error | null = null; // Track if global settings file had parse errors
 	private projectSettingsLoadError: Error | null = null; // Track if project settings file had parse errors
 	private writeQueue: Promise<void> = Promise.resolve();
+	private unsavedDefaultModel: { provider: string; modelId: string } | undefined;
 	private errors: SettingsError[];
 	private settingsPaths: SettingsPaths;
 
@@ -724,12 +725,27 @@ export class SettingsManager {
 		return sessionDir ? normalizePath(sessionDir) : sessionDir;
 	}
 
+	/**
+	 * Supply a default that is read but never saved, for a source that is not a settings file.
+	 * A saved global or project default always wins, so this only fills sessions that never chose a model.
+	 */
+	setUnsavedDefaultModel(defaultModel: { provider: string; modelId: string } | undefined): void {
+		this.unsavedDefaultModel = defaultModel;
+	}
+
 	getDefaultProvider(): string | undefined {
-		return this.settings.defaultProvider;
+		return this.settings.defaultProvider ?? this.unsavedDefault()?.provider;
 	}
 
 	getDefaultModel(): string | undefined {
-		return this.settings.defaultModel;
+		return this.settings.defaultModel ?? this.unsavedDefault()?.modelId;
+	}
+
+	private unsavedDefault(): { provider: string; modelId: string } | undefined {
+		// A saved provider without a saved model is an incomplete pair; never complete it from the other source.
+		return this.settings.defaultProvider === undefined && this.settings.defaultModel === undefined
+			? this.unsavedDefaultModel
+			: undefined;
 	}
 
 	setDefaultProvider(provider: string): void {

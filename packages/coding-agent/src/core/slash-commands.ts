@@ -46,6 +46,10 @@ export const BUILTIN_SLASH_COMMANDS: ReadonlyArray<BuiltinSlashCommand> = [
 
 export function getBuiltinSlashCommands(): ReadonlyArray<BuiltinSlashCommand> {
 	return agentEdition === "joi"
-		? [{ name: "web", description: "Open Joi web settings in your browser" }, ...BUILTIN_SLASH_COMMANDS]
+		? [
+				{ name: "web", description: "Open Joi web settings in your browser" },
+				{ name: "clear", description: "Start a new session (same as /new)" },
+				...BUILTIN_SLASH_COMMANDS,
+			]
 		: BUILTIN_SLASH_COMMANDS;
 }
