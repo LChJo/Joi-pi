@@ -47,11 +47,12 @@ const workflow = `
 task read 的简写模式为 args: ["<完整 taskId>","--skill=<group/name>"]，默认读取 SKILL.md，其他归档附件追加 "--path=<相对路径>"；如传 request 或 --file JSON 请求文件，则不传 --skill、--path。task prompt、task handoff、task show、task close、context query 同样以完整 taskId 为位置参数；context query 的 request 与 --read、--expand 也互斥。需要发现命令契约时直接调用对应 operation，args: ["--help"]。
 sync status 查询当前工作区的同步状态，不是任务状态：args: []，不传 taskId、--task 或 request。sync verify 同样没有 taskId 位置参数，使用 args: [] 和实际同步证明 request；model validate 使用 args: []。要查询某个任务使用 task show，args: ["<完整 taskId>"]。
 sync verify 的 request 使用 schemaVersion: 1（数字，可省略）、phaseId（本次阶段 UUID）、target、sourceEpoch、expectedSourceVersion、expectedModelRevision、scope:{paths,entities}、disposition、reason、checks。target、sourceEpoch（非负整数）、expectedSourceVersion、expectedModelRevision 分别取已核对的 sync status 回执 data.result.target、sourceEpoch、sourceVersion、modelRevision。不要用任务绑定、字符串占位值或当前时间替代；缺失或 scanPending 为 true 时先重新核对状态与范围。SYNC_RACE 后须重新审核，再提交新 requestId 的声明，不能只替换 epoch。
+同步核验是低频操作，每个任务阶段最多一次循环。写完所有文件（源码、.harness/model、.harness/evidence.json、aliases）之后再取 sync status；status 与 verify 之间不再写任何文件。声明范围是本次实际改动路径与 pendingPaths 的交集，不声明整个工作区。SYNC_RACE、scanPending:true 或 SOURCE_CHANGING 是推迟信号：先做其他工作或等待写入结束，不立即重试。scopeStatus=passed 后工作区仍可 pending，这是设计结果；报告“scope passed，另有 N 条 pending”，不把 pending 当失败。unattested:true 表示覆盖缺口，需要一次新的声明才能 verified。完整采集可能超过 CLI 默认 120 秒预算，大仓库给 sync status / sync verify 传 --timeout-ms=<毫秒>。不为了显示同步状态而调用 sync status；折叠行显示最近一次回执。
 项目未登记时工具自动接入并重试原操作，无需询问用户：已有 .harness/project.json 使用 worktree register 复用配置、模型及身份；新项目才 init。初始化后由当前 agent 阅读、建模、维护证据并 model validate；不可把 scaffold 当作语义完成。接入失败时报告真实原因，不重复初始化或修复旧项目 ID。CLI 不可用时明确说明并继续独立工作，不自动安装。
-JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据、sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
+JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据；阶段结束时执行一次 sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
 实际上下文和必要正文返回后调用 web open --no-open --task=<taskId>，原样输出返回的 cardMarkdown 一次。Joi /web 的 HarnessL3 子标签也能查看真实工作台。
 工具 args 使用 CLI 参数数组：带值选项使用 "--flag=value"，布尔开关只用 "--flag"，位置参数单独传入。不要把凭据混入参数、日志或任务标题。遵守用户授权和工作区边界。
-同步回执中的 pendingPathsOmitted 和 diagnosticsOmitted 表示列表仅含样本，不能据此声明已审阅全部范围。需要完整数据时，从 joiCompaction.fullOutputPath 按需分页读取原始回执，不重复调用同步操作获取同一列表。
+同步回执中的 pendingPathsOmitted 和 diagnosticsOmitted 表示列表仅含样本，不能据此声明已审阅全部范围。需要完整数据时，从 joiCompaction.fullOutputPath 按需分页读取原始回执，不重复调用同步操作获取同一列表。CLI 投影（projection.complete=false）时用 args: ["--full"] 取完整 pendingPaths；joiCompaction.fullOutputPath 只适用于 Joi 自己压缩的回执。
 `;
 
 interface HarnessToolDetails {
@@ -81,12 +82,15 @@ function receiptLine(value: unknown, limit = 160): string | undefined {
 
 function receiptCount(
 	record: Record<string, unknown> | undefined,
-	totalKey: string,
+	totalKeys: string | string[],
 	listKey: string,
 ): number | undefined {
-	const total = record?.[totalKey];
+	for (const key of typeof totalKeys === "string" ? [totalKeys] : totalKeys) {
+		const total = record?.[key];
+		if (typeof total === "number") return total;
+	}
 	const list = record?.[listKey];
-	return typeof total === "number" ? total : Array.isArray(list) ? list.length : undefined;
+	return Array.isArray(list) ? list.length : undefined;
 }
 
 /** Project known CLI envelopes onto bounded semantic lines in either terminal expansion mode. */
@@ -110,28 +114,52 @@ function renderHarnessReceipt(
 	const pending = sync?.scanPending === true || sync?.modelPending === true || sync?.pendingWorkspace === true;
 	const scopeStatus = receiptLine(sync?.scopeStatus, 40);
 	const status = receiptLine(sync?.state, 40) ?? receiptLine(result?.state, 40) ?? receiptLine(data?.status, 40);
+	// A CLI wait-budget timeout is not a failure: the service keeps working and the receipt is found by request id.
+	const awaitingRequest =
+		receiptLine(error?.code, 60) === "REQUEST_TIMEOUT" &&
+		receiptLine(errorDetails?.nextAction, 40) === "query-request";
 	const failed =
-		context.isError ||
-		(details?.exitCode != null && details.exitCode !== 0) ||
-		envelope?.ok === false ||
-		!!error ||
-		payload?.valid === false ||
-		scopeStatus === "failed";
+		!awaitingRequest &&
+		(context.isError ||
+			(details?.exitCode != null && details.exitCode !== 0) ||
+			envelope?.ok === false ||
+			!!error ||
+			payload?.valid === false ||
+			scopeStatus === "failed");
 	const timedOut = details?.timedOut === true && !nestedReceipt;
-	const pendingState = timedOut || pending || status === "pending" || status === "running";
+	const pendingState = timedOut || awaitingRequest || pending || status === "pending" || status === "running";
 	const state = failed
 		? (receiptLine(error?.code, 60) ?? "failed")
 		: payload?.closedAt
 			? "closed"
-			: pendingState
-				? "pending"
-				: (status ?? (envelope?.ok === true ? "complete" : "returned"));
+			: awaitingRequest
+				? "running"
+				: pendingState
+					? "pending"
+					: (status ?? (envelope?.ok === true ? "complete" : "returned"));
+	// Workspace-wide pending is the normal state of a scoped workflow, so only a failed or
+	// unresolved declaration is emphasized; a passing declaration stays successful while the rest pends.
+	const tone = failed
+		? "error"
+		: operation === "sync status"
+			? pendingState
+				? "muted"
+				: "success"
+			: pendingState && scopeStatus !== "passed"
+				? "warning"
+				: "success";
 	const facts: string[] = [];
 	const taskId = receiptLine(payload?.taskId ?? data?.taskId, 80);
 	if (taskId) facts.push(`task ${taskId.slice(0, 8)}`);
 	if (scopeStatus) facts.push(`scope ${scopeStatus}`);
 	if (payload?.valid === true) facts.push("model valid");
-	const pendingPaths = receiptCount(sync, "pendingPathCount", "pendingPaths");
+	const modelState = receiptLine(sync?.modelState, 20);
+	if (modelState && modelState !== "unknown") facts.push(`model ${modelState}`);
+	const maintenance = receiptLine(receiptRecord(sync?.modelMaintenance)?.state, 40);
+	if (maintenance) facts.push(maintenance);
+	const unattestedReason = sync?.unattested === true ? receiptLine(sync.unattestedReason, 40) : undefined;
+	if (sync?.unattested === true) facts.push(unattestedReason ? `unattested: ${unattestedReason}` : "unattested");
+	const pendingPaths = receiptCount(sync, ["pendingPathCount", "pendingCount"], "pendingPaths");
 	if (pendingPaths !== undefined) facts.push(`${pendingPaths} pending paths`);
 	const diagnostics =
 		receiptCount(errorDetails, "diagnosticCount", "diagnostics") ??
@@ -139,21 +167,22 @@ function renderHarnessReceipt(
 	if (diagnostics) facts.push(`${diagnostics} diagnostic${diagnostics === 1 ? "" : "s"}`);
 	const skills = receiptCount(data, "catalogCount", "catalog");
 	if (skills !== undefined) facts.push(`${skills} skill${skills === 1 ? "" : "s"} available`);
-	if (timedOut) facts.push("original request may still run");
+	if (timedOut || awaitingRequest) facts.push("original request may still run");
 	if (sync?.scanPending === true) facts.push("scan pending");
 	if (payload?.closedAt && pendingState) facts.push("sync pending");
 	const lines = [
-		theme.fg(failed ? "error" : pendingState ? "warning" : "success", `${operation} · ${state}`) +
-			(facts.length ? theme.fg("muted", ` · ${facts.join(" · ")}`) : ""),
+		theme.fg(tone, `${operation} · ${state}`) + (facts.length ? theme.fg("muted", ` · ${facts.join(" · ")}`) : ""),
 	];
 	const message = receiptLine(error?.message ?? (!envelope ? output : undefined), expanded ? 400 : 160);
-	if (message) lines.push(theme.fg(failed ? "error" : "muted", message));
+	if (message) lines.push(theme.fg(failed ? "error" : awaitingRequest ? "warning" : "muted", message));
 	const recovery = receiptRecord(errorDetails?.recovery);
-	const nextAction = receiptLine(recovery?.nextAction);
+	const nextAction = receiptLine(recovery?.nextAction ?? errorDetails?.nextAction);
 	if (nextAction) lines.push(theme.fg("warning", `Recovery: ${nextAction}`));
 	if (expanded) {
 		const checks = [
 			["Model", sync?.modelState],
+			["Unattested", unattestedReason ?? (sync?.unattested === true ? "yes" : undefined)],
+			["Scope", scopeStatus],
 			["Objects", payload?.objectCount],
 			["Relations", payload?.relationCount],
 			["Task ID", payload?.taskId ?? data?.taskId],
@@ -382,10 +411,95 @@ export function harnessStartupSection(showListing: boolean): Text | undefined {
 	);
 }
 
+/** Tools whose successful run may have written workspace files. */
+const WRITE_TOOLS = new Set(["bash", "edit", "write"]);
+/** Idle time before a background source capture starts, and that capture's CLI wait budget. */
+const IDLE_CAPTURE_DELAY = 45_000;
+const IDLE_CAPTURE_WAIT = "600000";
+
+interface IdleCapture {
+	requestId: string;
+	/** Workspace write count when the capture started; later writes make its receipt stale. */
+	generation: number;
+	done: boolean;
+}
+
 /** Install Joi's working, model-directed Harness lifecycle by default. */
 export function joiHarnessWorkflow(pi: ExtensionAPI): void {
+	let writes = 0;
+	let capture: IdleCapture | undefined;
+	let idle: NodeJS.Timeout | undefined;
+	const harnessCalls = new Map<string, { operation?: unknown; args?: unknown }>();
+	const cancelIdle = (): void => {
+		if (idle) {
+			clearTimeout(idle);
+			idle = undefined;
+		}
+	};
+	const startCapture = async (cwd: string): Promise<void> => {
+		const requestId = randomUUID();
+		const generation = writes;
+		capture = { requestId, generation, done: false };
+		try {
+			const result = await invokeHarness(
+				["sync", "status", `--timeout-ms=${IDLE_CAPTURE_WAIT}`, `--request-id=${requestId}`],
+				cwd,
+				getAgentDir(),
+			);
+			if (capture?.requestId !== requestId) return;
+			// A failed capture or a receipt that predates later writes is stale; the next idle point recaptures.
+			if (parseEnvelope(result.stdout)?.ok !== true || writes !== generation) {
+				capture = undefined;
+				return;
+			}
+			capture.done = true;
+			writes = 0;
+		} catch {
+			if (capture?.requestId === requestId) capture = undefined;
+		}
+	};
 	pi.on("before_agent_start", (event) => {
 		event.systemPromptOptions.appendSystemPrompt += `\n${workflow}`;
+		if (capture) {
+			event.systemPromptOptions.appendSystemPrompt += `\n后台同步采集 requestId ${capture.requestId}（${capture.done ? "已完成" : "进行中"}）：需要当前同步状态时用 request status <requestId> 取回，不要为同一范围重新调用 sync status。\n`;
+		}
+	});
+	pi.on("tool_execution_start", (event) => {
+		cancelIdle();
+		if (event.toolName !== "harness_l3") return;
+		if (harnessCalls.size >= 64) harnessCalls.clear();
+		harnessCalls.set(event.toolCallId, event.args as { operation?: unknown; args?: unknown });
+	});
+	pi.on("tool_execution_end", (event) => {
+		if (WRITE_TOOLS.has(event.toolName) && !event.isError) writes++;
+		if (event.toolName !== "harness_l3") return;
+		const args = harnessCalls.get(event.toolCallId);
+		harnessCalls.delete(event.toolCallId);
+		if (event.isError || !args) return;
+		if (args.operation === "sync verify") writes = 0;
+		if (
+			args.operation === "request status" &&
+			capture &&
+			Array.isArray(args.args) &&
+			args.args.includes(capture.requestId)
+		) {
+			capture = undefined;
+		}
+	});
+	pi.on("agent_settled", (event, ctx) => {
+		if (event.aborted || ctx.mode !== "tui" || writes === 0 || (capture && !capture.done) || !harnessAvailable())
+			return;
+		cancelIdle();
+		idle = setTimeout(() => {
+			idle = undefined;
+			void startCapture(ctx.cwd);
+		}, IDLE_CAPTURE_DELAY);
+		idle.unref();
+	});
+	pi.on("session_shutdown", () => {
+		cancelIdle();
+		capture = undefined;
+		harnessCalls.clear();
 	});
 	pi.registerTool({
 		name: "harness_ask_user",
@@ -437,7 +551,7 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 			args: Type.Array(Type.String(), {
 				maxItems: 40,
 				description:
-					'CLI arguments. For task select/read, first pass full taskId as a positional argument. For sync status, sync verify and model validate use args [], not a taskId or --task. Value options use "--flag=value"; boolean flags (e.g. --stage, --compact) take no value. If request or --file is provided, never add --read, --expand, --skill, --reason or --path. Empty task select needs only the taskId; --reason is only for --skill.',
+					'CLI arguments. For task select/read, first pass full taskId as a positional argument. For sync status, sync verify and model validate use args [], not a taskId or --task. Value options use "--flag=value"; boolean flags (e.g. --stage, --compact) take no value. Long source scans need --timeout-ms=<ms> (at most 3600000); the process timeout follows it. If request or --file is provided, never add --read, --expand, --skill, --reason or --path. Empty task select needs only the taskId; --reason is only for --skill.',
 			}),
 			request: Type.Optional(
 				Type.Record(Type.String(), Type.Unknown(), {

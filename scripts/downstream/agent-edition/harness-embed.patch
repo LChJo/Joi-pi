@@ -39,7 +39,7 @@ index 05a550aeca2a2865a47093ef44a1bc4d293d218c..285894c2dbe51f6b97c5058441250359
    if (!value || typeof value !== 'object') throw new HarnessError('INVALID_ARGUMENT', 'Invalid command request')
    const object = value as Record<string, unknown>
 diff --git a/cli/help.ts b/cli/help.ts
-index 7f9a255620f7bd45d638f64bd649e1d3ac2b07fc..049dd3754cae1d037b148792fe606b1803f2d12f 100644
+index 989e5ead98586d5f3dfa09c59ad6a034300db19c..18c0b9bd70ac0acdbbd46e34faea493a34b5ec09 100644
 --- a/cli/help.ts
 +++ b/cli/help.ts
 @@ -39,7 +39,7 @@ const descriptions: Record<string, string> = {

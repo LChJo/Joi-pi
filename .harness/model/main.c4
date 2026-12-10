@@ -16,21 +16,21 @@ model {
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
         harness_id "1216eae3-4bd8-4181-b781-01e7c89cbaa1"
-        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, converts lossless inline v1 schema and sourceEpoch numeric strings without replacing reviewed proof bindings, restores v1 request array and object fields that model tool JSON flattens to an empty or bare string, guides invalid proof recovery, compacts and renders Harness receipts, and shows runtime availability in startup resources rather than the footer."
+        brief "Registers harness_l3 and harness_ask_user; initializes new projects or automatically registers existing worktrees preserving project files, uses task-owned selection binding and correct archived-read syntax, exposes static help and aligns inline request IDs, removes an unused shorthand reason from an empty JSON skill selection, normalizes a sole task UUID for workspace-scoped sync status, converts lossless inline v1 schema and sourceEpoch numeric strings without replacing reviewed proof bindings, restores v1 request array and object fields that model tool JSON flattens to an empty or bare string, guides invalid proof recovery and low-frequency synchronization (finish writes before status, one cycle per phase over the changed scope, postpone on races or changing files, pass --timeout-ms for long scans, use --full for projected receipts), compacts and renders Harness receipts with pending counts, model state, unattested gaps and scope results, treats a CLI wait-budget timeout as a running request, starts an idle background source capture retrieved by request status, and shows runtime availability in startup resources rather than the footer."
         source "fact"
         status "verified"
         evidence "17878378-ac69-489c-92f3-be30b6f1ce24"
-        version "9"
+        version "10"
       }
     }
     harnessRuntime = component "Harness runtime" {
       metadata {
         harness_id "850e8ddd-e402-4432-8eda-5026ab7f8f91"
-        brief "Runs the embedded HarnessL3 CLI with a Joi-owned data root and a filtered environment; retries a pre-dispatch startup identity conflict once with the same request ID, reconciles exec timeouts through request status, and validates loopback embed links."
+        brief "Runs the embedded HarnessL3 CLI with a Joi-owned data root and a filtered environment; derives the process timeout from --timeout-ms with a margin over the CLI wait budget, retries a pre-dispatch startup identity conflict once with the same request ID, reconciles exec timeouts through request status, accepts a caller-supplied request ID for detached background status captures, and validates loopback embed links."
         source "fact"
         status "verified"
         evidence "70055c1b-64c8-46d9-aa1a-1cf9760b1e64"
-        version "2"
+        version "3"
       }
     }
     quietTranscript = component "Joi quiet transcript" {
@@ -96,11 +96,11 @@ model {
     harnessWorkflow -[invokes]-> harnessRuntime "calls the embedded CLI" {
       metadata {
         harness_id "3dcd5161-de0b-4770-a5cf-2e83189fe353"
-        brief "Every harness_l3 operation spawns the embedded CLI through invokeHarness; validated onboarding commands and successful setup retry use the same path."
+        brief "Every harness_l3 operation spawns the embedded CLI through invokeHarness with a timeout derived from --timeout-ms; validated onboarding commands, successful setup retry and the idle background capture use the same path."
         source "fact"
         status "verified"
         evidence "17878378-ac69-489c-92f3-be30b6f1ce24"
-        version "2"
+        version "3"
       }
     }
     transcriptGroups -[invokes]-> quietTranscript "uses quiet renderer identity and call summaries" {

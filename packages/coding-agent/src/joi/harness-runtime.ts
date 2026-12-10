@@ -62,6 +62,18 @@ export async function runHarnessCli(root: string, args: string[]): Promise<numbe
 	});
 }
 
+const DEFAULT_EXEC_TIMEOUT = 125_000;
+
+/**
+ * The CLI's own wait budget bounds the call. The process gets a small margin beyond it so a long
+ * scan returns the CLI's timeout envelope instead of being killed and reconciled by request status.
+ */
+function execTimeout(args: string[]): number {
+	const wait = args.find((arg) => arg.startsWith("--timeout-ms="))?.slice("--timeout-ms=".length);
+	const waitMs = wait !== undefined && /^\d+$/.test(wait) ? Number(wait) : 0;
+	return Math.max(DEFAULT_EXEC_TIMEOUT, waitMs + 5_000);
+}
+
 function execHarness(
 	args: string[],
 	cwd: string,
@@ -124,13 +136,14 @@ export async function invokeHarness(
 	const suppliedId = args.find((arg) => arg.startsWith("--request-id="))?.slice("--request-id=".length);
 	const requestId = suppliedId ?? randomUUID();
 	const fullArgs = [...args, ...(!suppliedId ? [`--request-id=${requestId}`] : [])];
+	const timeout = execTimeout(fullArgs);
 	try {
-		let result = await execHarness(fullArgs, cwd, root, signal, 125000);
+		let result = await execHarness(fullArgs, cwd, root, signal, timeout);
 		if (result.exitCode === 3 && serviceStartupConflict(result.stdout, requestId)) {
 			// A replacement daemon may have bound the previous port before publishing its new descriptor.
 			// Let the CLI reread and authenticate it; preserve the original request ID and never remove service files.
 			await delay(250, undefined, { signal });
-			result = await execHarness(fullArgs, cwd, root, signal, 125000);
+			result = await execHarness(fullArgs, cwd, root, signal, timeout);
 		}
 		return { requestId, ...result };
 	} catch (error) {

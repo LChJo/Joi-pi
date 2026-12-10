@@ -21,6 +21,10 @@
 - Joi's model network editor fills new models' thinking and image capability defaults from advertised server metadata or the built-in model catalog, and preserves manual and saved choices.
 - Joi automatically detects protocol support for new custom model networks, prefers OpenAI Responses, falls back to it when detection is inconclusive, and retains manual protocol selection.
 - Joi's Harness decision dialogs now wait up to an hour for an answer instead of one minute, and every `select` question ends with a free-input entry that returns the typed text.
+- Joi's HarnessL3 workflow prompt now treats synchronization verification as a low-frequency step: finish all writes before taking status, verify once per phase over the changed scope, and postpone on races or changing files instead of retrying.
+- Joi's HarnessL3 tool process timeout now follows `--timeout-ms`, so a long source scan returns the CLI's own timeout envelope instead of being killed.
+- Joi starts a background HarnessL3 source capture after 45 seconds of idle time when the session has written files, and tells the agent to retrieve it with `request status` instead of scanning again.
+- Joi's HarnessL3 receipt summary now shows the pending count from projected receipts, model state, unattested gaps and the declared scope result, and renders a CLI wait-budget timeout as a running request.
 
 ### Fixed
 

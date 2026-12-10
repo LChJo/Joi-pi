@@ -266,6 +266,72 @@ describe("Harness tool renderers", () => {
 		expect(timedOut).toContain("original request may still run");
 	});
 
+	it("reads projected pending counts, model state and unattested gaps from a status receipt", () => {
+		const text = render(
+			"harness_l3",
+			{
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify({
+							ok: true,
+							projection: { complete: false },
+							data: {
+								kind: "command-result",
+								status: "complete",
+								result: {
+									state: "pending",
+									pendingCount: 7201,
+									pendingPathsPreview: ["sample.ts"],
+									modelState: "valid",
+									modelPending: true,
+									unattested: true,
+									unattestedReason: "lease-expired",
+									modelMaintenance: { state: "review-required" },
+								},
+							},
+						}),
+					},
+				],
+				details: { exitCode: 0, requestId: "req", timedOut: false },
+			},
+			{ operation: "sync status" },
+		);
+		expect(text).toContain("sync status · pending");
+		expect(text).toContain("7201 pending paths");
+		expect(text).toContain("model valid");
+		expect(text).toContain("review-required");
+		expect(text).toContain("unattested: lease-expired");
+		expect(text).not.toContain("sample.ts");
+	});
+
+	it("renders a CLI wait-budget timeout as a running request, not a failure", () => {
+		const text = render(
+			"harness_l3",
+			{
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify({
+							ok: false,
+							error: {
+								code: "REQUEST_TIMEOUT",
+								message: "The CLI wait budget was exhausted; accepted server work may still complete",
+								details: { nextAction: "query-request", operation: "sync status", outcome: "unknown" },
+							},
+						}),
+					},
+				],
+				details: { exitCode: 1, requestId: "req", timedOut: false },
+			},
+			{ operation: "sync status" },
+		);
+		expect(text).toContain("sync status · running");
+		expect(text).toContain("original request may still run");
+		expect(text).toContain("Recovery: query-request");
+		expect(text).not.toContain("failed");
+	});
+
 	it("shows a closed task with pending synchronization and completed request reconciliation", () => {
 		const closed = render(
 			"harness_l3",

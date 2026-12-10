@@ -4,18 +4,18 @@
     {
       "id": "17878378-ac69-489c-92f3-be30b6f1ce24",
       "kind": "source-code",
-      "claim": "harness_l3 initializes new workspaces or registers configured worktrees without rewriting their model and configuration, retries only successful setup, guides selection and archived file reads using the actual task-owned binding, accepts inline requests with aligned requestId, removes unused shorthand reason flags from empty JSON skill selections without removing substantive selection flags, normalizes a sole task UUID for read-only workspace sync status with a scope notice, converts inline schemaVersion string 1 and canonical safe integer sourceEpoch strings without changing proof bindings, restores the v1 array and object request fields that model tool JSON flattens to \"\" or a bare string for task select, context query, task read and sync verify while leaving every value to CLI validation, guides schema failures, compacts receipts and exposes static command help; runtime availability is shown in startup resources, not a persistent footer status.",
+      "claim": "harness_l3 initializes new workspaces or registers configured worktrees without rewriting their model and configuration, retries only successful setup, guides selection and archived file reads using the actual task-owned binding, accepts inline requests with aligned requestId, removes unused shorthand reason flags from empty JSON skill selections without removing substantive selection flags, normalizes a sole task UUID for read-only workspace sync status with a scope notice, converts inline schemaVersion string 1 and canonical safe integer sourceEpoch strings without changing proof bindings, restores the v1 array and object request fields that model tool JSON flattens to \"\" or a bare string for task select, context query, task read and sync verify while leaving every value to CLI validation, guides schema failures and low-frequency synchronization (finish writes before status, one cycle per phase over the changed scope, postpone on races or changing files, pass --timeout-ms for long scans, use --full for projected receipts), compacts receipts, renders pending counts, model state, unattested gaps and scope results, treats a CLI wait-budget timeout as a running request, starts an idle background source capture retrieved by request status, and exposes static command help; runtime availability is shown in startup resources, not a persistent footer status.",
       "location": { "path": "packages/coding-agent/src/joi/harness-workflow.ts" },
-      "hash": "8d3d12324b19daab0538062d51eb4c3fc6aa04ecef17d1a7cc006580ad6b367d",
-      "observedAt": "2026-12-09T09:37:40.000Z"
+      "hash": "1de7d7373e1c428b2dac2daba3db3797c733e093eef8bda6067ae0ce607fcede",
+      "observedAt": "2026-12-10T10:42:32.243Z"
     },
     {
       "id": "70055c1b-64c8-46d9-aa1a-1cf9760b1e64",
       "kind": "source-code",
-      "claim": "invokeHarness runs the embedded CLI with a Joi-owned data root, retries the pre-dispatch HTTP 409 startup identity conflict once with the same request ID, and on exec timeout returns an automatic request status receipt marked timedOut.",
+      "claim": "invokeHarness runs the embedded CLI with a Joi-owned data root, derives the process timeout from --timeout-ms with a margin over the CLI wait budget, retries the pre-dispatch HTTP 409 startup identity conflict once with the same request ID, on exec timeout returns an automatic request status receipt marked timedOut, and accepts a caller-supplied request ID for detached background status captures.",
       "location": { "path": "packages/coding-agent/src/joi/harness-runtime.ts" },
-      "hash": "970714c99a29d2b6459f8615dc3555db96b94b5a4f9641f42dca5b5a6f671f10",
-      "observedAt": "2026-12-08T06:42:41.507Z"
+      "hash": "4fbe41706b665d26b6c4a0b6e2d92c41fec4c595df4222e840808ea897224544",
+      "observedAt": "2026-12-10T10:42:32.243Z"
     },
     {
       "id": "ece7ed17-48c0-41b1-8187-4f875652ce03",
@@ -36,10 +36,10 @@
     {
       "id": "f7afe0a7-89aa-45cf-889a-93b2662a424b",
       "kind": "source-code",
-      "claim": "Renderer tests assert harness_l3 collapsed summaries hide the receipt, surface error code/message, expand available JSON or link to spilled full receipts, and harness_ask_user shows answered/waiting lines.",
+      "claim": "Renderer tests assert harness_l3 collapsed summaries hide the receipt, surface error code/message, expand available JSON or link to spilled full receipts, read projected pending counts, model state and unattested gaps, render a CLI wait-budget timeout as a running request, and harness_ask_user shows answered/waiting lines.",
       "location": { "path": "packages/coding-agent/test/joi/harness-render.test.ts" },
-      "hash": "44b6b193ba74c94e167d69d01e5d9dbde8d89e021c6afa7ce3a1aaed70f5004a",
-      "observedAt": "2026-12-08T07:11:16.631Z"
+      "hash": "d6acdb94fdc545819be6032ddc387f0f074ea3f05119f677b96c9a0bcd4e2481",
+      "observedAt": "2026-12-10T10:42:32.243Z"
     },
     {
       "id": "f6aa5351-10da-44ab-850a-b0fbc23ca7bc",

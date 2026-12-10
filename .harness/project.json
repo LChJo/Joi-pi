@@ -3,6 +3,9 @@
   "projectId": "ca1d97f5-134c-43f9-88db-c8f8e714e290",
   "name": "Joi-pi",
   "source": {
-    "excludePatterns": []
+    "excludePatterns": [],
+    "includePatterns": [
+      "packages/coding-agent/src/joi"
+    ]
   }
 }
