@@ -1,6 +1,6 @@
 {
 	"name": "@joi-pi/joi",
-	"version": "1.8.0-agent.5",
+	"version": "1.8.0-agent.6",
 	"description": "Joi coding agent with the complete Pi CLI and resident local configuration web server",
 	"type": "module",
 	"license": "MIT",
