@@ -23,7 +23,8 @@ test("real baseline clone: inventory, policy, protected hashes and recovery", ()
 		const ledgerPath = "docs/downstream/patch-ledger.md";
 		const ledger = readFileSync(join(root, ledgerPath), "utf8");
 		const entries = JSON.parse(ledger.match(/```json\r?\n([\s\S]*?)\r?\n```/)[1]);
-		const hashes = entries.map(entry => [entry.path, createHash("sha256").update(readFileSync(join(root, entry.path))).digest("hex")]);
+		// A removed path has no current bytes to hash; the copy loop below deletes it from the baseline tree instead.
+		const hashes = entries.filter(entry => entry.type !== "D").map(entry => [entry.path, createHash("sha256").update(readFileSync(join(root, entry.path))).digest("hex")]);
 		const status = git("status", "--porcelain");
 		for (const entry of entries) {
 			const target = join(clone, entry.path);

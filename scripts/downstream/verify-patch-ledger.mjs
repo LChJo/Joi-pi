@@ -111,6 +111,36 @@ const joiHarnessModelWiring = new Set(["AGENTS.md"]);
 // The owner approved registering the rewritten root README on 2026-12-10; upstream Pi text stays below the Joi section.
 const joiReadmeRecord = "docs/downstream/joi-readme.md";
 const joiReadmeWiring = new Set(["README.md"]);
+// The owner approved shipping subagent as a built-in extension and removing the example it replaces on 2026-12-10.
+const joiSubagentRecord = "docs/downstream/joi-subagent-release.md";
+const joiSubagentAdditions = new Set([
+	"packages/coding-agent/src/extensions/subagent/README.md",
+	"packages/coding-agent/src/extensions/subagent/agents.ts",
+	"packages/coding-agent/src/extensions/subagent/default-agents.ts",
+	"packages/coding-agent/src/extensions/subagent/index.ts",
+	"packages/coding-agent/src/extensions/subagent/pi-invocation.ts",
+	"packages/coding-agent/src/extensions/subagent/workflows.ts",
+]);
+const joiSubagentWiring = new Set([
+	"packages/coding-agent/docs/extensions.md",
+	"packages/coding-agent/examples/README.md",
+	"packages/coding-agent/examples/extensions/README.md",
+	"packages/coding-agent/examples/tsconfig.json",
+	"packages/coding-agent/test/subagent-extension.test.ts",
+	"packages/coding-agent/test/suite/regressions/8261-subagent-project-trust.test.ts",
+]);
+const joiSubagentRemovals = new Set([
+	"packages/coding-agent/examples/extensions/subagent/README.md",
+	"packages/coding-agent/examples/extensions/subagent/agents.ts",
+	"packages/coding-agent/examples/extensions/subagent/agents/planner.md",
+	"packages/coding-agent/examples/extensions/subagent/agents/reviewer.md",
+	"packages/coding-agent/examples/extensions/subagent/agents/scout.md",
+	"packages/coding-agent/examples/extensions/subagent/agents/worker.md",
+	"packages/coding-agent/examples/extensions/subagent/index.ts",
+	"packages/coding-agent/examples/extensions/subagent/prompts/implement-and-review.md",
+	"packages/coding-agent/examples/extensions/subagent/prompts/implement.md",
+	"packages/coding-agent/examples/extensions/subagent/prompts/scout-and-plan.md",
+]);
 const protectedHashes = {
 	"docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
 	"docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
@@ -276,6 +306,7 @@ try {
 		if ((joiUpgradeAdditions.has(path) || joiTranscriptWiring.has(path)) && entry?.authorization !== joiUpgradeRecord) errors.push(`Missing Joi upgrade authorization reference: ${path}`);
 		if ((joiHarnessModelAdditions.has(path) || joiHarnessModelWiring.has(path)) && entry?.authorization !== joiHarnessModelRecord) errors.push(`Missing Joi harness model authorization reference: ${path}`);
 		if (joiReadmeWiring.has(path) && entry?.authorization !== joiReadmeRecord) errors.push(`Missing Joi README authorization reference: ${path}`);
+		if ((joiSubagentAdditions.has(path) || joiSubagentWiring.has(path) || joiSubagentRemovals.has(path)) && entry?.authorization !== joiSubagentRecord) errors.push(`Missing Joi subagent authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
 		if (Object.hasOwn(ptyFiles, path) && entry?.authorization !== ptyRecord) errors.push(`Missing PTY authorization reference: ${path}`);
@@ -317,6 +348,9 @@ function classify(path, type) {
 	if (type === "A" && joiHarnessModelAdditions.has(path)) return "addition";
 	if (type === "M" && joiHarnessModelWiring.has(path)) return "small";
 	if (type === "M" && joiReadmeWiring.has(path)) return "small";
+	if (type === "A" && joiSubagentAdditions.has(path)) return "addition";
+	if (type === "M" && joiSubagentWiring.has(path)) return "small";
+	if (type === "D" && joiSubagentRemovals.has(path)) return "small";
 	if (type === "M" && joiTaskWorkflowWiring.has(path)) return "small";
 	if (type === "A" && (joiModelNetworkAdditions.has(path) || joiBrandingAdditions.has(path))) return "addition";
 	if (type === "M" && (joiBrandingWiring.has(path) || joiLlmWiring.has(path))) return "small";
