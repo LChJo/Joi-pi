@@ -105,6 +105,7 @@ describe("ExtensionRunner", () => {
 		isProjectTrusted: () => true,
 		getSignal: () => undefined,
 		abort: () => {},
+		abortToolCall: () => false,
 		hasPendingMessages: () => false,
 		shutdown: () => {},
 		getContextUsage: () => undefined,
@@ -126,6 +127,25 @@ describe("ExtensionRunner", () => {
 			const scoped = [{ model: { id: "scoped-test" }, thinkingLevel: "high" }] as unknown as ScopedModel[];
 			runner.bindCore(extensionActions, { ...extensionContextActions, getScopedModels: () => scoped });
 			expect(runner.createContext().scopedModels).toBe(scoped);
+		});
+	});
+
+	describe("abortToolCall", () => {
+		it("delegates to the bound context action", async () => {
+			const result = await discoverAndLoadExtensions([], tempDir, tempDir);
+			const runner = new ExtensionRunner(result.extensions, result.runtime, tempDir, sessionManager, modelRegistry);
+			const aborted: string[] = [];
+			runner.bindCore(extensionActions, {
+				...extensionContextActions,
+				abortToolCall: (toolCallId) => {
+					aborted.push(toolCallId);
+					return toolCallId === "call-1";
+				},
+			});
+
+			expect(runner.createContext().abortToolCall("call-1")).toBe(true);
+			expect(runner.createContext().abortToolCall("call-2")).toBe(false);
+			expect(aborted).toEqual(["call-1", "call-2"]);
 		});
 	});
 

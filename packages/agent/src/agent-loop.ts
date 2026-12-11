@@ -29,6 +29,7 @@ import type {
 	AgentToolCallOutcome,
 	AgentToolResult,
 	PrepareNextTurnContext,
+	RegisterToolCallAbort,
 	StreamFn,
 } from "./types.ts";
 
@@ -565,7 +566,12 @@ async function executeToolCallsSequential(
 				isError: preparation.isError,
 			};
 		} else {
-			const executed = await executePreparedToolCall(preparation, signal, emitToolExecutionUpdate(toolCall, emit));
+			const executed = await executePreparedToolCall(
+				preparation,
+				signal,
+				emitToolExecutionUpdate(toolCall, emit),
+				config.registerToolCallAbort,
+			);
 			finalized = await finalizeExecutedToolCall(
 				currentContext,
 				assistantMessage,
@@ -629,7 +635,12 @@ async function executeToolCallsParallel(
 				await emitToolExecutionEnd(finalized, emit);
 				return finalized;
 			}
-			const executed = await executePreparedToolCall(preparation, signal, emitToolExecutionUpdate(toolCall, emit));
+			const executed = await executePreparedToolCall(
+				preparation,
+				signal,
+				emitToolExecutionUpdate(toolCall, emit),
+				config.registerToolCallAbort,
+			);
 			const finalized = await finalizeExecutedToolCall(
 				currentContext,
 				assistantMessage,
@@ -821,21 +832,44 @@ export async function runToolCall(toolCall: AgentToolCall, options: RunToolCallO
 	return finalizeExecutedToolCall(context, assistantMessage, preparation, executed, options, signal);
 }
 
+/** Derive one call's abort signal from the run's and register it with the host for the call's duration. */
+function callAbort(
+	toolCallId: string,
+	signal: AbortSignal | undefined,
+	register: RegisterToolCallAbort,
+): { signal: AbortSignal; release: () => void } {
+	const controller = new AbortController();
+	const forward = () => controller.abort(signal?.reason);
+	if (signal?.aborted) forward();
+	else signal?.addEventListener("abort", forward, { once: true });
+	const unregister = register(toolCallId, () => controller.abort());
+	return {
+		signal: controller.signal,
+		release: () => {
+			unregister();
+			signal?.removeEventListener("abort", forward);
+		},
+	};
+}
+
 async function executePreparedToolCall(
 	prepared: PreparedToolCall,
 	signal: AbortSignal | undefined,
 	onUpdate: ToolUpdateSink,
+	registerAbort?: RegisterToolCallAbort,
 ): Promise<ExecutedToolCallOutcome> {
 	const updateEvents: Promise<void>[] = [];
 	let acceptingUpdates = true;
 	const startedAt = performance.now();
 	const elapsed = () => Math.round(performance.now() - startedAt);
+	// Only a registered call gets its own signal; a nested call keeps the run's signal unchanged.
+	const call = registerAbort ? callAbort(prepared.toolCall.id, signal, registerAbort) : undefined;
 
 	try {
 		const result = await prepared.tool.execute(
 			prepared.toolCall.id,
 			prepared.args as never,
-			signal,
+			call?.signal ?? signal,
 			(partialResult) => {
 				if (!acceptingUpdates) return;
 				updateEvents.push(Promise.resolve(onUpdate(partialResult)));
@@ -856,6 +890,7 @@ async function executePreparedToolCall(
 		};
 	} finally {
 		acceptingUpdates = false;
+		call?.release();
 	}
 }
 

@@ -20,10 +20,10 @@
     {
       "id": "ece7ed17-48c0-41b1-8187-4f875652ce03",
       "kind": "source-code",
-      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, unused reason normalization for empty JSON selections with substantive conflicts preserved, workspace sync status with redundant UUID arguments and invalid arguments preserved, lossless inline sync proof number normalization with unchanged source/model/target binding and strict invalid values plus recovery guidance, restoration of flattened request container shapes for task select, context query, task read and sync verify, argument recovery guidance and static help, receipt compaction, the real extension runner's quiet rendering, and startup-only availability with no persistent footer status. The suite also pins the Joi built-in extension list, which now ends with subagent.",
+      "claim": "Suite tests cover automatic init and existing-worktree registration, invalid onboarding paths and failed setup, inline request alignment and boolean switches, unused reason normalization for empty JSON selections with substantive conflicts preserved, workspace sync status with redundant UUID arguments and invalid arguments preserved, lossless inline sync proof number normalization with unchanged source/model/target binding and strict invalid values plus recovery guidance, restoration of flattened request container shapes for task select, context query, task read and sync verify, argument recovery guidance and static help, receipt compaction, the real extension runner's quiet rendering, and startup-only availability with no persistent footer status. The suite also pins the Joi built-in extension list, which now includes tool-watchdog before subagent.",
       "location": { "path": "packages/coding-agent/test/suite/joi-agent.test.ts" },
-      "hash": "1f81bedc763647db6bc7eaf1121b78e9790a4a63780f0dacfd0bcbc87c7a60bd",
-      "observedAt": "2026-12-10T17:36:14.000Z"
+      "hash": "6a901fca4c7b96b0a154e3e8e3bb3a21955acf59e60c52536f1fad3ff8997e40",
+      "observedAt": "2026-12-11T12:55:17.284Z"
     },
     {
       "id": "2b359b4a-dba3-4ec8-b717-ace1e884bee6",
@@ -156,10 +156,10 @@
     {
       "id": "c6f13f9b-08af-4d71-bc3e-92305caf978e",
       "kind": "source-code",
-      "claim": "useJoiBuiltInExtensions() replaces the harness extension with Joi's workflow and adds task-workflow, quiet-transcript and the replaceable builtin:subagent extension, so the Joi edition loads the subagent tool by default while the Pi edition does not.",
+      "claim": "useJoiBuiltInExtensions() replaces the harness extension with Joi's workflow and adds task-workflow, quiet-transcript, tool-watchdog and the replaceable builtin:subagent extension, so the Joi edition loads the shell watchdog and the subagent tool by default while the Pi edition does not.",
       "location": { "path": "packages/coding-agent/src/extensions/index.ts" },
-      "hash": "9f137ebed6dfcefc19e3e01cf7c91edf660c8bc32ffc8283a4aedd864f1513a9",
-      "observedAt": "2026-12-10T23:40:48.000Z"
+      "hash": "e2bca17bb0833d5ae712864769a398dd9b02ba0d443f189e7d9f5f89a9d4dfb4",
+      "observedAt": "2026-12-11T12:55:17.284Z"
     },
     {
       "id": "581b35d8-c922-4692-ae9e-86bab0e19153",
@@ -168,6 +168,14 @@
       "location": { "path": "packages/coding-agent/test/subagent-extension.test.ts" },
       "hash": "6dad6d1ad6df1596d0d9f2c7a0592ff850ded238f5370198d518d4082df9747b",
       "observedAt": "2026-12-10T23:40:48.000Z"
+    },
+    {
+      "id": "a06875f0-7406-4ef1-ba94-87e68dbfb38d",
+      "kind": "source-code",
+      "claim": "joiToolWatchdog watches bash and powershell calls that started without a timeout: after 90 seconds of runtime it stops a call whose output has been silent for 30 seconds through ctx.abortToolCall, so only that call ends while the run continues. A call with an explicit timeout, a nested call and a non-shell tool are not watched. The tool result of a stopped call gets a report with the elapsed and silent time and how to run the command again.",
+      "location": { "path": "packages/coding-agent/src/joi/tool-watchdog.ts" },
+      "hash": "c505b6cfe3c2088da2e053ad766b04a0d99126ffe9129643666f6993000909b7",
+      "observedAt": "2026-12-11T12:55:17.284Z"
     }
   ]
 }

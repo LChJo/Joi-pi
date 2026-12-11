@@ -175,6 +175,19 @@ describe("buildSystemPrompt", () => {
 			expect(buildSystemPrompt({ ...options, forceSystemPrompt: "Exact" })).toBe("Exact");
 		});
 
+		test("adds the shell timeout rule only to the Joi default prompt with a shell tool", () => {
+			const options = { cwd: "/tmp" };
+			setAgentEdition("pi");
+			const piPrompt = buildSystemPrompt(options);
+			setAgentEdition("joi");
+			const joiPrompt = buildSystemPrompt(options);
+
+			expect(piPrompt).not.toContain("explicit timeout");
+			expect(joiPrompt).toContain("Pass an explicit timeout to shell commands that can run long.");
+			expect(joiPrompt).toContain("stopped once it has run 90 seconds and then printed nothing new for 30 seconds");
+			expect(buildSystemPrompt({ ...options, selectedTools: ["read"] })).not.toContain("explicit timeout");
+		});
+
 		test("appends promptGuidelines to default guidelines", () => {
 			const prompt = buildSystemPrompt({
 				selectedTools: ["read", "dynamic_tool"],

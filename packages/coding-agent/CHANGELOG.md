@@ -2,7 +2,13 @@
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- Extension contexts now provide `abortToolCall(toolCallId)`, which aborts one running tool call without aborting the run. Code that builds an `ExtensionContext` or `ExtensionContextActions` object, such as a test double, must add it.
+
 ### Added
+
+- Added Joi's shell watchdog. A `bash` or `powershell` call without an explicit `timeout` is stopped once it has run 90 seconds and then printed nothing new for 30 seconds. Only that call ends, the turn continues, and its result explains why it stopped and how to run it again.
 
 - Added Joi's built-in `subagent` tool. It delegates work to the built-in `scout`, `planner`, `reviewer` and `worker` agents, each running in a separate process with its own context, in single, parallel or chain mode. The `/implement`, `/scout-and-plan` and `/implement-and-review` commands run the matching chains. Built-in agents inherit the session's model and thinking level, and a user or project agent with the same name overrides one. Disable the tool with `-builtin:subagent` in the `extensions` setting.
 - Added Joi's built-in task workflow with `/plan` approval, a branch-aware todo tool and `/todos`, and conversation checkpoints accessible from `/tree`.
@@ -17,6 +23,7 @@
 - Joi folds built-in `codemode` calls into the quiet transcript: a collapsed row names the tools the script calls and counts its nested calls, and expansion shows the script, the call list and the output. A failed script previews its reason instead of its header.
 - Joi shows HarnessL3 availability in startup resources instead of reserving a persistent footer row.
 - Joi's default system prompt encourages brief, meaningful progress updates during longer tool-driven tasks without narrating every tool call.
+- Joi's default system prompt asks for an explicit timeout on shell commands that can run long, because a command without one is stopped after 90 seconds without new output.
 - Joi's todo widget uses compact status checkboxes and at most four visible tasks, with an independent scrollbar in fullscreen mode. It shows a subtle slow activity pulse during active runs, `Waiting` for an unfinished idle checklist, and can collapse to one line after completion.
 - Joi's todo tool now reminds the agent in the request context when eight turns pass with open items and no todo update. The reminder is not stored in the conversation.
 - Joi keeps native edit diff cards visible in the transcript even when ordinary tool calls are collapsed.

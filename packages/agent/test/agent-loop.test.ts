@@ -2355,3 +2355,139 @@ describe("runToolCall", () => {
 		expect(seen).toEqual([undefined, { value: "replaced" }, { value: "both" }, { value: "original" }]);
 	});
 });
+
+describe("per-call abort", () => {
+	const blockingSchema = obj({ value: str() });
+
+	/** A tool that runs until its signal aborts and then reports the abort as its failure. */
+	function blockingTool(onSignal?: (signal: AbortSignal | undefined) => void): AgentTool<typeof blockingSchema> {
+		return {
+			name: "blocking",
+			label: "Blocking",
+			description: "Runs until aborted",
+			parameters: blockingSchema,
+			async execute(_toolCallId, _params, signal) {
+				onSignal?.(signal);
+				return await new Promise((_resolve, reject) => {
+					signal?.addEventListener("abort", () => reject(new Error("call aborted")), { once: true });
+				});
+			},
+		};
+	}
+
+	/** One turn that calls `blocking`, then a final text turn, so a run that continues is observable. */
+	function blockingThenText() {
+		let callIndex = 0;
+		return () => {
+			const stream = createAssistantMessageEventStream();
+			queueMicrotask(() => {
+				if (callIndex === 0) {
+					stream.push({
+						type: "done",
+						reason: "toolUse",
+						message: createAssistantMessage(
+							[{ type: "toolCall", id: "tool-1", name: "blocking", arguments: { value: "x" } }],
+							"toolUse",
+						),
+					});
+				} else {
+					stream.push({
+						type: "done",
+						reason: "stop",
+						message: createAssistantMessage([{ type: "text", text: "continued" }]),
+					});
+				}
+				callIndex++;
+			});
+			return stream;
+		};
+	}
+
+	it("aborts one registered call and keeps the run going", async () => {
+		const registered = new Map<string, () => void>();
+		const runController = new AbortController();
+		const stream = agentLoop(
+			[createUserMessage("run")],
+			{ messages: [], tools: [blockingTool()] },
+			{
+				model: createModel(),
+				convertToLlm: identityConverter,
+				registerToolCallAbort: (toolCallId, abort) => {
+					registered.set(toolCallId, abort);
+					queueMicrotask(abort);
+					return () => registered.delete(toolCallId);
+				},
+			},
+			runController.signal,
+			blockingThenText(),
+		);
+
+		const messages = await stream.result();
+
+		expect(runController.signal.aborted).toBe(false);
+		expect(toolResultTexts(messages)).toEqual([["tool-1", "call aborted"]]);
+		expect(messages.at(-1)).toMatchObject({ role: "assistant", content: [{ type: "text", text: "continued" }] });
+		// The call is unregistered once it has finished.
+		expect(registered.size).toBe(0);
+	});
+
+	it("still aborts a registered call when the run aborts", async () => {
+		const runController = new AbortController();
+		let callSignal: AbortSignal | undefined;
+		const stream = agentLoop(
+			[createUserMessage("run")],
+			{
+				messages: [],
+				tools: [
+					blockingTool((signal) => {
+						callSignal = signal;
+					}),
+				],
+			},
+			{
+				model: createModel(),
+				convertToLlm: identityConverter,
+				registerToolCallAbort: () => {
+					queueMicrotask(() => runController.abort());
+					return () => {};
+				},
+			},
+			runController.signal,
+			blockingThenText(),
+		);
+
+		const messages = await stream.result();
+
+		expect(callSignal).not.toBe(runController.signal);
+		expect(runController.signal.aborted).toBe(true);
+		expect(toolResultTexts(messages)).toEqual([["tool-1", "call aborted"]]);
+	});
+
+	it("gives a nested runToolCall the run's signal unchanged", async () => {
+		const runController = new AbortController();
+		let received: AbortSignal | undefined;
+		const tool: AgentTool<typeof blockingSchema> = {
+			name: "echo",
+			label: "Echo",
+			description: "Echo tool",
+			parameters: blockingSchema,
+			async execute(_toolCallId, params, signal) {
+				received = signal;
+				return { content: [{ type: "text", text: params.value }], details: { value: params.value } };
+			},
+		};
+
+		const outcome = await runToolCall(
+			{ type: "toolCall", id: "nested-1", name: "echo", arguments: { value: "x" } },
+			{
+				tools: [tool],
+				assistantMessage: createAssistantMessage([]),
+				context: { messages: [], tools: [tool] },
+				signal: runController.signal,
+			},
+		);
+
+		expect(outcome.isError).toBe(false);
+		expect(received).toBe(runController.signal);
+	});
+});

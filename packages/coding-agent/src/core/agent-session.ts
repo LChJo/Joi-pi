@@ -3669,6 +3669,7 @@ export class AgentSession {
 					}
 					void this.abort();
 				},
+				abortToolCall: (toolCallId) => this.agent.abortToolCall(toolCallId),
 				hasPendingMessages: () => this.pendingMessageCount > 0,
 				shutdown: () => {
 					this._extensionShutdownHandler?.();

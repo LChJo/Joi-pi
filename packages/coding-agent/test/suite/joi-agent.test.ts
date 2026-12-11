@@ -139,6 +139,7 @@ describe("Joi native agent profile", () => {
 			"mcp",
 			"task-workflow",
 			"quiet-transcript",
+			"tool-watchdog",
 			"subagent",
 		]);
 		const calls: string[] = [];

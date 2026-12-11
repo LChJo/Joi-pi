@@ -7,11 +7,11 @@ model {
   app = system "Joi-pi" {
     metadata {
       harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
-      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript and task progress presentation, and model network protocol and capability defaults in packages/coding-agent/src/joi, plus the built-in subagent extension in packages/coding-agent/src/extensions/subagent with its registration in packages/coding-agent/src/extensions/index.ts; the rest of the repo is not yet modeled."
+      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript and task progress presentation, the shell call watchdog, and model network protocol and capability defaults in packages/coding-agent/src/joi, plus the built-in subagent extension in packages/coding-agent/src/extensions/subagent with its registration in packages/coding-agent/src/extensions/index.ts; the rest of the repo is not yet modeled."
       source "human"
       status "unknown"
       evidence "none"
-      version "7"
+      version "8"
     }
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
@@ -61,6 +61,16 @@ model {
         status "verified"
         evidence "158d1c7d-baa6-4c6f-91fc-1c38dcb82eb3 5b0ded2f-f932-4ff3-8294-a5ad61c7b4f6"
         version "3"
+      }
+    }
+    toolWatchdog = component "Joi shell watchdog" {
+      metadata {
+        harness_id "faf099dc-dbc4-4f46-a26a-ee13d4c6926c"
+        brief "Watches bash and powershell calls started without a timeout. After 90 seconds of runtime it stops a call whose output has been silent for 30 seconds through the extension context's abortToolCall, so only that call ends and the run continues with what it had printed; the call's tool result explains why it stopped and how to run it again. A call with an explicit timeout, a nested call and a non-shell tool are left alone."
+        source "fact"
+        status "verified"
+        evidence "a06875f0-7406-4ef1-ba94-87e68dbfb38d"
+        version "1"
       }
     }
     subagentDelegation = component "Joi subagent delegation" {
@@ -138,6 +148,9 @@ views {
   }
   view taskProgress of app {
     include taskWorkflow
+  }
+  view shellWatchdog of app {
+    include toolWatchdog
   }
   view modelCapabilityDefaults of app {
     include modelNetworkEditor

@@ -673,6 +673,59 @@ describe("Agent", () => {
 		expect(() => agent.abort()).not.toThrow();
 	});
 
+	it("abortToolCall stops one running call and reports unknown ids", async () => {
+		const started = createDeferred();
+		const tool: AgentTool = {
+			name: "blocking",
+			label: "Blocking",
+			description: "Runs until aborted",
+			parameters: obj({}),
+			async execute(_toolCallId, _params, signal) {
+				started.resolve();
+				return await new Promise((_resolve, reject) => {
+					signal?.addEventListener("abort", () => reject(new Error("call aborted")), { once: true });
+				});
+			},
+		};
+		let callIndex = 0;
+		const agent = new Agent({
+			initialState: { tools: [tool] },
+			streamFn: () => {
+				const stream = createAssistantMessageEventStream();
+				queueMicrotask(() => {
+					if (callIndex === 0) {
+						stream.push({
+							type: "done",
+							reason: "toolUse",
+							message: createAssistantToolUseMessage([
+								{ type: "toolCall", id: "call-1", name: "blocking", arguments: {} },
+							]),
+						});
+					} else {
+						stream.push({ type: "done", reason: "stop", message: createAssistantMessage("continued") });
+					}
+					callIndex++;
+				});
+				return stream;
+			},
+		});
+
+		const running = agent.prompt("run tool");
+		await started.promise;
+		expect(agent.abortToolCall("unknown")).toBe(false);
+		expect(agent.abortToolCall("call-1")).toBe(true);
+		await running;
+
+		expect(agent.abortToolCall("call-1")).toBe(false);
+		expect(agent.state.messages.filter((message) => message.role === "toolResult")).toMatchObject([
+			{ toolCallId: "call-1", isError: true, content: [{ type: "text", text: "call aborted" }] },
+		]);
+		expect(agent.state.messages.at(-1)).toMatchObject({
+			role: "assistant",
+			content: [{ type: "text", text: "continued" }],
+		});
+	});
+
 	it("should reject reset while processing without corrupting the transcript", async () => {
 		const streamStarted = createDeferred();
 		const releaseResponse = createDeferred();

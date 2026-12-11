@@ -2523,6 +2523,7 @@ export class InteractiveMode {
 			abort: () => {
 				this.restoreQueuedMessagesToEditor({ abort: true });
 			},
+			abortToolCall: (toolCallId) => this.session.agent.abortToolCall(toolCallId),
 			hasPendingMessages: () => this.session.pendingMessageCount > 0,
 			shutdown: () => {
 				this.shutdownRequested = true;

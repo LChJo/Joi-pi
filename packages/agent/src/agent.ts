@@ -222,6 +222,8 @@ export class Agent {
 		signal?: AbortSignal,
 	) => Promise<AgentLoopTurnUpdate | undefined> | AgentLoopTurnUpdate | undefined;
 	private activeRun?: ActiveRun;
+	/** Abort functions of the tool calls running in the current run, by call id. */
+	private readonly toolCallAborts = new Map<string, () => void>();
 	/** Session identifier forwarded to providers for cache-aware backends. */
 	public sessionId?: string;
 	/** Optional per-level thinking token budgets forwarded to the stream function. */
@@ -349,6 +351,14 @@ export class Agent {
 	/** Abort the current run, if one is active. */
 	abort(): void {
 		this.activeRun?.abortController.abort();
+	}
+
+	/** Abort one running tool call without aborting the run; false when no such call is running. */
+	abortToolCall(toolCallId: string): boolean {
+		const abort = this.toolCallAborts.get(toolCallId);
+		if (!abort) return false;
+		abort();
+		return true;
 	}
 
 	/**
@@ -489,6 +499,12 @@ export class Agent {
 			toolExecution: this.toolExecution,
 			beforeToolCall: this.beforeToolCall,
 			afterToolCall: this.afterToolCall,
+			registerToolCallAbort: (toolCallId, abort) => {
+				this.toolCallAborts.set(toolCallId, abort);
+				return () => {
+					if (this.toolCallAborts.get(toolCallId) === abort) this.toolCallAborts.delete(toolCallId);
+				};
+			},
 			finishTurn: this.finishTurn,
 			prepareRequest: this.prepareRequest,
 			prepareNextTurn:

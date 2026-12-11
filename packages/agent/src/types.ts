@@ -190,6 +190,12 @@ export type PrepareRequest = (
 
 export interface PrepareNextTurnContext extends AgentTurnContext {}
 
+/**
+ * Registers one running tool call so the host can abort it without aborting the run.
+ * Returns a function that unregisters the call once it has finished.
+ */
+export type RegisterToolCallAbort = (toolCallId: string, abort: () => void) => () => void;
+
 export interface AgentLoopConfig extends SimpleStreamOptions {
 	model: Model<any>;
 
@@ -339,6 +345,12 @@ export interface AgentLoopConfig extends SimpleStreamOptions {
 	 * The hook receives the agent abort signal and is responsible for honoring it.
 	 */
 	afterToolCall?: (context: AfterToolCallContext, signal?: AbortSignal) => Promise<AfterToolCallResult | undefined>;
+
+	/**
+	 * Called when a top-level tool call starts executing, with a function that aborts only that call.
+	 * The run's own abort still reaches every call. Calls another tool made are not registered.
+	 */
+	registerToolCallAbort?: RegisterToolCallAbort;
 }
 
 /**

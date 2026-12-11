@@ -128,6 +128,11 @@ function buildRules(
 		addRule(
 			"During longer tasks, give factual progress updates in normal assistant text, not hidden thinking or tool output. Aim for an update every 1–3 meaningful steps and avoid more than 6 steps or 10 tool calls without one. Keep updates to 1–2 sentences about findings, blockers, or the next step; do not narrate every call. Send updates alongside the next tool calls so work continues until the task is complete.",
 		);
+		if (hasBash || hasPowerShell) {
+			addRule(
+				"Pass an explicit timeout to shell commands that can run long. A command without one is stopped once it has run 90 seconds and then printed nothing new for 30 seconds, and the turn continues with what it had printed.",
+			);
+		}
 	}
 	addRule("Show file paths clearly when working with files");
 	return rules.map((rule) => `- ${rule}`).join("\n");

@@ -1,6 +1,7 @@
 import type { InlineExtension } from "../core/extensions/types.ts";
 import { joiHarnessWorkflow } from "../joi/harness-workflow.ts";
 import { joiTaskWorkflow } from "../joi/task-workflow.ts";
+import { joiToolWatchdog } from "../joi/tool-watchdog.ts";
 import { joiTranscript } from "../joi/transcript.ts";
 import codemodeExtension from "./codemode/index.ts";
 import harnessExtension from "./harness/index.ts";
@@ -29,6 +30,9 @@ export function useJoiBuiltInExtensions(): void {
 	}
 	if (!builtInExtensions.some((extension) => extension.name === "quiet-transcript")) {
 		builtInExtensions.push({ name: "quiet-transcript", factory: joiTranscript, builtin: true });
+	}
+	if (!builtInExtensions.some((extension) => extension.name === "tool-watchdog")) {
+		builtInExtensions.push({ name: "tool-watchdog", factory: joiToolWatchdog, builtin: true });
 	}
 	// Replaceable: an extension that registers the `subagent` tool takes over instead of running alongside it.
 	if (!builtInExtensions.some((extension) => extension.name === "subagent")) {
