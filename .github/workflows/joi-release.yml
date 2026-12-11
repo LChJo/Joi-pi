@@ -81,8 +81,6 @@ jobs:
           echo "JOI_HARNESS_SOURCE=$JOI_HARNESS_SOURCE" >> "$GITHUB_ENV"
           git clone --no-checkout https://github.com/LChJo/HarnessL3.git "$JOI_HARNESS_SOURCE"
           git -C "$JOI_HARNESS_SOURCE" checkout --detach "$JOI_HARNESS_COMMIT"
-          git -C "$JOI_HARNESS_SOURCE" apply --check "$(pwd)/scripts/downstream/agent-edition/harness-embed.patch"
-          git -C "$JOI_HARNESS_SOURCE" apply "$(pwd)/scripts/downstream/agent-edition/harness-embed.patch"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: 24.22.3

@@ -132,7 +132,7 @@ joi
 
 发行包不在仓库里，也不能从仓库直接安装。构建步骤：
 
-1. 把 HarnessL3 源码检出到 Joi-pi 工作区之外的目录。提交号取 `scripts/downstream/agent-edition/package.json` 的 `joiHarnessCommit`，应用同目录的 `harness-embed.patch`，然后运行 `npm ci --ignore-scripts` 和 `npm run build`。
+1. 把 HarnessL3 源码检出到 Joi-pi 工作区之外的目录。提交号取 `scripts/downstream/agent-edition/package.json` 的 `joiHarnessCommit`，检出后运行 `npm ci --ignore-scripts` 和 `npm run build`。
 2. 在本仓库运行 `npm ci --ignore-scripts` 和 `npm run build:offline`。
 3. 把 `JOI_HARNESS_SOURCE` 指向第 1 步的目录，运行 `node scripts/downstream/agent-edition/pack.mjs <新的 .artifacts 子目录>`。
 

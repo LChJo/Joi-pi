@@ -141,6 +141,26 @@ const joiSubagentRemovals = new Set([
 	"packages/coding-agent/examples/extensions/subagent/prompts/implement.md",
 	"packages/coding-agent/examples/extensions/subagent/prompts/scout-and-plan.md",
 ]);
+// The owner approved the shell watchdog and its per-call abort seam on 2026-12-12.
+const joiWatchdogRecord = "docs/downstream/joi-watchdog-release.md";
+const joiWatchdogAdditions = new Set([
+	joiWatchdogRecord,
+	"packages/coding-agent/src/joi/tool-watchdog.ts",
+	"packages/coding-agent/test/joi/tool-watchdog.test.ts",
+]);
+const joiWatchdogWiring = new Set([
+	"packages/agent/CHANGELOG.md",
+	"packages/agent/src/agent-loop.ts",
+	"packages/agent/src/agent.ts",
+	"packages/agent/src/types.ts",
+	"packages/agent/test/agent-loop.test.ts",
+	"packages/agent/test/agent.test.ts",
+	"packages/coding-agent/src/core/agent-session.ts",
+	"packages/coding-agent/src/core/extensions/runner.ts",
+	"packages/coding-agent/src/core/extensions/types.ts",
+	"packages/coding-agent/test/extensions-runner.test.ts",
+	"packages/coding-agent/test/trigger-compact-extension.test.ts",
+]);
 const protectedHashes = {
 	"docs/plan-b-baseline.md": "6ed897cf51188afc490d3222fcc8169bfbc5e0861abd1ac90b3fb5e7200511bd",
 	"docs/plan-b-build-log.md": "7c7e476d32f651cac19fa98195dd408f26a1eafaac56cb1659fd43e8a6e28a91",
@@ -307,6 +327,7 @@ try {
 		if ((joiHarnessModelAdditions.has(path) || joiHarnessModelWiring.has(path)) && entry?.authorization !== joiHarnessModelRecord) errors.push(`Missing Joi harness model authorization reference: ${path}`);
 		if (joiReadmeWiring.has(path) && entry?.authorization !== joiReadmeRecord) errors.push(`Missing Joi README authorization reference: ${path}`);
 		if ((joiSubagentAdditions.has(path) || joiSubagentWiring.has(path) || joiSubagentRemovals.has(path)) && entry?.authorization !== joiSubagentRecord) errors.push(`Missing Joi subagent authorization reference: ${path}`);
+		if ((joiWatchdogAdditions.has(path) || joiWatchdogWiring.has(path)) && entry?.authorization !== joiWatchdogRecord) errors.push(`Missing Joi watchdog authorization reference: ${path}`);
 		if (category === "exception" && entry?.authorization !== "docs/downstream/b03-exception.md") errors.push(`Missing exception authorization: ${path}`);
 		if (Object.hasOwn(pocFiles, path) && entry?.authorization !== pocRecord) errors.push(`Missing PoC authorization reference: ${path}`);
 		if (Object.hasOwn(ptyFiles, path) && entry?.authorization !== ptyRecord) errors.push(`Missing PTY authorization reference: ${path}`);
@@ -351,6 +372,8 @@ function classify(path, type) {
 	if (type === "A" && joiSubagentAdditions.has(path)) return "addition";
 	if (type === "M" && joiSubagentWiring.has(path)) return "small";
 	if (type === "D" && joiSubagentRemovals.has(path)) return "small";
+	if (type === "A" && joiWatchdogAdditions.has(path)) return "addition";
+	if (type === "M" && joiWatchdogWiring.has(path)) return "small";
 	if (type === "M" && joiTaskWorkflowWiring.has(path)) return "small";
 	if (type === "A" && (joiModelNetworkAdditions.has(path) || joiBrandingAdditions.has(path))) return "addition";
 	if (type === "M" && (joiBrandingWiring.has(path) || joiLlmWiring.has(path))) return "small";
