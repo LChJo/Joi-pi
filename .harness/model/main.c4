@@ -66,11 +66,11 @@ model {
     toolWatchdog = component "Joi shell watchdog" {
       metadata {
         harness_id "faf099dc-dbc4-4f46-a26a-ee13d4c6926c"
-        brief "Watches bash and powershell calls started without a timeout. After 90 seconds of runtime it stops a call whose output has been silent for 30 seconds through the extension context's abortToolCall, so only that call ends and the run continues with what it had printed; the call's tool result explains why it stopped and how to run it again. A call with an explicit timeout, a nested call and a non-shell tool are left alone."
+        brief "Watches bash and powershell calls started without a timeout; a timeout given as a numeric string counts as explicit because event args are pre-coercion. Once a watched call has run 90 seconds and then printed nothing new for 30 seconds it is stopped through the extension context's abortToolCall, so only that call ends and the run continues with what it had printed. Progress is read from the accumulator's running total bytes once the visible tail is truncated, so a still-printing command is not mistaken for silence. The call's tool result explains why it stopped and how to run it again. A nested call and a non-shell tool are left alone."
         source "fact"
         status "verified"
         evidence "a06875f0-7406-4ef1-ba94-87e68dbfb38d"
-        version "1"
+        version "2"
       }
     }
     subagentDelegation = component "Joi subagent delegation" {

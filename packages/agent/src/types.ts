@@ -348,7 +348,7 @@ export interface AgentLoopConfig extends SimpleStreamOptions {
 
 	/**
 	 * Called when a top-level tool call starts executing, with a function that aborts only that call.
-	 * The run's own abort still reaches every call. Calls another tool made are not registered.
+	 * The run's own abort still reaches every call. Calls made by another tool are not registered.
 	 */
 	registerToolCallAbort?: RegisterToolCallAbort;
 }

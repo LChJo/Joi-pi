@@ -172,10 +172,10 @@
     {
       "id": "a06875f0-7406-4ef1-ba94-87e68dbfb38d",
       "kind": "source-code",
-      "claim": "joiToolWatchdog watches bash and powershell calls that started without a timeout: after 90 seconds of runtime it stops a call whose output has been silent for 30 seconds through ctx.abortToolCall, so only that call ends while the run continues. A call with an explicit timeout, a nested call and a non-shell tool are not watched. The tool result of a stopped call gets a report with the elapsed and silent time and how to run the command again.",
+      "claim": "joiToolWatchdog watches bash and powershell calls that started without a timeout; a numeric-string timeout counts as explicit because event args are pre-coercion. Once a watched call has run 90 seconds and then printed nothing new for 30 seconds it is stopped through ctx.abortToolCall, so only that call ends while the run continues. Progress uses the accumulator's running total bytes once the visible tail is truncated and the text length before that, so a still-printing command is not mistaken for silence. A nested call and a non-shell tool are not watched. The tool result of a stopped call gets a report with the elapsed and silent time, notes the output is truncated to the tail if large, and says how to run the command again.",
       "location": { "path": "packages/coding-agent/src/joi/tool-watchdog.ts" },
-      "hash": "c505b6cfe3c2088da2e053ad766b04a0d99126ffe9129643666f6993000909b7",
-      "observedAt": "2026-12-11T12:55:17.284Z"
+      "hash": "10efdea7092bf592969350259db3cc4bb6bb3ad4c4a7367aabe8bcbeffaa5510",
+      "observedAt": "2026-12-11T13:28:35.000Z"
     }
   ]
 }

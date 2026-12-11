@@ -10,18 +10,33 @@ const SHELL_TOOLS = new Set(["bash", "powershell"]);
 interface WatchedCall {
 	toolCallId: string;
 	ctx: ExtensionContext;
-	/** When the call started, and when its output last changed. */
+	/** When the call started, and when its output last made progress. */
 	startedAt: number;
 	lastOutputAt: number;
-	lastOutputLength: number;
+	lastProgress: number;
 	timer?: NodeJS.Timeout;
 	/** Set once the watchdog has stopped the call; its tool result then carries the report. */
 	stoppedAt?: number;
 }
 
-/** Length of the text a partial result has printed so far; 0 when it carries no text. */
-function outputLength(partialResult: unknown): number {
-	const content = (partialResult as { content?: { type?: string; text?: string }[] } | undefined)?.content;
+/** Whether the model gave the call an explicit timeout. Event args are raw (pre-coercion), so a numeric string counts too. */
+function hasExplicitTimeout(args: unknown): boolean {
+	const timeout = (args as { timeout?: unknown } | undefined)?.timeout;
+	if (typeof timeout === "number") return true;
+	return typeof timeout === "string" && timeout.trim() !== "" && Number.isFinite(Number(timeout));
+}
+
+/**
+ * Monotonic progress of a partial result. Once the shell truncates its tail the visible text stops
+ * growing, so prefer the accumulator's running total bytes; before truncation, use the text length.
+ */
+function outputProgress(partialResult: unknown): number {
+	const result = partialResult as
+		| { content?: { type?: string; text?: string }[]; details?: { truncation?: { totalBytes?: number } } }
+		| undefined;
+	const totalBytes = result?.details?.truncation?.totalBytes;
+	if (typeof totalBytes === "number") return totalBytes;
+	const content = result?.content;
 	if (!Array.isArray(content)) return 0;
 	return content.reduce((total, block) => total + (block.type === "text" ? (block.text?.length ?? 0) : 0), 0);
 }
@@ -29,7 +44,7 @@ function outputLength(partialResult: unknown): number {
 /** What the model sees after a stopped call: why it ended and how to run it again. */
 function report(call: WatchedCall, stoppedAt: number): string {
 	const seconds = (ms: number) => Math.round(ms / 1000);
-	return `Watchdog stopped this command after ${seconds(stoppedAt - call.startedAt)}s: it had no timeout and printed nothing new for ${seconds(stoppedAt - call.lastOutputAt)}s. The output above is everything it had printed. If the command is expected to run this long, run it again with an explicit timeout; otherwise narrow it (a smaller path, a bounded loop, or closing the child's stdin).`;
+	return `Watchdog stopped this command after ${seconds(stoppedAt - call.startedAt)}s: it had no timeout and printed nothing new for ${seconds(stoppedAt - call.lastOutputAt)}s. The output above is what it had printed, truncated to the tail if it was large. If the command is expected to run this long, run it again with an explicit timeout; otherwise narrow it (a smaller path, a bounded loop, or closing the child's stdin).`;
 }
 
 /** Stop shell calls that were not given a timeout and stopped producing output. */
@@ -57,14 +72,14 @@ export function joiToolWatchdog(pi: ExtensionAPI): void {
 
 	pi.on("tool_execution_start", (event, ctx) => {
 		// A call the model gave a timeout is expected to run long; that timeout governs it.
-		if (event.parentToolCallId || !SHELL_TOOLS.has(event.toolName) || typeof event.args?.timeout === "number") return;
+		if (event.parentToolCallId || !SHELL_TOOLS.has(event.toolName) || hasExplicitTimeout(event.args)) return;
 		const now = performance.now();
 		const call: WatchedCall = {
 			toolCallId: event.toolCallId,
 			ctx,
 			startedAt: now,
 			lastOutputAt: now,
-			lastOutputLength: 0,
+			lastProgress: 0,
 		};
 		watched.set(event.toolCallId, call);
 		// A call that never prints reaches the silence window one budget after the soft budget.
@@ -74,10 +89,10 @@ export function joiToolWatchdog(pi: ExtensionAPI): void {
 	pi.on("tool_execution_update", (event) => {
 		const call = watched.get(event.toolCallId);
 		if (!call || call.stoppedAt !== undefined) return;
-		const length = outputLength(event.partialResult);
-		if (length === call.lastOutputLength) return;
+		const progress = outputProgress(event.partialResult);
+		if (progress === call.lastProgress) return;
 		const now = performance.now();
-		call.lastOutputLength = length;
+		call.lastProgress = progress;
 		call.lastOutputAt = now;
 		// Past the soft budget every new byte of output buys another silence window.
 		if (now - call.startedAt >= SOFT_BUDGET_MS) arm(call, now + SILENCE_MS);

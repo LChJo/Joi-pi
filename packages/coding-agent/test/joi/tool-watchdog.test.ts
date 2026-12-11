@@ -56,6 +56,19 @@ const printed = (emit: ReturnType<typeof harness>["emit"], text: string): void =
 	});
 };
 
+/** A truncated tail: the visible text stays at the byte cap while the running total keeps growing. */
+const truncated = (emit: ReturnType<typeof harness>["emit"], totalBytes: number): void => {
+	emit("tool_execution_update", {
+		toolCallId: "call-1",
+		toolName: "bash",
+		args: { command: "node slow.mjs" },
+		partialResult: {
+			content: [{ type: "text", text: "x".repeat(50 * 1024) }],
+			details: { truncation: { truncated: true, totalBytes } },
+		},
+	});
+};
+
 const result = (emit: ReturnType<typeof harness>["emit"]): ToolResultEventResult | undefined =>
 	emit("tool_result", {
 		toolCallId: "call-1",
@@ -84,6 +97,9 @@ describe("joiToolWatchdog", () => {
 			text: expect.stringContaining("Watchdog stopped this command after 120s"),
 		});
 		expect(reported?.content?.at(-1)).toMatchObject({ text: expect.stringContaining("nothing new for 120s") });
+		expect(reported?.content?.at(-1)).toMatchObject({
+			text: expect.stringContaining("truncated to the tail if it was large"),
+		});
 		expect(reported?.content?.[0]).toMatchObject({ text: "partial output\n\nCommand aborted" });
 	});
 
@@ -95,6 +111,32 @@ describe("joiToolWatchdog", () => {
 
 		expect(aborted).toEqual([]);
 		expect(result(emit)).toBeUndefined();
+	});
+
+	it("treats a numeric-string timeout as explicit, because event args are pre-coercion", () => {
+		const { emit, aborted } = harness();
+		start(emit, { args: { command: "npm run build", timeout: "900" } });
+
+		vi.advanceTimersByTime(20 * 60_000);
+
+		expect(aborted).toEqual([]);
+		expect(result(emit)).toBeUndefined();
+	});
+
+	it("keeps a truncated but still-printing call alive through its running total bytes", () => {
+		const { emit, aborted } = harness();
+		start(emit);
+
+		// Past the soft budget the visible text is pinned at the byte cap; only totalBytes moves.
+		vi.advanceTimersByTime(100_000);
+		truncated(emit, 60_000);
+		vi.advanceTimersByTime(20_000);
+		truncated(emit, 80_000);
+		vi.advanceTimersByTime(29_999);
+		expect(aborted).toEqual([]);
+
+		vi.advanceTimersByTime(1);
+		expect(aborted).toEqual(["call-1"]);
 	});
 
 	it("keeps a printing call alive and stops it one silence window after its last output", () => {
