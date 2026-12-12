@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createContext, runInContext } from "node:vm";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { getJoiWebDir } from "../../src/config.ts";
 import type { NetworkModel } from "../../src/joi/model-networks.ts";
 
@@ -147,6 +147,55 @@ function enterId(editor: Editor, id: string) {
 	input.emit("input");
 	input.emit("change");
 }
+
+describe("Joi Web startup tabs", () => {
+	it.each(["", "&tab=harness"])(
+		"exchanges only the capability before loading the requested tab %s",
+		async (suffix) => {
+			const paths: string[] = [];
+			const nodes = new Map<string, Element & { hidden: boolean }>();
+			const get = (id: string) => {
+				let node = nodes.get(id);
+				if (!node) {
+					node = Object.assign(new Element(), {
+						hidden: id === "harness-panel",
+						dataset: {},
+						setAttribute() {},
+						removeAttribute() {},
+					});
+					nodes.set(id, node);
+				}
+				return node;
+			};
+			const replaceState = vi.fn();
+			const auth: string[] = [];
+			const context = createContext({
+				document: { getElementById: get, createElement: () => new Element(), body: { classList: { toggle() {} } } },
+				crypto: { randomUUID },
+				location: { hash: `#test-token${suffix}` },
+				history: { replaceState },
+				setInterval() {},
+				fetch: async (path: string, options: RequestInit) => {
+					paths.push(path);
+					if (path === "/api/session") auth.push(new Headers(options.headers).get("Authorization") ?? "");
+					if (path === "/api/model-networks") return Response.json({ networks: [] });
+					if (path === "/api/model-network-presets") return Response.json({ presets: [], protocols: [] });
+					if (path === "/api/harness-web") return Response.json({ url: "http://127.0.0.1:12345/" });
+					return Response.json({});
+				},
+			});
+			runInContext(readFileSync(join(getJoiWebDir(), "app.js"), "utf8"), context);
+			await vi.waitFor(() => expect(get("connection").textContent).toBe("本机后台已连接"));
+			if (suffix) expect(get("harness-status").textContent).toBe("链接已就绪");
+			expect(replaceState).toHaveBeenCalledWith(null, "", "/");
+			expect(auth).toEqual(["Bearer test-token"]);
+			expect(paths[0]).toBe("/api/session");
+			expect(paths.filter((path) => path === "/api/harness-web")).toHaveLength(suffix ? 1 : 0);
+			expect(get("harness-panel").hidden).toBe(!suffix);
+			expect(get("settings-panel").hidden).toBe(Boolean(suffix));
+		},
+	);
+});
 
 describe("Joi model capability defaults", () => {
 	it("uses exact catalog defaults while waiting, then applies explicit server values independently", async () => {

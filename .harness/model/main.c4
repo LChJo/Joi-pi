@@ -7,11 +7,21 @@ model {
   app = system "Joi-pi" {
     metadata {
       harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
-      brief "Monorepo boundary. Modeled scope: native HarnessL3 integration, Joi transcript and task progress presentation, the shell call watchdog, and model network protocol and capability defaults in packages/coding-agent/src/joi, plus the built-in subagent extension in packages/coding-agent/src/extensions/subagent with its registration in packages/coding-agent/src/extensions/index.ts; the rest of the repo is not yet modeled."
+      brief "Monorepo boundary. Modeled scope: Joi interactive startup in packages/coding-agent/src/modes/interactive, native HarnessL3 integration, Joi transcript and task progress presentation, the shell call watchdog, and model network protocol and capability defaults in packages/coding-agent/src/joi, plus the built-in subagent extension in packages/coding-agent/src/extensions/subagent with its registration in packages/coding-agent/src/extensions/index.ts; the rest of the repo is not yet modeled."
       source "human"
       status "unknown"
       evidence "none"
-      version "8"
+      version "9"
+    }
+    joiStartup = component "Joi interactive startup" {
+      metadata {
+        harness_id "ceb2f1bd-e0f3-4363-a478-d526c488abba"
+        brief "InteractiveMode selects the Joi header and offers a welcome overlay for fresh interactive sessions. The header and welcome share a responsive mark and single highlight. The overlay leaves input focused on the editor, previews recent projects from session headers and yields to an enabled Powerline welcome. Web shortcuts follow the configured editor keys and open model settings or the Harness workspace without submitting the draft."
+        source "fact"
+        status "verified"
+        evidence "0a996e9d-9051-4743-9b63-f7920c7aecae 83533a8d-c197-484d-8c11-a8d9802bf5b8 29cbc332-8d63-4217-bfe4-db99f26328bf 3e49bd5f-cac6-4a8f-ae82-cfce171e0f6a 64f65bb0-5305-4a33-adc9-aa1ca210d6dc"
+        version "2"
+      }
     }
     harnessWorkflow = component "Harness workflow tool" {
       metadata {
@@ -86,11 +96,11 @@ model {
     modelNetworkEditor = component "Joi model network editor" {
       metadata {
         harness_id "264abbc7-3edc-429d-8e33-12411c65c166"
-        brief "Automatically detects protocol support for new custom networks on connection changes and before saving, displays detected or fallback state, defaults to OpenAI Responses and preserves manual, preset and saved protocol choices. Fills thinking and image capability defaults from exact catalog matches and server metadata, preserves manual and saved capabilities, allows explicit rediscovery and ignores stale responses."
+        brief "Automatically detects protocol support for new custom networks on connection changes and before saving, displays detected or fallback state, defaults to OpenAI Responses and preserves manual, preset and saved protocol choices. Fills thinking and image capability defaults from exact catalog matches and server metadata, preserves manual and saved capabilities, allows explicit rediscovery and ignores stale responses. The Web entry presents model settings by default and can open the Harness tab after authentication."
         source "fact"
         status "verified"
-        evidence "5fd535e2-91fa-4b66-bcdb-d1e985a6177e"
-        version "2"
+        evidence "5fd535e2-91fa-4b66-bcdb-d1e985a6177e 7f3e21c2-0237-46f0-8b37-cecdfc775589"
+        version "3"
       }
     }
     modelCapabilityDiscovery = component "Model protocol and capability discovery" {
@@ -137,6 +147,9 @@ model {
 }
 views {
   view overview { include * }
+  view interactiveStartup of app {
+    include joiStartup
+  }
   view harnessIntegration of app {
     include harnessWorkflow
     include harnessRuntime

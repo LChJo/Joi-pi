@@ -46,14 +46,54 @@ export function startupTitle(): string {
 	return agentEdition === "joi" ? "Joi" : APP_TITLE;
 }
 
-/** Joi's two-row J mark and colored wordmark use the terminal's active color mode. */
-export function startupLogo(showGraphic = supportsPiLogo()): string {
-	if (agentEdition === "pi") return showGraphic ? piLogoLines().join("\n") : piWordmark();
+const J_MARK = [" ▀▀█ ▀", "▀▄▄▀  "];
+const JOI_MARK = [
+	"  ▀▀▀██          ▄▄",
+	"     ██  ▄████▄    ",
+	"     ██ ██    ██ ██",
+	"██   ██ ██    ██ ██",
+	" ▀███▀   ▀████▀  ██",
+];
+
+export function supportsJoiLogo(): boolean {
+	return supportsPiLogo() && process.env.TERM !== "dumb" && !process.env.NO_COLOR;
+}
+
+/** Both sizes use the same ink gradient. Only the light moves, never the glyphs. */
+export function joiMark(size: "compact" | "large", progress = 1): string[] {
+	const lines = size === "compact" ? J_MARK : JOI_MARK;
+	const width = lines[0].length;
+	const light = theme.appearance === "light";
+	const start = light ? [40, 98, 167] : [113, 167, 242];
+	const end = light ? [17, 121, 111] : [105, 216, 203];
+	const dot = light ? [161, 92, 23] : [242, 186, 117];
 	const mode = theme.getColorMode();
-	const fg = (color: typeof CORAL) => foregroundAnsi(color, mode);
-	const wordmark = `${fg(CORAL)}J${RESET}${fg(BLUE)}o${RESET}${fg(YELLOW)}i${RESET}`;
-	if (!showGraphic) return wordmark;
-	return `${fg(CORAL)}▀▀█${RESET}  ${wordmark}\n${fg(BLUE)}▀▀▀${RESET}`;
+	const colors = Array.from({ length: width }, (_, x) => {
+		const shine = Math.max(0, 1 - Math.abs(x - (progress * (width + 7) - 4)) / 4);
+		const channel = (i: number) => {
+			const ink =
+				x >= width - (size === "compact" ? 1 : 2) ? dot[i] : start[i] + ((end[i] - start[i]) * x) / (width - 1);
+			return Math.round(ink + ((light ? 0 : 255) - ink) * shine * 0.8);
+		};
+		return foregroundAnsi(rgbColor(channel(0), channel(1), channel(2)), mode);
+	});
+	return lines.map(
+		(line, y) =>
+			Array.from(line, (cell, x) => {
+				if (cell === " ") return cell;
+				// Only the dot is amber. The stem of the large i shares the teal of the o.
+				return (size === "large" && y > 0 && x >= width - 2 ? colors[width - 3] : colors[x]) + cell;
+			}).join("") + RESET,
+	);
+}
+
+/** Terminal title, setup and the compact header use the same wordmark. */
+export function startupLogo(showGraphic = supportsPiLogo(), progress = 1): string {
+	if (agentEdition === "pi") return showGraphic ? piLogoLines().join("\n") : piWordmark();
+	const wordmark = theme.bold("Joi");
+	if (!showGraphic || !supportsJoiLogo()) return wordmark;
+	const [top, bottom] = joiMark("compact", progress);
+	return `${top}  ${wordmark}\n${bottom} `;
 }
 
 /** Pair the brand with the version and hints, keeping a readable text-only fallback. */

@@ -172,6 +172,7 @@ import { ExtensionEditorComponent } from "./components/extension-editor.ts";
 import { ExtensionInputComponent } from "./components/extension-input.ts";
 import { ExtensionSelectorComponent } from "./components/extension-selector.ts";
 import { FooterComponent, formatTokens } from "./components/footer.ts";
+import { JoiStartup } from "./components/joi-startup.ts";
 import { formatKeyText, keyDisplayText, keyHint, keyText, rawKeyHint } from "./components/keybinding-hints.ts";
 import { LoginDialogComponent } from "./components/login-dialog.ts";
 import { createMarkdownTransform } from "./components/markdown-transform.ts";
@@ -727,6 +728,7 @@ export class InteractiveMode {
 
 	// Built-in header (logo + keybinding hints + changelog)
 	private builtInHeader: Component | undefined = undefined;
+	private joiStartup?: JoiStartup;
 
 	// Custom header from extension (undefined = use built-in header)
 	private customHeader: (Component & { dispose?(): void }) | undefined = undefined;
@@ -1233,16 +1235,21 @@ export class InteractiveMode {
 					"dim",
 					`${brand} can explain its own features and look up its docs. Ask it how to use or extend ${brand}.`,
 				);
-			const header = new BuiltInHeader(
-				() => `${withLogo(compactInstructions())}\n${compactOnboarding()}\n\n${onboarding()}`,
-				() => `${withLogo(expandedInstructions())}\n\n${onboarding()}`,
-				this.getStartupExpansionState(),
-				1,
-				0,
-			);
-			if (showLogo && agentEdition === "pi")
-				header.onLogoClick = (column, row) => playPiLogo3d(this.renderer, column, row);
-			this.builtInHeader = header;
+			const help = () => `${withLogo(expandedInstructions())}\n\n${onboarding()}`;
+			if (agentEdition === "joi") {
+				this.joiStartup = new JoiStartup(this.version, help, this.getStartupExpansionState());
+				this.builtInHeader = this.joiStartup;
+			} else {
+				const header = new BuiltInHeader(
+					() => `${withLogo(compactInstructions())}\n${compactOnboarding()}\n\n${onboarding()}`,
+					help,
+					this.getStartupExpansionState(),
+					1,
+					0,
+				);
+				if (showLogo) header.onLogoClick = (column, row) => playPiLogo3d(this.renderer, column, row);
+				this.builtInHeader = header;
+			}
 
 			// Setup UI layout
 			this.headerContainer.addChild(new Spacer(1));
@@ -1290,6 +1297,9 @@ export class InteractiveMode {
 
 		// Initialize available provider count for footer display
 		await this.updateAvailableProviderCount();
+
+		if (process.stdout.isTTY && this.joiStartup && !this.customHeader)
+			this.joiStartup.start(this.ui, this.joiWelcomeData());
 
 		// Flush the completed startup state before loading the remaining syntax grammars.
 		this.ui.renderNow();
@@ -1623,6 +1633,48 @@ export class InteractiveMode {
 
 	private getStartupExpansionState(): boolean {
 		return this.options.verbose || this.toolOutputExpanded;
+	}
+
+	private joiWelcomeData() {
+		if (
+			!this.shouldShowStartupDetails() ||
+			this.getStartupExpansionState() ||
+			this.options.initialMessage ||
+			this.options.initialMessages?.length ||
+			this.options.initialImages?.length ||
+			this.session.messages.length ||
+			this.session.isStreaming ||
+			this.editor.getText() ||
+			this.pendingUserInputs.length
+		)
+			return undefined;
+		const loader = this.session.resourceLoader;
+		// Powerline schedules its own delayed welcome. Yield unless that feature alone is turned off.
+		if (
+			loader
+				.getExtensions()
+				.extensions.some(
+					({ path, sourceInfo }) =>
+						/^npm:pi-powerline-footer(?:@|$)/.test(sourceInfo.source) ||
+						/(?:^|[\\/])pi-powerline-footer[\\/]/.test(path),
+				)
+		) {
+			const config: unknown = Reflect.get(this.settingsManager.getSettings(), "powerline");
+			if (!config || typeof config !== "object" || !("welcome" in config) || config.welcome !== false)
+				return undefined;
+		}
+		return {
+			model: this.session.model?.name || this.session.model?.id || "Select a model",
+			provider: this.session.model?.provider ?? "",
+			context:
+				loader.getAgentsFiles().agentsFiles.length +
+				loader.getAppendSystemPromptSources().length +
+				(loader.getSystemPromptSource() ? 1 : 0),
+			skills: loader.getSkills().skills.length,
+			templates: this.session.promptTemplates.length,
+			tokens: Math.ceil(this.session.systemPrompt.length / 4),
+			customSessionDir: this.sessionManager.getCustomSessionDir(),
+		};
 	}
 
 	/** Startup header (logo, version, key hints). Hidden only by quietStartup: true. */
@@ -2715,6 +2767,7 @@ export class InteractiveMode {
 	}
 
 	private resetExtensionUI(): void {
+		this.joiStartup?.dispose();
 		if (this.extensionDialogs.length > 0) {
 			for (const dialog of this.extensionDialogs) {
 				dialog.component.dispose?.();
@@ -3376,6 +3429,10 @@ export class InteractiveMode {
 		// Global debug handler on TUI (works regardless of focus)
 		this.ui.onDebug = () => this.handleDebugCommand();
 		this.defaultEditor.onAction("app.model.select", () => this.showModelSelector());
+		if (agentEdition === "joi") {
+			this.defaultEditor.onAction("app.joi.llmSettings", () => void this.openJoiWeb("settings"));
+			this.defaultEditor.onAction("app.joi.harness", () => void this.openJoiWeb("harness"));
+		}
 		this.defaultEditor.onAction("app.tools.expand", () => this.toggleToolOutputExpansion());
 		this.defaultEditor.onAction("app.thinking.toggle", () => this.toggleThinkingBlockVisibility());
 		this.defaultEditor.onAction("app.editor.external", () => void this.handleOpenExternalEditor());
@@ -3466,6 +3523,24 @@ export class InteractiveMode {
 		this.showStatus("Startup is still in progress");
 	}
 
+	private async openJoiWeb(tab: "settings" | "harness"): Promise<void> {
+		let url: string;
+		try {
+			url = webUrl(await ensureWeb(canonicalRoot(this.runtimeHost.services.agentDir)));
+		} catch {
+			this.showError("Joi web is unavailable. Check the local background service and retry /web.");
+			return;
+		}
+		const onFailure = () =>
+			this.showError("Unable to open the system browser. Check your default browser and retry /web.");
+		try {
+			// webUrl carries the capability in the fragment. Keep the initial tab there too.
+			openBrowser(tab === "harness" ? `${url}&tab=harness` : url, onFailure);
+		} catch {
+			onFailure();
+		}
+	}
+
 	private setupEditorSubmitHandler(): void {
 		this.defaultEditor.onSubmit = async (text: string) => {
 			text = text.trim();
@@ -3474,21 +3549,7 @@ export class InteractiveMode {
 			// Handle commands
 			if (agentEdition === "joi" && text === "/web") {
 				this.editor.setText("");
-				let url: string;
-				try {
-					url = webUrl(await ensureWeb(canonicalRoot(this.runtimeHost.services.agentDir)));
-				} catch {
-					this.showError("Joi web is unavailable. Check the local background service and retry /web.");
-					return;
-				}
-				const onFailure = () =>
-					this.showError("Unable to open the system browser. Check your default browser and retry /web.");
-				try {
-					openBrowser(url, onFailure);
-				} catch {
-					onFailure();
-				}
-				return;
+				return this.openJoiWeb("settings");
 			}
 			if (text === "/settings") {
 				this.showSettingsSelector();
@@ -3706,6 +3767,7 @@ export class InteractiveMode {
 
 		switch (event.type) {
 			case "agent_start":
+				this.joiStartup?.dispose();
 				this.pendingTools.clear();
 				// Restore main escape handler if retry handler is still active
 				// (retry success event fires later, but we need main handler now)
@@ -7484,6 +7546,7 @@ export class InteractiveMode {
 	}
 
 	stop(fullscreenExitOutput = this.settingsManager.getFullscreenExitOutput()): void {
+		this.joiStartup?.dispose();
 		this.disposeActiveSelector();
 		if (this.settingsManager.getShowTerminalProgress()) {
 			this.ui.terminal.setProgress(false);

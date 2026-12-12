@@ -39,11 +39,13 @@ const joiModelNetworkAdditions = new Set([
 	"packages/coding-agent/test/joi/model-network-editor.test.ts",
 ]);
 const joiBrandingAdditions = new Set([
+	"packages/coding-agent/src/modes/interactive/components/joi-startup.ts",
 	"packages/coding-agent/src/joi/edition.ts",
 	"packages/coding-agent/test/joi/branding-web.test.ts",
 	"packages/coding-agent/test/joi/open-browser.test.ts",
 ]);
 const joiBrandingWiring = new Set([
+	"packages/coding-agent/src/core/keybindings.ts",
 	"packages/coding-agent/src/core/slash-commands.ts",
 	"packages/coding-agent/src/modes/interactive/components/first-time-setup.ts",
 	"packages/coding-agent/src/modes/interactive/components/pi-logo.ts",

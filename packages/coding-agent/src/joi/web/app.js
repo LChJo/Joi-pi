@@ -50,7 +50,11 @@ async function connectHarness() {
 }
 
 settingsTab.addEventListener("click", () => selectTab(false));
-harnessTab.addEventListener("click", () => { selectTab(true); if (!harnessConnected) void connectHarness(); });
+function showHarness() {
+	selectTab(true);
+	if (!harnessConnected) void connectHarness();
+}
+harnessTab.addEventListener("click", showHarness);
 harnessReload.addEventListener("click", connectHarness);
 
 async function request(path, options = {}) {
@@ -61,9 +65,10 @@ async function request(path, options = {}) {
 }
 
 async function load() {
-	const token = location.hash.slice(1);
+	const [token, tab] = location.hash.slice(1).split("&");
 	history.replaceState(null, "", "/");
 	if (token) await request("/api/session", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+	if (token && tab === "tab=harness") showHarness();
 	const identity = await request("/api/identity");
 	document.getElementById("identity-version").textContent = `${identity.package} · ${identity.version}`;
 	document.getElementById("identity-listener").textContent = `本机监听 · ${identity.listener}`;

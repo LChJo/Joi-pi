@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 import { Compile } from "typebox/compile";
 import { getAgentDir } from "../config.ts";
+import { agentEdition } from "../joi/edition.ts";
 import { stripBom } from "../utils/text.ts";
 import { isWSL } from "../utils/wsl.ts";
 import { KeybindingValueSchema } from "./key-id-schema.ts";
@@ -48,6 +49,19 @@ const APP_KEYBINDINGS = {
 		description: "Cycle to previous model",
 	},
 	"app.model.select": { defaultKeys: "ctrl+l", description: "Open model selector" },
+	// The launcher selects the edition after module loading, before keybinding resolution.
+	"app.joi.llmSettings": {
+		get defaultKeys(): KeyId[] {
+			return agentEdition === "joi" ? ["f1"] : [];
+		},
+		description: "Open Joi LLM settings",
+	},
+	"app.joi.harness": {
+		get defaultKeys(): KeyId[] {
+			return agentEdition === "joi" ? ["f2"] : [];
+		},
+		description: "Open the Joi Harness workspace",
+	},
 	"app.tools.expand": { defaultKeys: "ctrl+o", description: "Toggle tool output" },
 	"app.thinking.toggle": {
 		defaultKeys: "ctrl+t",

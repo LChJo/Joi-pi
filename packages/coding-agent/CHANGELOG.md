@@ -34,6 +34,7 @@
 - Joi's HarnessL3 tool process timeout now follows `--timeout-ms`, so a long source scan returns the CLI's own timeout envelope instead of being killed.
 - Joi starts a background HarnessL3 source capture after 45 seconds of idle time when the session has written files, and tells the agent to retrieve it with `request status` instead of scanning again.
 - Joi's HarnessL3 receipt summary now shows the pending count from projected receipts, model state, unattested gaps and the declared scope result, and renders a CLI wait-budget timeout as a running request.
+- Joi now shows a welcome panel with recent projects and a matching two-line header. F1 opens LLM settings and F2 opens the Harness workspace. The first key or paste goes directly to the editor. Set `REDUCE_MOTION=1` to skip the brief highlight.
 
 ### Fixed
 

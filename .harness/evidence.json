@@ -2,6 +2,54 @@
   "schemaVersion": 1,
   "evidence": [
     {
+      "id": "64f65bb0-5305-4a33-adc9-aa1ca210d6dc",
+      "kind": "source-code",
+      "claim": "The Joi edition supplies configurable F1 and F2 defaults when the editor resolves bindings. Pi leaves both unbound.",
+      "location": { "path": "packages/coding-agent/src/core/keybindings.ts" },
+      "hash": "1a7386b3fc553ade52fa7849b4aaa199991f01642ebd3fae8b5bc5f3b5033beb",
+      "observedAt": "2026-12-12T17:13:09.810Z"
+    },
+    {
+      "id": "7f3e21c2-0237-46f0-8b37-cecdfc775589",
+      "kind": "source-code",
+      "claim": "The Web script test verifies credential exchange and routing to the selected tab.",
+      "location": { "path": "packages/coding-agent/test/joi/model-network-editor.test.ts" },
+      "hash": "77ab84fc1d117da01798c5168a116e9abaeeb0e416c3959a848c312f02ad9fa4",
+      "observedAt": "2026-12-12T17:13:09.810Z"
+    },
+    {
+      "id": "0a996e9d-9051-4743-9b63-f7920c7aecae",
+      "kind": "source-code",
+      "claim": "InteractiveMode attaches the Joi header and conditionally shows a fresh-session welcome after extensions initialize. It yields to Powerline's enabled welcome, custom headers, active input and startup messages. The editor opens LLM settings and Harness with the same authenticated Web service as /web, retaining drafts.",
+      "location": { "path": "packages/coding-agent/src/modes/interactive/interactive-mode.ts" },
+      "hash": "cfb3ae17a5a2b7fc199f78bf6a34014f5b937508990735677a156741c078a83f",
+      "observedAt": "2026-12-12T17:13:09.810Z"
+    },
+    {
+      "id": "83533a8d-c197-484d-8c11-a8d9802bf5b8",
+      "kind": "source-code",
+      "claim": "JoiStartup presents a non-capturing, size-aware welcome with recent session headers and timed highlights. Editor input dismisses it without consuming the key. The footer reflects active Web keybindings.",
+      "location": { "path": "packages/coding-agent/src/modes/interactive/components/joi-startup.ts" },
+      "hash": "7de1b1423b232f829d22e3f841d680910d9c7e58437c21b7cc4ab601cb612b78",
+      "observedAt": "2026-12-12T17:13:09.810Z"
+    },
+    {
+      "id": "29cbc332-8d63-4217-bfe4-db99f26328bf",
+      "kind": "source-code",
+      "claim": "The two Joi marks share light and dark gradients, an amber dot and text fallback. The Pi edition retains its original mark.",
+      "location": { "path": "packages/coding-agent/src/modes/interactive/components/pi-logo.ts" },
+      "hash": "99966a168db8bfa035f60d6fd726a6d04e653210946f76b0e1bebacfe4750958",
+      "observedAt": "2026-12-12T16:30:29.053Z"
+    },
+    {
+      "id": "3e49bd5f-cac6-4a8f-ae82-cfce171e0f6a",
+      "kind": "source-code",
+      "claim": "Tests exercise both terminal modes, first input and paste, width, motion, timer disposal and Powerline coexistence. The editor test also verifies Web tab routing and draft preservation.",
+      "location": { "path": "packages/coding-agent/test/joi/branding-web.test.ts" },
+      "hash": "4a1e0a34ad3ea669788d4b18415d8cce8fc12e49d945e13bc3cc77fd0fa49fb9",
+      "observedAt": "2026-12-12T17:13:09.810Z"
+    },
+    {
       "id": "49abeb48-4174-45ef-b4bc-a28dbdde7abc",
       "kind": "source-code",
       "claim": "The package embeds the tracked HarnessL3 archive and installs locked production dependencies for this platform.",
@@ -100,10 +148,10 @@
     {
       "id": "5fd535e2-91fa-4b66-bcdb-d1e985a6177e",
       "kind": "source-code",
-      "claim": "The model network editor starts new custom networks in automatic protocol mode, detects on connection changes and waits before saving, prefers Responses fallback, shows detection state and preserves manual, preset and saved choices. Model capability defaults use catalog matches and server metadata; stale responses and manual choices are protected. The editor also marks one model as the startup default, submits it with the network list, and clears it when its target leaves the list.",
+      "claim": "The model network editor starts new custom networks in automatic protocol mode, detects on connection changes and waits before saving, prefers Responses fallback, shows detection state and preserves manual, preset and saved choices. Model capability defaults use catalog matches and server metadata; stale responses and manual choices are protected. The editor also marks one model as the startup default, submits it with the network list, and clears it when its target leaves the list. On authenticated launch the Web UI selects Harness for the harness fragment and otherwise shows the default settings page.",
       "location": { "path": "packages/coding-agent/src/joi/web/app.js" },
-      "hash": "fe2e8dbb57d78020d943cd5fea2b285ad3c88e0e34adaf4b21e97dbb0b0d7cd9",
-      "observedAt": "2026-12-10T04:26:53.000Z"
+      "hash": "00d9bd02a0f071366519f4ba764023679539eb4fb8b141cb9aa696c9b30bdaf4",
+      "observedAt": "2026-12-12T17:13:09.810Z"
     },
     {
       "id": "59be3b2c-7ada-4fbd-b175-89f16344fb60",

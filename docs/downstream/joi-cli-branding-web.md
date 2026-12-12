@@ -19,6 +19,18 @@ Joi 的 header 文本使用已有的 ANSI 颜色与 `Text` 换行布局；窄宽
 
 ## Edition 和命令调用链
 
+### Joi 欢迎页与紧凑页头（2026-12-13）
+
+按用户提供的两张截图重做 Joi 欢迎页和页头，统一字标与一次性扫光。新增 `src/modes/interactive/components/joi-startup.ts`，由 `InteractiveMode` 在新会话初始化完毕后挂载。输入直接送至编辑器，30 秒后自动关闭。紧凑页头保留展开帮助的配置键，展开后仍可查看全部快捷键。设置 `REDUCE_MOTION=1` 可关闭扫光。
+
+安装 pi-powerline-footer 时，在 Joi 的 settings.json 中将 `powerline.welcome` 设为 `false` 可单独关闭扩展欢迎页，保留扩展状态栏并启用 Joi 欢迎页。保留扩展默认欢迎页时 Joi 不叠加第二个浮层。`quietStartup` 为 `"header"` 时仅显示页头，为 `true` 时隐藏两者。
+
+最近项目按会话创建时间展示，最多读取 32 个近期目录和 12 份会话文件的前 8 KiB，只解析首行元数据。恢复会话、已有输入、启动消息、窗口小于 44 列或 15 行时跳过欢迎浮层。
+
+### 入口与命令
+
+欢迎页底部显示当前配置的 Web 快捷键。Joi 在编辑器中通过 `src/core/keybindings.ts` 注册 `app.joi.llmSettings`（默认 F1）和 `app.joi.harness`（默认 F2）。F1 与 `/web` 打开模型与设置，F2 通过同一个认证入口直接打开 HarnessL3。页面清除地址片段并完成认证后才请求工作台。两键保留当前输入，`/llm` 仍用于在终端选择模型。Pi 不绑定这两个默认键。
+
 `joi` 发行入口 `src/joi-cli.ts` → `runJoi(args)` → 解析 `--agent-dir` / 现有环境覆盖 / `~/.joi/agent`，规范化根 → `setAgentEdition("joi")` → 既有 `useJoiBuiltInExtensions()`、`ensureWeb(root)` → 原生 `main()`。
 
 直接使用原 Pi 入口不启用 Joi edition。原配置根优先级、原菜单数据和 Pi 数据均不迁移。
