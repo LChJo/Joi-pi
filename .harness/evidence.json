@@ -2,6 +2,38 @@
   "schemaVersion": 1,
   "evidence": [
     {
+      "id": "a07d54bf-92f9-4407-985d-7f495b47d794",
+      "kind": "source-code",
+      "claim": "ModelRuntime checks ownership before replacing a batch of native providers and returns one offline availability refresh.",
+      "location": { "path": "packages/coding-agent/src/core/model-runtime.ts" },
+      "hash": "020254e7eb760f6c646c68ccc887d6ef115fac8807771ad13a921ea837e0a345",
+      "observedAt": "2026-12-12T17:38:33.217Z"
+    },
+    {
+      "id": "56e8f2e6-1e3f-4ceb-b3e2-48f0ac786af9",
+      "kind": "source-code",
+      "claim": "The startup regression checks that the preferred network wins with another provider available, including after removing a network.",
+      "location": { "path": "packages/coding-agent/test/joi/model-network-runtime.test.ts" },
+      "hash": "d3530d822a0dde2d924afac973fc047a21223cc0309a476eb160445a2d704249",
+      "observedAt": "2026-12-12T17:38:33.217Z"
+    },
+    {
+      "id": "a964ccf4-7bb6-450c-a24b-50d0a878977a",
+      "kind": "source-code",
+      "claim": "ModelNetworkRuntime serializes refreshes and waits for the batch to finish before publishing its selection view.",
+      "location": { "path": "packages/coding-agent/src/joi/model-network-runtime.ts" },
+      "hash": "245c9a7330581c91be54107fa82f7f2e763cd6175470868a770e110139448fe9",
+      "observedAt": "2026-12-12T17:38:33.217Z"
+    },
+    {
+      "id": "76adc831-cfec-49bc-b877-8e47b371a98b",
+      "kind": "source-code",
+      "claim": "Joi session services share their model runtime with the network loader.",
+      "location": { "path": "packages/coding-agent/src/core/agent-session-services.ts" },
+      "hash": "ae4049f3dedad1101b848c451b45ce53497b26c45e1e32ea41f24d4c6d67abca",
+      "observedAt": "2026-12-12T17:38:33.217Z"
+    },
+    {
       "id": "64f65bb0-5305-4a33-adc9-aa1ca210d6dc",
       "kind": "source-code",
       "claim": "The Joi edition supplies configurable F1 and F2 defaults when the editor resolves bindings. Pi leaves both unbound.",

@@ -12,7 +12,7 @@ import { googleGenerativeAIApi } from "@earendil-works/pi-ai/api/google-generati
 import { openAICompletionsApi } from "@earendil-works/pi-ai/api/openai-completions.lazy";
 import { openAIResponsesApi } from "@earendil-works/pi-ai/api/openai-responses.lazy";
 import { builtinProviders } from "@earendil-works/pi-ai/providers/all";
-import type { ModelRegistry } from "../core/model-registry.ts";
+import type { ModelRuntime } from "../core/model-runtime.ts";
 import { modelNetworkHttpFetch } from "./model-network-http.ts";
 import {
 	loadModelNetworks,
@@ -74,14 +74,14 @@ export function modelNetworkPresets(): {
 /** Own one root's registrations in one agent registry; serialize refreshes and remove only providers this loader owns. */
 export class ModelNetworkRuntime {
 	private readonly root: string;
-	private readonly registry: ModelRegistry;
+	private readonly runtime: ModelRuntime;
 	private owned = new Map<string, Provider>();
 	private pending: Promise<unknown> = Promise.resolve();
 	private view: ModelNetworkView | undefined;
 
-	constructor(root: string, registry: ModelRegistry) {
+	constructor(root: string, runtime: ModelRuntime) {
 		this.root = root;
-		this.registry = registry;
+		this.runtime = runtime;
 	}
 
 	/** Reload private storage and refresh local Pi availability; never perform a model request or catalog network call. */
@@ -89,28 +89,14 @@ export class ModelNetworkRuntime {
 		const operation = this.pending.then(async () => {
 			const document = loadModelNetworks(this.root);
 			const providers = document.networks.map(createNetworkProvider);
-			const registered = new Set(this.registry.getRegisteredProviderIds());
-			for (const [id, provider] of this.owned) {
-				if (
-					this.registry.getRegisteredNativeProvider(id) !== provider ||
-					this.registry.getProvider(id) !== provider
-				)
-					throw new Error("A Joi network registration changed owner; refresh refused");
-			}
-			for (const provider of providers) {
-				if ((registered.has(provider.id) || this.registry.getProvider(provider.id)) && !this.owned.has(provider.id))
-					throw new Error("A Joi network provider identity is already registered");
-			}
 			const next = new Map(providers.map((provider) => [provider.id, provider]));
+			const refresh = this.runtime.replaceNativeProviders(this.owned, next);
 			this.view = undefined;
-			for (const id of this.owned.keys()) if (!next.has(id)) this.registry.unregisterProvider(id);
-			for (const provider of providers) this.registry.registerProvider(provider);
 			this.owned = next;
-			// Native registration schedules full refreshes; a final full pass settles their shared availability snapshot.
-			const refreshed = await this.registry.refresh({ allowNetwork: false });
+			const refreshed = await refresh;
 			if (refreshed.aborted || [...refreshed.errors.keys()].some((id) => next.has(id)))
 				throw new Error("Joi network availability refresh failed");
-			if (providers.some((provider) => this.registry.getProvider(provider.id) !== provider))
+			if (providers.some((provider) => this.runtime.getProvider(provider.id) !== provider))
 				throw new Error("A Joi network conflicts with another Pi model configuration");
 			this.view = modelNetworksView(this.root, document);
 			return this.view;
@@ -125,11 +111,11 @@ export class ModelNetworkRuntime {
 		if (
 			!this.view ||
 			!this.owned.has(id) ||
-			this.registry.getRegisteredNativeProvider(id) !== this.owned.get(id) ||
-			this.registry.getProvider(id) !== this.owned.get(id)
+			this.runtime.getRegisteredNativeProvider(id) !== this.owned.get(id) ||
+			this.runtime.getProvider(id) !== this.owned.get(id)
 		)
 			return undefined;
-		return this.registry.find(id, modelId);
+		return this.runtime.getModel(id, modelId);
 	}
 
 	/** Return the last successfully registered public snapshot, aligned with resolve(), for a CLI selector. */

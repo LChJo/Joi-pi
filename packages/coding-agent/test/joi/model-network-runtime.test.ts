@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getPackageDir } from "../../src/config.ts";
 import { AuthStorage } from "../../src/core/auth-storage.ts";
 import { ModelRegistry } from "../../src/core/model-registry.ts";
+import { findInitialModel } from "../../src/core/model-resolver.ts";
 import { ModelRuntime } from "../../src/core/model-runtime.ts";
 import { ModelNetworkRuntime, modelNetworkPresets, networkProviderId } from "../../src/joi/model-network-runtime.ts";
 import {
@@ -62,13 +63,46 @@ describe("Joi networks in the native Pi runtime", () => {
 		}
 		for (const path of roots.splice(0)) rmSync(path, { recursive: true, force: true });
 	});
+	it("settles each network batch before picking the initial model with another provider available", async () => {
+		const path = root();
+		const selection = { networkId: "preferred", modelId: "same/model" };
+		const preferred = network(selection.networkId);
+		await saveModelNetworks(path, {
+			...readModelNetworks(path),
+			networks: [network("other"), preferred],
+			default: selection,
+		});
+		const { native } = await runtime();
+		await native.setRuntimeApiKey("anthropic", "fixture-only");
+		const loader = new ModelNetworkRuntime(path, native);
+		const refresh = vi.spyOn(native, "refresh");
+		const checkDefault = async () => {
+			refresh.mockClear();
+			const view = await loader.refresh();
+			if (!view.default) throw new Error("Missing web default");
+			const { model } = await findInitialModel({
+				scopedModels: [],
+				isContinuing: false,
+				modelRuntime: native,
+				defaultProvider: networkProviderId(view.default.networkId),
+				defaultModelId: view.default.modelId,
+			});
+			expect(model?.provider).toBe("joi-network:preferred");
+			// A detached per-provider pass can invalidate the awaited availability check before it publishes.
+			expect(refresh).toHaveBeenCalledExactlyOnceWith({ allowNetwork: false });
+		};
+		await checkDefault();
+		await saveModelNetworks(path, { ...readModelNetworks(path), networks: [preferred] });
+		await checkDefault();
+		expect(native.getProvider("joi-network:other")).toBeUndefined();
+	});
 	it("registers every supported protocol, resolves identical model IDs by network, and keeps keys literal", async () => {
 		const path = root();
 		const networks = NETWORK_PROTOCOLS.map((api, index) => network(`network-${index}`, api));
 		networks.push(network("same-vendor-second"));
 		await saveModelNetworks(path, { ...readModelNetworks(path), networks });
 		const { native, registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const loader = new ModelNetworkRuntime(path, native);
 		await Promise.all([loader.refresh(), loader.refresh()]);
 		for (const entry of networks) {
 			const model = loader.resolve(entry.id, "same/model");
@@ -97,8 +131,8 @@ describe("Joi networks in the native Pi runtime", () => {
 		});
 		const path = root();
 		await saveModelNetworks(path, { ...readModelNetworks(path), networks: [network("faux-route")] });
-		const { native, registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const { native } = await runtime();
+		const loader = new ModelNetworkRuntime(path, native);
 		await loader.refresh();
 		const model = loader.resolve("faux-route", "same/model");
 		if (!model) throw new Error("Network model missing");
@@ -113,8 +147,8 @@ describe("Joi networks in the native Pi runtime", () => {
 	it("refreshes edits and deletions, preserves other providers, and rejects corrupt storage before mutation", async () => {
 		const path = root();
 		await saveModelNetworks(path, { ...readModelNetworks(path), networks: [network("editable")] });
-		const { registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const { native, registry } = await runtime();
+		const loader = new ModelNetworkRuntime(path, native);
 		await loader.refresh();
 		const oldBuiltin = registry.find("openai", registry.getProvider("openai")!.getModels()[0].id);
 		await saveModelNetworks(path, {
@@ -149,13 +183,13 @@ describe("Joi networks in the native Pi runtime", () => {
 			networks: [{ ...network("env"), auth: { kind: "env", variable: "JOI_NETWORK_MODULE_TEST_KEY" } }],
 		});
 		const { native, registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const loader = new ModelNetworkRuntime(path, native);
 		await loader.refresh();
 		expect(await native.getAuth("joi-network:env")).toMatchObject({ auth: { apiKey: "fake-env-only" } });
 		vi.stubEnv("JOI_NETWORK_MODULE_TEST_KEY", undefined);
 		await loader.refresh();
 		expect(await native.getAuth("joi-network:env")).toBeUndefined();
-		const other = new ModelNetworkRuntime(path, registry);
+		const other = new ModelNetworkRuntime(path, native);
 		await expect(other.refresh()).rejects.toThrow("already registered");
 		registry.registerProvider({ ...fauxProvider().provider, id: "joi-network:env" });
 		expect(loader.resolve("env", "same/model")).toBeUndefined();
@@ -166,8 +200,8 @@ describe("Joi networks in the native Pi runtime", () => {
 		async (api) => {
 			const path = root();
 			await saveModelNetworks(path, { ...readModelNetworks(path), networks: [network("wire", api)] });
-			const { native, registry } = await runtime();
-			const loader = new ModelNetworkRuntime(path, registry);
+			const { native } = await runtime();
+			const loader = new ModelNetworkRuntime(path, native);
 			await loader.refresh();
 			const model = loader.resolve("wire", "same/model");
 			if (!model) throw new Error("No fixture model");
@@ -249,8 +283,8 @@ describe("Joi networks in the native Pi runtime", () => {
 		const path = root();
 		const entry = { ...network("bearer", "anthropic-messages"), baseUrl: `http://127.0.0.1:${address.port}` };
 		await saveModelNetworks(path, { ...readModelNetworks(path), networks: [entry] });
-		const { native, registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const { native } = await runtime();
+		const loader = new ModelNetworkRuntime(path, native);
 		await loader.refresh();
 		const model = loader.resolve("bearer", "same/model");
 		if (!model) throw new Error("No fixture model");
@@ -274,8 +308,8 @@ describe("Joi networks in the native Pi runtime", () => {
 			...readModelNetworks(path),
 			networks: [network("rejected", "anthropic-messages")],
 		});
-		const { native, registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const { native } = await runtime();
+		const loader = new ModelNetworkRuntime(path, native);
 		await loader.refresh();
 		const model = loader.resolve("rejected", "same/model");
 		if (!model) throw new Error("No fixture model");
@@ -314,8 +348,8 @@ describe("Joi networks in the native Pi runtime", () => {
 			...readModelNetworks(path),
 			networks: [{ ...network("local"), baseUrl: `http://127.0.0.1:${address.port}/v1`, auth: { kind: "none" } }],
 		});
-		const { native, registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const { native } = await runtime();
+		const loader = new ModelNetworkRuntime(path, native);
 		await loader.refresh();
 		const model = loader.resolve("local", "same/model");
 		if (!model) throw new Error("No local model");
@@ -347,8 +381,8 @@ describe("Joi networks in the native Pi runtime", () => {
 		});
 		const saved = await saveModelNetworks(path, { ...readModelNetworks(path), networks });
 		expect(saved.networks).toHaveLength(5);
-		const { registry } = await runtime();
-		const loader = new ModelNetworkRuntime(path, registry);
+		const { native } = await runtime();
+		const loader = new ModelNetworkRuntime(path, native);
 		await loader.refresh();
 		for (const entry of networks) {
 			const model = loader.resolve(entry.id, entry.models[0].id);

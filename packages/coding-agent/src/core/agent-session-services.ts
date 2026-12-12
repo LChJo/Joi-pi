@@ -7,7 +7,6 @@ import { ModelNetworkRuntime, networkProviderId } from "../joi/model-network-run
 import { modelNetworkSelector } from "../joi/model-network-selector.ts";
 import { resolvePath } from "../utils/paths.ts";
 import type { SessionStartEvent, ToolDefinition } from "./extensions/index.ts";
-import { ModelRegistry } from "./model-registry.ts";
 import { ModelRuntime } from "./model-runtime.ts";
 import {
 	DefaultResourceLoader,
@@ -149,8 +148,7 @@ export async function createAgentSessionServices(
 			signal: options.modelRuntimeSignal,
 		}));
 	const settingsManager = options.settingsManager ?? SettingsManager.create(cwd, agentDir);
-	const networks =
-		agentEdition === "joi" ? new ModelNetworkRuntime(agentDir, new ModelRegistry(modelRuntime)) : undefined;
+	const networks = agentEdition === "joi" ? new ModelNetworkRuntime(agentDir, modelRuntime) : undefined;
 	const resourceLoader = new DefaultResourceLoader({
 		...(options.resourceLoaderOptions ?? {}),
 		...(agentEdition === "joi"

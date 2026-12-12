@@ -930,6 +930,32 @@ export class ModelRuntime implements Models {
 		return { aborted: result.aborted || (options.signal?.aborted ?? false), errors };
 	}
 
+	/** Replace one owner's native providers and publish availability in a single offline refresh. */
+	replaceNativeProviders(
+		previous: ReadonlyMap<string, Provider>,
+		next: ReadonlyMap<string, Provider>,
+	): Promise<ModelsRefreshResult> {
+		for (const [id, provider] of previous) {
+			if (this.nativeExtensionProviders.get(id) !== provider || this.getProvider(id) !== provider) {
+				throw new Error("A native provider registration changed owner; refresh refused");
+			}
+		}
+		for (const [id, provider] of next) {
+			if (!id.trim() || id !== provider.id) throw new Error("Invalid native provider id");
+			if (
+				!previous.has(id) &&
+				(this.nativeExtensionProviders.has(id) || this.extensionProviders.has(id) || this.getProvider(id))
+			) {
+				throw new Error("A native provider identity is already registered");
+			}
+		}
+		// Per-provider registration starts detached refreshes. A late one could supersede this batch's
+		// availability check while the caller is waiting to resolve the initial model.
+		for (const id of previous.keys()) if (!next.has(id)) this.nativeExtensionProviders.delete(id);
+		for (const [id, provider] of next) this.nativeExtensionProviders.set(id, provider);
+		return this.refresh({ allowNetwork: false });
+	}
+
 	registerNativeProvider(provider: Provider): void {
 		if (!provider.id.trim()) throw new Error("Provider id must not be empty.");
 		this.extensionProviders.delete(provider.id);

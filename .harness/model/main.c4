@@ -7,11 +7,11 @@ model {
   app = system "Joi-pi" {
     metadata {
       harness_id "2f0b79aa-a47b-4f2c-ae85-5c88828775f6"
-      brief "Monorepo boundary. Modeled scope: Joi interactive startup in packages/coding-agent/src/modes/interactive, native HarnessL3 integration, Joi transcript and task progress presentation, the shell call watchdog, and model network protocol and capability defaults in packages/coding-agent/src/joi, plus the built-in subagent extension in packages/coding-agent/src/extensions/subagent with its registration in packages/coding-agent/src/extensions/index.ts; the rest of the repo is not yet modeled."
+      brief "Monorepo boundary. Modeled scope: Joi interactive startup in packages/coding-agent/src/modes/interactive, native HarnessL3 integration, Joi transcript and task progress presentation, the shell call watchdog, and model network startup selection, protocol and capability defaults in packages/coding-agent/src/joi and src/core, plus the built-in subagent extension in packages/coding-agent/src/extensions/subagent with its registration in packages/coding-agent/src/extensions/index.ts; the rest of the repo is not yet modeled."
       source "human"
       status "unknown"
       evidence "none"
-      version "9"
+      version "10"
     }
     joiStartup = component "Joi interactive startup" {
       metadata {
@@ -93,6 +93,16 @@ model {
         version "1"
       }
     }
+    sessionModelSelection = component "Joi session model selection" {
+      metadata {
+        harness_id "4e0a6e7d-4735-4ce8-8121-4e2ad39efd6f"
+        brief "Joi session services register saved networks in one batch and await a single offline availability refresh before choosing the initial model. The loader verifies ownership and publishes the network view only after successful registration."
+        source "fact"
+        status "verified"
+        evidence "a07d54bf-92f9-4407-985d-7f495b47d794 56e8f2e6-1e3f-4ceb-b3e2-48f0ac786af9 a964ccf4-7bb6-450c-a24b-50d0a878977a 76adc831-cfec-49bc-b877-8e47b371a98b"
+        version "1"
+      }
+    }
     modelNetworkEditor = component "Joi model network editor" {
       metadata {
         harness_id "264abbc7-3edc-429d-8e33-12411c65c166"
@@ -167,6 +177,7 @@ views {
   }
   view modelCapabilityDefaults of app {
     include modelNetworkEditor
+    include sessionModelSelection
     include modelCapabilityDiscovery
   }
   view subagentDelegation of app {

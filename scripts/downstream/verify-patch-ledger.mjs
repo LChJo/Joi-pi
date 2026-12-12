@@ -52,7 +52,10 @@ const joiBrandingWiring = new Set([
 	"packages/coding-agent/src/modes/interactive/interactive-mode.ts",
 	"packages/coding-agent/src/utils/open-browser.ts",
 ]);
-const joiLlmWiring = new Set(["packages/coding-agent/src/core/agent-session-services.ts"]);
+const joiLlmWiring = new Set([
+	"packages/coding-agent/src/core/agent-session-services.ts",
+	"packages/coding-agent/src/core/model-runtime.ts",
+]);
 const joiReleaseAdditions = new Set([
 	".github/workflows/joi-release.yml",
 	"packages/coding-agent/src/joi/release.ts",

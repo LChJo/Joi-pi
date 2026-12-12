@@ -38,6 +38,7 @@
 
 ### Fixed
 
+- Fixed Joi sometimes starting a new session on a fallback model before the configured model network's credential check finished.
 - Fixed oversized Joi HarnessL3 sync and validation receipts filling the model context. Large pending-path lists and diagnostics now include bounded samples and a link to the complete receipt.
 - Kept Joi's Harness tool calls and results concise in both collapsed and expanded terminal views, without changing other tool renderers or model-facing receipts.
 - Fixed transient Joi HarnessL3 startup identity conflicts by retrying the original request once after the replacement service has time to publish its descriptor.
