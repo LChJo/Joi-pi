@@ -26,11 +26,11 @@ model {
     harnessRuntime = component "Harness runtime" {
       metadata {
         harness_id "850e8ddd-e402-4432-8eda-5026ab7f8f91"
-        brief "Uses the package synchronized from a clean HarnessL3 commit and verified independently of the source checkout. Runs the embedded HarnessL3 CLI with a Joi-owned data root and a filtered environment; derives the process timeout from --timeout-ms with a margin over the CLI wait budget, retries a pre-dispatch startup identity conflict once with the same request ID, reconciles exec timeouts through request status, accepts a caller-supplied request ID for detached background status captures, and validates loopback embed links."
+        brief "Uses the package synchronized from a clean HarnessL3 commit and verified independently of the source checkout. Coordinated local updates use the same archive for the standalone CLI, host runtime skills and embedded engine, with independent service identities. Runs the embedded HarnessL3 CLI with a Joi-owned data root and a filtered environment; derives the process timeout from --timeout-ms with a margin over the CLI wait budget, retries a pre-dispatch startup identity conflict once with the same request ID, reconciles exec timeouts through request status, accepts a caller-supplied request ID for detached background status captures, and validates loopback embed links."
         source "fact"
         status "verified"
-        evidence "70055c1b-64c8-46d9-aa1a-1cf9760b1e64 dcf62c95-70cd-4691-b095-2aa932303ad4 49abeb48-4174-45ef-b4bc-a28dbdde7abc"
-        version "4"
+        evidence "70055c1b-64c8-46d9-aa1a-1cf9760b1e64 dcf62c95-70cd-4691-b095-2aa932303ad4 49abeb48-4174-45ef-b4bc-a28dbdde7abc 2b359b4a-dba3-4ec8-b717-ace1e884bee6 afd3424a-7b39-4a4f-856a-9fb0b7821c9c"
+        version "5"
       }
     }
     quietTranscript = component "Joi quiet transcript" {

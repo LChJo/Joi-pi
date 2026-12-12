@@ -52,10 +52,18 @@
     {
       "id": "2b359b4a-dba3-4ec8-b717-ace1e884bee6",
       "kind": "document",
-      "claim": "Engine changes belong in the independent repository. Joi pins a verified package and limits Harness output reduction to Harness tools.",
+      "claim": "Joi pins one archive from the independent engine repository for the standalone CLI, runtime skills and embedded engine. Output reduction remains limited to Harness tools.",
       "location": { "path": "AGENTS.md" },
-      "hash": "54b54a6f814e153b24fa127dcfee39876e6349ea1bf247c067b1447dc27d803d",
-      "observedAt": "2026-12-12T14:15:41.308Z"
+      "hash": "1cba35bc9c32fcd68988c950854b18f6233306847d978e0453a93b715ca86459",
+      "observedAt": "2026-12-12T15:52:48.885Z"
+    },
+    {
+      "id": "afd3424a-7b39-4a4f-856a-9fb0b7821c9c",
+      "kind": "document",
+      "claim": "The update skill specifies commit order, isolated package checks, backups, installation and identity checks for both running services and runtime skill copies.",
+      "location": { "path": ".agents/skills/joi-harness-update/SKILL.md" },
+      "hash": "d81e893439a31f83eb5bb4d0a6811df4b129fd2333067de0feaf03c2361b3832",
+      "observedAt": "2026-12-12T15:52:48.885Z"
     },
     {
       "id": "f7afe0a7-89aa-45cf-889a-93b2662a424b",

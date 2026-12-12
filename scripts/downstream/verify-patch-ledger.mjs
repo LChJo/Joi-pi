@@ -103,6 +103,7 @@ const joiTranscriptWiring = new Set([
 const joiHarnessModelRecord = "docs/downstream/joi-harness-model.md";
 const joiHarnessModelAdditions = new Set([
 	joiHarnessModelRecord,
+	".agents/skills/joi-harness-update/SKILL.md",
 	".harness/project.json",
 	".harness/aliases.json",
 	".harness/evidence.json",
