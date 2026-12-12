@@ -162,8 +162,10 @@ For release preparation, publishing, verification, or recovery, load and follow 
 
 ## HarnessL3 Boundary
 
-- The HarnessL3 CLI (the `harnessl3` package: bin, build, docs/spec, including installed copies under node_modules) is read-only reference. Never edit, patch, regenerate or vendor-modify any of its code or contracts.
-- All Joi-side Harness behavior (auto-init, request shaping, receipt compaction, rendering) lives in `packages/coding-agent/src/joi/harness-workflow.ts` and `harness-runtime.ts`. Change those, not the CLI.
+- HarnessL3 source, tests, contracts and its project model belong to the independent HarnessL3 repository (default `../HarnessL3`, selectable via `JOI_HARNESS_SOURCE`). For requested engine changes work there under its own rules. Keep installed packages and generated archives read-only.
+- Keep Joi integration (auto-init, request shaping, receipt compaction and rendering) in `packages/coding-agent/src/joi/harness-workflow.ts` and `harness-runtime.ts`. Build and synchronization scripts live in `scripts/downstream/agent-edition/`.
+- With commit authorization, test and commit HarnessL3 first. From Joi run `npm run harness:sync` against its clean HEAD, then `npm run harness:check`, Joi checks and isolated package verification. Commit the generated archive and agent manifest together with the Joi changes. Include the Harness commit in the Joi commit message. Never commit, push, publish, replace global installations or restart user services implicitly.
+- Ordinary Joi builds, tests, packaging and CI use the tracked archive and its pinned SHA-256, commit, version and production lock. Only explicit synchronization may read the independent checkout. The same archive can update the standalone CLI with separate installation authorization. Keep standalone and embedded data roots separate.
 - Harness output reduction applies only to the Harness tools (`harness_l3`, `harness_ask_user`). Do not change other tools' rendering or output to achieve it.
 
 ## User Override

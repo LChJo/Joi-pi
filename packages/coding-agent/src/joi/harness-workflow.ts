@@ -1,5 +1,6 @@
 // Joi's native Harness workflow uses the real CLI with silent auto-init and native decision dialogs, not an external skill file.
 import { randomUUID } from "node:crypto";
+import { type FSWatcher, watch } from "node:fs";
 import { readFile, realpath, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
@@ -27,6 +28,7 @@ const operations = [
 	"task close",
 	"task show",
 	"request status",
+	"receipt show",
 	"context query",
 	"model validate",
 	"model maintain",
@@ -52,7 +54,7 @@ sync verify 的 request 使用 schemaVersion: 1（数字，可省略）、phaseI
 JSON 请求（task select 等）直接传 request 对象参数，工具自动落盘并对齐 requestId；不要自行写临时 JSON 文件。调用超时会自动改返回 request status 回执（details.timedOut），按回执跟踪原请求，不盲目重放写操作。需要用户决策时用 harness_ask_user；未回答不授权。修改源代码或长期文档后按实际范围维护项目模型及证据；阶段结束时执行一次 sync status / sync verify；有 pending 或冲突如实报告。任务真实完成或取消且同步状态已记录才 task close，不能因一条回复结束而关闭仍进行的任务。
 实际上下文和必要正文返回后调用 web open --no-open --task=<taskId>，原样输出返回的 cardMarkdown 一次。Joi /web 的 HarnessL3 子标签也能查看真实工作台。
 工具 args 使用 CLI 参数数组：带值选项使用 "--flag=value"，布尔开关只用 "--flag"，位置参数单独传入。不要把凭据混入参数、日志或任务标题。遵守用户授权和工作区边界。
-同步回执中的 pendingPathsOmitted 和 diagnosticsOmitted 表示列表仅含样本，不能据此声明已审阅全部范围。需要完整数据时，从 joiCompaction.fullOutputPath 按需分页读取原始回执，不重复调用同步操作获取同一列表。CLI 投影（projection.complete=false）时用 args: ["--full"] 取完整 pendingPaths；joiCompaction.fullOutputPath 只适用于 Joi 自己压缩的回执。
+同步回执中的 pendingPathsOmitted 和 diagnosticsOmitted 表示列表仅含样本，不能据此声明已审阅全部范围。Joi 压缩的回执从 joiCompaction.fullOutputPath 按需读取。CLI 投影（projection.complete=false）且 recovery.state=cached 时用 receipt show 读取原始回执，args: ["<原 requestId>","--hash=<projection.sha256>","--field=/data/result/pendingPaths","--offset=0"]，按 nextOffset 翻页，失败回执用 /error/details/result/pendingPaths。需要原始完整回执时用 --full 替代分页参数。缓存不可用时先查原 request status，不为展开列表重复执行同步操作。
 `;
 
 interface HarnessToolDetails {
@@ -183,6 +185,13 @@ function renderHarnessReceipt(
 	const message = receiptLine(usage ?? error?.message ?? (!envelope ? output : undefined), expanded ? 400 : 160);
 	if (message) lines.push(theme.fg(failed ? "error" : awaitingRequest ? "warning" : "muted", message));
 	const recovery = receiptRecord(errorDetails?.recovery);
+	if (error?.code === "SYNC_RACE" && recovery) {
+		const declared = receiptCount(receiptRecord(recovery.reviewScope), "pathsCount", "paths");
+		const cause = receiptLine(recovery.cause, 60);
+		const path = receiptLine(recovery.path, 140);
+		const conflict = [declared === undefined ? undefined : `${declared} declared paths`, cause, path].filter(Boolean);
+		if (conflict.length) lines.push(theme.fg("warning", conflict.join(" · ")));
+	}
 	const nextAction = receiptLine(recovery?.nextAction ?? errorDetails?.nextAction);
 	if (nextAction) lines.push(theme.fg("warning", `Recovery: ${nextAction}`));
 	if (expanded) {
@@ -419,24 +428,38 @@ export function harnessStartupSection(showListing: boolean): Text | undefined {
 	);
 }
 
-/** Tools whose successful run may have written workspace files. */
-const WRITE_TOOLS = new Set(["bash", "edit", "write"]);
+// This hint controls speculative work only. Explicit verification always checks current bytes.
+function readOnlyShell(args: unknown): boolean {
+	const command = receiptRecord(args)?.command;
+	if (typeof command !== "string" || /[\r\n;&|<>$`()]/.test(command)) return false;
+	return (
+		/^\s*(?:git\s+(?:status|log|diff|show|ls-files|rev-parse)|rg|grep|cat|ls|pwd|head|tail|Get-Content|Get-ChildItem)(?:\s|$)/i.test(
+			command,
+		) && !/\s--(?:output|pre|exec)(?:=|\s)/.test(command)
+	);
+}
 /** Idle time before a background source capture starts, and that capture's CLI wait budget. */
 const IDLE_CAPTURE_DELAY = 45_000;
 const IDLE_CAPTURE_WAIT = "600000";
 
 interface IdleCapture {
 	requestId: string;
-	/** Workspace write count when the capture started; later writes make its receipt stale. */
-	generation: number;
+	cwd: string;
 	done: boolean;
 }
 
 /** Install Joi's working, model-directed Harness lifecycle by default. */
 export function joiHarnessWorkflow(pi: ExtensionAPI): void {
-	let writes = 0;
+	let dirty = false;
 	let capture: IdleCapture | undefined;
 	let idle: NodeJS.Timeout | undefined;
+	let shellWatcher: FSWatcher | undefined;
+	const markDirty = () => {
+		dirty = true;
+		capture = undefined;
+		shellWatcher?.close();
+		shellWatcher = undefined;
+	};
 	const harnessCalls = new Map<string, { operation?: unknown; args?: unknown }>();
 	const cancelIdle = (): void => {
 		if (idle) {
@@ -446,8 +469,7 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 	};
 	const startCapture = async (cwd: string): Promise<void> => {
 		const requestId = randomUUID();
-		const generation = writes;
-		capture = { requestId, generation, done: false };
+		capture = { requestId, cwd, done: false };
 		try {
 			const result = await invokeHarness(
 				["sync", "status", `--timeout-ms=${IDLE_CAPTURE_WAIT}`, `--request-id=${requestId}`],
@@ -456,38 +478,65 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 			);
 			if (capture?.requestId !== requestId) return;
 			// A failed capture or a receipt that predates later writes is stale; the next idle point recaptures.
-			if (parseEnvelope(result.stdout)?.ok !== true || writes !== generation) {
+			const response = parseEnvelope(result.stdout);
+			const state = receiptRecord(receiptRecord(response?.data)?.result);
+			if (result.timedOut || response?.ok !== true || state?.scanPending !== false) {
 				capture = undefined;
 				return;
 			}
 			capture.done = true;
-			writes = 0;
+			dirty = false;
 		} catch {
 			if (capture?.requestId === requestId) capture = undefined;
 		}
 	};
-	pi.on("before_agent_start", (event) => {
+	pi.on("before_agent_start", (event, ctx) => {
+		cancelIdle();
 		event.systemPromptOptions.appendSystemPrompt += `\n${workflow}`;
-		if (capture) {
+		if (capture && capture.cwd === ctx.cwd) {
 			event.systemPromptOptions.appendSystemPrompt += `\n后台同步采集 requestId ${capture.requestId}（${capture.done ? "已完成" : "进行中"}）：需要当前同步状态时用 request status <requestId> 取回，不要为同一范围重新调用 sync status。\n`;
 		}
 	});
-	pi.on("tool_execution_start", (event) => {
+	pi.on("tool_execution_start", (event, ctx) => {
 		cancelIdle();
+		if (ctx.mode === "tui" && (event.toolName === "bash" || event.toolName === "powershell")) {
+			if (readOnlyShell(event.args) || shellWatcher || (dirty && !capture)) return;
+			// Only native recursive watches are cheap enough to start for a shell turn.
+			if (process.platform !== "win32" && process.platform !== "darwin") return markDirty();
+			try {
+				const watcher = watch(ctx.cwd, { recursive: true, persistent: false }, (_event, file) => {
+					if (shellWatcher === watcher && (!file || !/^\.git(?:[\\/]|$)/.test(file))) markDirty();
+				});
+				shellWatcher = watcher;
+				watcher.on("error", () => {
+					if (shellWatcher === watcher) markDirty();
+				});
+			} catch {
+				markDirty();
+			}
+			return;
+		}
 		if (event.toolName !== "harness_l3") return;
 		if (harnessCalls.size >= 64) harnessCalls.clear();
 		harnessCalls.set(event.toolCallId, event.args as { operation?: unknown; args?: unknown });
 	});
 	pi.on("tool_execution_end", (event) => {
-		if (WRITE_TOOLS.has(event.toolName) && !event.isError) writes++;
+		if ((event.toolName === "edit" || event.toolName === "write") && !event.isError) markDirty();
 		if (event.toolName !== "harness_l3") return;
 		const args = harnessCalls.get(event.toolCallId);
 		harnessCalls.delete(event.toolCallId);
 		if (event.isError || !args) return;
-		if (args.operation === "sync verify") writes = 0;
+		if (
+			(args.operation === "sync verify" || args.operation === "sync status") &&
+			Array.isArray(args.args) &&
+			!args.args.includes("--help")
+		) {
+			capture = undefined;
+			dirty = false;
+		}
 		if (
 			args.operation === "request status" &&
-			capture &&
+			capture?.done &&
 			Array.isArray(args.args) &&
 			args.args.includes(capture.requestId)
 		) {
@@ -495,8 +544,9 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 		}
 	});
 	pi.on("agent_settled", (event, ctx) => {
-		if (event.aborted || ctx.mode !== "tui" || writes === 0 || (capture && !capture.done) || !harnessAvailable())
-			return;
+		shellWatcher?.close();
+		shellWatcher = undefined;
+		if (event.aborted || ctx.mode !== "tui" || !dirty || capture || !harnessAvailable()) return;
 		cancelIdle();
 		idle = setTimeout(() => {
 			idle = undefined;
@@ -506,6 +556,9 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 	});
 	pi.on("session_shutdown", () => {
 		cancelIdle();
+		shellWatcher?.close();
+		shellWatcher = undefined;
+		dirty = false;
 		capture = undefined;
 		harnessCalls.clear();
 	});

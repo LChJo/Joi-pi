@@ -73,6 +73,7 @@ const joiTaskWorkflowAdditions = new Set([
 	joiTaskWorkflowRecord,
 	"packages/coding-agent/src/joi/task-workflow.ts",
 	"packages/coding-agent/test/joi/harness-render.test.ts",
+	"packages/coding-agent/test/joi/harness-idle.test.ts",
 	"packages/coding-agent/test/suite/joi-task-workflow.test.ts",
 ]);
 const joiTaskWorkflowWiring = new Set([

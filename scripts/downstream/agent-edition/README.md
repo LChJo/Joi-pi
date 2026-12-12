@@ -4,9 +4,9 @@
 
 从 agent.7 起，Joi 使用独立的 GitHub Release 更新渠道。版本号、主干 CI 和各平台发行包说明见 [Joi 发行与更新](../../../docs/downstream/joi-release.md)。下文记录的是 agent.4 及以前的发行历史。
 
-## agent.4：内置 HarnessL3（当前发行）
+## 内置 HarnessL3
 
-`@joi-pi/joi@1.7.0-agent.4` 将 HarnessL3 0.1.10 的 CLI、构建后的 Web 与生产依赖作为 npm bundled dependency 纳入同一个包。默认使用相邻的 `../HarnessL3` 源码；也可通过 `JOI_HARNESS_SOURCE` 显式选择实际源码目录。先在该目录运行 `npm run build`，再在本仓库运行 `npm run build:offline` 和 `verify-release.mjs <新证据目录>`。打包从 HarnessL3 锁文件执行 `npm ci --omit=dev --ignore-scripts`，可用 `JOI_HARNESS_NPM_CACHE` 指定 npm 缓存；不从全局命令定位运行组件。`UPSTREAM.json` 记录源码、锁与运行时指纹。当前需要 Node 24.12–24.x。
+日常编译和打包只需要此仓库。先执行 `npm run harness:check` 校验本目录的 `harnessl3.tgz`，再构建并验证实包。归档不含平台依赖，打包按其中的锁文件安装生产依赖。只有从独立仓库更新版本时才执行 `npm run harness:sync`。详见[同步流程](../../../docs/downstream/joi-release.md#同步-harnessl3)。
 
 安装后 `joi harness --help` 与 `joi harness serve status --json` 使用包内 CLI。内置组件数据为所选 Joi 配置根下的 `harnessl3/`，独立于系统 HarnessL3；不会迁移旧项目、历史或系统技能。`/web` 的 HarnessL3 子标签按需启动该服务；显式 `joi harness serve stop` 可停止它。隔离实包验证覆盖任务创建、上下文选择、存档技能原文、真实嵌入页面及任务交接。下面的 agent.1/agent.2 内容为历史配方与交接记录。
 

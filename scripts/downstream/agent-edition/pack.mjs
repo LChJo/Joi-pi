@@ -1,9 +1,10 @@
 // Stage a Joi-owned npm package from the repository's offline-built Node distribution.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { extractHarness } from "./harness.mjs";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const destination = resolve(process.argv[2] ?? join(root, ".artifacts", "joi-agent-package"));
@@ -25,28 +26,9 @@ function npm(args, cwd, options = {}) {
 		: execFileSync(process.platform === "win32" ? "npm.cmd" : "npm", args, { cwd, encoding: "utf8", maxBuffer: 32 * 1024 * 1024, shell: process.platform === "win32", ...options });
 }
 
-// Build input is the explicitly selected sibling checkout, not a global installation or registry package.
-const harnessSource = resolve(process.env.JOI_HARNESS_SOURCE ?? join(root, "..", "HarnessL3"));
-const harnessManifest = JSON.parse(readFileSync(join(harnessSource, "package.json"), "utf8"));
-const joiManifest = JSON.parse(readFileSync(join(destination, "package.json"), "utf8"));
-if (harnessManifest.name !== "harnessl3" || harnessManifest.version !== joiManifest.dependencies.harnessl3) throw new Error("Embedded HarnessL3 source identity mismatch");
-const info = JSON.parse(readFileSync(join(harnessSource, "build/build-info.json"), "utf8"));
-const actualDiff = execFileSync("git", ["-C", harnessSource, "diff", "--full-index", "--binary", "--no-ext-diff", "--no-color", "HEAD"]);
-const untracked = execFileSync("git", ["-C", harnessSource, "ls-files", "--others", "--exclude-standard"], { encoding: "utf8" }).trim();
-if (info.sourceCommit !== joiManifest.joiHarnessCommit || info.sourceDirty !== false || actualDiff.length !== 0 || untracked) throw new Error("HarnessL3 source must be a clean checkout of the pinned commit");
-const fingerprint = createHash("sha256");
-for (const directory of ["cli", "core", "service"]) {
-	for (const file of readdirSync(join(harnessSource, "build", directory)).filter(file => file.endsWith(".js")).sort()) {
-		fingerprint.update(`${directory}/${file}\0`);
-		fingerprint.update(readFileSync(join(harnessSource, "build", directory, file)));
-		fingerprint.update("\0");
-	}
-}
-if (info.packageVersion !== harnessManifest.version || info.runtimeHash !== fingerprint.digest("hex") || info.lockHash !== hash(join(harnessSource, "package-lock.json"))) throw new Error("HarnessL3 build or lock fingerprint mismatch; build HarnessL3 first");
-if (!existsSync(join(harnessSource, "build/web/index.html"))) throw new Error("Missing built HarnessL3 Web resources");
 const embedded = join(destination, "node_modules", "harnessl3");
-mkdirSync(embedded, { recursive: true });
-for (const path of [...harnessManifest.files, "package.json", "package-lock.json"]) cpSync(join(harnessSource, path), join(embedded, path), { recursive: true });
+const joiManifest = JSON.parse(readFileSync(join(destination, "package.json"), "utf8"));
+const info = extractHarness(embedded, joiManifest);
 // Install the reviewed production lock into the embedded package, then npm's bundleDependencies carries it into the single tgz.
 const dependencyCache = process.env.JOI_HARNESS_NPM_CACHE;
 npm(["ci", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund", ...(dependencyCache ? ["--cache", dependencyCache] : [])], embedded, { stdio: ["ignore", "ignore", "inherit"] });
@@ -54,7 +36,7 @@ writeFileSync(join(destination, "UPSTREAM.json"), JSON.stringify({
 	upstream: `Pi v${JSON.parse(readFileSync(join(source, "package.json"), "utf8")).version}`, head: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
 	uncommittedProductSlice: Boolean(execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], { cwd: root, encoding: "utf8" }).trim()), cliSha256: hash(join(destination, "dist/bundle/joi-cli.js")),
 	serverSha256: hash(join(destination, "dist/bundle/joi-server.js")),
-	harness: { version: harnessManifest.version, sourceCommit: info.sourceCommit, sourceDirty: info.sourceDirty, runtimeHash: info.runtimeHash, lockHash: info.lockHash, webSha256: hash(join(embedded, "build/web/index.html")) },
+	harness: { version: info.packageVersion, archiveSha256: joiManifest.joiHarnessSha256, sourceCommit: info.sourceCommit, sourceDirty: info.sourceDirty, runtimeHash: info.runtimeHash, lockHash: info.lockHash, webSha256: hash(join(embedded, "build/web/index.html")) },
 }, null, 2));
 const args = ["pack", "--ignore-scripts", "--json", "--pack-destination", destination];
 const output = npm(args, destination);

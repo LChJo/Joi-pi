@@ -21,7 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
-      harness: ${{ steps.version.outputs.harness }}
       build: ${{ steps.version.outputs.build }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -37,7 +36,6 @@ jobs:
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
           [[ "$harness" =~ ^[0-9a-f]{40}$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "harness=$harness" >> "$GITHUB_OUTPUT"
           # Published release identities are immutable; a draft can be rebuilt from its original commit.
           if gh release view "joi-v$version" --json isDraft --jq '.isDraft' > draft.txt 2>/dev/null && grep -qx false draft.txt; then
             echo "build=false" >> "$GITHUB_OUTPUT"
@@ -63,7 +61,6 @@ jobs:
       run:
         shell: bash
     env:
-      JOI_HARNESS_COMMIT: ${{ needs.version.outputs.harness }}
       JOI_RELEASE_ONLINE: '1'
       JOI_RELEASE_VERSION: ${{ needs.version.outputs.version }}
       JOI_RELEASE_PLATFORM: ${{ matrix.platform }}
@@ -74,13 +71,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Fetch the pinned Harness source outside the Joi check tree
-        env:
-          JOI_HARNESS_SOURCE: ${{ runner.temp }}/joi-harness-source
-        run: |
-          echo "JOI_HARNESS_SOURCE=$JOI_HARNESS_SOURCE" >> "$GITHUB_ENV"
-          git clone --no-checkout https://github.com/LChJo/HarnessL3.git "$JOI_HARNESS_SOURCE"
-          git -C "$JOI_HARNESS_SOURCE" checkout --detach "$JOI_HARNESS_COMMIT"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: 24.22.3
@@ -88,11 +78,8 @@ jobs:
           cache: npm
       - name: Verify the native runner architecture
         run: node -e 'if (`${process.platform}-${process.arch}` !== process.env.JOI_RELEASE_PLATFORM) throw Error("Wrong runner architecture")'
-      - name: Build the pinned Harness runtime
-        working-directory: ${{ runner.temp }}/joi-harness-source
-        run: |
-          npm ci --ignore-scripts
-          npm run build
+      - name: Verify the tracked Harness package
+        run: npm run harness:check
       - name: Install Joi dependencies
         run: npm ci --ignore-scripts
       - name: Verify the downstream patch ledger
@@ -105,7 +92,7 @@ jobs:
           git diff --exit-code
       - name: Run update and edition regression tests
         working-directory: packages/coding-agent
-        run: node ../../node_modules/vitest/dist/cli.js --run test/joi/release.test.ts test/joi/branding-web.test.ts test/joi/transcript.test.ts test/joi/harness-runtime.test.ts test/joi/harness-render.test.ts test/version-check.test.ts
+        run: node ../../node_modules/vitest/dist/cli.js --run test/joi/release.test.ts test/joi/branding-web.test.ts test/joi/transcript.test.ts test/joi/harness-runtime.test.ts test/joi/harness-render.test.ts test/joi/harness-idle.test.ts test/version-check.test.ts
       - name: Pack, install and smoke-test the actual release
         run: |
           mkdir -p .artifacts

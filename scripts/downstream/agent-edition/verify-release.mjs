@@ -44,7 +44,6 @@ Object.assign(environment, {
   HARNESS_PI_CLI: join(output, "external-cli-must-not-be-used"), HARNESSL3_HOME: join(output, "external-data-must-not-be-used"),
   npm_config_userconfig: join(output, "npmrc"), npm_config_globalconfig: join(output, "npm-globalrc"),
   npm_execpath: npmCli,
-  ...(process.env.JOI_HARNESS_SOURCE ? { JOI_HARNESS_SOURCE: process.env.JOI_HARNESS_SOURCE } : {}),
   ...(process.env.JOI_HARNESS_NPM_CACHE ? { JOI_HARNESS_NPM_CACHE: process.env.JOI_HARNESS_NPM_CACHE } : {}),
 });
 const records = [];
@@ -145,6 +144,11 @@ try {
   }
   const embedded = join(packageDir, "node_modules/harnessl3");
   const embeddedBuild = JSON.parse(readFileSync(join(embedded, "build/build-info.json"), "utf8"));
+  assert.equal(embeddedBuild.sourceCommit, manifest.joiHarnessCommit);
+  assert.equal(embeddedBuild.sourceDirty, false);
+  const provenance = JSON.parse(readFileSync(join(packageDir, "UPSTREAM.json"), "utf8")).harness;
+  assert.equal(provenance.archiveSha256, manifest.joiHarnessSha256);
+  assert.equal(provenance.runtimeHash, embeddedBuild.runtimeHash);
   const fixture = mkdtempSync(join(tmpdir(), "joi-embedded-harness-"));
   const harness = (name, args) => {
     const response = JSON.parse(run(`harness-${name}`, [entry, "--agent-dir", config, "harness", ...args, "--json", "--quiet-progress"], fixture));
@@ -184,7 +188,7 @@ try {
   writeFileSync(join(output, "package-readback.json"), JSON.stringify({
     name: installed.name, version: installed.version, tgz, sha256: hash(tgz), checkedFiles: packed[0].files.length, npmShebangNormalizations,
     packageDir, identity, assetsMatchInstalledBytes: true, dependencyVersions: installed.dependencies,
-    harness: { embedded: true, version: embeddedBuild.packageVersion, runtimeHash: embeddedBuild.runtimeHash, fixture, taskCyclePassed: true, embeddedWebPassed: true },
+    harness: { embedded: true, commit: embeddedBuild.sourceCommit, archiveSha256: manifest.joiHarnessSha256, version: embeddedBuild.packageVersion, runtimeHash: embeddedBuild.runtimeHash, fixture, taskCyclePassed: true, embeddedWebPassed: true },
     scope: "Isolated package smoke including embedded Harness task, skill, archive and Web lifecycle",
   }, null, 2));
 } catch (error) { failure = error.message; }

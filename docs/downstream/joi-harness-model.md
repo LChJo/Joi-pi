@@ -1,5 +1,7 @@
 # Joi Harness model and AGENTS boundary
 
+The 2026-12-12 owner instruction supersedes the original CLI read-only rule below. Engine work belongs in the independent HarnessL3 repository. The [sync procedure](joi-release.md#同步-harnessl3) builds its clean commit and tracks the verified package in Joi. Installed copies remain read-only. The scope of Joi tool rendering remains unchanged.
+
 Approved by the project owner on 2026-12-08: version the local `AGENTS.md` HarnessL3 Boundary section and the `.harness/` project model that the earlier task-workflow release record left uncommitted. This approval supersedes the "leave the local `AGENTS.md` edit and `.harness/` project model uncommitted" note in `joi-task-workflow-release.md` for exactly the paths below; it does not reopen any other upstream-owned file.
 
 The independent patch-ledger gate is extended to classify only these exact paths, and each ledger entry must reference this record:

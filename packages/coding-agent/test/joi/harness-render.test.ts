@@ -187,7 +187,12 @@ describe("Harness tool renderers", () => {
 								code: "SYNC_RACE",
 								message: "Source changed",
 								details: {
-									recovery: { nextAction: "refresh-review-and-submit-new-proof" },
+									recovery: {
+										nextAction: "refresh-review-and-submit-new-proof",
+										cause: "observation-changed",
+										path: "package.json",
+										reviewScope: { pathsCount: 9 },
+									},
 									result: {
 										scopeStatus: "failed",
 										scanPending: true,
@@ -210,6 +215,9 @@ describe("Harness tool renderers", () => {
 			const text = render("harness_l3", result, { operation: "sync verify" }, expanded);
 			expect(text).toContain("sync verify · SYNC_RACE");
 			expect(text).toContain("scope failed");
+			expect(text).toContain("9 declared paths");
+			expect(text).toContain("observation-changed");
+			expect(text).toContain("package.json");
 			expect(text).toContain("5880 pending paths");
 			expect(text).toContain("7 diagnostics");
 			expect(text).toContain("Source changed");
