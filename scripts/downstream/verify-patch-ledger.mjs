@@ -26,6 +26,14 @@ const joiAdditions = new Set([
 	"packages/coding-agent/test/suite/joi-agent.test.ts",
 ]);
 const joiWiring = new Set(["packages/coding-agent/src/config.ts"]);
+// GHSA-37g9-w4hg-h9qr requires matching workspace pins and one shared lockfile.
+const wsSecurityPins = new Set([
+	"apps/p2/package.json",
+	"apps/p3/package.json",
+	"apps/p4/package.json",
+	"packages/chord/package.json",
+	"package-lock.json",
+]);
 const joiModelNetworkAdditions = new Set([
 	"packages/coding-agent/src/joi/model-networks.ts",
 	"packages/coding-agent/src/joi/model-network-runtime.ts",
@@ -388,6 +396,7 @@ function classify(path, type) {
 	if (Object.hasOwn(protectedHashes, path)) return "exception";
 	if (type === "A" && joiAdditions.has(path)) return "addition";
 	if (type === "M" && joiWiring.has(path)) return "small";
+	if (type === "M" && wsSecurityPins.has(path)) return "small";
 	if (type === "A" && Object.hasOwn(pocFiles, path)) return "addition";
 	if (type === "A" && Object.hasOwn(ptyFiles, path)) return "addition";
 	if (type === "A" && Object.hasOwn(harnessFiles, path)) return "addition";

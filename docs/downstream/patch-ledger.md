@@ -1055,12 +1055,12 @@
     "ticket": "B-03",
     "path": "package.json",
     "type": "M",
-    "reason": "B-03 guard 入口及 owner 批准的 B-02 A0：既有 build:offline 前添加固定输入校验与水合，不改变 check",
+    "reason": "B-03 guard 入口及 owner 批准的 B-02 A0：既有 build:offline 前添加固定输入校验与水合，不改变 check。限定 Miniflare 使用已修复的 ws 8.23.2",
     "status": "delivered-not-DONE",
     "test": "docs/downstream/b03-evidence/tests.txt; npm run check:patch-ledger",
     "removal": "对应能力由上游替代且审计保留策略批准后，移除补丁并同步删除本条；B-35 首次重放前复审",
     "upstream": "v1.7.0 无本下游交付；候选 tag 由 B-35 重新核查",
-    "authorization": "本任务明确批准 CI 及最小 npm script"
+    "authorization": "本任务明确批准 CI 及最小 npm script，另批准 GHSA-37g9-w4hg-h9qr 安全修复"
   },
   {
     "id": "PATCH-089",
@@ -2024,7 +2024,13 @@
   {"id":"PATCH-749","ticket":"JOI-HARNESS-MODEL","path":".agents/skills/joi-harness-update/SKILL.md","type":"A","reason":"Document the requested coordinated local updates from one clean HarnessL3 commit","status":"implemented","test":"Validate the skill and verify both installed engine fingerprints against the pinned archive","removal":"Review when the separate HarnessL3 and Joi installations are retired","upstream":"Joi-specific update workflow","authorization":"docs/downstream/joi-harness-model.md"},
   {"id":"PATCH-750","ticket":"JOI-UI","path":"packages/coding-agent/src/modes/interactive/components/joi-startup.ts","type":"A","reason":"Match the Joi welcome and compact header with a brief startup animation","status":"implemented","test":"packages/coding-agent/test/joi/branding-web.test.ts","removal":"Review when upstream supports edition-specific startup surfaces","upstream":"Joi-only interactive startup","authorization":"docs/downstream/joi-cli-branding-web.md"},
   {"id":"PATCH-751","ticket":"JOI-UI","path":"packages/coding-agent/src/core/keybindings.ts","type":"M","reason":"Register configurable Joi-only shortcuts to open model settings and the Harness tab","status":"implemented","test":"packages/coding-agent/test/joi/branding-web.test.ts","removal":"Review when upstream supports edition-specific web shortcuts","upstream":"Joi-only Web UI","authorization":"docs/downstream/joi-cli-branding-web.md"},
-  {"id":"PATCH-752","ticket":"JOI-LLM","path":"packages/coding-agent/src/core/model-runtime.ts","type":"M","reason":"Apply Joi model network registrations in one awaited refresh before resolving the startup default","status":"implemented","test":"packages/coding-agent/test/joi/model-network-runtime.test.ts","removal":"Review when upstream supports awaited native provider batches","upstream":"Single-provider registration starts a detached availability refresh","authorization":"docs/downstream/joi-agent-implementation-report.md"}
+  {"id":"PATCH-752","ticket":"JOI-LLM","path":"packages/coding-agent/src/core/model-runtime.ts","type":"M","reason":"Apply Joi model network registrations in one awaited refresh before resolving the startup default","status":"implemented","test":"packages/coding-agent/test/joi/model-network-runtime.test.ts","removal":"Review when upstream supports awaited native provider batches","upstream":"Single-provider registration starts a detached availability refresh","authorization":"docs/downstream/joi-agent-implementation-report.md"},
+  {"id":"PATCH-753","ticket":"JOI-WS","path":"apps/p2/package.json","type":"M","reason":"Pin ws 8.23.2 for production WebSocket connections","status":"implemented","test":"npm audit --omit=dev --audit-level=moderate","removal":"Remove when the upstream baseline includes the ws fix","upstream":"v1.8.0 resolves ws 8.21.0","authorization":"Owner-approved npm audit fix for GHSA-37g9-w4hg-h9qr"},
+  {"id":"PATCH-754","ticket":"JOI-WS","path":"apps/p3/package.json","type":"M","reason":"Pin ws 8.23.2 for production WebSocket connections","status":"implemented","test":"npm audit --omit=dev --audit-level=moderate","removal":"Remove when the upstream baseline includes the ws fix","upstream":"v1.8.0 resolves ws 8.21.0","authorization":"Owner-approved npm audit fix for GHSA-37g9-w4hg-h9qr"},
+  {"id":"PATCH-755","ticket":"JOI-WS","path":"apps/p4/package.json","type":"M","reason":"Pin ws 8.23.2 for production WebSocket connections","status":"implemented","test":"npm audit --omit=dev --audit-level=moderate","removal":"Remove when the upstream baseline includes the ws fix","upstream":"v1.8.0 resolves ws 8.21.0","authorization":"Owner-approved npm audit fix for GHSA-37g9-w4hg-h9qr"},
+  {"id":"PATCH-756","ticket":"JOI-WS","path":"packages/chord/package.json","type":"M","reason":"Use the patched ws release in Chord tests","status":"implemented","test":"npm audit --omit=dev --audit-level=moderate","removal":"Remove when the upstream baseline includes the ws fix","upstream":"v1.8.0 resolves ws 8.21.0","authorization":"Owner-approved npm audit fix for GHSA-37g9-w4hg-h9qr"},
+  {"id":"PATCH-757","ticket":"JOI-WS","path":"package-lock.json","type":"M","reason":"Resolve all workspace ws consumers to the patched release","status":"implemented","test":"npm audit --omit=dev --audit-level=moderate","removal":"Remove when the upstream baseline includes the ws fix","upstream":"v1.8.0 resolves ws 8.21.0","authorization":"Owner-approved npm audit fix for GHSA-37g9-w4hg-h9qr"},
+  {"id":"PATCH-758","ticket":"JOI-WS","path":"packages/coding-agent/install-lock/package-lock.json","type":"M","reason":"Keep the coding agent installer on the patched ws release","status":"implemented","test":"npm run check:install-lock:coding-agent","removal":"Remove when the upstream baseline includes the ws fix","upstream":"v1.8.0 resolves ws 8.21.0","authorization":"Owner-approved npm audit fix for GHSA-37g9-w4hg-h9qr"}
 ]
 ```
 
