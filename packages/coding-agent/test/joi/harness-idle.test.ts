@@ -51,6 +51,20 @@ function workflow(cwd = process.cwd()) {
 	};
 }
 
+describe("Joi Harness completion guidance", () => {
+	it("keeps internal sync and closure out of user deliverables without hiding real blockers", () => {
+		const instructions = workflow().prompt();
+		expect(instructions).toContain("按用户要求的交付物和验收条件判断完成");
+		expect(instructions).toContain("不加入计划或 todo");
+		expect(instructions).toContain("不列为遗留、未完成或后续待办");
+		expect(instructions).toContain("不等待同步清零或 task close");
+		expect(instructions).toContain("用户明确要求检查或处理 Harness");
+		expect(instructions).toContain("实际阻碍交付或验收");
+		expect(instructions).not.toContain("有 pending 或冲突如实报告");
+		expect(instructions).not.toContain("另有 N 条 pending");
+	});
+});
+
 describe("Joi idle Harness captures", () => {
 	beforeEach(() => {
 		vi.useFakeTimers();
