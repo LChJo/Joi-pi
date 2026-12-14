@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed automatic retries when a gateway reports `The upstream model response was interrupted.`
+
 ## [1.8.0] - 2026-12-03
 
 ### Breaking Changes

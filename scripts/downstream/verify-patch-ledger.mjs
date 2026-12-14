@@ -26,6 +26,11 @@ const joiAdditions = new Set([
 	"packages/coding-agent/test/suite/joi-agent.test.ts",
 ]);
 const joiWiring = new Set(["packages/coding-agent/src/config.ts"]);
+const joiGatewayRetry = new Set([
+	"packages/ai/src/utils/retry.ts",
+	"packages/ai/test/retry.test.ts",
+	"packages/ai/CHANGELOG.md",
+]);
 // Exact manifest paths for the ws and minimatch security updates.
 const securityPins = new Set([
 	"apps/p2/package.json",
@@ -397,6 +402,7 @@ function classify(path, type) {
 	if (Object.hasOwn(protectedHashes, path)) return "exception";
 	if (type === "A" && joiAdditions.has(path)) return "addition";
 	if (type === "M" && joiWiring.has(path)) return "small";
+	if (type === "M" && joiGatewayRetry.has(path)) return "small";
 	if (type === "M" && securityPins.has(path)) return "small";
 	if (type === "A" && Object.hasOwn(pocFiles, path)) return "addition";
 	if (type === "A" && Object.hasOwn(ptyFiles, path)) return "addition";

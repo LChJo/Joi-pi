@@ -79,6 +79,7 @@ const RETRYABLE_PROVIDER_ERROR_PATTERN = buildProviderErrorPattern([
 	"upstream.?request.?failed",
 	"upstream_stream_read_error",
 	"stream was interrupted",
+	"upstream model response was interrupted(?:\\.|$)",
 	"http/?2 stream failed",
 	// e.g. "upstream_error: upstream SSE stream failed" (#12605).
 	"upstream.?sse.?stream.?failed",

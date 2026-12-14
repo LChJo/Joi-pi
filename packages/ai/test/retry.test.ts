@@ -133,6 +133,7 @@ describe("provider retry classification", () => {
 		"Upstream HTTP/2 stream failed",
 		// Regression for #12605.
 		"upstream_error: upstream SSE stream failed",
+		"The upstream model response was interrupted.",
 	])("matches gateway upstream failure wording: %s", (errorMessage) => {
 		expect(isRetryableAssistantError(fauxAssistantMessage("", { stopReason: "error", errorMessage }))).toBe(true);
 	});
@@ -277,6 +278,7 @@ describe("provider retry classification", () => {
 		"Validation error: unexpected Throttling error: prefix",
 		// A cancellation, usually the user's.
 		"The operation was aborted",
+		"The upstream model response was interrupted by the user.",
 		// Only Anthropic's internal error is retried, not other error types.
 		'{"type":"error","error":{"type":"invalid_request_error","message":"messages: at least one message is required"}}',
 		// A refusal ends the stream with a finish reason other than `error`.
