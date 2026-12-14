@@ -6,6 +6,12 @@
 
 - Added `registerToolCallAbort` to `AgentLoopConfig` and `Agent.abortToolCall(toolCallId)`. One running top-level tool call can be aborted without aborting the run; the run's own abort still reaches every call.
 
+## [1.10.0] - 2026-12-11
+
+## [1.9.1] - 2026-12-10
+
+## [1.9.0] - 2026-12-09
+
 ## [1.8.0] - 2026-12-03
 
 ## [1.7.0] - 2026-11-27

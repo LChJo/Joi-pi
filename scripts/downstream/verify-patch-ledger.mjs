@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const baseline = "867444aa64f64a5dd69efe74a620530fa5fd37ea";
+const baseline = "23b38e60d3506a7fefc2b31db65e680f4d7a8350";
 // Current IMPLEMENT authorization is confined to this product slice; historical bindings stay below.
 const joiAdditions = new Set([
 	"packages/coding-agent/src/joi-cli.ts",
@@ -34,7 +34,6 @@ const joiGatewayRetry = new Set([
 // Exact manifest paths for the ws and minimatch security updates.
 const securityPins = new Set([
 	"apps/p2/package.json",
-	"apps/p3/package.json",
 	"apps/p4/package.json",
 	"packages/chord/package.json",
 	"packages/coding-agent/package.json",
@@ -113,6 +112,11 @@ const joiUpgradeAdditions = new Set([
 	"packages/coding-agent/src/joi/transcript-groups.ts",
 	"packages/coding-agent/test/joi/transcript.test.ts",
 	"packages/coding-agent/test/joi/harness-runtime.test.ts",
+]);
+// Backport only the two Chord example fixes from upstream 7175d0663 until the next baseline.
+const chordExampleFixes = new Set([
+	"packages/chord/test/examples/39-browser-build/main.ts",
+	"packages/chord/test/examples/49-plugin-api/main.ts",
 ]);
 const joiTranscriptWiring = new Set([
 	"packages/coding-agent/src/modes/interactive/components/assistant-message.ts",
@@ -239,14 +243,14 @@ const revisionsV4 = [
 
 try {
 	const args = process.argv.slice(2);
-	let base = "baseline/v1.8.0";
+	let base = baseline;
 	let explain = false;
 	for (let i = 0; i < args.length; i++) {
 		if (args[i] === "--explain") explain = true;
 		else if (args[i] === "--base" && args[i + 1]) base = args[++i];
 		else throw new Error(`Unknown or incomplete argument: ${args[i]}`);
 	}
-	if (git("rev-parse", "--verify", `${base}^{commit}`).trim() !== baseline) throw new Error("Base must resolve to fixed v1.8.0 SHA; fetch baseline history/tags, do not reset the base");
+	if (git("rev-parse", "--verify", `${base}^{commit}`).trim() !== baseline) throw new Error("Base must resolve to fixed v1.10.0 SHA; fetch baseline history/tags, do not reset the base");
 	const errors = [];
 	const bindings = jsonBlock("docs/downstream/b03-exception.md");
 	if (Object.keys(bindings).length !== 9) errors.push("Exception record must contain exactly nine bindings");
@@ -345,6 +349,7 @@ try {
 		if ((joiReleaseAdditions.has(path) || joiReleaseWiring.has(path)) && entry?.authorization !== "docs/downstream/joi-release.md") errors.push(`Missing Joi release authorization reference: ${path}`);
 		if ((joiTaskWorkflowAdditions.has(path) || joiTaskWorkflowWiring.has(path)) && entry?.authorization !== joiTaskWorkflowRecord) errors.push(`Missing Joi task workflow authorization reference: ${path}`);
 		if ((joiUpgradeAdditions.has(path) || joiTranscriptWiring.has(path)) && entry?.authorization !== joiUpgradeRecord) errors.push(`Missing Joi upgrade authorization reference: ${path}`);
+		if (chordExampleFixes.has(path) && entry?.authorization !== "docs/downstream/joi-v1.10.0-upgrade.md") errors.push(`Missing Chord example backport reference: ${path}`);
 		if ((joiHarnessModelAdditions.has(path) || joiHarnessModelWiring.has(path)) && entry?.authorization !== joiHarnessModelRecord) errors.push(`Missing Joi harness model authorization reference: ${path}`);
 		if (joiReadmeWiring.has(path) && entry?.authorization !== joiReadmeRecord) errors.push(`Missing Joi README authorization reference: ${path}`);
 		if ((joiSubagentAdditions.has(path) || joiSubagentWiring.has(path) || joiSubagentRemovals.has(path)) && entry?.authorization !== joiSubagentRecord) errors.push(`Missing Joi subagent authorization reference: ${path}`);
@@ -404,6 +409,7 @@ function classify(path, type) {
 	if (type === "M" && joiWiring.has(path)) return "small";
 	if (type === "M" && joiGatewayRetry.has(path)) return "small";
 	if (type === "M" && securityPins.has(path)) return "small";
+	if (type === "M" && chordExampleFixes.has(path)) return "small";
 	if (type === "A" && Object.hasOwn(pocFiles, path)) return "addition";
 	if (type === "A" && Object.hasOwn(ptyFiles, path)) return "addition";
 	if (type === "A" && Object.hasOwn(harnessFiles, path)) return "addition";
