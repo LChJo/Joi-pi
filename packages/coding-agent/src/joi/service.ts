@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSyn
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import lockfile from "proper-lockfile";
-import { getJoiServerPath, VERSION } from "../config.ts";
+import { getJoiServerPath, isJoiSdk, VERSION } from "../config.ts";
 
 export interface WebDescriptor {
 	protocol: "joi-web-v1";
@@ -31,7 +31,8 @@ export function rootIdentity(root: string): string {
 }
 
 export function serviceDirectory(root: string): string {
-	return join(root, "joi-web");
+	// The independently versioned SDK cannot authenticate a CLI descriptor with its own VERSION.
+	return join(root, isJoiSdk ? "joi-sdk-web" : "joi-web");
 }
 
 /** Return a local bootstrap URL; the capability is never part of an HTTP URL query or server log. */
@@ -154,7 +155,9 @@ export async function ensureWeb(root: string): Promise<WebDescriptor> {
 		const existing = await inspectWeb(root);
 		if (existing) return existing;
 		const instanceId = randomUUID();
-		const child = spawn(process.execPath, [...process.execArgv, getJoiServerPath(), root, instanceId], {
+		// Leave the SDK host's --eval, --test and loader arguments in the host process.
+		const args = isJoiSdk ? [] : process.execArgv;
+		const child = spawn(process.execPath, [...args, getJoiServerPath(), root, instanceId], {
 			cwd: root,
 			detached: true,
 			windowsHide: true,

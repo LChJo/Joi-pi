@@ -7,6 +7,8 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execNpmSync } from "../../npm-command.mjs";
+import { extractHarness } from "../agent-edition/harness.mjs";
+import joi from "../agent-edition/package.json" with { type: "json" };
 import sdk from "./version.json" with { type: "json" };
 
 const { version } = sdk;
@@ -75,10 +77,14 @@ function stagePackage(source, stage, name) {
 		manifest.peerDependencies[`@joi-pi/${sibling}`] = version;
 	}
 	if (name === "pi-coding-agent") {
-		manifest.description = "Joi coding agent SDK with tools and session management";
+		manifest.description = "Joi coding agent SDK with built-in workflows and embedded HarnessL3";
+		manifest.main = "./dist/joi/sdk.js";
+		manifest.types = "./dist/joi/sdk.d.ts";
+		manifest.exports["."] = { types: manifest.types, import: manifest.main };
 		manifest.exports["./rpc-entry"].import = "./dist/rpc-entry.js";
 	}
 	mkdirSync(stage);
+	if (name === "pi-coding-agent") stageHarness(stage, manifest);
 	for (const file of manifest.files) {
 		const path = join(source, file);
 		if (file === "README.md" || !existsSync(path)) continue;
@@ -100,6 +106,31 @@ function stagePackage(source, stage, name) {
 	}
 }
 
+function stageHarness(stage, manifest) {
+	const embedded = join(stage, "node_modules", "harnessl3");
+	const info = extractHarness(embedded, joi);
+	manifest.dependencies.harnessl3 = info.packageVersion;
+	manifest.bundleDependencies = ["harnessl3"];
+	manifest.joiHarnessCommit = info.sourceCommit;
+	manifest.joiHarnessSha256 = joi.joiHarnessSha256;
+	manifest.engines = joi.engines;
+	// Keep the JS runtime in the tarball. npm selects the consumer's native bindings,
+	// not those of the build machine, from the same reviewed production lock.
+	const lock = JSON.parse(readFileSync(join(embedded, "package-lock.json"), "utf8"));
+	manifest.optionalDependencies ??= {};
+	for (const [path, entry] of Object.entries(lock.packages)) {
+		if (entry.dev || !entry.optional) continue;
+		assert(entry.os || entry.cpu, path);
+		assert.match(path, /^node_modules\/(?:@[^/]+\/)?[^/]+$/);
+		const name = path.slice("node_modules/".length);
+		assert(!Object.hasOwn(manifest.optionalDependencies, name));
+		manifest.optionalDependencies[name] = entry.version;
+	}
+	execNpmSync(["ci", "--omit=dev", "--omit=optional", "--ignore-scripts", "--prefer-offline", "--no-audit", "--no-fund"], {
+		cwd: embedded, stdio: "inherit",
+	});
+}
+
 function sdkModule(path, text, upstream) {
 	// Include type augmentations, lazy imports and subpaths. Keep Pi aliases for existing extensions.
 	let result = text.replace(/^\/\/# sourceMappingURL=.*$/gm, "")
@@ -111,6 +142,10 @@ function sdkModule(path, text, upstream) {
 	}
 	if (path === "utils/version.js" || path === "utils/version.d.ts") {
 		result = result.replace(`PI_AI_VERSION = "${upstream}"`, `PI_AI_VERSION = "${version}"`);
+	}
+	if (path === "rpc-entry.js") {
+		result = result.replace('import { main } from "./main.js";', 'import { runJoi as main } from "./joi/launcher.js";');
+		assert(result.includes("runJoi as main"));
 	}
 	// NodeNext checks declarations too. Catalog JSON is only used in typeof queries,
 	// and Node's path type is not named PlatformPath across all @types/node releases.
@@ -142,6 +177,10 @@ function verifyConsumer(cwd, archives) {
 	}));
 	execNpmSync(["install", "--ignore-scripts", "--prefer-offline", "--no-audit", "--no-fund", ...archives], { cwd, stdio: "inherit" });
 	const lock = JSON.parse(readFileSync(join(cwd, "package-lock.json"), "utf8"));
+	const embedded = join(cwd, "node_modules/@joi-pi/pi-coding-agent/node_modules/harnessl3");
+	const build = JSON.parse(readFileSync(join(embedded, "build/build-info.json"), "utf8"));
+	assert.equal(build.sourceCommit, joi.joiHarnessCommit);
+	assert.equal(build.packageVersion, joi.dependencies.harnessl3);
 	for (const name of packages.values()) {
 		const installed = Object.keys(lock.packages).filter((path) =>
 			path.endsWith(`node_modules/@earendil-works/${name}`) || path.endsWith(`node_modules/@joi-pi/${name}`));
@@ -151,7 +190,7 @@ function verifyConsumer(cwd, archives) {
 	cpSync(new URL("consumer.mts", import.meta.url), join(cwd, "consumer.mts"));
 	execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "--noEmit", "--strict",
 		"--target", "es2023", "--module", "nodenext", "--types", "node", "consumer.mts"], { cwd, stdio: "inherit" });
-	execFileSync(process.execPath, ["consumer.mts", version], {
+	execFileSync(process.execPath, ["consumer.mts", version, build.runtimeHash], {
 		cwd, stdio: "inherit", env: { ...process.env, PI_OFFLINE: "1", PI_CODING_AGENT_DIR: join(cwd, "profile") },
 	});
 }

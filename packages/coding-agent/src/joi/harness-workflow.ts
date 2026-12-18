@@ -450,7 +450,7 @@ interface IdleCapture {
 }
 
 /** Install Joi's working, model-directed Harness lifecycle by default. */
-export function joiHarnessWorkflow(pi: ExtensionAPI): void {
+export function joiHarnessWorkflow(pi: ExtensionAPI, agentDir = getAgentDir()): void {
 	let dirty = false;
 	let capture: IdleCapture | undefined;
 	let idle: NodeJS.Timeout | undefined;
@@ -475,7 +475,7 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 			const result = await invokeHarness(
 				["sync", "status", `--timeout-ms=${IDLE_CAPTURE_WAIT}`, `--request-id=${requestId}`],
 				cwd,
-				getAgentDir(),
+				agentDir,
 			);
 			if (capture?.requestId !== requestId) return;
 			// A failed capture or a receipt that predates later writes is stale; the next idle point recaptures.
@@ -716,16 +716,16 @@ export function joiHarnessWorkflow(pi: ExtensionAPI): void {
 				...(operation === "web open" && !args.includes("--no-open") ? ["--no-open"] : []),
 			];
 			try {
-				let result = await invokeHarness(operationArgs, ctx.cwd, getAgentDir(), signal);
+				let result = await invokeHarness(operationArgs, ctx.cwd, agentDir, signal);
 				const setup =
 					!result.timedOut && !help && operation !== "init" && operation !== "worktree register"
 						? await onboardingCommand(result.stdout, ctx.cwd)
 						: undefined;
 				if (setup) {
-					const initialized = await invokeHarness(setup, ctx.cwd, getAgentDir(), signal);
+					const initialized = await invokeHarness(setup, ctx.cwd, agentDir, signal);
 					result =
 						!initialized.timedOut && initialized.exitCode === 0 && parseEnvelope(initialized.stdout)?.ok === true
-							? await invokeHarness(operationArgs, ctx.cwd, getAgentDir(), signal)
+							? await invokeHarness(operationArgs, ctx.cwd, agentDir, signal)
 							: initialized;
 				}
 				const receipt = await compactReceipt(result.stdout, operation, ignoredTaskArgument);

@@ -2,7 +2,7 @@
 
 Joi 的发行仓库为 [LChJo/Joi-pi](https://github.com/LChJo/Joi-pi)。Pi 的发行脚本、版本 API 和 npm 包不参与 Joi 自身更新。
 
-[Joi SDK](joi-sdk.md) 使用独立版本号和 `Joi SDK release` 工作流。三个库以 `joi-sdk-v<version>` 标签一起发布，保留 CLI 的 latest 标记。本文其余步骤仅适用于 CLI。
+[Joi SDK](joi-sdk.md) 使用独立版本号和 `Joi SDK release` 工作流。三个库以 `joi-sdk-v<version>` 标签一起发布，保留 CLI 的 latest 标记。`pi-coding-agent` 通过 `src/joi/sdk.ts` 默认启动 Joi 工作流和配置服务，与 CLI 共用同一份锁定的 HarnessL3 归档。本文其余步骤仅适用于 CLI。
 
 ## 发布新版
 

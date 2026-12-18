@@ -20,7 +20,7 @@ import type { AgentToolResult, ThinkingLevel } from "@earendil-works/pi-agent-co
 import type { Message } from "@earendil-works/pi-ai";
 import { Container, Markdown, Spacer, Text } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
-import { CONFIG_DIR_NAME, getAgentDir } from "../../config.ts";
+import { CONFIG_DIR_NAME, getAgentDir, getPackageDir, isJoiSdk } from "../../config.ts";
 import { StringEnum } from "../../core/extensions/pi-ai-extension-view.ts";
 import type { ExtensionAPI } from "../../core/extensions/types.ts";
 import { parseCommandArgs, substituteArgs } from "../../core/prompt-templates.ts";
@@ -286,6 +286,7 @@ async function writePromptToTempFile(agentName: string, prompt: string): Promise
 type OnUpdateCallback = (partial: AgentToolResult<SubagentDetails>) => void;
 
 interface DispatchDefaults {
+	agentDir: string;
 	model?: string;
 	thinkingLevel?: ThinkingLevel;
 }
@@ -302,9 +303,15 @@ interface ResolvedAgent {
 	cwd: string;
 }
 
-function resolveAgent(defaultCwd: string, scope: AgentScope, name: string, cwd?: string): ResolvedAgent {
+function resolveAgent(
+	defaultCwd: string,
+	scope: AgentScope,
+	agentDir: string,
+	name: string,
+	cwd?: string,
+): ResolvedAgent {
 	const effectiveCwd = path.resolve(defaultCwd, cwd ?? ".");
-	const discovery = discoverAgents(effectiveCwd, scope);
+	const discovery = discoverAgents(effectiveCwd, scope, agentDir);
 	return {
 		agent: discovery.agents.find((candidate) => candidate.name === name),
 		available: discovery.agents,
@@ -361,6 +368,7 @@ async function runSingleAgent(
 	}
 
 	const args: string[] = ["--mode", "json", "-p", "--no-session"];
+	if (isJoiSdk) args.push("--agent-dir", dispatchDefaults.agentDir);
 	const inheritsDispatchConfig = !agent.model;
 	const model = agent.model ?? dispatchDefaults.model;
 	if (model) args.push("--model", model);
@@ -409,7 +417,8 @@ async function runSingleAgent(
 		emitUpdate();
 		let wasAborted = false;
 		const outcome = await new Promise<ProcessOutcome>((resolve) => {
-			const currentScript = process.argv[1];
+			// In an SDK host argv[1] is the consuming application, not an agent CLI.
+			const currentScript = isJoiSdk ? path.join(getPackageDir(), "dist", "joi-cli.js") : process.argv[1];
 			const invocation = resolvePiInvocation(args, {
 				script: currentScript,
 				scriptExists: currentScript !== undefined && fs.existsSync(currentScript),
@@ -585,7 +594,7 @@ const SubagentParams = Type.Object({
 	cwd: Type.Optional(Type.String({ description: "Working directory for the agent process (single mode)" })),
 });
 
-export default function (pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI, agentDir = getAgentDir()) {
 	// Tool execute results cannot set runtime error state directly, so patch it through the result hook.
 	pi.on("tool_result", (event) => {
 		if (event.toolName !== "subagent") return;
@@ -617,7 +626,7 @@ export default function (pi: ExtensionAPI) {
 			"Delegate tasks to specialized subagents with isolated context.",
 			"Modes: single (agent + task), parallel (tasks array), chain (sequential with {previous} placeholder).",
 			"The built-in agents scout, planner, reviewer and worker are always available; a user or project agent with the same name overrides one.",
-			`Default agent scope is "user" (from ${path.join(getAgentDir(), "agents")}).`,
+			`Default agent scope is "user" (from ${path.join(agentDir, "agents")}).`,
 			`To enable project-local agents in ${CONFIG_DIR_NAME}/agents, set agentScope: "both" (or "project").`,
 		].join(" "),
 		parameters: SubagentParams,
@@ -625,10 +634,11 @@ export default function (pi: ExtensionAPI) {
 		async execute(_toolCallId, params, signal, onUpdate, ctx) {
 			const agentScope: AgentScope = params.agentScope ?? "user";
 			const dispatchDefaults: DispatchDefaults = {
+				agentDir,
 				model: ctx.model ? `${ctx.model.provider}/${ctx.model.id}` : undefined,
 				thinkingLevel: ctx.thinkingLevel,
 			};
-			const discovery = discoverAgents(ctx.cwd, agentScope);
+			const discovery = discoverAgents(ctx.cwd, agentScope, agentDir);
 			const agents = discovery.agents;
 			const confirmProjectAgents = params.confirmProjectAgents ?? true;
 
@@ -659,12 +669,14 @@ export default function (pi: ExtensionAPI) {
 			}
 
 			const resolvedChain = (params.chain ?? []).map((step) =>
-				resolveAgent(ctx.cwd, agentScope, step.agent, step.cwd),
+				resolveAgent(ctx.cwd, agentScope, agentDir, step.agent, step.cwd),
 			);
 			const resolvedTasks = (params.tasks ?? []).map((task) =>
-				resolveAgent(ctx.cwd, agentScope, task.agent, task.cwd),
+				resolveAgent(ctx.cwd, agentScope, agentDir, task.agent, task.cwd),
 			);
-			const resolvedSingle = params.agent ? resolveAgent(ctx.cwd, agentScope, params.agent, params.cwd) : undefined;
+			const resolvedSingle = params.agent
+				? resolveAgent(ctx.cwd, agentScope, agentDir, params.agent, params.cwd)
+				: undefined;
 
 			if ((agentScope === "project" || agentScope === "both") && confirmProjectAgents && ctx.hasUI) {
 				let selectedAgents: ResolvedAgent[] = [];

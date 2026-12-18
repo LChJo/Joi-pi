@@ -620,6 +620,7 @@ try {
 
 const piConfigName: string | undefined = pkg.piConfig?.name;
 export const PACKAGE_NAME: string = pkg.name || "@earendil-works/pi-coding-agent";
+export const isJoiSdk = PACKAGE_NAME === "@joi-pi/pi-coding-agent";
 export const APP_NAME: string = piConfigName || "pi";
 export const APP_TITLE: string = piConfigName ? APP_NAME : "π";
 export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".pi";
@@ -654,7 +655,7 @@ export function getShareViewerUrl(gistId: string): string {
  * reads both. Do not cache the result at module load (see above).
  */
 export function getAgentDir(): string {
-	const envDir = process.env[ENV_AGENT_DIR];
+	const envDir = process.env[ENV_AGENT_DIR] ?? (isJoiSdk ? process.env.JOI_CODING_AGENT_DIR : undefined);
 	if (envDir) {
 		return expandTildePath(envDir);
 	}
@@ -667,7 +668,7 @@ export function usesDefaultAgentDir(): boolean {
 }
 
 function getHomeAgentDir(): string {
-	return join(homedir(), CONFIG_DIR_NAME, "agent");
+	return join(homedir(), isJoiSdk ? ".joi" : CONFIG_DIR_NAME, "agent");
 }
 
 /** Get path to user's custom themes directory */

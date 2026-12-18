@@ -2,7 +2,7 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { applyAgentDirArg } from "../cli/agent-dir-arg.ts";
-import { ENV_AGENT_DIR } from "../config.ts";
+import { ENV_AGENT_DIR, isJoiSdk } from "../config.ts";
 import { useJoiBuiltInExtensions } from "../extensions/index.ts";
 import { main } from "../main.ts";
 import { setAgentEdition } from "./edition.ts";
@@ -51,7 +51,8 @@ export async function runJoi(args: string[]): Promise<void> {
 	useJoiBuiltInExtensions();
 	try {
 		const descriptor = await ensureWeb(root);
-		console.error(`Joi web: ${webUrl(descriptor)}`);
+		// SDK subprocess stderr can enter the host transcript. Never send a web capability there.
+		if (!isJoiSdk) console.error(`Joi web: ${webUrl(descriptor)}`);
 	} catch (error) {
 		console.error(`Joi web unavailable: ${error instanceof Error ? error.message : String(error)}. Agent continues.`);
 	}

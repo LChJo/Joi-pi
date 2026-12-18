@@ -10,8 +10,7 @@ import mcpExtension from "./mcp/index.ts";
 import subagentExtension from "./subagent/index.ts";
 import toolSearchExtension from "./tool-search/index.ts";
 
-export let builtInExtensions: InlineExtension[] = [
-	{ name: "harness", factory: harnessExtension, builtin: true },
+const commonExtensions: InlineExtension[] = [
 	{ name: "llama.cpp", factory: llamaExtension, builtin: true },
 	// Replaceable: an extension that registers `codemode`, `tool_search`, or `/mcp` (such as a third-party
 	// MCP extension) takes over instead of running alongside the built-in one.
@@ -20,22 +19,24 @@ export let builtInExtensions: InlineExtension[] = [
 	{ name: "mcp", factory: mcpExtension, replaceable: true, builtin: true },
 ];
 
+export let builtInExtensions: InlineExtension[] = [
+	{ name: "harness", factory: harnessExtension, builtin: true },
+	...commonExtensions,
+];
+
+/** Share the CLI workflows while keeping each SDK session's agent directory private. */
+export function createJoiBuiltInExtensions(agentDir?: string): InlineExtension[] {
+	return [
+		{ name: "harness", factory: (pi) => joiHarnessWorkflow(pi, agentDir), builtin: true },
+		...commonExtensions,
+		{ name: "task-workflow", factory: joiTaskWorkflow, replaceable: true, builtin: true },
+		{ name: "quiet-transcript", factory: joiTranscript, builtin: true },
+		{ name: "tool-watchdog", factory: joiToolWatchdog, builtin: true },
+		{ name: "subagent", factory: (pi) => subagentExtension(pi, agentDir), replaceable: true, builtin: true },
+	];
+}
+
 /** Select Joi's built-in workflows before creating the CLI runtime. */
 export function useJoiBuiltInExtensions(): void {
-	builtInExtensions = builtInExtensions.map((extension) =>
-		extension.name === "harness" ? { name: "harness", factory: joiHarnessWorkflow, builtin: true } : extension,
-	);
-	if (!builtInExtensions.some((extension) => extension.name === "task-workflow")) {
-		builtInExtensions.push({ name: "task-workflow", factory: joiTaskWorkflow, replaceable: true, builtin: true });
-	}
-	if (!builtInExtensions.some((extension) => extension.name === "quiet-transcript")) {
-		builtInExtensions.push({ name: "quiet-transcript", factory: joiTranscript, builtin: true });
-	}
-	if (!builtInExtensions.some((extension) => extension.name === "tool-watchdog")) {
-		builtInExtensions.push({ name: "tool-watchdog", factory: joiToolWatchdog, builtin: true });
-	}
-	// Replaceable: an extension that registers the `subagent` tool takes over instead of running alongside it.
-	if (!builtInExtensions.some((extension) => extension.name === "subagent")) {
-		builtInExtensions.push({ name: "subagent", factory: subagentExtension, replaceable: true, builtin: true });
-	}
+	builtInExtensions = createJoiBuiltInExtensions();
 }

@@ -140,8 +140,8 @@ function findNearestProjectAgentsDir(cwd: string): string | null {
  * List the agents a task can use. Built-in agents are always present; `scope` selects which agent
  * directories are read on top of them, and a project agent overrides a user agent of the same name.
  */
-export function discoverAgents(cwd: string, scope: AgentScope): AgentDiscoveryResult {
-	const userDir = path.join(getAgentDir(), "agents");
+export function discoverAgents(cwd: string, scope: AgentScope, agentDir = getAgentDir()): AgentDiscoveryResult {
+	const userDir = path.join(agentDir, "agents");
 	const projectAgentsDir = findNearestProjectAgentsDir(cwd);
 
 	const agentMap = new Map<string, AgentConfig>();

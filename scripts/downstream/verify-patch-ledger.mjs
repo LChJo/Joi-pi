@@ -70,6 +70,7 @@ const joiLlmWiring = new Set([
 	"packages/coding-agent/src/core/model-runtime.ts",
 ]);
 const joiReleaseAdditions = new Set([
+	"packages/coding-agent/src/joi/sdk.ts",
 	".github/workflows/joi-release.yml",
 	".github/workflows/joi-sdk-release.yml",
 	"packages/coding-agent/src/joi/release.ts",
