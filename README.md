@@ -8,7 +8,9 @@ Joi 是基于 [Pi](https://github.com/earendil-works/pi) 的 coding agent 发行
 
 ## 安装
 
-Joi 只从 GitHub Release 发行，每个平台一个 `.tgz`，用 npm 安装。
+Joi CLI 只从 GitHub Release 发行，每个平台一个 `.tgz`，用 npm 安装。
+
+在 Node.js 项目中嵌入 Joi，请看 [Joi SDK 安装与示例](docs/downstream/joi-sdk.md)。SDK 独立发版，同一版本提供 `@joi-pi/pi-coding-agent`、`@joi-pi/pi-agent-core` 和 `@joi-pi/pi-ai`。
 
 ### 前置条件
 

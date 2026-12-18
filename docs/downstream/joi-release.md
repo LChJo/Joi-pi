@@ -2,6 +2,8 @@
 
 Joi 的发行仓库为 [LChJo/Joi-pi](https://github.com/LChJo/Joi-pi)。Pi 的发行脚本、版本 API 和 npm 包不参与 Joi 自身更新。
 
+[Joi SDK](joi-sdk.md) 使用独立版本号和 `Joi SDK release` 工作流。三个库以 `joi-sdk-v<version>` 标签一起发布，保留 CLI 的 latest 标记。本文其余步骤仅适用于 CLI。
+
 ## 发布新版
 
 版本号只改 `scripts/downstream/agent-edition/package.json` 的 `version` 字段。例如，从 `1.7.0-agent.7` 改为 `1.7.0-agent.8`，提交到 `main`。升级 HarnessL3 时用下方同步命令生成依赖版本、提交号和包摘要。同步本身不会提升 Joi 版本。

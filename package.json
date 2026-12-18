@@ -53,6 +53,7 @@
 		"harness:sync": "node scripts/downstream/agent-edition/harness.mjs sync",
 		"harness:check": "node scripts/downstream/agent-edition/harness.mjs check",
 		"release:joi:verify": "node scripts/downstream/agent-edition/verify-release.mjs",
+		"release:sdk:verify": "node scripts/downstream/sdk/verify-release.mjs",
 		"release:p4:local": "node --disable-warning=ExperimentalWarning apps/p4/scripts/release-local.ts",
 		"pack:packages": "node scripts/pack-packages.mjs",
 		"install-lock:coding-agent": "node scripts/generate-coding-agent-install-lock.mjs",
