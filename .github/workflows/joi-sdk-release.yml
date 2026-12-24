@@ -55,22 +55,22 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: joi-sdk
-      - name: Publish the three verified tarballs together and keep the CLI as latest
+      - name: Publish the four verified tarballs together and keep the CLI as latest
         run: |
           set -euo pipefail
           sha256sum --check --strict SHA256SUMS
-          files=("pi-ai-$VERSION.tgz" "pi-agent-core-$VERSION.tgz" "pi-coding-agent-$VERSION.tgz" SHA256SUMS)
+          files=("pi-ai-$VERSION.tgz" "pi-agent-core-$VERSION.tgz" "pi-agent-$VERSION.tgz" "pi-harness-$VERSION.tgz" SHA256SUMS)
           tag="joi-sdk-v$VERSION"
           if gh release view "$tag" --json isDraft,targetCommitish > existing.json 2>/dev/null; then
             jq -e --arg sha "$GITHUB_SHA" '.isDraft and .targetCommitish == $sha' existing.json
             gh release upload "$tag" "${files[@]}" --clobber
           else
             gh release create "$tag" --target "$GITHUB_SHA" --draft --latest=false --title "Joi SDK $VERSION" \
-              --notes "Install the three packages together. [SDK instructions](https://github.com/$GH_REPO/blob/$GITHUB_SHA/docs/downstream/joi-sdk.md)" "${files[@]}"
+              --notes "Install the four packages together. [SDK instructions](https://github.com/$GH_REPO/blob/$GITHUB_SHA/docs/downstream/joi-sdk.md)" "${files[@]}"
           fi
           id=$(gh release view "$tag" --json databaseId --jq .databaseId)
           gh api "repos/$GH_REPO/releases/$id" > assets.json
-          jq -e '.assets | length == 4' assets.json
+          jq -e '.assets | length == 5' assets.json
           for file in "${files[@]}"; do
             digest="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
             jq -e --arg name "$file" --arg digest "$digest" '.assets | any(.name == $name and .state == "uploaded" and .digest == $digest)' assets.json

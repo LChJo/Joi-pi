@@ -71,6 +71,8 @@ const joiLlmWiring = new Set([
 ]);
 const joiReleaseAdditions = new Set([
 	"packages/coding-agent/src/joi/sdk.ts",
+	"packages/coding-agent/src/joi/sdk-common.ts",
+	"packages/coding-agent/src/joi/sdk-agent.ts",
 	".github/workflows/joi-release.yml",
 	".github/workflows/joi-sdk-release.yml",
 	"packages/coding-agent/src/joi/release.ts",

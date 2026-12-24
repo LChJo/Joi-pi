@@ -1,4 +1,4 @@
-// Stage the three SDK libraries without changing Pi's workspaces or Joi's CLI package.
+// Stage the four SDK packages without changing Pi's workspaces or Joi's CLI package.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -14,11 +14,12 @@ import sdk from "./version.json" with { type: "json" };
 const { version } = sdk;
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const artifacts = join(root, ".artifacts");
-const packages = new Map([
-	["ai", "pi-ai"],
-	["agent", "pi-agent-core"],
-	["coding-agent", "pi-coding-agent"],
-]);
+const packages = [
+	{ dir: "ai", name: "pi-ai", upstream: "pi-ai" },
+	{ dir: "agent", name: "pi-agent-core", upstream: "pi-agent-core" },
+	{ dir: "coding-agent", name: "pi-agent", upstream: "pi-coding-agent" },
+	{ dir: "coding-agent", name: "pi-harness", upstream: "pi-coding-agent" },
+];
 
 assert.match(version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
 mkdirSync(artifacts, { recursive: true });
@@ -31,13 +32,13 @@ if (process.argv[2]) {
 const work = mkdtempSync(join(tmpdir(), "joi-sdk-"));
 try {
 	const archives = [];
-	for (const [dir, name] of packages) {
-		const stage = join(work, name);
-		stagePackage(join(root, "packages", dir), stage, name);
+	for (const spec of packages) {
+		const stage = join(work, spec.name);
+		stagePackage(join(root, "packages", spec.dir), stage, spec);
 		const filename = execNpmSync(["pack", "--ignore-scripts", "--silent", "--pack-destination", work], {
 			cwd: stage, encoding: "utf8",
 		}).trim();
-		assert.equal(filename, `joi-pi-${name}-${version}.tgz`);
+		assert.equal(filename, `joi-pi-${spec.name}-${version}.tgz`);
 		const archive = join(work, filename.slice("joi-pi-".length));
 		renameSync(join(work, filename), archive);
 		archives.push(archive);
@@ -55,9 +56,10 @@ try {
 	rmSync(work, { recursive: true, force: true });
 }
 
-function stagePackage(source, stage, name) {
+function stagePackage(source, stage, spec) {
+	const { name, upstream: upstreamPackage } = spec;
 	const manifest = JSON.parse(readFileSync(join(source, "package.json"), "utf8"));
-	assert.equal(manifest.name, `@earendil-works/${name}`);
+	assert.equal(manifest.name, `@earendil-works/${upstreamPackage}`);
 	assert(existsSync(join(source, "dist/index.js")), "Run npm run build:offline first");
 	const upstream = manifest.version;
 	manifest.name = `@joi-pi/${name}`;
@@ -68,23 +70,27 @@ function stagePackage(source, stage, name) {
 	delete manifest.devDependencies;
 	delete manifest.overrides;
 	// Peers let the consumer supply local tarballs without resolving unpublished names on npm.
-	for (const sibling of packages.values()) {
-		const original = `@earendil-works/${sibling}`;
+	for (const sibling of packages) {
+		if (sibling.upstream === upstreamPackage) continue;
+		const original = `@earendil-works/${sibling.upstream}`;
 		if (!Object.hasOwn(manifest.dependencies, original)) continue;
 		assert.equal(manifest.dependencies[original], upstream);
 		delete manifest.dependencies[original];
 		manifest.peerDependencies ??= {};
-		manifest.peerDependencies[`@joi-pi/${sibling}`] = version;
+		manifest.peerDependencies[`@joi-pi/${sibling.name}`] = version;
 	}
-	if (name === "pi-coding-agent") {
-		manifest.description = "Joi coding agent SDK with built-in workflows and embedded HarnessL3";
-		manifest.main = "./dist/joi/sdk.js";
-		manifest.types = "./dist/joi/sdk.d.ts";
+	if (name === "pi-harness" || name === "pi-agent") {
+		const harness = name === "pi-harness";
+		manifest.description = harness
+			? "Joi coding agent SDK with built-in workflows and embedded HarnessL3"
+			: "Joi coding agent SDK with built-in workflows without HarnessL3";
+		manifest.main = harness ? "./dist/joi/sdk.js" : "./dist/joi/sdk-agent.js";
+		manifest.types = harness ? "./dist/joi/sdk.d.ts" : "./dist/joi/sdk-agent.d.ts";
 		manifest.exports["."] = { types: manifest.types, import: manifest.main };
 		manifest.exports["./rpc-entry"].import = "./dist/rpc-entry.js";
 	}
 	mkdirSync(stage);
-	if (name === "pi-coding-agent") stageHarness(stage, manifest);
+	if (name === "pi-harness") stageHarness(stage, manifest);
 	for (const file of manifest.files) {
 		const path = join(source, file);
 		if (file === "README.md" || !existsSync(path)) continue;
@@ -101,7 +107,7 @@ function stagePackage(source, stage, name) {
 		if (!path.endsWith(".js") && !path.endsWith(".d.ts")) continue;
 		const target = join(dist, path);
 		const text = readFileSync(target, "utf8");
-		const updated = sdkModule(path.replaceAll("\\", "/"), text, upstream);
+		const updated = sdkModule(path.replaceAll("\\", "/"), text, upstream, name);
 		if (updated !== text) writeFileSync(target, updated);
 	}
 }
@@ -131,14 +137,18 @@ function stageHarness(stage, manifest) {
 	});
 }
 
-function sdkModule(path, text, upstream) {
+function sdkModule(path, text, upstream, packageName) {
 	// Include type augmentations, lazy imports and subpaths. Keep Pi aliases for existing extensions.
+	const target = (upstreamName) => (upstreamName === "pi-coding-agent" ? packageName : upstreamName);
 	let result = text.replace(/^\/\/# sourceMappingURL=.*$/gm, "")
 		.replace(/(from |import |import\(|declare module |resolveWorkspaceOrImport\("[^"]+", )(["'])@earendil-works\/(pi-(?:ai|agent-core|coding-agent))(?=[/"'])/g,
-			"$1$2@joi-pi/$3");
+			(_, prefix, quote, upstreamName) => `${prefix}${quote}@joi-pi/${target(upstreamName)}`);
 	if (path === "core/resource-loader.js" || path.startsWith("core/extensions/")) {
 		result = result.replace(/^([ \t]*)"@earendil-works\/(pi-(?:ai|agent-core|coding-agent)(?:\/[^"]+)?)"(: \w+)?,\r?$/gm,
-			'$&\n$1"@joi-pi/$2"$3,');
+			(line, indent, upstreamPath, suffix = "") => {
+				const [upstreamName, ...subpath] = upstreamPath.split("/");
+				return `${line}\n${indent}"${["@joi-pi", target(upstreamName), ...subpath].join("/")}"${suffix},`;
+			});
 	}
 	if (path === "utils/version.js" || path === "utils/version.d.ts") {
 		result = result.replace(`PI_AI_VERSION = "${upstream}"`, `PI_AI_VERSION = "${version}"`);
@@ -177,11 +187,16 @@ function verifyConsumer(cwd, archives) {
 	}));
 	execNpmSync(["install", "--ignore-scripts", "--prefer-offline", "--no-audit", "--no-fund", ...archives], { cwd, stdio: "inherit" });
 	const lock = JSON.parse(readFileSync(join(cwd, "package-lock.json"), "utf8"));
-	const embedded = join(cwd, "node_modules/@joi-pi/pi-coding-agent/node_modules/harnessl3");
+	const embedded = join(cwd, "node_modules/@joi-pi/pi-harness/node_modules/harnessl3");
 	const build = JSON.parse(readFileSync(join(embedded, "build/build-info.json"), "utf8"));
 	assert.equal(build.sourceCommit, joi.joiHarnessCommit);
 	assert.equal(build.packageVersion, joi.dependencies.harnessl3);
-	for (const name of packages.values()) {
+	const agentManifest = JSON.parse(readFileSync(join(cwd, "node_modules/@joi-pi/pi-agent/package.json"), "utf8"));
+	assert.equal(Object.hasOwn(agentManifest.dependencies ?? {}, "harnessl3"), false);
+	assert.equal(Object.hasOwn(agentManifest, "bundleDependencies"), false);
+	assert.equal(existsSync(join(cwd, "node_modules/@joi-pi/pi-agent/node_modules/harnessl3")), false);
+	assert.equal(Object.hasOwn(lock.packages, "node_modules/@joi-pi/pi-coding-agent"), false);
+	for (const { name } of packages) {
 		const installed = Object.keys(lock.packages).filter((path) =>
 			path.endsWith(`node_modules/@earendil-works/${name}`) || path.endsWith(`node_modules/@joi-pi/${name}`));
 		assert.deepEqual(installed, [`node_modules/@joi-pi/${name}`]);

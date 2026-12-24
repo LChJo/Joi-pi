@@ -8,10 +8,23 @@ import { fauxProvider } from "@joi-pi/pi-ai/providers/faux";
 import {
 	createAgentSession, createAgentSessionFromServices, createAgentSessionServices,
 	discoverAndLoadExtensions, getJoiWebUrl, invokeHarness, ModelRuntime, SessionManager, stopJoiWeb, VERSION,
-} from "@joi-pi/pi-coding-agent";
+} from "@joi-pi/pi-harness";
+import {
+	createAgentSession as createAgentSessionWithoutHarness,
+	createAgentSessionFromServices as createAgentSessionFromServicesWithoutHarness,
+	createAgentSessionServices as createAgentSessionServicesWithoutHarness,
+	getJoiWebUrl as getAgentJoiWebUrl,
+	ModelRuntime as AgentModelRuntime,
+	SessionManager as AgentSessionManager,
+	stopJoiWeb as stopAgentJoiWeb,
+} from "@joi-pi/pi-agent";
 
 assert.equal(PI_AI_VERSION, process.argv[2]);
 assert.equal(VERSION, PI_AI_VERSION);
+const agentSdk = await import("@joi-pi/pi-agent");
+assert.equal(agentSdk.VERSION, PI_AI_VERSION);
+assert.equal(Object.hasOwn(agentSdk, "invokeHarness"), false);
+assert.equal(Object.hasOwn(agentSdk, "runHarnessCli"), false);
 assert(isRetryableAssistantError(fauxAssistantMessage("", {
 	stopReason: "error",
 	errorMessage: "The upstream model response was interrupted.",
@@ -109,11 +122,60 @@ try {
 	}
 }
 
+const agentWorkspace = resolve("agent-workspace");
+const agentProfile = resolve("agent-profile");
+mkdirSync(agentWorkspace);
+writeFileSync(resolve(agentWorkspace, "README.md"), "Joi agent SDK fixture\n");
+const agentModelRuntime = await AgentModelRuntime.create({ modelsPath: null, refreshOnCreate: false });
+agentModelRuntime.registerNativeProvider(faux.provider);
+faux.setResponses([fauxAssistantMessage("agent-sdk-ok")]);
+const agentSession = await createAgentSessionWithoutHarness({
+	cwd: agentWorkspace,
+	agentDir: agentProfile,
+	modelRuntime: agentModelRuntime,
+	model: faux.getModel(),
+	sessionManager: AgentSessionManager.inMemory(agentWorkspace),
+});
+try {
+	assert.deepEqual(agentSession.extensionsResult.errors, []);
+	const tools = agentSession.session.getActiveToolNames();
+	for (const tool of ["todo", "checkpoint", "subagent"]) {
+		assert(tools.includes(tool), tool);
+	}
+	for (const tool of ["harness_l3", "harness_ask_user"]) {
+		assert(!tools.includes(tool), tool);
+	}
+	for (const name of ["quiet-transcript", "tool-watchdog"]) {
+		assert(agentSession.extensionsResult.extensions.some((extension) => extension.path === `builtin:${name}`), name);
+	}
+	assert(agentSession.extensionsResult.extensions.some((extension) => extension.commands.has("llm")));
+	await agentSession.session.prompt("test");
+	assert.equal(agentSession.session.getLastAssistantText(), "agent-sdk-ok");
+	assert(!existsSync(resolve(agentWorkspace, ".harness")));
+	const agentServices = await createAgentSessionServicesWithoutHarness({
+		cwd: agentWorkspace, agentDir: agentProfile, modelRuntime: agentModelRuntime,
+	});
+	const lockedAgent = await createAgentSessionFromServicesWithoutHarness({
+		services: agentServices, sessionManager: AgentSessionManager.inMemory(agentWorkspace), model: faux.getModel(), noTools: "all",
+	});
+	try {
+		assert.deepEqual(lockedAgent.session.getActiveToolNames(), []);
+		assert(await getAgentJoiWebUrl(agentProfile), "Agent SDK web service did not start");
+	} finally {
+		lockedAgent.session.dispose();
+	}
+	assert(!existsSync(resolve(agentProfile, "harnessl3")));
+	assert(!existsSync(resolve("node_modules/@joi-pi/pi-agent/node_modules/harnessl3")));
+} finally {
+	agentSession.session.dispose();
+	await stopAgentJoiWeb(agentProfile);
+}
+
 writeFileSync("extension.ts", [
 	'import assert from "node:assert/strict";',
 	'import { Agent } from "@joi-pi/pi-agent-core";',
 	'import { Agent as PiAgent } from "@earendil-works/pi-agent-core";',
-	'import { VERSION } from "@joi-pi/pi-coding-agent";',
+	'import { VERSION } from "@joi-pi/pi-harness";',
 	'import { PI_AI_VERSION } from "@earendil-works/pi-ai";',
 	"export default function extension() {",
 	"  assert.equal(Agent, PiAgent);",

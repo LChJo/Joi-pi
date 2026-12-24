@@ -2,8 +2,8 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { applyAgentDirArg } from "../cli/agent-dir-arg.ts";
-import { ENV_AGENT_DIR, isJoiSdk } from "../config.ts";
-import { useJoiBuiltInExtensions } from "../extensions/index.ts";
+import { ENV_AGENT_DIR, isJoiAgentSdk, isJoiSdk } from "../config.ts";
+import { useJoiAgentBuiltInExtensions, useJoiBuiltInExtensions } from "../extensions/index.ts";
 import { main } from "../main.ts";
 import { setAgentEdition } from "./edition.ts";
 import { runHarnessCli } from "./harness-runtime.ts";
@@ -48,7 +48,8 @@ export async function runJoi(args: string[]): Promise<void> {
 		return;
 	}
 	setAgentEdition("joi");
-	useJoiBuiltInExtensions();
+	if (isJoiAgentSdk) useJoiAgentBuiltInExtensions();
+	else useJoiBuiltInExtensions();
 	try {
 		const descriptor = await ensureWeb(root);
 		// SDK subprocess stderr can enter the host transcript. Never send a web capability there.

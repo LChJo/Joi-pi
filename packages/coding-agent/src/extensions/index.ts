@@ -24,10 +24,8 @@ export let builtInExtensions: InlineExtension[] = [
 	...commonExtensions,
 ];
 
-/** Share the CLI workflows while keeping each SDK session's agent directory private. */
-export function createJoiBuiltInExtensions(agentDir?: string): InlineExtension[] {
+function joiCommonExtensions(agentDir?: string): InlineExtension[] {
 	return [
-		{ name: "harness", factory: (pi) => joiHarnessWorkflow(pi, agentDir), builtin: true },
 		...commonExtensions,
 		{ name: "task-workflow", factory: joiTaskWorkflow, replaceable: true, builtin: true },
 		{ name: "quiet-transcript", factory: joiTranscript, builtin: true },
@@ -36,7 +34,25 @@ export function createJoiBuiltInExtensions(agentDir?: string): InlineExtension[]
 	];
 }
 
+/** Share the CLI workflows while keeping each SDK session's agent directory private. */
+export function createJoiBuiltInExtensions(agentDir?: string): InlineExtension[] {
+	return [
+		{ name: "harness", factory: (pi) => joiHarnessWorkflow(pi, agentDir), builtin: true },
+		...joiCommonExtensions(agentDir),
+	];
+}
+
+/** Share the Joi SDK workflows without registering HarnessL3 tools. */
+export function createJoiAgentBuiltInExtensions(agentDir?: string): InlineExtension[] {
+	return joiCommonExtensions(agentDir);
+}
+
 /** Select Joi's built-in workflows before creating the CLI runtime. */
 export function useJoiBuiltInExtensions(): void {
 	builtInExtensions = createJoiBuiltInExtensions();
+}
+
+/** Select Joi's built-in workflows without HarnessL3 for the agent SDK entry. */
+export function useJoiAgentBuiltInExtensions(): void {
+	builtInExtensions = createJoiAgentBuiltInExtensions();
 }
